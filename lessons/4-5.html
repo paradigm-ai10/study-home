@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="description" content="找 Skill 完整教學：找到、挑選、裝進別人寫好的 Skill。Paradigm AI 學習站的免費中文課程，附完整教學 PDF 與動手練習，不會寫程式也學得會。">
+<link rel="canonical" href="https://paradigm-ai10.github.io/study-home/lessons/4-5.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Paradigm AI 學習站">
+<meta property="og:title" content="找 Skill 完整教學：找到、挑選、裝進別人寫好的 Skill｜Paradigm 學 AI">
+<meta property="og:description" content="找 Skill 完整教學：找到、挑選、裝進別人寫好的 Skill。Paradigm AI 學習站的免費中文課程，附完整教學 PDF 與動手練習，不會寫程式也學得會。">
+<meta property="og:url" content="https://paradigm-ai10.github.io/study-home/lessons/4-5.html">
+<meta property="og:image" content="https://paradigm-ai10.github.io/study-home/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>找 Skill 完整教學：找到、挑選、裝進別人寫好的 Skill｜Paradigm 學 AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap">
+<link rel="stylesheet" href="media/4-5/pdf.css">
+<link rel="stylesheet" href="pdf-lesson.css">
+<link rel="stylesheet" href="pdf-flip.css">
+<link rel="stylesheet" href="pdf-chapter.css">
+</head>
+<body data-flip="chapter">
+<!-- 網頁課（4-5）：內容是定稿 PDF 的原文（lessons/02_用別人的Skills/網頁/原稿/index.html），由 tools/from_pdf.py 產生，不要手改；
+     要改字請改 PDF 那邊，再重跑這支工具。外框與互動在 pdf-lesson.js、pdf-lesson.css。 -->
+<header class="pl-top" id="top"></header>
+<div class="pl-map" id="map"></div>
+<div class="pl-strip" id="strip" aria-hidden="true"></div>
+<button type="button" class="pl-opener" id="opener" aria-controls="side" aria-expanded="false" hidden>目錄</button>
+<div class="pl-wrap">
+  <nav class="pl-side" id="side" aria-label="這課的章節"></nav>
+  <div class="pl-main">
+  <div class="pl-run" id="run"></div>
+  <main class="pdfdoc" id="doc">
+<section class="pdfpage cover" id="p1" data-n="1">
+  <div class="brand">PARADIGM · 4-5</div>
+  <h1>借別人的食譜：<br>找到、挑選、裝進<br>別人寫好的 Skill</h1>
+  <div class="tagline">不用先成為專家，也能借用別人整理好的做法</div>
+  <p class="who">給知道 Skill 是什麼、用 Claude app、不會寫程式的學生和上班族。</p>
+  <div class="learn">
+    <div><i>01</i><b>找到</b>在 GitHub、社群和 app 目錄找到別人寫的 Skill</div>
+    <div><i>02</i><b>挑選</b>看星數、作者、內容，決定裝不裝</div>
+    <div><i>03</i><b>確認</b>用自己的任務試，確認它真的有上工</div>
+  </div>
+  <div class="meta"><span>看完約 15 分鐘</span><span>自己試約 15 分鐘</span><span>不用寫程式</span><span>Free 方案可用</span></div>
+  <div class="skip">
+    <p><b>只想裝送你的 Skill？</b>看<a class="pl-ref" href="#p5">「裝進 Claude」</a>學三種裝法，再看<a class="pl-ref" href="#p11">「實測 Skill 清單」</a>（學生、上班族、設計三欄）。</p>
+    <p><b>已經會找、想學怎麼挑、怎麼判斷安不安全？</b>從<a class="pl-ref" href="#p4">「怎麼挑」</a>開始。</p>
+  </div>
+  <div class="toc" id="toc"><div class="toc-t">目錄</div></div>
+  <div class="recipe2">
+    <div class="by">別人寫的食譜</div>
+    <div class="t">meeting-minutes</div>
+    <ol>
+      <li>整理出席、討論、決議</li>
+      <li>每件待辦寫誰負責、哪天到期</li>
+      <li>缺的資訊標出來，不自己補</li>
+    </ol>
+    <span class="stamp">先看過再用</span>
+  </div>
+</section>
+<section class="pdfpage" id="p2" data-n="2" data-ch="learn" data-tl="借別人的食譜">
+  <p class="kicker">核心概念</p>
+  <h1>借別人的食譜</h1>
+  <p class="lead">上一課你試著自己做了一個 Skill。自己寫很花時間，其實很多時候<span class="em">不用寫</span>：專業的人已經把做法寫成 Skill 公開，有些還附整套素材，借來用就好。</p>
+
+  <h2>一份別人寫的 Skill，對到食譜的哪裡</h2>
+  <div class="borrow">
+    <div class="sheet">
+      <div class="part p-name"><span class="tag">作者</span><b>Anthropic</b>　官方目錄裡標「作者：Anthropic」</div>
+      <div class="part p-desc"><span class="tag">描述</span>使用者要做海報、藝術作品或其他靜態設計時使用。</div>
+      <div class="part p-how"><span class="tag">做法</span>
+        <ol><li>先寫一份設計理念，再動手畫</li><li>九成畫面、一成文字</li><li>文字少而細，當成畫面的一部分</li><li>所有東西留在邊界內、留白</li></ol>
+      </div>
+      <div class="part p-att"><span class="tag">附件</span>50 多個字型檔，畫圖時挑來用</div>
+    </div>
+    <div class="labels">
+      <div><b>作者＝這份食譜是誰寫的</b>借之前先知道來源。官方、知名合集、還是不認識的人。</div>
+      <div><b>描述＝什麼時候用</b>Claude 靠這一句判斷要不要翻開它。</div>
+      <div><b>做法＝人家的專業</b>這幾條就是你自己可能不知道要交代的細節。</div>
+      <div><b>附件＝食材以外的工具</b>字型、範本、參考資料，有時還有小程式。附了什麼，裝之前要看（<a class="pl-ref" href="#p4">「怎麼挑」</a>）。</div>
+    </div>
+  </div>
+
+  <h2>借食譜的四步</h2>
+  <div class="flow5">
+    <div><span class="n">1 找</span>到 app 目錄或 GitHub 找到一份</div>
+    <div class="ar">→</div>
+    <div><span class="n">2 挑</span>看星數、作者、內容，決定借不借</div>
+    <div class="ar">→</div>
+    <div><span class="n">3 裝</span>上傳 zip，或貼網址叫 Claude 裝</div>
+    <div class="ar">→</div>
+    <div><span class="n">4 用</span>點名叫它，確認它有上工</div>
+  </div>
+  <p class="small muted">上一課教的是「呼叫、更新、自己做一個」。借來的 Skill 也能照上一課的方式呼叫；要改它，看<a class="pl-ref" href="#p10">「卡住時」</a>。</p>
+  <p class="pl-key"><span>這段重點</span>先看材料和做法，再試合不合自己</p>
+</section>
+<section class="pdfpage" id="p3" data-n="3" data-ch="find" data-tl="去哪找">
+  <p class="kicker">尋找來源</p>
+  <h1>去哪裡找別人寫的 Skill</h1>
+  <p class="lead">最多 Skill 的地方是 <b>GitHub</b>。照下面三步找：</p>
+  <div class="gsop">
+    <div><p class="sn">1 在 GitHub 上方搜尋框打關鍵字</p><p class="tight">打「claude skills」加上你要的功能，例如「claude skills design」。</p>
+      <figure class="shot"><img src="media/4-5/img/g_search.png" alt="GitHub 上方的搜尋框"></figure></div>
+    <div><p class="sn">2 看搜尋結果的★星數</p><p class="tight">每一筆下面都有★星數，先從星多的點進去（星數怎麼看，見<a class="pl-ref" href="#p4">「怎麼挑」</a>）。</p>
+      <figure class="shot"><img src="media/4-5/img/g_results.png" alt="搜尋結果，圈出每一筆的星數" style="max-height:62mm;width:auto"></figure></div>
+    <div><p class="sn">3 找到有 SKILL.md 的資料夾</p><p class="tight">點進專案、再點進資料夾，裡面有 <b>SKILL.md</b>，這個資料夾就是一個 Skill。</p>
+      <figure class="shot"><img src="media/4-5/img/gh_folder.png" alt="GitHub 上 meeting-minutes 資料夾，裡面只有 SKILL.md"></figure></div>
+  </div>
+  <h2>另外兩個地方</h2>
+  <ul class="dots">
+    <li><b>X、Threads、YouTube</b>：創作者常分享自己愛用的 Skill，有的給 GitHub 連結，有的直接給 zip。</li>
+    <li><b>app 裡的官方目錄</b>：側邊欄「外掛程式」→「Skills」分頁 → 搜尋名字，來源是 anthropics/…、或標「已驗證」的就是官方的（<a class="pl-ref" href="#p8">「從 app 目錄新增」</a>）。</li>
+  </ul>
+  <p class="pl-key"><span>這段重點</span>GitHub 搜尋 → 看星星 → 找 SKILL.md</p>
+</section>
+<section class="pdfpage" id="p4" data-n="4" data-ch="check" data-tl="怎麼挑">
+  <p class="kicker">挑選與檢查</p>
+  <h1>同類的 Skill 很多，怎麼挑</h1>
+  <p class="lead">三件事：<span class="em">看星星數、看人家推薦、請 Claude 幫你檢查</span>。</p>
+  <h2>① 看星星數</h2>
+  <p>星多代表比較多人用過。但星數是<b>整個專案</b>的，不是某一個 Skill 的：一個合集有幾萬顆星，不代表裡面每個 Skill 都好用。</p>
+  <figure class="shot" style="width:52%;margin-left:auto;margin-right:auto"><img src="media/4-5/img/gh_search.png" alt="GitHub 搜尋 claude skills meeting 的結果"><figcaption>每一筆下面的★是整個專案的星數。</figcaption></figure>
+  <h2>② 看人家推薦</h2>
+  <p>創作者在社群分享過、講得出用在哪的 Skill，比只看星星可靠。這份最後也附了我們實測的清單（<a class="pl-ref" href="#p11">「實測 Skill 清單」</a>）。</p>
+  <h2>③ 請 Claude 幫你檢查</h2>
+  <p>開一個新對話，貼上那個 Skill 的 GitHub 網址，再貼這段：</p>
+  <div class="prompt"><span class="tag">可以直接複製</span>
+    <p>幫我檢查這個 Claude Skill，先不要安裝。用白話告訴我：它會做哪些事？有沒有附程式、程式在做什麼？會不會要我的帳號密碼，或把我的檔案送到別的地方？能不能在 Claude app 用？最後給我一句建議：裝或不裝。</p>
+  </div>
+  <div class="warnbox thin"><b>星星多、推薦多都不代表安全，Claude 說可以也只是參考。</b> 它說有疑慮、或你還是看不懂，就先不裝。</div>
+  <p class="pl-key"><span>這段重點</span>看星星、看推薦、請 Claude 檢查</p>
+</section>
+<section class="pdfpage" id="p5" data-n="5" data-ch="install" data-tl="貼網址叫 Claude 裝">
+  <p class="kicker">裝進 Claude・路一</p>
+  <h1>GitHub 上的：貼網址，叫 Claude 裝</h1>
+  <p class="lead">不用自己下載、壓 zip。把 Skill 資料夾的網址貼給 Claude，它讀完會給你一張「儲存 Skill」卡片。</p>
+  <ol class="steps">
+    <li>在 GitHub 點進那個 Skill 的資料夾（有 SKILL.md 的那層），複製網址列的網址。</li>
+    <li>開新對話，貼上網址，再打：<span class="say" style="background:var(--sun-soft);border-radius:1.5mm;padding:.3mm 2mm;font-weight:700">幫我把這個 Skill 裝起來</span></li>
+    <li>Claude 讀完會出現「儲存 Skill」卡片。<b>先點開「內容」看過</b>，再按「儲存」。</li>
+  </ol>
+  <figure class="shot"><img src="media/4-5/img/g_url.png" alt="瀏覽器最上面的網址列，圈出網址"><figcaption>網址在這裡：瀏覽器最上面的網址列。要複製的是有 SKILL.md 的那層資料夾的網址。</figcaption></figure>
+  <figure class="shot">
+    <img src="media/4-5/img/gh_card.png" alt="對話裡的儲存 Skill 卡片，有描述、內容和儲存鈕">
+    <figcaption>實測貼上 brutalism 的網址：約 40 秒出現卡片，上面寫「儲存前請開啟『內容』以閱讀此 Skill」。按「儲存」後卡片變成「已儲存為 /brutalism」。</figcaption>
+  </figure>
+
+  <h2>儲存前，對照原版看四件事</h2>
+  <div class="check">
+    <div class="q"><span class="box"></span><div><b>描述</b><small>Claude 可能會改寫。實測它在描述後面加了一句「什麼時候用」。意思沒變就好。</small></div></div>
+    <div class="q"><span class="box"></span><div><b>作者、授權</b><small>實測原版的 license、作者欄位被拿掉了。記下原始網址，之後要分享或改才查得到。</small></div></div>
+    <div class="q"><span class="box"></span><div><b>附檔有沒有齊</b><small>實測只裝了 SKILL.md，同資料夾的另一個檔沒裝進去。附了程式、字型、範本的 Skill，改用 zip 上傳才完整（<a class="pl-ref" href="#p6">「準備 zip」</a>）。</small></div></div>
+    <div class="q"><span class="box"></span><div><b>本文</b><small>實測一字不差。要確定，請 Claude「列出這份跟 GitHub 原版 SKILL.md 有哪裡不一樣」，不要只看開頭結尾。</small></div></div>
+  </div>
+  <p class="pl-key"><span>這段重點</span>儲存前先打開「內容」</p>
+</section>
+<section class="pdfpage" id="p6" data-n="6" data-ch="install" data-tl="準備 zip">
+  <p class="kicker">裝進 Claude・路二</p>
+  <h1>拿到 zip 的：先確認是「一個 Skill」的 zip</h1>
+  <p class="lead">別人直接給 zip、或附檔多（貼網址會漏檔）時用這條路。送你的 zip 已經包好，直接看下一頁上傳。</p>
+  <div class="warnbox">
+    <h3>上傳的是「一個 Skill 資料夾」的 zip</h3>
+    <div class="files">
+      <div class="fi ok"><div class="zip"><span>ZIP</span></div><b>meeting-minutes.zip</b><em>✓ 一個 Skill</em></div>
+      <div class="fi no"><div class="zip"><span>ZIP</span></div><b>awesome-copilot-main.zip</b><em>✗ 整個 GitHub 專案</em></div>
+      <div class="fi no"><div class="fold"></div><b>meeting-minutes 資料夾</b><em>✗ 解壓後的資料夾</em></div>
+    </div>
+  </div>
+  <h2>從 GitHub 自己做 zip</h2>
+  <ol class="steps">
+    <li>在專案首頁按綠色的「Code」→「Download ZIP」。下載的是<b>整個專案</b>（裡面可能有幾百個 Skill），不能直接傳。
+      <figure class="shot code-crop" style="margin-top:2mm"><img src="media/4-5/img/g_code.png" alt="GitHub 專案首頁，圈出綠色 Code 按鈕"></figure></li>
+    <li>解開下載的 zip，找到有 SKILL.md 的那個資料夾。以 meeting-minutes 為例是 skills → meeting-minutes，各專案路徑不同。</li>
+    <li>對這個資料夾按右鍵「壓縮」（Windows：「傳送到 → 壓縮的資料夾」），壓出來的 zip 才是要上傳的。</li>
+  </ol>
+  <p class="pl-key"><span>這段重點</span>傳一個 Skill 的 zip，不是整個專案</p>
+</section>
+<section class="pdfpage" id="p7" data-n="7" data-ch="install" data-tl="上傳 zip">
+  <p class="kicker">裝進 Claude・路二</p>
+  <h1>上傳 zip：5 步（約 1 分鐘）</h1>
+  <div class="zsop">
+    <div><p class="sn">1 點側邊欄的「外掛程式」</p><p class="tight">在 claude.ai 左邊的側邊欄。還沒更新的帳號，這裡叫「自訂」。</p>
+      <figure><img src="media/4-5/img/n_side_c.png" alt="側邊欄，圈出外掛程式" style="height:44mm"></figure></div>
+    <div><p class="sn">2 點上方的「Skills」分頁</p><p class="tight">分頁有「全部｜連接器｜Skills」。</p>
+      <figure><img src="media/4-5/img/n_tabs_c.png" alt="上方分頁，圈出 Skills" style="height:11mm"></figure></div>
+    <div><p class="sn">3 右上「新增」→「上傳外掛程式」</p>
+      <figure><img src="media/4-5/img/n_up_step1b.png" alt="新增選單，圈出上傳外掛程式" style="height:42mm"></figure></div>
+    <div><p class="sn">4 選 zip，看「預覽」，按「上傳」</p><p class="tight">預覽會顯示名字和描述，對不上就是傳錯檔。頁面上方提醒「請只上傳您信任的外掛程式」。</p>
+      <figure><img src="media/4-5/img/n_up_step2b.png" alt="預覽和上傳鈕" style="height:58mm"></figure></div>
+    <div><p class="sn">5 回到「Skills」分頁確認</p><p class="tight">它出現在「您的外掛程式」清單裡，就裝好了。</p>
+      <figure><img src="media/4-5/img/n_list.png" alt="您的外掛程式清單" style="height:30mm"></figure></div>
+  </div>
+  <p class="small muted">找不到上傳選項看<a class="pl-ref" href="#p10">「卡住時」</a>；Free 方案也能上傳和使用。</p>
+  <p class="pl-key"><span>這段重點</span>外掛程式 → Skills → 新增 → 上傳外掛程式</p>
+</section>
+<section class="pdfpage" id="p8" data-n="8" data-ch="install" data-tl="從目錄新增">
+  <p class="kicker">裝進 Claude・官方的</p>
+  <h1>官方的 Skill：搜尋，按「新增」</h1>
+  <p class="lead">Anthropic 做的 Skill 不用下載、不用上傳。它們在 app 的目錄裡，<span class="em">但不會自動裝好</span>，要自己按一次「新增」。</p>
+  <ol class="steps">
+    <li>側邊欄 <span class="path">外掛程式 → Skills</span>，在上方搜尋框打名字，例如 <b>canvas-design</b>。</li>
+    <li>點進它的頁面：來源是 anthropics/…，或標「已驗證」的，就是官方的。</li>
+    <li>按右上的「新增」。新增好了，右上會變成開關（藍色是開著）。</li>
+  </ol>
+  <figure class="shot">
+    <img src="media/4-5/img/n_dir_before.png" alt="還沒新增的 frontend-design，右上有新增">
+    <figcaption>新增之前：右上是「新增」（以 frontend-design 為例）</figcaption>
+  </figure>
+  <figure class="shot">
+    <img src="media/4-5/img/n_dir_after.png" alt="已新增的 canvas-design，右上是開關">
+    <figcaption>新增之後：右上是開關和「在對話中試用」（canvas-design）</figcaption>
+  </figure>
+  <div class="note"><b>這次實測的 3 個官方 Skill</b>（canvas-design、theme-factory、doc-coauthoring），在 Ultra 帳號裡原本都沒裝，都是搜尋後按「新增」才用得到。清單裡的 frontend-design 也在目錄裡（上圖），新增後還沒實際用過。不同方案看到的目錄可能不一樣，搜尋不到就改用上傳 zip。</div>
+  <p class="pl-key"><span>這段重點</span>官方的也要按一次新增</p>
+</section>
+<section class="pdfpage" id="p9" data-n="9" data-ch="try" data-tl="確認有被叫到">
+  <p class="kicker">驗證與疑難排解</p>
+  <h1>用自己的任務試：它真的有上工嗎？</h1>
+  <p class="lead">裝好不代表會被用到。第一次用，<span class="em">在句子裡點名</span>，最容易確認它有沒有上工。</p>
+  <h2>兩種叫法</h2>
+  <div class="ways">
+    <div class="way"><span class="n">點名</span><div>句子裡直接寫名字：<span class="say">用 canvas-design 把這 4 個重點做成一張視覺海報</span></div></div>
+    <div class="way"><span class="n">打「/」</span><div>在輸入框打「/」，從跳出來的清單選它。</div></div>
+  </div>
+  <h2>怎麼確認</h2>
+  <figure class="shot" style="width:70%;margin-left:auto;margin-right:auto">
+    <img src="media/4-5/img/used.png" alt="對話右側本工作階段使用的項目列出 canvas-design">
+    <figcaption><b>打字點名的</b>：對話右側「本工作階段使用的項目」會列出 Skills：canvas-design，回答開頭也有「已載入技能」。<b>用「/」選的</b>：右側不會列，改看成果有沒有照它的規則（例如 canvas-design 會先寫一段設計理念）。</figcaption>
+  </figure>
+  <h2>用「你的」任務試，再驗收成果</h2>
+  <p>用你這週真的要做的事試一次。有被叫到還不夠，成果要對。以 meeting-minutes 整理一份會議筆記為例：</p>
+  <div class="check">
+    <div class="q"><span class="box"></span><div><b>有沒有漏</b><small>筆記裡的每個決定、每件待辦，紀錄裡都找得到。</small></div></div>
+    <div class="q"><span class="box"></span><div><b>有沒有自己補</b><small>筆記沒寫的負責人、日期，它應該標「待確認」，不是自己編一個。實測它標了 TBD，還抓出日期和星期對不上。</small></div></div>
+    <div class="q"><span class="box"></span><div><b>格式合不合用</b><small>小標是英文就在句子裡加「小標也用中文」；不合用就換一個 Skill，或照上一課改一份自己的。</small></div></div>
+  </div>
+  <p class="small">有一項不合格，直接跟它說：<b>「你漏了『成發日期定 12/20』這項決議，照原筆記補上，其他不要自己加。」</b>改完再照三項看一次。</p>
+  <p class="pl-key"><span>這段重點</span>點名，再看右側有沒有列出它</p>
+</section>
+<section class="pdfpage" id="p10" data-n="10" data-ch="try" data-tl="卡住時">
+  <p class="kicker">驗證與疑難排解</p>
+  <h1>卡住時怎麼辦</h1>
+  <div class="warnbox thin"><b>不點名，可能叫不到。</b> 實測說「幫我把這句話做成一張很有設計感的藝術海報」，沒提名字，Claude 改用自己的設計工具做，沒有用 canvas-design，右側也沒列出它。</div>
+  <div class="faq">
+    <div><h3>右側沒有列出它，好像沒被叫到</h3><p>用「/」選的本來就不會列（<a class="pl-ref" href="#p9">「確認有被叫到」</a>）。打字叫的，先在句子裡寫出它的名字。還是沒有，到 <span class="path">外掛程式 → Skills</span> 看它是不是被停用了。</p></div>
+    <div><h3>貼網址後沒出現「儲存 Skill」卡片</h3><p>確認貼的是有 SKILL.md 的那層資料夾網址；再不行，改用 zip 裝（<a class="pl-ref" href="#p6">「準備 zip」</a>）。</p></div>
+    <div><h3>上傳失敗</h3><p>最常見：傳了整個 GitHub 專案或解壓後的資料夾（<a class="pl-ref" href="#p6">「準備 zip」</a>）；資料夾名字跟 Skill 名字對不上；裡面沒有 SKILL.md；名字或描述有特殊字元；檔案太大。</p></div>
+    <div><h3>找不到 Skills 這一頁、或沒有上傳選項</h3><p>到 <span class="path">設定 → 功能</span>，確認「程式碼執行與檔案建立」是開的。</p></div>
+    <div><h3>裝錯了、不想用了</h3><p>清單上那一列右邊按「⋯」→「停用」就先不用；按「刪除」就刪掉。</p></div>
+  </div>
+  <figure class="shot">
+    <img src="media/4-5/img/n_menu.png" alt="Skill 清單右邊⋯選單裡的停用、刪除">
+    <figcaption>清單右邊的「⋯」：重新命名、建立副本、上傳新版本、停用、刪除。</figcaption>
+  </figure>
+  <div class="faq">
+    <div><h3>想改別人的 Skill</h3><p>在 Skill 頁下載一份，照上一課的方式改好，再當成自己的上傳。從官方目錄新增的不能直接改。</p></div>
+    <div><h3>Free 方案能用嗎</h3><p>可以，上傳和使用都可以。官方 Skill 在目錄裡搜尋不到的話，改用上傳 zip 或貼網址裝。</p></div>
+  </div>
+  <p class="pl-key"><span>這段重點</span>停用、刪除都在清單右邊的「⋯」</p>
+</section>
+<section class="pdfpage" id="p11" data-n="11" data-ch="list" data-tl="學生">
+  <p class="kicker">實測 Skill 清單・學生</p>
+  <h1>學生：讀書筆記、報告、作業</h1>
+  <p class="tested">共 9 個，分學生、上班族、設計三欄；同一個 Skill 可能在兩欄，裝一次就好。卡上標了安裝方法：<b>上傳 zip</b>（<a class="pl-ref" href="#p7">「上傳 zip」</a>）、<b>從 app 目錄新增</b>（<a class="pl-ref" href="#p8">「從 app 目錄新增」</a>）、<b>貼 GitHub 網址</b>（<a class="pl-ref" href="#p5">「貼網址叫 Claude 裝」</a>）。清單裡沒標〔未實測〕的，都在 2026-11-14 用 Ultra 方案實測過。</p>
+
+  <div class="sk hot"><div class="pic"><img src="media/4-5/img/t3.png" alt="doodle 成果"></div>
+    <h3><span class="num">①</span>doodle：手繪塗鴉風 <span class="rec">特別推薦</span> <small>bergside 合集｜★3,726｜MIT</small></h3>
+    <p class="how"><span class="m mz">上傳 zip</span>學生包裡有 doodle.zip，照<a class="pl-ref" href="#p7">「上傳 zip」</a>上傳。</p>
+    <p class="d">做封面、筆記頁、小海報時，變成手寫字、塗鴉小圖、歪歪線條的手繪感。</p>
+    <div class="say">用 doodle 的風格幫我做一頁讀書筆記的封面，主題是〈期中考倒數 7 天〉</div>
+    <p class="meta"><span class="warn">要注意：</span>只管長相，不管內容；原文是英文，主要寫給網頁介面。</p>
+    <p class="src">原始網址：github.com/bergside/awesome-design-skills/tree/main/skills/doodle</p>
+  </div>
+  <div class="sk"><div class="pic"><img src="media/4-5/img/t4.png" alt="humanizer-zh 成果"></div>
+    <h3><span class="num">②</span>humanizer-zh：中文去 AI 腔 <small>歸藏（op7418）｜★22,814｜MIT</small></h3>
+    <p class="how"><span class="m mz">上傳 zip</span>學生包、上班族包裡都有 humanizer-zh.zip，照<a class="pl-ref" href="#p7">「上傳 zip」</a>上傳。</p>
+    <p class="d">把 AI 寫的報告、貼文裡的空話和套話改掉，意思不變，還會列出改了哪裡。</p>
+    <div class="say">用 humanizer-zh 潤一下這段，改成台灣用語</div>
+    <p class="meta"><span class="warn">要注意：</span>原作是簡體；實測輸出有錯字，改完自己再看一次。</p>
+    <p class="src">原始網址：github.com/op7418/Humanizer-zh</p>
+  </div>
+  <div class="sk"><div class="pic"><img src="media/4-5/img/t6.png" alt="doc-coauthoring 成果"></div>
+    <h3><span class="num">③</span>doc-coauthoring：陪你寫報告 <small>Anthropic 官方｜沒附授權檔</small></h3>
+    <p class="how"><span class="m dir">從 app 目錄新增</span>搜尋 doc-coauthoring，按「新增」（<a class="pl-ref" href="#p8">「從 app 目錄新增」</a>）。</p>
+    <p class="d">陪你寫期末報告、企劃書：先問目的和讀者，再一段一段寫、一段一段改，最後從讀者角度檢查。</p>
+    <div class="say">用 doc-coauthoring 陪我寫一份社團活動企劃書</div>
+    <p class="meta"><span class="warn">要注意：</span>它不會直接寫完，會先問 5 題，要有耐心回答。</p>
+    <p class="src">原始網址：github.com/anthropics/skills/tree/main/skills/doc-coauthoring</p>
+  </div>
+  <p class="pl-key"><span>這段重點</span>第一次用，一律點名</p>
+</section>
+<section class="pdfpage" id="p12" data-n="12" data-ch="list" data-tl="上班族">
+  <p class="kicker">實測 Skill 清單・上班族</p>
+  <h1>上班族：會議、簡報、文件</h1>
+  <p class="tested">後兩個在學生那頁介紹過。</p>
+
+  <div class="sk"><div class="pic"><img src="media/4-5/img/t1.png" alt="meeting-minutes 成果"></div>
+    <h3><span class="num">④</span>meeting-minutes：會議紀錄 <small>GitHub awesome-copilot 合集｜★41,148｜MIT</small></h3>
+    <p class="how"><span class="m mz">上傳 zip</span>上班族包裡有 meeting-minutes.zip，照<a class="pl-ref" href="#p7">「上傳 zip」</a>上傳。</p>
+    <p class="d">貼上開會筆記，整理成出席、決議、待辦，每件待辦寫誰負責、哪天到期；缺的資訊標出來，不自己補。</p>
+    <div class="say">用 meeting-minutes 把這份會議筆記整理成會議紀錄，用繁體中文，小標也用中文</div>
+    <p class="meta"><span class="warn">要注意：</span>不加「小標也用中文」，小標會是英文。</p>
+    <p class="src">原始網址：github.com/github/awesome-copilot/tree/main/skills/meeting-minutes</p>
+  </div>
+  <div class="sk"><div class="pic"><img src="media/4-5/img/t5.png" alt="theme-factory 成果"></div>
+    <h3><span class="num">⑤</span>theme-factory：一鍵套主題 <small>Anthropic 官方｜Apache 2.0</small></h3>
+    <p class="how"><span class="m dir">從 app 目錄新增</span>搜尋 theme-factory，按「新增」（<a class="pl-ref" href="#p8">「從 app 目錄新增」</a>）。</p>
+    <p class="d">幫簡報、文件換一整套配色和字型，有 10 種現成主題，也能照你說的感覺做一套。</p>
+    <div class="say">用 theme-factory 幫這份簡報換一個主題，看起來要清爽</div>
+    <p class="meta"><span class="warn">要注意：</span>實測是請它做一份新的 3 頁簡報（左圖）；幫已經做好的簡報換主題〔未實測〕。</p>
+    <p class="src">原始網址：github.com/anthropics/skills/tree/main/skills/theme-factory</p>
+  </div>
+  <div class="sk mini">
+    <h3><span class="num">②</span>humanizer-zh：中文去 AI 腔 <small>上傳 zip｜卡片在<a class="pl-ref" href="#p11">「學生」</a></small></h3>
+    <p class="d">開會信、週報、提案寫完，請它把 AI 腔改掉。</p>
+    <div class="say">用 humanizer-zh 把這封信改得自然一點，用台灣用語</div>
+  </div>
+  <div class="sk mini">
+    <h3><span class="num">③</span>doc-coauthoring：陪你寫文件 <small>從 app 目錄新增｜卡片在<a class="pl-ref" href="#p11">「學生」</a></small></h3>
+    <p class="d">寫提案、企劃、規格文件時，一段一段陪你寫和改。</p>
+    <div class="say">用 doc-coauthoring 陪我寫一份新活動的提案</div>
+  </div>
+  <p class="pl-key"><span>這段重點</span>同一個 Skill 裝一次就好</p>
+</section>
+<section class="pdfpage" id="p13" data-n="13" data-ch="list" data-tl="設計">
+  <p class="kicker">實測 Skill 清單・設計</p>
+  <h1>設計：海報、封面、網頁</h1>
+  <p class="tested">canvas-design、brutalism 實測過。frontend-design、impeccable 標〔未實測〕：還沒在 Claude app 裡試過，卡上的第一句是建議寫法。</p>
+
+  <div class="sk"><div class="pic"><img src="media/4-5/img/poster_yes.jpg" alt="canvas-design 成果"></div>
+    <h3><span class="num">⑥</span>canvas-design：視覺海報 <small>Anthropic 官方｜Apache 2.0</small></h3>
+    <p class="how"><span class="m dir">從 app 目錄新增</span>搜尋 canvas-design，按「新增」（<a class="pl-ref" href="#p8">「從 app 目錄新增」</a>）。</p>
+    <p class="d">說主題，它先寫設計理念，再做一張以畫面為主、字很少的海報，輸出 PNG 或 PDF。中文字顯示正常。</p>
+    <div class="say">用 canvas-design 把氣喘的 4 個重點做成一張視覺海報</div>
+    <p class="meta"><span class="warn">要注意：</span>一定要點名；比不用 Skill 慢（實測約 4 分半）。</p>
+    <p class="src">原始網址：github.com/anthropics/skills/tree/main/skills/canvas-design</p>
+  </div>
+  <div class="sk"><div class="pic"><img src="media/4-5/img/t7.png" alt="brutalism 成果"></div>
+    <h3><span class="num">⑦</span>brutalism：粗獷風設計 <small>bergside 合集｜★3,726｜MIT</small></h3>
+    <p class="how"><span class="m mz">上傳 zip</span>設計包裡有 brutalism.zip，照<a class="pl-ref" href="#p7">「上傳 zip」</a>上傳。也可以貼 GitHub 網址裝（見<a class="pl-ref" href="#p5">「貼網址叫 Claude 裝」</a>）。</p>
+    <p class="d">讓封面、海報、網頁變成粗獷風：粗黑框、高對比、大字、不修飾。</p>
+    <div class="say">用 brutalism 幫我做一張期中考倒數 7 天的封面</div>
+    <p class="meta"><span class="warn">要注意：</span>貼網址裝會漏掉附檔 DESIGN.md，用 zip 裝才會一起裝進去。</p>
+    <p class="src">原始網址：github.com/bergside/awesome-design-skills/tree/main/skills/brutalism</p>
+  </div>
+  <div class="sk"><div class="pic none"><span>〔未實測〕<br>還沒有成果圖</span></div>
+    <h3><span class="num">⑧</span>frontend-design：網頁有自己的風格 <small>Anthropic 官方｜Apache 2.0</small></h3>
+    <p class="how"><span class="m dir">從 app 目錄新增</span>搜尋 frontend-design，按「新增」（<a class="pl-ref" href="#p8">「從 app 目錄新增」</a>）；新增後能不能用〔未實測〕。</p>
+    <p class="d">請 Claude 做網頁、介面時，先定一個明確的美感方向（字體、配色、版面），做出來不像套版。</p>
+    <div class="say">用 frontend-design 幫我做一頁社團招生的網頁，風格要復古雜誌感</div>
+    <p class="meta"><span class="warn">要注意：</span>只有文字說明，沒有附程式。</p>
+    <p class="src">原始網址：github.com/anthropics/skills/tree/main/skills/frontend-design</p>
+  </div>
+  <div class="sk"><div class="pic none"><span>〔未實測〕<br>還沒有成果圖</span></div>
+    <h3><span class="num">⑨</span>impeccable：網頁設計檢查與修改 <small>Paul Bakaus｜★113,028｜Apache 2.0</small></h3>
+    <p class="how"><span class="m url">貼 GitHub 網址</span>新對話貼下面的原始網址，加「幫我把這個 Skill 裝起來」（<a class="pl-ref" href="#p5">「貼網址叫 Claude 裝」</a>）。</p>
+    <p class="d">抓出網頁、介面看起來很 AI、很套版的地方（紫色漸層、玻璃感、到處都是圓角卡片），再照它的規則改。</p>
+    <div class="say">用 impeccable 檢查這個網頁的設計，列出問題再幫我改</div>
+    <p class="meta"><span class="warn">要注意：</span>附了很多程式檔（自動偵測、瀏覽器工具），在 app 裡多半跑不起來，只用得到文字說明的部分。</p>
+    <p class="src">原始網址：github.com/pbakaus/impeccable/tree/main/.claude/skills/impeccable</p>
+  </div>
+  <p class="pl-key"><span>這段重點</span>未實測的，裝之前先請 Claude 檢查</p>
+</section>
+<section class="pdfpage" id="p14" data-n="14" data-ch="list" data-tl="下一步">
+  <p class="kicker">收尾</p>
+  <h1>做到這三件，就學會了</h1>
+  <div class="three">
+    <div><b>找到</b>在 GitHub、社群或 app 目錄找到一個合用的 Skill。</div>
+    <div><b>挑過再裝</b>看星星、看推薦、請 Claude 檢查，說得出裝或不裝的理由。</div>
+    <div><b>確認有上工</b>用自己的任務點名試，在右側看到它的名字，成果也照它的做法走。</div>
+  </div>
+  <h2>考考你</h2>
+  <div class="quiz">
+    <p><b>1</b> 下面哪一個可以直接上傳到 Claude app？</p>
+    <ol><li>GitHub 上按 Code → Download ZIP 下載的整個合集（裡面有幾十個 Skill）</li><li>只包了一個 Skill 資料夾、裡面有 SKILL.md 的 zip</li><li>從 GitHub 下載後解壓縮出來的資料夾</li></ol>
+    <p><b>2</b> 一個 Skill 有 3 萬顆星、很多人推薦，但你看不懂它附的程式在做什麼。該怎麼辦？</p>
+    <ol><li>直接裝，這麼多人用過了</li><li>先不裝，或先請 Claude 幫你檢查、用白話講給你聽</li><li>裝了再說，有問題再刪</li></ol>
+    <p><b>3</b> 裝好 canvas-design 後，你說「幫我做一張很有設計感的海報」，右側沒有列出它。最先該做什麼？</p>
+    <ol><li>移除重裝</li><li>在句子裡點名 canvas-design</li><li>換一個帳號</li></ol>
+    <p class="ans">答案：1 B　2 B　3 B</p>
+  </div>
+  <h2>想看官方說明</h2>
+  <ul class="refs">
+    <li>使用 Skills：support.claude.com/en/articles/12512180</li>
+    <li>建立自訂 Skill：support.claude.com/en/articles/12512198</li>
+    <li>官方 Skill 範例：github.com/anthropics/skills</li>
+  </ul>
+  <p class="small muted">想要清單裡的 Skill 包：到 IG @paradigmai_tw 的影片下留言「skill清單」，追蹤後會私訊給你。</p>
+  <p class="pl-key"><span>這段重點</span>找得到、挑得出、確認有上工</p>
+</section>
+  </main>
+  </div>
+</div>
+<script>window.PDFLESSON = {"id": "4-5", "title": "找 Skill 完整教學：找到、挑選、裝進別人寫好的 Skill", "pdf": "media/4-5/find-skills-guide.pdf", "pdfName": "找Skill完整教學.pdf", "chapters": [{"k": "learn", "t": "核心概念", "d": "為什麼要借別人的 Skill"}, {"k": "find", "t": "尋找來源", "d": "GitHub、社群、app 目錄"}, {"k": "check", "t": "挑選與檢查", "d": "看星星、看推薦、請 Claude 檢查"}, {"k": "install", "t": "裝進 Claude", "d": "上傳 zip、貼網址叫 Claude 裝、官方目錄"}, {"k": "try", "t": "驗證與疑難排解", "d": "確認有被叫到、卡住時"}, {"k": "list", "t": "實測 Skill 清單", "d": "三欄 9 個 Skill，與下一步"}], "source": "lessons/02_用別人的Skills/網頁/原稿", "built": "2026-11-29", "draft": false}</script>
+<script src="../pixel.js"></script>
+<script src="roadmap8.js"></script>
+<script src="glossary.js"></script>
+<script src="pdf-chapter-core.js"></script>
+<script src="pdf-chapter.js"></script>
+</body>
+</html>

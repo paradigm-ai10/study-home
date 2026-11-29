@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-24T17:33:20+08:00",
+ "generated": "2026-11-29T11:15:55+08:00",
  "lessons": [
   {
    "code": "L001",
@@ -308,10 +308,10 @@
    "type": "必修",
    "first": false,
    "group": "",
-   "ready": false,
+   "ready": true,
    "video": "",
    "case": "",
-   "live": false
+   "live": true
   },
   {
    "code": "L025",
@@ -346,6 +346,19 @@
    "topic": 4,
    "type": "選修",
    "first": false,
+   "group": "",
+   "ready": false,
+   "video": "",
+   "case": "",
+   "live": false
+  },
+  {
+   "code": "L141",
+   "id": "4-E4",
+   "title": "互動機制圖 Skill：把複雜機制做成會動、可操作的圖",
+   "topic": 4,
+   "type": "選修",
+   "first": true,
    "group": "",
    "ready": false,
    "video": "",
@@ -4310,6 +4323,7 @@
  "pages": [
   "L009",
   "L023",
+  "L024",
   "L032",
   "L038"
  ],
