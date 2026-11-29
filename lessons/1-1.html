@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="description" content="Claude 帳號註冊、安全設定與第一個任務。Paradigm AI 學習站的免費中文課程，附完整教學 PDF 與動手練習，不會寫程式也學得會。">
+<link rel="canonical" href="https://paradigm-ai10.github.io/study-home/lessons/1-1.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Paradigm AI 學習站">
+<meta property="og:title" content="Claude 帳號註冊、安全設定與第一個任務｜Paradigm 學 AI">
+<meta property="og:description" content="Claude 帳號註冊、安全設定與第一個任務。Paradigm AI 學習站的免費中文課程，附完整教學 PDF 與動手練習，不會寫程式也學得會。">
+<meta property="og:url" content="https://paradigm-ai10.github.io/study-home/lessons/1-1.html">
+<meta property="og:image" content="https://paradigm-ai10.github.io/study-home/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude 帳號註冊、安全設定與第一個任務｜Paradigm 學 AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap">
+<link rel="stylesheet" href="media/1-1/pdf.css">
+<link rel="stylesheet" href="pdf-lesson.css">
+<link rel="stylesheet" href="pdf-flip.css">
+<link rel="stylesheet" href="pdf-chapter.css">
+</head>
+<body data-flip="chapter">
+<!-- 網頁課（1-1）。結構照 2-1.html；樣式在 media/1-1/pdf.css 最後一段。
+     示意圖的原稿是 media/1-1/src/figs.html，阿糰是 src/make_tuan.mjs；下載用的 .md 和 PDF 由 src/make_downloads.mjs 從這一頁產生，改了這頁要重跑。 -->
+<header class="pl-top" id="top"></header>
+<div class="pl-map" id="map"></div>
+<div class="pl-strip" id="strip" aria-hidden="true"></div>
+<button type="button" class="pl-opener" id="opener" aria-controls="side" aria-expanded="false" hidden>目錄</button>
+<div class="pl-wrap">
+  <nav class="pl-side" id="side" aria-label="這課的章節"></nav>
+  <div class="pl-main">
+  <div class="pl-run" id="run"></div>
+  <main class="pdfdoc" id="doc">
+<section class="pdfpage cover" id="p1" data-n="1">
+  <div class="brand">PARADIGM · 1-1</div>
+  <h1>開始用 Claude</h1>
+  <div class="tagline">註冊、鎖好帳號、派出第一個任務</div>
+  <p class="who">給第一次用 Claude 的大學生和上班族。</p>
+  <img class="tuan-hero" src="media/1-1/img/tuan_cover.svg" alt="像素畫：阿糰（像素小螃蟹）拿到一把鑰匙，站在一扇門前" width="300" height="200">
+  <div class="learn-t">學完這課，你能</div>
+  <ol class="pz-ol">
+    <li><b>找到</b>正確的入口，不走錯門。</li>
+    <li><b>註冊</b>好帳號，知道哪些資料之後改不了。</li>
+    <li><b>做完</b>三項安全設定：顧好信箱、登出其他裝置、知道什麼不要貼。</li>
+    <li><b>完成</b>第一個任務，記下它哪裡做對、哪裡出錯。</li>
+  </ol>
+  <div class="make">
+    <p class="make-t">這課你會動手做</p>
+    <p>註冊、檢查安全設定，再拿一件這週要做的事請 Claude 做。做完你會有<b>一個設定好的帳號，和一張填了第一列的「任務紀錄表」</b>。</p>
+  </div>
+  <div class="meta"><span>閱讀約 6–8 分鐘</span><span>動手約 20–30 分鐘（含註冊）</span><span>免費版就能做</span><span>不用寫程式</span></div>
+  <div class="toc" id="toc"><div class="toc-t">目錄</div></div>
+</section>
+<section class="pdfpage" id="p2" data-n="2" data-ch="where" data-tl="網址與 App 名稱">
+  <p class="kicker">從哪裡進</p>
+  <h1>先找對門：一個網址、一個 App 名稱</h1>
+  <p class="lead">門就這幾扇。<span class="em">網頁版是 claude.ai；手機 App 叫「Claude by Anthropic」，發行者是 Anthropic PBC。</span></p>
+  <div class="three">
+    <div><b>網頁版</b>瀏覽器打開 claude.ai，這課用這個。</div>
+    <div><b>桌面版</b>到 claude.ai/download 下載；三種版本的差別在 1-3。</div>
+    <div><b>手機 App</b>在 App Store 或 Google Play 搜尋「Claude by Anthropic」。</div>
+  </div>
+
+  <h2>真門和假門</h2>
+  <div class="fit">
+    <div class="yes">
+      <h3>對的</h3>
+      <ul>
+        <li>自己在網址列輸入 claude.ai，加到書籤</li>
+        <li>App 的發行者是 Anthropic PBC</li>
+        <li>官方網域：claude.ai、claude.com、support.claude.com、anthropic.com</li>
+      </ul>
+    </div>
+    <div class="no">
+      <h3>不要點</h3>
+      <ul>
+        <li>搜尋結果上標「贊助」「廣告」的連結</li>
+        <li>別人傳來的短網址</li>
+        <li>「便宜代購」「共享帳號」和來路不明的程式</li>
+      </ul>
+    </div>
+  </div>
+  <div class="shots2">
+  <figure class="pz-fig">
+    <img src="media/1-1/img/appstore_claude.jpg" width="1290" height="888" alt="App Store 的 Claude by Anthropic 頁面（手機版面）：名稱 Claude by Anthropic；下面一排資訊裡，「開發者」那格寫 Anthropic PBC，用紅框標出">
+    <figcaption>名稱是 Claude by Anthropic，「開發者」那格寫 Anthropic PBC。</figcaption>
+  </figure>
+  <figure class="pz-fig">
+    <img src="media/1-1/img/googleplay_claude.jpg" width="1290" height="717" alt="Google Play 的 Claude by Anthropic 頁面（手機版面）：名稱下面的綠字是 Anthropic PBC，用紅框標出">
+    <figcaption>名稱下面那行綠字是發行者 Anthropic PBC。</figcaption>
+  </figure>
+  </div>
+  <p class="pz-p">為什麼不要碰代購和共享帳號：有人自稱便宜轉售 AI 服務，讓人下載偽裝成 AI 工具的程式，偷走電腦裡的帳號登入資料。條款也規定帳號不能給別人用。</p>
+  <div class="tuan-say">
+    <img class="tuan" src="media/1-1/img/tuan_warn.svg" alt="像素畫：阿糰旁邊一個驚嘆號" width="150" height="120">
+    <p class="note"><b>阿糰：</b>網址自己打，別點廣告。</p>
+  </div>
+</section>
+<section class="pdfpage" id="p3" data-n="3" data-ch="signup" data-tl="註冊前先知道">
+  <p class="kicker">註冊</p>
+  <h1>註冊前，先看這四格</h1>
+  <p class="lead">註冊只要幾分鐘，但<span class="em">信箱和手機號碼之後都改不了</span>，先想好用哪一個。</p>
+  <div class="four4">
+    <div class="q m"><em>18</em><b>年滿 18 歲</b><span>官方規定，註冊時要自己確認。</span></div>
+    <div class="q a"><em>台</em><b>台灣可以註冊</b><span>台灣在官方的支援地區清單裡。</span></div>
+    <div class="q p"><em>簡</em><b>收得到簡訊的手機</b><span>驗證不能跳過、之後不能換；一個號碼最多驗證 3 個帳號。</span></div>
+    <div class="q s"><em>信</em><b>會長期用的信箱</b><span>帳號沒有密碼，靠信箱或 Google 登入；綁定的信箱目前不能改。</span></div>
+    <div class="mid">註冊前</div>
+  </div>
+  <p class="pz-p">學生別用畢業後可能被收回的學校信箱。條款寫明，用公司或學校這類機構的信箱註冊，帳號可能被連到機構的企業帳號，管理員可能可以監看和管理；私下要用的，用私人信箱。</p>
+  <div class="tuan-say">
+    <img class="tuan" src="media/1-1/img/tuan_mail.svg" alt="像素畫：阿糰頭上頂著一封信" width="150" height="120">
+    <p class="note"><b>阿糰：</b>信箱選錯，目前換不了喔。</p>
+  </div>
+  <p class="pl-key"><span>這段重點</span>信箱和手機號碼，選了就不能換</p>
+</section>
+<section class="pdfpage" id="p4" data-n="4" data-ch="signup" data-tl="註冊步驟">
+  <p class="kicker">註冊</p>
+  <h1>註冊：選一種登入，再過一關手機驗證</h1>
+  <p class="lead">打開 claude.ai，<span class="em">選 Google 或信箱其中一種，照畫面做完手機驗證</span>，看到輸入框就完成了。</p>
+  <div class="flow4">
+    <div><span class="n">1　選登入方式</span>Continue with Google 或 Continue with email</div>
+    <div class="ar">→</div>
+    <div><span class="n">2　Google 或收信</span>在 Google 視窗登入，或點信裡的 Sign in with Claude.ai</div>
+    <div class="ar">→</div>
+    <div><span class="n">3　手機驗證</span>輸入手機號碼，收 6 位數簡訊驗證碼，按 Verify code</div>
+    <div class="ar">→</div>
+    <div><span class="n">4　看到輸入框</span>打字、送出，就開始了</div>
+  </div>
+  <p class="pz-p">流程只畫主要步驟。過程中還會請你確認年滿 18 歲；還有哪些畫面、順序如何，以畫面為準。用手機收信、在電腦註冊的話，手機點了連結會出現一組驗證碼，回電腦輸入就好。</p>
+  <div class="shots4">
+  <figure class="pz-fig">
+    <img src="media/1-1/img/login_helpcenter.jpg" alt="官方說明中心文章 Log in to your Claude account 裡的登入畫面：Continue with Google、OR、Enter your email、Continue with email">
+    <figcaption>官方說明文章裡的登入畫面（2026 年 11 月 29 日截自 support.claude.com）：上面是 Continue with Google，下面輸入信箱再按 Continue with email。</figcaption>
+  </figure>
+  <figure class="pz-fig">
+    <img class="sim" src="media/1-1/img/fig_login_email.png" alt="示意圖：一封打開的登入信。主旨是 Secure link to log in to Claude.ai，寄件者的網域是 @mail.anthropic.com，信裡有一個 Sign in with Claude.ai 的按鈕，其他內文用灰條代替。主旨和寄件網域有框起來。" width="1200" height="732" loading="lazy">
+    <figcaption>主旨是 Secure link to log in to Claude.ai，寄件網域是 @mail.anthropic.com。</figcaption>
+  </figure>
+  <figure class="pz-fig">
+    <img class="sim" src="media/1-1/img/fig_phone_verify.png" alt="示意圖：手機驗證的兩個步驟。第 1 格輸入手機號碼，號碼寫成 09xx-xxx-xxx；第 2 格是 6 個驗證碼的格子，下面是 Verify code 按鈕和 Try again 連結。" width="1200" height="732" loading="lazy">
+    <figcaption>輸入手機號碼，收到 6 位數驗證碼後輸入，按 Verify code。</figcaption>
+  </figure>
+  <figure class="pz-fig">
+    <img class="sim" src="media/1-1/img/fig_home.png" alt="示意圖：註冊完成後的首頁。中間是輸入框，提示字 How can I help you today?，輸入框左下角有一個＋，右下是模型名稱（灰色方塊）；畫面左下角是你的名字。左側欄只畫灰條。" width="1200" height="732" loading="lazy">
+    <figcaption>中間的輸入框就是跟 Claude 對話的地方。</figcaption>
+  </figure>
+  </div>
+  <div class="tuan-say">
+    <img class="tuan" src="media/1-1/img/tuan_ask.svg" alt="像素畫：阿糰旁邊一個問號" width="150" height="120">
+    <p class="note"><b>阿糰：</b>收不到信？先翻垃圾信匣。</p>
+  </div>
+  <p class="pl-key"><span>這段重點</span>Google 或信箱選一種，再過手機驗證</p>
+</section>
+<section class="pdfpage" id="p5" data-n="5" data-ch="safe" data-tl="顧好登入用的信箱">
+  <p class="kicker">安全設定</p>
+  <h1>Claude 沒有密碼，鑰匙是你的信箱</h1>
+  <p class="lead">登入靠的是 Google 帳號，或寄到信箱的連結。<span class="em">誰能進你的信箱，誰就能進你的 Claude。</span></p>
+  <div class="three">
+    <div><b>信箱開兩步驟驗證</b>登入時除了密碼再過一關（例如手機按「是」）。Gmail：Google 帳戶 →「安全性與登入」→「登入 Google 的方式」→ 兩步驟驗證；其他信箱到它的安全設定找類似的功能，名稱各家不同。</div>
+    <div><b>登入信、驗證碼不外流</b>沒按登入卻收到信，不要點；有人要驗證碼，不要給。</div>
+    <div><b>帳號不借人</b>條款規定不能把登入資料給別人。</div>
+  </div>
+  <figure class="pz-fig mid">
+    <img class="sim" src="media/1-1/img/fig_google_2step.png" alt="示意圖：Google 帳戶的頁面。左邊選單選「安全性與登入」，右邊「登入 Google 的方式」區塊裡的「兩步驟驗證」那一列被框起來。三個地方依序標 1、2、3。" width="1400" height="652" loading="lazy">
+    <figcaption>Google 帳戶 → 安全性與登入 → 登入 Google 的方式 → 兩步驟驗證。</figcaption>
+  </figure>
+  <div class="tuan-say">
+    <img class="tuan" src="media/1-1/img/tuan_lock.svg" alt="像素畫：阿糰守著一把鎖" width="150" height="120">
+    <p class="note"><b>阿糰：</b>有人要驗證碼？不給。</p>
+  </div>
+  <p class="pl-key"><span>這段重點</span>Claude 沒有密碼，顧好登入用的信箱</p>
+</section>
+<section class="pdfpage" id="p6" data-n="6" data-ch="safe" data-tl="登出其他裝置">
+  <p class="kicker">安全設定</p>
+  <h1>看看誰還登入著，把不用的請出去</h1>
+  <p class="lead">在網頁版登入後，就算都沒再用，也要 28 天才會自己登出；有人繼續用，還會一直延長。<span class="em">用過共用電腦，回來要檢查一次。</span></p>
+  <p class="pz-p">用完共用電腦，當場登出：點左下角你的名字（或頭像），選 Log out（中文介面叫「登出」）。</p>
+
+  <h2>忘了登出：三步把它登出</h2>
+  <div class="flow4">
+    <div><span class="n">1　開 Settings</span>點左下角你的名字（或頭像），選 Settings（中文介面叫「設定」）</div>
+    <div class="ar">→</div>
+    <div><span class="n">2　到 Account</span>往下找 Active sessions（新版設定頁叫 Where you're logged in）</div>
+    <div class="ar">→</div>
+    <div><span class="n">3　按 ⋮ 選 Terminate</span>不認得或不用的那一筆，再按確認</div>
+  </div>
+  <figure class="pz-fig mid">
+    <img class="sim" src="media/1-1/img/fig_active_sessions.png" alt="示意圖：Settings 的 Account 頁，Active sessions 區塊有三欄：Device and browser、Location、Updated。第一筆是 Chrome on Windows、Taipei，標著 Current；第二筆是 Chrome on macOS，右邊的 ⋮ 打開，選單裡是 Terminate。⋮ 標 1、Terminate 標 2。" width="1400" height="760" loading="lazy">
+    <figcaption>每一筆是一個登入中的裝置；不認得的，按 ⋮ 選 Terminate。</figcaption>
+  </figure>
+  <ul class="pz-ul">
+    <li>要一次全部登出：同一頁有一顆 Log Out 按鈕，按下去並確認，所有裝置都會登出，之後每台要重新登入。官方寫的是在網頁版操作，手機 App 目前沒有。</li>
+    <li>看到不認得的裝置：先 Terminate，再改登入信箱（或 Google 帳號）的密碼。條款寫明，發現帳號被別人使用要通知 support@anthropic.com。</li>
+  </ul>
+  <p class="pz-p">這課的步驟照英文介面寫。Settings 裡面的字在中文介面多半也是中文，以你看到的為準。</p>
+  <div class="tuan-say">
+    <img class="tuan" src="media/1-1/img/tuan_screen.svg" alt="像素畫：阿糰旁邊一台電腦" width="150" height="120">
+    <p class="note"><b>阿糰：</b>電腦教室用完，記得登出。</p>
+  </div>
+  <p class="pl-key"><span>這段重點</span>Settings &gt; Account 看得到誰登入著</p>
+</section>
+<section class="pdfpage" id="p7" data-n="7" data-ch="safe" data-tl="不要貼的四類資料">
+  <p class="kicker">安全設定</p>
+  <h1>這四類東西，別餵給 Claude</h1>
+  <p class="lead"><span class="em">官方建議，這四類高度敏感的資料要特別小心。</span>我們的做法：貼之前先拿掉，或換成代號。</p>
+  <div class="four4">
+    <div class="q m"><em>錢</em><b>財務資料</b><span>信用卡號、銀行帳號、身分證字號這類證號（官方舉的例子是美國的社會安全號碼）</span></div>
+    <div class="q a"><em>病</em><b>病歷和健康資料</b><span>病歷或醫療資訊</span></div>
+    <div class="q p"><em>密</em><b>密碼和登入資料</b><span>任何網站的密碼、驗證碼</span></div>
+    <div class="q s"><em>機</em><b>機密文件</b><span>公司或個人的機密文件</span></div>
+    <div class="mid">先拿掉</div>
+  </div>
+  <p class="pz-p">學生：社團名單只留需要的欄位，名字換成代號。上班族：客戶名單和合約，先確認公司允不允許放進 AI 工具。</p>
+  <p class="pz-p">對話要不要用來改進 Claude，可以在 Settings &gt; Privacy 自己開關，細節在 1-E3。</p>
+  <div class="tuan-say">
+    <img class="tuan" src="media/1-1/img/tuan_list.svg" alt="像素畫：阿糰旁邊一張名單" width="150" height="120">
+    <p class="note"><b>阿糰：</b>整張名單，別直接貼。</p>
+  </div>
+  <p class="pl-key"><span>這段重點</span>證號、病歷、密碼、機密文件，先拿掉再貼</p>
+</section>
+<section class="pdfpage" id="p8" data-n="8" data-ch="task" data-tl="挑一件真實的事">
+  <p class="kicker">第一個任務</p>
+  <h1>派第一個任務：挑一件這週真的要做的事</h1>
+  <p class="lead">不要拿「幫我寫一首詩」來試。<span class="em">拿一件你這週本來就要做、而且你看得出對錯的事</span>，才知道它對你有沒有用。</p>
+
+  <h2>挑哪一件事</h2>
+  <div class="three">
+    <div><b>這週真的要做</b>作業、信、會議紀錄都行</div>
+    <div><b>你看得出對錯</b>資料是你給的，一比就知道</div>
+    <div><b>不含那四類資料</b>上一章那四類先拿掉</div>
+  </div>
+  <p class="pz-p">免費方案就夠做；用到用量上限時 Claude 會告訴你，等它重算就能再用。細節在 1-4。</p>
+
+  <h2>怎麼交給它</h2>
+  <p class="pz-p">在輸入框講清楚要它做什麼，資料貼在後面，或按輸入框左下角的「＋」附上檔案。怎麼把需求一次講完整，在 2-1。</p>
+  <div class="prompt"><span class="tag">學生的例子</span>
+    <p>下面是我這週「行銷管理」第 5 章的上課筆記。幫我整理成考前重點，每個主題 3–5 點。只用筆記裡有的內容，沒寫的不要補。</p>
+    <p>（貼上筆記）</p>
+  </div>
+  <div class="prompt"><span class="tag">上班族的例子</span>
+    <p>下面是今天部門週會的筆記。幫我整理成會議紀錄：先列決議，再列待辦（誰、做什麼、什麼時候前）。沒寫負責人或日期的標「待確認」，不要自己填。</p>
+    <p>（貼上筆記，人名先換成代號）</p>
+  </div>
+  <figure class="pz-fig mid">
+    <img class="sim" src="media/1-1/img/fig_first_task.png" alt="示意圖：一段對話。上面是送出的訊息：「下面是我這週『行銷管理』第 5 章的上課筆記。幫我整理成考前重點，每個主題 3–5 點。只用筆記裡有的內容，沒寫的不要補。」後面接著貼上的筆記（灰條）。下面是 Claude 的回答，只畫版面：兩個小標題，各有三行條列，全部是灰條，沒有文字。" width="1400" height="904" loading="lazy">
+    <figcaption>把要它做的事和筆記一起送出；下面是 Claude 的回答（示意，只畫版面）。</figcaption>
+  </figure>
+
+  <h2>拿到結果，先對一遍</h2>
+  <p class="pz-p">Claude 的回答可能有錯，而且錯的地方看起來一樣通順；條款也寫明輸出不一定正確，使用前要自己確認。為什麼會這樣，在 1-5。</p>
+  <div class="three">
+    <div><b>有沒有漏</b>你給的重點都在嗎？</div>
+    <div><b>有沒有多</b>它寫了你沒給的內容嗎？</div>
+    <div><b>有沒有改錯</b>人名、日期、數字還一樣嗎？</div>
+  </div>
+  <div class="tuan-say">
+    <img class="tuan" src="media/1-1/img/tuan_look.svg" alt="像素畫：阿糰拿著放大鏡" width="150" height="120">
+    <p class="note"><b>阿糰：</b>看起來很順，不等於對。</p>
+  </div>
+  <p class="pl-key"><span>這段重點</span>挑一件你看得出對錯的真實任務</p>
+</section>
+<section class="pdfpage" id="p9" data-n="9" data-ch="task" data-tl="任務紀錄表">
+  <p class="kicker">第一個任務</p>
+  <h1>做完記一列：做了什麼、哪裡對、哪裡錯、下次怎麼改</h1>
+  <p class="lead">只用不記，下次還是不知道什麼事可以交給它。<span class="em">每做完一件事，花兩分鐘記一列。</span></p>
+
+  <h2>任務紀錄表（照抄這張）</h2>
+  <table class="pz-table log">
+    <thead><tr><th>日期</th><th>做了什麼</th><th>哪裡做對</th><th>哪裡出錯</th><th>下次怎麼改</th></tr></thead>
+    <tbody>
+      <tr><td data-label="日期">&nbsp;</td><td data-label="做了什麼"></td><td data-label="哪裡做對"></td><td data-label="哪裡出錯"></td><td data-label="下次怎麼改"></td></tr>
+      <tr><td data-label="日期">&nbsp;</td><td data-label="做了什麼"></td><td data-label="哪裡做對"></td><td data-label="哪裡出錯"></td><td data-label="下次怎麼改"></td></tr>
+    </tbody>
+  </table>
+  <p class="pz-p">抄在筆記本、手機備忘錄都行。</p>
+
+  <h2>填寫示範</h2>
+  <div class="demo-note">【示意】下面兩列是示範怎麼填，內容是假設的，不是 Claude 實際的回答，也不是實測結果。</div>
+  <table class="pz-table log">
+    <thead><tr><th>日期</th><th>做了什麼</th><th>哪裡做對</th><th>哪裡出錯</th><th>下次怎麼改</th></tr></thead>
+    <tbody>
+      <tr><td data-label="日期">（日期）</td><td data-label="做了什麼">學生：筆記整理成考前重點</td><td data-label="哪裡做對">（例：主題跟上課順序一致）</td><td data-label="哪裡出錯">（例：多了筆記裡沒有的補充）</td><td data-label="下次怎麼改">（例：先講「只用筆記的內容」）</td></tr>
+      <tr><td data-label="日期">（日期）</td><td data-label="做了什麼">上班族：週會筆記整理成會議紀錄</td><td data-label="哪裡做對">（例：沒寫負責人的有標「待確認」）</td><td data-label="哪裡出錯">（例：「下週五前」寫成日期，算錯一天）</td><td data-label="下次怎麼改">（例：筆記裡直接寫日期）</td></tr>
+    </tbody>
+  </table>
+  <p class="pz-p">這張表就是「Claude 入門」這個主題的成果。下次交辦同類的事，把它貼給 Claude，它才知道上次錯在哪，比較不會再犯。</p>
+  <div class="tuan-say">
+    <img class="tuan" src="media/1-1/img/tuan_coin.svg" alt="像素畫：阿糰旁邊一枚發亮的金幣" width="150" height="120">
+    <p class="note"><b>阿糰：</b>錯的也要記，那才值錢。</p>
+  </div>
+  <p class="pl-key"><span>這段重點</span>每做完一件事，記一列</p>
+</section>
+<section class="pdfpage" id="p10" data-n="10" data-ch="try" data-tl="註冊、設定、第一個任務">
+  <p class="kicker">動手做</p>
+  <h1>換你了：註冊、設定、派任務</h1>
+  <p class="lead">照下面的步驟做一遍。<span class="em">已經有帳號的人，從第 3 步開始。</span></p>
+  <ol class="steps">
+    <li>在網址列輸入 claude.ai，加到書籤。</li>
+    <li>選 Google 或信箱註冊，完成手機驗證。</li>
+    <li>替登入用的信箱開兩步驟驗證。</li>
+    <li>到 Settings &gt; Account 看登入中的裝置；不認得或不用的，按 ⋮ 選 Terminate。</li>
+    <li>挑一件這週要做、你看得出對錯的事，拿掉那四類資料。</li>
+    <li>在輸入框講清楚要它做什麼，附上資料，送出。</li>
+    <li>對著原本的資料檢查：漏、多、改錯。</li>
+    <li>在任務紀錄表填第一列。</li>
+  </ol>
+
+  <h2>選做：把介面改成繁體中文</h2>
+  <p class="pz-p">不做也能完成這課，也不影響用中文聊：你用中文問，Claude 就用中文答。點左下角你的名字（或頭像）→ Language（中文介面叫「語言」）→ 在「Choose your language」（中文介面叫「選擇您的語言」）視窗選「中文（繁體）」（選項裡找不到就跳過）。</p>
+  <p class="pz-p">改成中文後，選單會變成「設定」「語言」「登出」這些字，Settings 裡面的字在中文介面多半也是中文。這課的步驟是用英文介面寫的，以你看到的為準。</p>
+  <figure class="pz-fig">
+    <div class="pair">
+      <img class="sim" src="media/1-1/img/fig_account_menu.png" alt="示意圖：點左下角你的名字（或頭像）後跳出的選單（英文介面）。只寫出這課會用到的三項：Settings、Language、Log out，旁邊標了中文介面的字：設定、語言、登出；其他項目畫成灰條。Language 被框起來。" width="760" height="820" loading="lazy">
+      <img class="sim" src="media/1-1/img/fig_language.png" alt="示意圖：Choose your language 視窗（中文介面叫「選擇您的語言」），上面有 Search languages 搜尋框，下面三欄語言選項，每個選項兩行。「中文（繁體）Chinese (Traditional)」被框起來；English (United States) 右邊有一個勾，是目前選的語言。" width="1200" height="820" loading="lazy">
+    </div>
+    <figcaption>點左下角你的名字（或頭像）→ Language（語言），在 Choose your language（選擇您的語言）視窗選「中文（繁體）」。</figcaption>
+  </figure>
+  <div class="tuan-say">
+    <img class="tuan" src="media/1-1/img/tuan_star.svg" alt="像素畫：阿糰跳起來，旁邊一顆星星" width="150" height="120">
+    <p class="note"><b>阿糰：</b>第 3、4 步別偷跳過。</p>
+  </div>
+  <p class="pl-key"><span>這段重點</span>帳號設好、任務做完、紀錄填一列</p>
+</section>
+<section class="pdfpage" id="p11" data-n="11" data-ch="end" data-tl="常見問題與下一課">
+  <p class="kicker">常見問題</p>
+  <h1>常見問題</h1>
+  <div class="faq">
+    <div><b>收不到登入信怎麼辦？</b>先翻垃圾信件匣，沒有就等幾分鐘再試。學校或公司的信箱有時會擋，要請資訊單位協助。</div>
+    <div><b>還沒滿 18 歲可以用嗎？哪一步確認年齡？</b>不行，官方規定要年滿 18 歲。官方說的是註冊時自己確認年滿 18 歲；在哪一步、是不是看 Google 帳號的生日，官方沒寫。之後如果被偵測到可能未滿 18 歲，會要求驗證年齡，帳號也可能被停用；驗證通過就能恢復。</div>
+    <div><b>信箱之後可以換嗎？可以刪帳號嗎？</b>信箱不能換；要換只能刪掉舊帳號，用新信箱重新註冊。要沿用同一支手機號碼，刪之前先請客服把號碼從舊帳號解除。刪除在 Settings &gt; Account 的 Delete account，刪了救不回來；要留資料，先到 Settings &gt; Privacy 按 Export data 匯出。</div>
+  </div>
+  <h2>做到這三件，就學會了</h2>
+  <ul class="dots">
+    <li>用正確的入口註冊好帳號</li>
+    <li>登入用的信箱開了兩步驟驗證，也在 Settings &gt; Account 看過登入中的裝置</li>
+    <li>做完第一個任務，任務紀錄表填了第一列</li>
+  </ul>
+  <h2>考考你</h2>
+  <div class="quiz">
+    <p>第 1 題：要進 Claude 網頁版，哪一個最穩？</p>
+    <ol>
+      <li>點搜尋結果最上面那個「贊助」連結</li>
+      <li>自己在網址列輸入 claude.ai，之後走書籤</li>
+      <li>點群組裡的「Claude 免費升級」短網址</li>
+      <li>裝一個名字有 Claude、發行者卻不是 Anthropic PBC 的 App</li>
+    </ol>
+    <span class="ans">答案：B。網址自己打；App 認發行者 Anthropic PBC。</span>
+  </div>
+  <div class="quiz">
+    <p>第 2 題：在學校電腦教室用過 Claude，回家才想起沒登出。怎麼辦？</p>
+    <ol>
+      <li>擺著，它總有一天會自己登出</li>
+      <li>用自己的電腦登入，到 Settings &gt; Account 找到那一筆，按 ⋮ 選 Terminate</li>
+      <li>連夜把帳號刪了</li>
+      <li>換個信箱，重新做人</li>
+    </ol>
+    <span class="ans">答案：B。擺著的話，下一個用那台電腦的人就進得了你的帳號，他一直用就不會自動登出；在 Settings &gt; Account 就能把那台登出。</span>
+  </div>
+  <div class="quiz">
+    <p>第 3 題：Claude 整理的會議紀錄裡，多了一項筆記沒有的決議。怎麼辦？</p>
+    <ol>
+      <li>看起來很合理，留著</li>
+      <li>對照筆記把那一項拿掉，記進任務紀錄表的「哪裡出錯」</li>
+      <li>從此跟 Claude 絕交</li>
+      <li>一直重問，問到順眼為止</li>
+    </ol>
+    <span class="ans">答案：B。回答可能有錯，對著原本的資料檢查，再記下來。</span>
+  </div>
+  <div class="tuan-say">
+    <img class="tuan" src="media/1-1/img/tuan_heart.svg" alt="像素畫：阿糰旁邊一顆愛心" width="150" height="120">
+    <p class="note"><b>阿糰：</b>答錯沒關係，回去翻那章。</p>
+  </div>
+  <div class="next">
+    <div class="k">下一課</div>
+    <div class="t">1-2 Chat、Project 與 Claude Code：每件事該用哪一個</div>
+    <p>帳號到手了，接著認識 Claude 的三種用法。</p>
+  </div>
+  <p class="dl-md"><a href="media/1-1/claude-getting-started-guide.md" download="開始用Claude完整教學.md">下載這課 Markdown（.md）</a><span>給你的 AI 讀</span></p>
+  <div class="end-cta">
+    <div class="big">註冊好、鎖好，<br>拿一件這週要做的事給 Claude，記下第一列。</div>
+  </div>
+  <h2>想看官方說明</h2>
+  <ul class="refs">
+    <li>Get started with Claude｜support.claude.com/en/articles/8114491</li>
+    <li>Log in to your Claude account｜support.claude.com/en/articles/13189465</li>
+    <li>Verify your phone number｜support.claude.com/en/articles/8287232</li>
+    <li>Age assurance on Claude｜support.claude.com/en/articles/15171100</li>
+    <li>Managing your active sessions｜support.claude.com/en/articles/13124001</li>
+    <li>輸入敏感資料前要知道的事（I would like to input sensitive data…）｜support.claude.com/en/articles/8325621</li>
+    <li>Consumer Terms of Service｜<a href="https://www.anthropic.com/legal/consumer-terms" target="_blank" rel="noopener">anthropic.com/legal/consumer-terms</a></li>
+  </ul>
+  <p class="small muted">App Store、Google Play 和官方說明中心的登入畫面是 2026 年 11 月 29 日的真實截圖，其餘標「示意圖」的不是實際畫面。規定和畫面依 2026 年 11 月 29 日的官方說明與當天看到的畫面，這課沒有用實際帳號實測；之後可能更動，以你看到的為準。</p>
+  <p class="pl-key"><span>這段重點</span>卡住就回來翻這頁</p>
+</section>
+  </main>
+  </div>
+</div>
+<script>window.PDFLESSON = {"id": "1-1", "title": "Claude 帳號註冊、安全設定與第一個任務", "pdf": "media/1-1/claude-getting-started-guide.pdf", "pdfName": "開始用Claude完整教學.pdf", "chapters": [{"k": "where", "t": "從哪裡進", "d": "正確的網址、官方 App 的名稱與發行者"}, {"k": "signup", "t": "註冊", "d": "註冊前要知道的四件事、註冊步驟"}, {"k": "safe", "t": "安全設定", "d": "顧好登入信箱、登出其他裝置、哪些東西不要貼"}, {"k": "task", "t": "第一個任務", "d": "挑一件真實的事交給 Claude，記下對與錯"}, {"k": "try", "t": "動手做", "d": "註冊、設定、做第一個任務；選做：改成繁體中文"}, {"k": "end", "t": "常見問題與測驗", "d": "常見問題、課後測驗、下一課"}], "built": "2026-11-29", "draft": false}</script>
+<script src="../pixel.js"></script>
+<script src="roadmap8.js"></script>
+<script src="glossary.js"></script>
+<script src="pdf-chapter-core.js"></script>
+<script src="pdf-chapter.js"></script>
+<footer style="margin:0;padding:20px 16px 28px;text-align:center;opacity:.72;font:12.5px/1.6 PingFang TC,Microsoft JhengHei,Noto Sans TC,sans-serif">Paradigm 獨立製作，與 Anthropic 無關。</footer>
+</body>
+</html>
