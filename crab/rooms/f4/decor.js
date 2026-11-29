@@ -790,7 +790,8 @@ async function main() {
   const keeps = cat.keeps || [], KS = cat.keepshelf;
   let keepRoot = null; const seatAt = {};
   const finished = () => { let d = []; try { d = JSON.parse(localStorage.getItem('pd-done') || '[]'); } catch (e) { d = []; } return new Set(d); };
-  const hasKeep = (k, fin = finished()) => !!k.ready && (devOn() || fin.has(k.lesson));   // 帳號（2026-11-24）：開發者模式只在 'off' 算數，別改回 DEVMODE（DEV_DEFAULT 是 true，訪客會拿到全部紀念品）
+  const KEEPS_ALL = DEV && Q.has('keeps');             // 只在自己電腦上：網址加 ?keeps 可以看全部紀念品
+  const hasKeep = (k, fin = finished()) => !!k.ready && (KEEPS_ALL || fin.has(k.lesson));   // 帳號（2026-11-24）：開發者模式只在 'off' 算數，別改回 DEVMODE（DEV_DEFAULT 是 true，訪客會拿到全部紀念品）
   const keepItem = (k) => ({ ...k, slot: 'keep' });
   async function seatKeep(k) {                           // on its seat, no ceremony
     if (!keepRoot || keepLive.some((e) => e.id === k.id)) return null;
