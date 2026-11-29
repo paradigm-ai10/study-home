@@ -224,6 +224,7 @@
   })
   // 「簡報第 3 頁」這種講的是讀者自己的檔案，不是這課的頁，不連（05 起，2026-11-15 加）
   linkify(/第\s*(\d+)\s*頁/, (m, n, i, str) => { if (!$('#p' + n) || /(簡報|投影片|報告|講義|檔案|PDF)\s*$/.test(str.slice(Math.max(0, i - 6), i))) return m; const a = document.createElement('a'); a.className = 'pl-ref'; a.href = '#p' + n; a.textContent = m; return a })
+  linkify(/claude\.ai\/artifact\/[\w-]+/, m => { const a = document.createElement('a'); a.href = 'https://' + m; a.target = '_blank'; a.rel = 'noopener'; a.textContent = m; return a })   // 成品圖的公開連結（4-E4 起）
   linkify(/support\.claude\.com\/[\w\-/]+/, m => { const a = document.createElement('a'); a.href = 'https://' + m; a.target = '_blank'; a.rel = 'noopener'; a.textContent = m; return a })
   linkify(/@paradigmai_tw/, m => { const a = document.createElement('a'); a.href = 'https://www.instagram.com/paradigmai_tw/'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = m; return a })
   doc.addEventListener('click', e => { const a = e.target.closest('a[href^="#p"], a[href^="#ch-"]'); if (!a) return; const t = $(a.getAttribute('href')); if (t && FL) { e.preventDefault(); FL.showEl(t); history.replaceState(null, '', a.getAttribute('href')); return } if (t) { e.preventDefault(); t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); history.replaceState(null, '', a.getAttribute('href')); flash(t) } })
@@ -591,14 +592,18 @@
   const lastPg = pages[pages.length - 1], cta = $('.end-cta', lastPg)
   if (cta) {
     const fin = document.createElement('div'); fin.className = 'pl-fin'
-    fin.innerHTML = `<button type="button" class="pl-btn" data-done>完成本課</button><a class="pl-btn line" href="${esc(M.pdf)}" download="${esc(M.pdfName)}">下載這課 PDF</a><span class="note-done">已記在這台裝置，學習地圖會同步顯示。</span>`
+    fin.innerHTML = `<button type="button" class="pl-btn" data-done>完成本課</button><a class="pl-btn line" href="${esc(M.pdf)}" download="${esc(M.pdfName)}">下載這課 PDF</a>${M.gift ? `<a class="pl-btn line" href="${esc(M.gift)}" download="${esc(M.giftName)}">下載 ${esc(M.giftName)}</a>` : ''}<span class="note-done">已記在這台裝置，學習地圖會同步顯示。</span>`
     cta.before(fin)
   } else {   // 02 起：最後一頁沒有 .end-cta，就放在最後一頁的最後（這段重點之前）
     const fin = document.createElement('div'); fin.className = 'pl-fin'
-    fin.innerHTML = `<button type="button" class="pl-btn" data-done>完成本課</button><a class="pl-btn line" href="${esc(M.pdf)}" download="${esc(M.pdfName)}">下載這課 PDF</a><span class="note-done">已記在這台裝置，學習地圖會同步顯示。</span>`
+    fin.innerHTML = `<button type="button" class="pl-btn" data-done>完成本課</button><a class="pl-btn line" href="${esc(M.pdf)}" download="${esc(M.pdfName)}">下載這課 PDF</a>${M.gift ? `<a class="pl-btn line" href="${esc(M.gift)}" download="${esc(M.giftName)}">下載 ${esc(M.giftName)}</a>` : ''}<span class="note-done">已記在這台裝置，學習地圖會同步顯示。</span>`
     const key = $('.pl-key', lastPg); key ? key.before(fin) : lastPg.append(fin)
   }
   $$('[data-done]').forEach(b => b.onclick = () => setDone(!isDone()))
+  // 送的東西（zip）：「要上傳的是 zip 檔」那格放下載鈕（from_pdf.py --gift，05 起）
+  // 講送的 Skill 的那一頁（有 .okno 的頁）開頭：第一個清單後面放一個大的下載鈕＋不要解壓的提醒（Thomas 2026-11-29）
+  if (M.gift) $$('.okno').forEach(box => { const pg = box.closest('section.pdfpage') || box.parentElement; if (!pg || $('.pl-giftbar', pg)) return; const at = $('ul', pg) || $('.lead', pg); if (!at) return; const bar = document.createElement('div'); bar.className = 'pl-giftbar'; bar.innerHTML = `<a class="pl-btn pl-gift" href="${esc(M.gift)}" download="${esc(M.giftName)}" type="application/zip">下載 ${esc(M.giftName)}</a><span>下載下來就是 zip 檔，直接上傳，不要解壓縮。Safari 若自動解成資料夾：在資料夾上按右鍵 →「壓縮」，變回 zip 再上傳。</span>`; at.after(bar) })
+  if (M.gift) $$('.okno .ok').forEach(ok => { if ($('.pl-gift', ok)) return; const a = document.createElement('a'); a.className = 'pl-btn pl-gift'; a.href = M.gift; a.download = M.giftName; a.textContent = '下載 ' + M.giftName; ok.append(a) })
   paintDone()
   addEventListener('storage', e => { if (e.key === 'pd-done' && window.PD_ACCOUNT && window.PD_ACCOUNT.status !== 'off') paintDone() })   // 帳號（2026-11-28）：登入後帳號把別台完成的課補進 pd-done，按鈕跟著改，免得按下去變成取消。
 
