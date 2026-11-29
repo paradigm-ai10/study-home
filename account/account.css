@@ -176,6 +176,9 @@
 /* 還沒接上、連不上這類說明：不像按鈕，是一段左邊有色條的字 */
 .pd-acct-note { width: 100%; font-size: 16px; line-height: 1.6; color: var(--pa-grape-2); padding: 6px 0 6px 12px; border-left: 3px solid var(--pa-line); }
 .pd-acct-note.is-err { border-left-color: var(--pa-coral); }
+/* 連不上 Google 時的「再試一次」：排在那句話下面，不跟它擠同一行 */
+.pd-acct-gbtn:has(> .pd-acct-go) { flex-wrap: wrap; row-gap: 12px; }
+.pd-acct-gbtn > .pd-acct-go { white-space: nowrap; }
 .pd-acct-fine { margin-top: 18px !important; padding-top: 12px; border-top: 1px solid var(--pa-line); font-size: 15px; line-height: 1.65; color: var(--pa-grape-2); }
 .pd-acct-fine a { margin-left: .4em; color: var(--pa-grape); text-decoration: underline; text-decoration-color: var(--pa-coral); text-decoration-thickness: 1.5px; text-underline-offset: 4px; white-space: nowrap; }
 

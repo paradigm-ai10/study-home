@@ -18,15 +18,8 @@ const html = document.documentElement;
 const Q = new URLSearchParams(location.search);
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const KEY = 'paradigm.decor';
-const DEV = /^(localhost|127\.|\[::1\]|.*\.localhost$)/.test(location.hostname);   // ?coins= and ?decorslow= are for us, on our own machines only
+const DEV = /^(localhost|127\.|\[::1\]|.*\.localhost$)/.test(location.hostname);   // ?decorslow=, ?payout=demo and ?keeps are for us, on our own machines only（帳號（2026-11-30）：?coins= 跟開發者模式一起拿掉了）
 const KEEP = !Q.has('fresh') || Q.has('keep');
-/* 開發者模式（Thomas，2026-11-21）：網址加 ?dev=paradigm 打開，之後這個瀏覽器一直是開的（線上也可以）；?dev=off 或擺飾架上的「關閉」關掉。
-   開著時代幣固定 9999，擺飾架多一排「清空擺飾／關閉」。這不是保密機制，知道暗號的人都能開；代幣本來就只存在自己的瀏覽器裡。 */
-const DEV_KEY = 'paradigm.decor.dev';
-/* 上線前要改回 false（Thomas，2026-11-21：「之後都先開這個，上線前再換回去」）。true ＝ 每個人一打開就是開發者模式，除非自己關掉。 */
-const DEV_DEFAULT = true;
-try { if (Q.get('dev') === 'paradigm') localStorage.setItem(DEV_KEY, '1'); else if (Q.get('dev') === 'off') localStorage.setItem(DEV_KEY, '0'); } catch (e) { /* private mode */ }
-let DEVMODE = DEV_DEFAULT; try { const v = localStorage.getItem(DEV_KEY); DEVMODE = v === '1' || (v !== '0' && DEV_DEFAULT); } catch (e) { DEVMODE = DEV_DEFAULT; }          // same rule as app.js: ?fresh never writes into the visitor's saved progress
 const V3 = THREE.Vector3, lerp = THREE.MathUtils.lerp, clamp = THREE.MathUtils.clamp, rad = THREE.MathUtils.degToRad;
 const now = () => performance.now() / 1000;
 const easeIO = (u) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
@@ -38,14 +31,12 @@ function waitFor(test, ms = 25000) {
   return new Promise((ok, no) => { const t0 = performance.now(); (function poll() { const v = test(); if (v) ok(v); else if (performance.now() - t0 > ms) no(new Error('timeout')); else setTimeout(poll, 250); })(); });
 }
 
-/* ------------------------------------------------------------------ what you own (this browser only) */
-function load() {
-  let s = {}; try { if (KEEP) s = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { s = {}; }
-  return { owned: Array.isArray(s.owned) ? s.owned : [], placed: s.placed && typeof s.placed === 'object' ? s.placed : {}, seen: +s.seen || 0, paid: Array.isArray(s.paid) ? s.paid : [], kept: Array.isArray(s.kept) ? s.kept : [] };   // paid ＝ 螃蟹已經交給你的那幾筆（coins.js 的 key）
-}
-const mine = load();
-const save = () => { if (acct() !== 'off') return acctSave(); try { if (KEEP) localStorage.setItem(KEY, JSON.stringify(mine)); } catch (e) { /* private mode */ } };   // 帳號（2026-11-24）：登入或訪客走 acctSave
-/* 帳號（2026-11-24）：登入以後餘額、兌換、擺了什麼聽帳號（PD_ACCOUNT）的；沒有帳號功能（'off'）時上面照舊 */
+/* ------------------------------------------------------------------ what you own
+   帳號（2026-11-30）：一開始是空的，main() 一開頭由 acctMine() 填：登入照伺服器的；訪客和沒有帳號功能（'off'）只有這台的紀念品，
+   這台以前存的 owned／placed（登入打開前的本機佈置）不讀 */
+const mine = { owned: [], placed: {}, seen: 0, paid: [], kept: [] };   // paid ＝ 螃蟹已經交給你的那幾筆（coins.js 的 key）
+const save = () => acctSave();   // 帳號（2026-11-30）：舊的本機 save 拿掉了
+/* 帳號（2026-11-24）：登入以後餘額、兌換、擺了什麼聽帳號（PD_ACCOUNT）的；帳號（2026-11-30）：'off' 當成沒有佈置功能的訪客（佈置鈕不出現） */
 const acct = () => { const A = window.PD_ACCOUNT; return !A || A.status === 'off' ? 'off' : A.status === 'in' ? 'in' : 'guest'; };
 const arr = (v) => (Array.isArray(v) ? v.slice() : []);
 const local = () => { try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); return s && typeof s === 'object' && !Array.isArray(s) ? s : {}; } catch (e) { return {}; } };
@@ -62,7 +53,7 @@ function acctMine(byId, slots) {                       // 登入：擺飾照伺�
 }
 function acctSave() {                                  // 代替 save()：擺放送伺服器（不等它），paid 只寫這台再請 account.js 對一次
   const A = window.PD_ACCOUNT;
-  if (acct() === 'guest') { putLocal({ kept: mine.kept }); return; }       // 訪客只會改到紀念品
+  if (acct() !== 'in') { putLocal({ kept: mine.kept }); return; }       // 訪客只會改到紀念品（帳號（2026-11-30）：'off' 也一樣）
   if (JSON.stringify(arr(local().paid)) !== JSON.stringify(mine.paid)) { putLocal({ paid: mine.paid }); A.syncNow(); }
   const sig = JSON.stringify([mine.placed, mine.seen, mine.kept]); if (sig === acctSent) return;
   acctSent = sig; acctFlying++; const merged = acctMerged;   // 帳號（2026-11-28）
@@ -77,10 +68,9 @@ async function main() {
   const F4 = window.F4; const { scene, camera, S, L, acts, crabRoot } = f2;
   const canvas = f2.canvas || document.querySelector('#view canvas');
   const items = cat.items, byId = Object.fromEntries(items.map((i) => [i.id, i]));
-  /* 帳號（2026-11-24）：開頁面時已經登入或是訪客，先換成帳號那邊的擺飾；餘額怎麼算、開發者模式只在 'off' */
-  if (acct() !== 'off') acctMine(byId, cat.slots);
+  /* 帳號（2026-11-24）：開頁面時已經登入或是訪客，先換成帳號那邊的擺飾（帳號（2026-11-30）：'off' 也一樣，跟訪客一樣只有這台的紀念品） */
+  acctMine(byId, cat.slots);   // 帳號（2026-11-30）
   let acctWas = acct(), acctReady = acct() !== 'in', acctRedeeming = false;     // acctReady：登入後第一次對完才發幣
-  const devOn = () => DEVMODE && acct() === 'off';
   const acctBalance = () => { const c = window.PD_ACCOUNT.coins; return c && c.balance === null ? Infinity : Math.max(0, +(c && c.balance) || 0); };   // null ＝ 團隊帳號，無限
   const num = (n) => (n === Infinity ? '無限' : n);
   mine.owned = mine.owned.filter((id) => byId[id]);
@@ -91,9 +81,9 @@ async function main() {
   /* 2026-11-23：代幣的來源改由 coins.js 一筆一筆列出來（完成一課、測驗全對、讀完一章、60 秒體驗、連續回來） */
   markVisit(KEEP);
   const allSources = () => sources(cat.currency, { has: (id) => !F4 || !F4.byId || !!F4.byId[id], firstTask: !!(F4 && F4.state.done && F4.state.done.t1), keep: KEEP });
-  /* 帳號（2026-11-24）：下面四行外面多包一層：訪客不發幣；登入時只發伺服器收下的（acctUnpaid），花掉的和餘額看伺服器 */
-  const unpaid = () => (acct() === 'guest' || !acctReady ? [] : acct() === 'in' ? acctUnpaid() : allSources().filter((x) => !mine.paid.includes(x.key)));
-  const earned = () => (acct() === 'in' ? +((window.PD_ACCOUNT.coins || {}).earned) || 0 /* 帳號（2026-11-28）：登入時用伺服器收下的總數，伺服器不收的不算 */ : acct() !== 'off' ? allSources().reduce((n, x) => n + x.n, 0) : DEVMODE ? 9999 : DEV && Q.has('coins') ? +Q.get('coins') || 0 : allSources().reduce((n, x) => n + x.n, 0));
+  /* 帳號（2026-11-24）：下面四行外面多包一層：訪客不發幣；登入時只發伺服器收下的（acctUnpaid），花掉的和餘額看伺服器（帳號（2026-11-30）：'off' 跟訪客一樣不發幣，9999 拿掉了） */
+  const unpaid = () => (acct() !== 'in' || !acctReady ? [] : acctUnpaid());   // 帳號（2026-11-30）
+  const earned = () => (acct() === 'in' ? +((window.PD_ACCOUNT.coins || {}).earned) || 0 /* 帳號（2026-11-28）：登入時用伺服器收下的總數，伺服器不收的不算 */ : allSources().reduce((n, x) => n + x.n, 0));   // 帳號（2026-11-30）
   const spent = () => (acct() === 'in' ? +((window.PD_ACCOUNT.coins || {}).spent) || 0 : mine.owned.reduce((n, id) => n + byId[id].price, 0));
   const balance = () => (acct() === 'in' ? acctBalance() : Math.max(0, earned() - spent()));
   /* 帳號（2026-11-24）：登入時只發伺服器也收下、還值代幣、伺服器也還沒記成給過的那幾筆（金額照伺服器的），結尾的餘額才對得上；
@@ -561,7 +551,7 @@ async function main() {
     if (ba < 1.3) { for (let i = 0; i < BITS; i++) { const v = bitsVel[i]; v.y -= 6.5 * dt; bitsPos[i * 3] += v.x * dt; bitsPos[i * 3 + 1] += v.y * dt; bitsPos[i * 3 + 2] += v.z * dt; } bitsGeo.attributes.position.needsUpdate = true; bits.material.opacity = clamp(1.3 - ba, 0, 1); } else if (bits.material.opacity) bits.material.opacity = 0;
     if (ghost && ghost.root) { const k = 0.34 + 0.12 * Math.sin((t - ghost.at) * 3.2); ghost.root.traverse((o) => { if (o.isMesh) o.material.opacity = k; }); }
     const wide = S.layout === 'wide';
-    if (wide !== wasWide && uiReady) { wasWide = wide; btn.hidden = !wide; jr.btn.hidden = !wide; if (!wide) jr.show(false, false); if (!wide && decorating) decorate(false); for (const k in live) if (live[k].root && !live[k].wear) live[k].root.visible = wide; if (keepRoot) keepRoot.visible = wide; }
+    if (wide !== wasWide && uiReady) { wasWide = wide; btn.hidden = !wide || acct() === 'off' /* 帳號（2026-11-30）：'off' 沒有佈置鈕 */; jr.btn.hidden = !wide; if (!wide) jr.show(false, false); if (!wide && decorating) decorate(false); for (const k in live) if (live[k].root && !live[k].wear) live[k].root.visible = wide; if (keepRoot) keepRoot.visible = wide; }
     if (decorating || showing) S.lastInteract = S.t;
     if (decorating && !showing) placeMarks();
     requestAnimationFrame(tick);
@@ -597,6 +587,7 @@ async function main() {
   acctTell = tell;   // 帳號（2026-11-28）
   const COIN = '<svg class="coin" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.2"/><circle cx="8" cy="8" r="4.6"/></svg>';
   const btn = document.createElement('button'); btn.type = 'button'; btn.id = 'btn-decor'; btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'decor-tray');
+  btn.hidden = acct() === 'off';   // 帳號（2026-11-30）：'off'（帳號功能關著或 account.js 沒載到）當成沒有佈置功能的訪客：佈置鈕不出現
   ctl.prepend(btn); uiReady = true;
   const tray = document.createElement('section'); tray.className = 'decor-tray'; tray.id = 'decor-tray'; tray.setAttribute('aria-label', '書桌佈置'); tray.inert = true;
   tray.innerHTML = `<header><div><h2>書桌佈置</h2><p class="how"></p></div><p class="purse" aria-live="polite"></p><div class="share"><button type="button" class="snap">存成圖片</button><button type="button" class="copy">複製文字</button></div><button type="button" class="done">完成佈置</button></header><p class="tabs" role="tablist"><button type="button" role="tab" data-tab="things" aria-selected="true">擺飾</button><button type="button" role="tab" data-tab="keeps" aria-selected="false">紀念品</button></p><ul class="shelf"></ul><ul class="shelf keeps" hidden></ul>`;
@@ -606,19 +597,10 @@ async function main() {
   const marks = document.createElement('div'); marks.className = 'decor-marks'; marks.setAttribute('aria-hidden', 'true'); stage.appendChild(marks);
   const markEl = {}; Object.entries(cat.slots).forEach(([id, s]) => { if (!s.pos) return; const m = document.createElement('i'); m.innerHTML = `<b>${s.label}</b>`; marks.appendChild(m); markEl[id] = m; });
   const shelf = tray.querySelector('.shelf'), purse = tray.querySelector('.purse');
-  if (DEVMODE) {
-    const bar = document.createElement('p'); bar.className = 'devbar'; bar.innerHTML = '<b>開發者模式</b><span>代幣不會用完</span><button type="button" data-dev="reset">清空擺飾</button><button type="button" data-dev="off">關閉開發者模式</button>';
-    tray.querySelector('header').after(bar);
-    bar.addEventListener('click', async (e) => {
-      const b = e.target.closest('button[data-dev]'); if (!b || showing) return;
-      if (b.dataset.dev === 'reset') { for (const slot of Object.keys(live)) await putAway(slot, true); mine.owned = []; mine.placed = {}; mine.kept = []; keepLive.splice(0).forEach((e) => { keepRoot.remove(e.root); free(e.root); }); save(); draw(); tell('擺飾已清空。'); }
-      else { try { localStorage.setItem(DEV_KEY, '0'); } catch (err) { /* private mode */ } const u = new URL(location.href); u.searchParams.delete('dev'); location.replace(u.href); }
-    });
-  }
   tray.querySelector('.how').textContent = `完成一課 ${cat.currency.perLesson}、測驗全對 ${cat.currency.perQuiz}、讀完一章 ${cat.currency.perChapter}、60 秒體驗 ${cat.currency.firstTask}；連續幾天回來另外有${cat.currency.name}。`;
   let studio = null, shown = -1;
   // tokens you have not been told about yet (a lesson finished since you last looked): a dot on the button, and the crab mentions it once
-  const fresh = () => (devOn() ? 0 : Math.max(0, earned() - mine.seen));   // 帳號（2026-11-24）：開發者模式只在 'off' 算數
+  const fresh = () => Math.max(0, earned() - mine.seen);   // 帳號（2026-11-30）：開發者模式拿掉了
   let told = false;
 
   function placeMarks() {                                // a small ring at every empty place; the one you are looking at wears its name
@@ -674,12 +656,12 @@ async function main() {
   shelf.addEventListener('focusin', (e) => { const li = e.target.closest('li'); if (li) setHot(li.dataset.id); });
 
   function decorate(on) {
-    if (on === decorating || showing || paying) return; decorating = on; if (on) jr.show(false, false);
+    if (on === decorating || showing || paying || (on && acct() === 'off') /* 帳號（2026-11-30）：'off' 沒有佈置功能 */) return; decorating = on; if (on) jr.show(false, false);
     html.classList.toggle('is-decor', on); tray.inert = !on; btn.setAttribute('aria-expanded', String(on));
     if (on) {
       if (f2.skipIntro) f2.skipIntro(); if (F4 && F4.card && F4.close) F4.close();
       if (f2.LIFE && f2.LIFE.mode) f2.endLife(false);
-      if (!devOn()) { mine.seen = earned(); save(); } told = true;   // 帳號（2026-11-24）：開發者模式只在 'off' 算數
+      mine.seen = earned(); save(); told = true;   // 帳號（2026-11-30）：開發者模式拿掉了
       S.busy = true; camTo(...DECOR_CAM); draw(); pictures(); tell('書桌佈置已開啟。');
       const first = shelf.querySelector('button:not(:disabled)'); if (first) setTimeout(() => first.focus({ preventScroll: true }), 260);
     } else { setHot(null); if (typeof closePick === 'function') closePick(false); S.busy = false; camHome(); btn.focus({ preventScroll: true }); }
@@ -785,13 +767,13 @@ async function main() {
 
   /* ------------------------------------------------------------------ 課程紀念品（2026-11-23）：每完成一課送一件買不到的小東西，擺在桌子右前方的展示台上
      資料在 catalog.json 的 keepshelf（展示台）和 keeps（一課一件：lesson 課號、seat 第幾格、ready 模型做好了沒）。
-     有沒有拿到只看 pd-done（開發者模式：做好的都算拿到）。mine.kept ＝ 螃蟹已經親手放上去的；新拿到的那件回首頁時由螃蟹放。
+     有沒有拿到只看 pd-done（帳號（2026-11-30）：開發者模式拿掉了；本機網址加 ?keeps 才是做好的都算拿到）。mine.kept ＝ 螃蟹已經親手放上去的；新拿到的那件回首頁時由螃蟹放。
      圖鑑在佈置模式的「紀念品」分頁：沒拿到的是剪影，寫完成哪一課可得。 */
   const keeps = cat.keeps || [], KS = cat.keepshelf;
   let keepRoot = null; const seatAt = {};
   const finished = () => { let d = []; try { d = JSON.parse(localStorage.getItem('pd-done') || '[]'); } catch (e) { d = []; } return new Set(d); };
   const KEEPS_ALL = DEV && Q.has('keeps');             // 只在自己電腦上：網址加 ?keeps 可以看全部紀念品
-  const hasKeep = (k, fin = finished()) => !!k.ready && (KEEPS_ALL || fin.has(k.lesson));   // 帳號（2026-11-24）：開發者模式只在 'off' 算數，別改回 DEVMODE（DEV_DEFAULT 是 true，訪客會拿到全部紀念品）
+  const hasKeep = (k, fin = finished()) => !!k.ready && (KEEPS_ALL || fin.has(k.lesson));   // 帳號（2026-11-30）：紀念品只看有沒有完成那一課（Thomas 2026-11-29）；開發者模式已經拿掉；全部都給只有本機的 ?keeps，別加線上也算數的開關
   const keepItem = (k) => ({ ...k, slot: 'keep' });
   async function seatKeep(k) {                           // on its seat, no ceremony
     if (!keepRoot || keepLive.some((e) => e.id === k.id)) return null;
@@ -1025,9 +1007,8 @@ async function main() {
       if (again) setTimeout(() => acctKeeps(false), 3000);                                  // 再檢查一次重複的
     }).catch(() => {});
   }
-  function acctBars() {                                   // 開發者那一排只在 'off'；團隊帳號多一排「清空擺飾」
-    const st = acct(), A = window.PD_ACCOUNT, dev = tray.querySelector('.devbar:not(.acct-team)'), team = st === 'in' && !!(A.me && A.me.team);
-    if (dev) dev.hidden = st !== 'off';
+  function acctBars() {                                   // 團隊帳號多一排「清空擺飾」（帳號（2026-11-30）：開發者那一排拿掉了）
+    const st = acct(), A = window.PD_ACCOUNT, team = st === 'in' && !!(A.me && A.me.team);   // 帳號（2026-11-30）
     let tb = tray.querySelector('.acct-team');
     if (team && !tb) {
       tb = document.createElement('p'); tb.className = 'devbar acct-team'; tb.innerHTML = '<b>團隊帳號：代幣無限</b><button type="button">清空擺飾</button>';

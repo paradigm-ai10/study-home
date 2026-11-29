@@ -286,7 +286,7 @@
   /* ---------------------------------------------------------------- 登入框 */
   var gsiWait = [], gsiLoading = false, gsiReady = false;
   function hasGsi() { return !!(window.google && window.google.accounts && window.google.accounts.id); }
-  // 按了登入才去載 Google 的程式；6 秒沒好當作連不上
+  // 按了登入才去載 Google 的程式；12 秒沒好當作連不上（2026-11-30 從 6 秒放寬：正式開放後慢的網路會碰到）
   function loadGsi(cb) {
     if (hasGsi()) { cb(true); return; }
     gsiWait.push(cb);
@@ -300,7 +300,7 @@
       var w = gsiWait; gsiWait = [];
       w.forEach(function (f) { f(ok); });
     }
-    var t = window.setTimeout(function () { done(false); }, 6000);
+    var t = window.setTimeout(function () { done(false); }, 12000);
     s.src = GSI; s.async = true;
     s.onload = function () { done(hasGsi()); };
     s.onerror = function () { done(false); };
@@ -366,6 +366,14 @@
     if (!resp || typeof resp.credential !== 'string') { D.msg.textContent = MSG.auth; D.msg.classList.add('is-err'); return; }
     tryIn(A.signInWith(resp.credential));
   }
+  // 連不上 Google：留一顆「再試一次」，不用關掉登入框重開
+  function googleFailed() {
+    D.slot.textContent = '';
+    D.slot.appendChild(el('p', 'pd-acct-note is-err', MSG.google));
+    var again = el('button', 'pd-acct-go is-alt', '再試一次'); again.type = 'button';
+    again.addEventListener('click', function () { drawGoogle(); var x = dlg && dlg.querySelector('.pd-acct-x'); if (x) x.focus(); });
+    D.slot.appendChild(again);
+  }
   function drawGoogle() {
     D.slot.textContent = '';
     var id = (window.PARADIGM_ACCOUNT && window.PARADIGM_ACCOUNT.clientId) || '';
@@ -374,7 +382,7 @@
     loadGsi(function (ok) {
       if (!dlg.open) return;
       D.slot.textContent = '';
-      if (!ok) { D.slot.appendChild(el('p', 'pd-acct-note is-err', MSG.google)); return; }
+      if (!ok) { googleFailed(); return; }
       try {
         if (!gsiReady) {
           // 只用按鈕，不用 One Tap；use_fedcm_for_button：Chrome 上改走瀏覽器自己的登入視窗（Google 建議新網站打開）
@@ -383,7 +391,7 @@
         }
         var w = Math.max(200, Math.min(320, Math.floor(D.slot.clientWidth || 280)));
         window.google.accounts.id.renderButton(D.slot, { type: 'standard', theme: 'outline', size: 'large', text: 'signin_with', shape: 'pill', logo_alignment: 'left', width: w, locale: 'zh_TW' });
-      } catch (e) { D.slot.textContent = ''; D.slot.appendChild(el('p', 'pd-acct-note is-err', MSG.google)); }
+      } catch (e) { googleFailed(); }
     });
   }
   function openDialog(reason) {
