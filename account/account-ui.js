@@ -252,6 +252,8 @@
         askUnsent(r.n);
         return;
       }
+      // 其他的錯（程式出了意外）：沒有登出，選單畫回原樣，不說「已經登出」
+      if (!r || !r.ok) { if (isMenuOpen()) { fillMenu(); focusFirst(); } say('沒有登出成功，再按一次'); return; }
       try { if (window.google && window.google.accounts && window.google.accounts.id) window.google.accounts.id.disableAutoSelect(); } catch (e) { /* 沒差 */ }
       closeMenu(true);
       say('已經登出');

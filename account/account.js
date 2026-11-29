@@ -473,7 +473,11 @@
       return tok ? call('POST', '/logout', {}, tok).then(function () { return { ok: true }; }) : Promise.resolve({ ok: true });
     };
     if (A.status !== 'in' || (opts && opts.force === true)) return out();   // 馬上清，跟以前一樣
+    var tok0 = token;
     return syncNow().then(function () {
+      // 等的時候別的分頁換了人登入：這台現在是那個人的，什麼都不動
+      var a = get(K.acct, null);
+      if (kept && a && a.token !== tok0) { if (A.status === 'in' && token === tok0) drop(); return { ok: true }; }
       var n = unsent();
       return n ? { ok: false, error: 'unsent', n: n } : out();
     });
@@ -505,7 +509,13 @@
   });
   // 頁面已經自己寫好紀錄了，這裡只是馬上對一次
   A.firstTaskDone = A.syncNow;
-  A.redeem = safe(function (item) { return action('POST', '/decor/redeem', { item: item }); });
+  A.redeem = safe(function (item) {
+    return action('POST', '/decor/redeem', { item: item }).then(function (r) {
+      // 伺服器說已經有了（例如另一個分頁剛換）：這台手上的餘額和擺飾是舊的，馬上重新拿一次
+      if (r && r.error === 'owned' && A.status === 'in') { lastPull = 0; syncNow(); }
+      return r;
+    });
+  });
   A.savePlaced = safe(function (placed, seen, keptList) {
     var body = { placed: placed, seen: seen };
     if (Array.isArray(keptList)) body.kept = keptList;
