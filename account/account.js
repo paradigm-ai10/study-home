@@ -7,7 +7,7 @@
   'use strict';
   if (window.PD_ACCOUNT) return;
 
-  var OPEN_DEFAULT = false;          // 正式打開那天改成 true：沒設過開關的瀏覽器也看得到登入
+  var OPEN_DEFAULT = true;           // 2026-11-30 正式打開：沒設過開關的瀏覽器也看得到登入（?account=off 可以在那台瀏覽器關掉）
   var TIMEOUT = 8000, EVERY = 60000, LATER = 2000, HOUR = 3600000, TODAY_EVERY = 300000;
   // 沒東西要送、只是想看別台裝置有沒有新的：離上次拿到伺服器的 state 至少這麼久才問一次
   var PULL_EVERY = 5 * 60 * 1000;
