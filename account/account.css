@@ -31,6 +31,12 @@
 .pd-acct-ico { display: inline-flex; flex: none; }
 .pd-acct-chip .pd-acct-ico { color: var(--pa-grape-3); }
 .pd-acct-btn[aria-expanded="true"] .pd-acct-chip .pd-acct-ico svg { rotate: 180deg; }
+/* 通往內版的按鈕：只有團隊帳號登入後出現，黃色跟一般按鈕分開。窄螢幕頁首放不下，改從帳號選單進去 */
+.pd-acct .pd-acct-team { margin-right: 8px; text-decoration: none; min-width: 0; padding: 0; background: none; box-shadow: none; border-radius: 0; }   /* 頁首的 .top a 會給連結底色與內距，這裡清掉 */
+.pd-acct-team[hidden] { display: none; }
+.pd-acct .pd-acct-btn.pd-acct-team .pd-acct-chip { background: var(--pa-sun); color: var(--pa-grape); }
+.pd-acct .pd-acct-btn.pd-acct-team:hover .pd-acct-chip { background: #ffd373; }
+@media (max-width: 640px) { .pd-acct-team { display: none; } }
 
 /* 3D 書桌（深色背景）與地圖：奶油色紙片＋影子，跟頁首其他按鈕一樣 */
 .pd-acct--dark .pd-acct-chip, .pd-acct--float .pd-acct-chip { background: var(--pa-cream); box-shadow: var(--pa-shadow); border-radius: 5px; }

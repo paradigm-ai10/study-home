@@ -185,6 +185,27 @@
   .les .who button { border: 0; cursor: pointer; padding: 6px 12px; border-radius: 8px; font-size: 14px; line-height: 1.3; background: var(--sun); box-shadow: 0 2px 0 #c9942a; }
   .les .who button:hover { background: #ffd373; }
   .les.mine .who button { background: none; box-shadow: inset 0 0 0 1.5px var(--grape-3); }
+  .les .who { flex-wrap: wrap; }
+  .les .who select { font-size: 13.5px; }
+  /* 已上線的課：整格反成葡萄紫底，一眼看得出來 */
+  .les.live { background: var(--grape); color: var(--cream); margin: 6px -10px; padding: 11px 10px 12px; border-radius: 10px; border-top-color: transparent; }
+  .les.live + .les { border-top-color: transparent; }
+  .les.live.hit { outline: 3px solid var(--sun); outline-offset: 2px; }
+  .les.live .id { color: var(--sun); }
+  .les.live .ti em { color: var(--cream); box-shadow: inset 0 0 0 1px rgba(255, 244, 224, .5); }
+  .les.live .ti em.live { background: var(--sun); color: var(--grape); box-shadow: none; }
+  .les.live .who, .les.live .ctl, .les.live .brief, .les.live .brief summary { color: rgba(255, 244, 224, .82); }
+  .les.live .who b { background: rgba(255, 244, 224, .2); color: var(--cream); }
+  .les.live.mine .who b { background: var(--sun); color: var(--grape); }
+  .les.live .who button { color: var(--grape); }
+  .les.live.mine .who button { color: var(--cream); box-shadow: inset 0 0 0 1.5px rgba(255, 244, 224, .7); }
+  .les.live .ctl a { text-decoration-color: rgba(255, 244, 224, .45); }
+  .les.live :focus-visible { outline-color: var(--sun); }
+  /* 篩選分三排，可以疊著用 */
+  .frow { margin-top: 8px; align-items: center; }
+  .frow:first-of-type { margin-top: 16px; }
+  .frow > span { flex: 0 0 4.2em; font-size: 13.5px; color: var(--grape-3); }
+  .frow button small { font: 600 12.5px/1 var(--en); margin-left: 5px; opacity: .75; }
   .les .ctl { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 13.5px; color: var(--grape-3); }
   .les .ctl label { display: inline-flex; align-items: center; gap: 6px; }
   .les select { padding: 4px 26px 5px 10px; border: 0; border-radius: 8px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%233A2E5C' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 9px center / 10px; box-shadow: inset 0 0 0 1.5px var(--line); font-size: 14px; color: var(--grape); appearance: none; cursor: pointer; }
@@ -262,6 +283,7 @@
     .les { grid-template-columns: 44px minmax(0, 1fr); }
     .les .who { grid-column: 2; justify-content: flex-start; }
     .les .ctl a { margin-left: 0; }
+    .frow > span { flex-basis: 100%; }
     .words { padding: 4px 14px; }
     .word { grid-template-columns: minmax(0, 1fr); }
   }
@@ -312,7 +334,7 @@ const store = {
   set: (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k) } catch {} },
 }
 let me = store.get('paradigm.team.me'), key = store.get('paradigm.team.key')
-let D = null, busy = false, tab = 'overview', view = 'page', filter = 'first', peek = '', hit = '', q = '', wfilter = 'all', ask = null, size = null, epOpen = ''
+let D = null, busy = false, tab = 'overview', view = 'page', filter = { scope: 'first', stage: 'all', who: 'all' }, peek = '', hit = '', q = '', wfilter = 'all', ask = null, size = null, epOpen = ''
 let cloud = 0, syncing = false, pub = null   // cloud＝還有幾個改動在送；syncing＝正在讀最新的清單；pub＝剛按了發布，正在等上線
 const PUBLIC = 'https://paradigm-study.pages.dev/'   // 發布完最快換成新版的那個網址（Cloudflare）
 const ERR = { key: '通關碼不對。按右邊的眼睛看一下，注意大小寫和全形半形。', locked: '猜錯太多次，後台先鎖住了，10 分鐘後再試。', setup: '後台的通關碼還沒設，或少於 12 個字（Apps Script 的指令碼屬性 TEAM_KEY）。', net: '連不上試算表，等一下再試。', taken: '這一課剛被別人拿走了。', bad: '後台沒有收下這次修改，重新整理再試一次。', server: '後台出錯了，等一下再試。' }
@@ -324,7 +346,7 @@ const projects = () => (D.projects && D.projects.list) || []
 
 async function call(body) {
   try {
-    const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ ...body, key, who: me }) })
+    const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ who: me, ...body, key }) })   // 幫夥伴認領時 body 會自己帶 who
     return await r.json()
   } catch { return { ok: false, error: 'net' } }
 }
@@ -431,28 +453,46 @@ function statsHtml() {
 
 /* ---------------------------------------------------------------- 課程 */
 const sel = (l, field, opts, cur) => `<select data-set="${field}" data-code="${esc(l.code)}" ${busy ? 'disabled' : ''} aria-label="${esc(l.id)}">${(opts.includes(cur) || !cur ? opts : [cur, ...opts]).map(o => `<option${o === cur ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select>`
+// 可以當負責人的名字：自己、試算表「設定」的成員、已經有課的人
+const names = () => [...new Set([me, ...(D.members || []), ...owners()])].filter(Boolean)
+// 負責人的小選單：幫夥伴認領、換人、放掉別人的
+function ownSel(l) {
+  const opts = names().filter(n => n !== l.owner && (l.owner || n !== me))
+  if (!opts.length && (!l.owner || l.owner === me)) return ''
+  return `<select data-own="${esc(l.code)}" ${busy ? 'disabled' : ''} aria-label="${esc(l.id)} 的負責人"><option value="" selected disabled hidden>${l.owner ? '換人' : '幫別人認領'}</option>${opts.map(n => `<option>${esc(n)}</option>`).join('')}${l.owner && l.owner !== me ? '<option value="__none">沒有人（放掉）</option>' : ''}</select>`
+}
+// 三排篩選，疊著用：範圍 × 網頁進度 × 負責人
+function lessonFilters() {
+  const stage = l => l.page_stage || '未開始'
+  const G = [
+    ['scope', '範圍', [['first', '首版', l => l.first], ['all', '全部', () => true]]],
+    ['stage', '網頁進度', [['all', '不限', () => true], ...['未開始', '製作中', '待審', '已上線'].map(s => [s, s, l => stage(l) === s])]],
+    ['who', '負責人', [['all', '不限', () => true], ['me', `我（${me}）`, l => l.owner === me], ...owners().filter(o => o !== me).map(o => ['o:' + o, o, l => l.owner === o]), ['none', '還沒有人', l => !l.owner]]],
+  ]
+  G.forEach(g => { if (!g[2].some(o => o[0] === filter[g[0]])) filter[g[0]] = 'all' })   // 選的那個人已經沒有課了：退回不限
+  const test = g => g[2].find(o => o[0] === filter[g[0]])[2]
+  return { G, keep: l => G.every(g => test(g)(l)), count: (g, o) => D.lessons.filter(l => o[2](l) && G.every(x => x === g || test(x)(l))).length }
+}
 function panelLessons() {
-  const L = D.lessons, n = f => L.filter(f).length
-  const F = [['first', `首版 ${n(l => l.first)} 課`, l => l.first], ['mine', `我的 ${n(l => l.owner === me)} 課`, l => l.owner === me], ['taken', `有人在做 ${n(l => l.owner)} 課`, l => l.owner], ['doing', `製作中與待審 ${n(l => l.page_stage === '製作中' || l.page_stage === '待審')} 課`, l => l.page_stage === '製作中' || l.page_stage === '待審'], ['live', `已上線 ${n(l => l.ready)} 課`, l => l.ready], ['all', `全部 ${L.length} 課`, () => true]]
-  const keep = F.find(f => f[0] === filter)[2]
+  const L = D.lessons, { G, keep, count } = lessonFilters()
   const body = D.topics.map(t => {
     const rows = L.filter(l => l.topic === t.no && (keep(l) || l.code === hit))
     if (!rows.length) return ''
     return `<div class="topic"><h3><b>${t.no}</b>${esc(t.name)}<small>${STAGE_NAME[t.stage] || ''}・${esc(t.role)}</small></h3><ul>${rows.map(l => {
       const mine = l.owner === me, live = isLive(l)
       const tags = [l.type === '選修' ? '<em>選修</em>' : '', l.first ? '<em>首版</em>' : '', live ? '<em class="live">已上線</em>' : l.ready ? '<em class="wait">標了已上線，還沒有課程頁</em>' : '', l.case ? '<em>有案例</em>' : ''].join('')
-      return `<li class="les${mine ? ' mine' : ''}${l.code === hit ? ' hit' : ''}" id="les-${esc(l.code)}"><span class="id">${esc(l.id)}</span>
+      return `<li class="les${mine ? ' mine' : ''}${live ? ' live' : ''}${l.code === hit ? ' hit' : ''}" id="les-${esc(l.code)}"><span class="id">${esc(l.id)}</span>
         <span class="ti">${live ? `<a href="${esc(pageUrl(l))}">${esc(l.title)}</a>` : esc(l.title)}${tags}</span>
-        <span class="who">${l.owner ? `<b>${esc(l.owner)}</b>${l.since ? esc(day(l.since)) + ' 起' : ''}` : ''}${mine ? `<button type="button" data-release="${esc(l.code)}" ${busy ? 'disabled' : ''}>放掉</button>` : l.owner ? '' : `<button type="button" data-claim="${esc(l.code)}" ${busy ? 'disabled' : ''}>我來做</button>`}</span>
+        <span class="who">${l.owner ? `<b>${esc(l.owner)}</b>${l.since ? esc(day(l.since)) + ' 起' : ''}` : ''}${mine ? `<button type="button" data-release="${esc(l.code)}" ${busy ? 'disabled' : ''}>放掉</button>` : l.owner ? '' : `<button type="button" data-claim="${esc(l.code)}" ${busy ? 'disabled' : ''}>我來做</button>`}${ownSel(l)}</span>
         <span class="ctl"><label>網頁${sel(l, 'page_stage', PAGE, l.page_stage || '未開始')}</label><label>影片${sel(l, 'video_plan', VPLAN, l.video_plan || '未定')}</label>${l.video_plan === '要' ? `<label>拍到哪${sel(l, 'video_stage', VSTAGE, l.video_stage || '未開始')}</label>` : ''}
           <a href="${esc(rowLink('lessons', l.row))}" target="_blank" rel="noopener">到試算表改這一列</a></span>
         ${l.brief ? `<details class="brief"><summary>內容補充</summary><p>${esc(l.brief)}</p></details>` : ''}</li>`
     }).join('')}</ul></div>`
   }).join('')
   return `<h2>課程</h2>
-    <p class="sub">認領、網頁進度、影片可以直接在這裡改，改了立刻寫進試算表。課號、課名、主題、加課刪課要到試算表改。訪客看到的只有「已上線」和「即將推出」，其他進度只有這裡看得到。</p>
-    <div class="filters">${F.map(([id, label]) => `<button type="button" data-f="${id}" aria-pressed="${filter === id}">${label}</button>`).join('')}</div>
-    ${body || '<p class="none">這個篩選下沒有課。</p>'}`
+    <p class="sub">認領、網頁進度、影片可以直接在這裡改，改了立刻寫進試算表。夥伴手邊沒電腦時，可以用每一課右邊的小選單幫他認領或換人。課號、課名、主題、加課刪課要到試算表改。訪客看到的只有「已上線」和「即將推出」，其他進度只有這裡看得到。</p>
+    ${G.map(g => `<div class="filters frow" role="group" aria-label="${g[1]}"><span>${g[1]}</span>${g[2].map(o => `<button type="button" data-f="${g[0]}" data-v="${esc(o[0])}" aria-pressed="${filter[g[0]] === o[0]}">${esc(o[1])}<small>${count(g, o)}</small></button>`).join('')}</div>`).join('')}
+    ${body || '<p class="none">這幾個條件疊起來沒有課。把其中一排改回「不限」或「全部」。</p>'}`
 }
 
 /* ---------------------------------------------------------------- 專案 */
@@ -587,12 +627,14 @@ const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(
 const rowOf = (kind, code) => kind === 'lesson' ? D.lessons.find(l => l.code === code) : kind === 'project' ? projects().find(x => x.code === code) : projects().flatMap(x => x.episodes).find(x => x.code === code)
 let chain = Promise.resolve(), later = 0
 function quick(kind, body, patch) {
-  const row = rowOf(kind, body.code); if (!row) return
+  const steps = [].concat(body), code = steps[0].code   // 換人要連送兩步（先放掉、再認領），中間失敗就停
+  const row = rowOf(kind, code); if (!row) return
   patch(row); cloud++; $('#amsg').textContent = ''; render()
   chain = chain.then(async () => {
-    const d = await call({ ...body, quick: true })
+    let d
+    for (const s of steps) { d = await call({ ...s, quick: true }); if (!d.ok) break }
     cloud--
-    const now = D && rowOf(kind, body.code)
+    const now = D && rowOf(kind, code)
     if (d.row && now) Object.assign(now, d.row)
     if (!d.ok) { $('#amsg').textContent = ERR[d.error] || ERR.net; if (!d.row && !cloud) { await load(); return } }
     if (D) { cache.save(); render() }
@@ -601,6 +643,14 @@ function quick(kind, body, patch) {
   })
 }
 const setLesson = (code, field, value) => quick('lesson', { action: 'set', code, field, value }, l => { l[field] = value; if (field === 'page_stage') { l.ready = value === '已上線'; l.stage = value } })
+// 把一課交給某個人（空字串＝沒有人）。後台只讓「本人」認領和放掉，所以替誰做就用誰的名字送
+function assign(code, name) {
+  const l = rowOf('lesson', code); if (!l || (l.owner || '') === name) return
+  const steps = []
+  if (l.owner) steps.push({ action: 'release', code, who: l.owner })
+  if (name) steps.push({ action: 'claim', code, who: name })
+  quick('lesson', steps, x => { x.owner = name; x.since = name ? today() : '' })
+}
 const setThing = (kind, code, field, value) => quick(kind, { action: 'pset', kind, code, field, value }, x => { x[field] = value; x.updated = today() })
 
 async function publish(confirm) {
@@ -640,14 +690,14 @@ $('#app').addEventListener('click', e => {
   const d = b.dataset
   if (d.tab) { tab = d.tab; hit = ''; render(); scrollTo({ top: $('#tabs').offsetTop - 4 }) }
   else if (d.view) { view = d.view; render() }
-  else if (d.f) { filter = d.f; hit = ''; render() }
+  else if (d.f) { filter[d.f] = d.v; hit = ''; render() }
   else if (d.w) { wfilter = d.w; render() }
   else if (d.peek) { peek = d.peek; document.querySelectorAll('.sq.on').forEach(x => x.classList.remove('on')); b.classList.add('on'); $('#peek').className = 'peek'; $('#peek').innerHTML = peekHtml() }
   else if (d.goto) { tab = 'lessons'; hit = d.goto; render(); const el = document.getElementById('les-' + d.goto); if (el) el.scrollIntoView({ block: 'center' }) }
   else if (d.ep) { epOpen = epOpen === d.ep ? '' : d.ep; render() }
   else if (d.pown) setThing(d.pown, d.code, 'owner', d.v ? me : '')
-  else if (d.claim) quick('lesson', { action: 'claim', code: d.claim }, l => { l.owner = me; l.since = today() })
-  else if (d.release) quick('lesson', { action: 'release', code: d.release }, l => { l.owner = ''; l.since = '' })
+  else if (d.claim) assign(d.claim, me)
+  else if (d.release) assign(d.release, '')
   else if (b.id === 'pub-ok') { pub = null; render() }
   else if (b.id === 'publish') publish(false)
   else if (b.id === 'publish-yes') publish(true)
@@ -656,7 +706,9 @@ $('#app').addEventListener('click', e => {
 $('#app').addEventListener('mouseover', e => { const b = e.target.closest('.sq[data-peek]'); if (b && b.dataset.peek !== peek && !document.querySelector('.sq.on')) { const keep = peek; peek = b.dataset.peek; $('#peek').className = 'peek'; $('#peek').innerHTML = peekHtml(); peek = keep } })
 $('#app').addEventListener('change', e => {
   const s = e.target.closest('select[data-set]'), ps = e.target.closest('select[data-pset]'), nx = e.target.closest('input[data-pnext]')
-  if (s) setLesson(s.dataset.code, s.dataset.set, s.value)
+  const own = e.target.closest('select[data-own]')
+  if (own) assign(own.dataset.own, own.value === '__none' ? '' : own.value)
+  else if (s) setLesson(s.dataset.code, s.dataset.set, s.value)
   else if (ps) setThing(ps.dataset.pset, ps.dataset.code, 'stage', ps.value)
   else if (nx) setThing('project', nx.dataset.pnext, 'next', nx.value.trim())
 })

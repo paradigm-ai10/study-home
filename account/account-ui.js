@@ -16,7 +16,8 @@
   };
   var here = document.currentScript && document.currentScript.src;
   var PRIVACY = 'index.html';
-  try { if (here) PRIVACY = new URL('index.html', here).href; } catch (e) { /* 用相對路徑 */ }
+  var TEAM = '';   // 內版的網址（團隊帳號登入後才用到）；算不出來就不顯示那顆按鈕
+  try { if (here) { PRIVACY = new URL('index.html', here).href; TEAM = new URL('../team/index.html', here).href; } } catch (e) { /* 用相對路徑 */ }
   var host = '';
   try { host = window.location.hostname; } catch (e) { /* 當一般網址 */ }
   var LOCAL = host === 'localhost' || host === '127.0.0.1';
@@ -24,7 +25,7 @@
   try { REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { /* 照常 */ }
   var POPOVER = typeof HTMLElement !== 'undefined' && HTMLElement.prototype.hasOwnProperty('popover');
 
-  var A = null, root = null, btn = null, menu = null, toast = null, dlg = null, opener = null, toastTimer = 0;
+  var A = null, root = null, btn = null, team = null, menu = null, toast = null, dlg = null, opener = null, toastTimer = 0;
 
   var UI = { open: function (reason) { if (!A || A.status !== 'guest') return false; openDialog(reason); return true; } };
   window.PD_ACCOUNT_UI = UI;
@@ -91,6 +92,8 @@
       if (A.status === 'in') { if (isMenuOpen()) closeMenu(true); else openMenu(); } else openDialog();
     });
     toast = el('p', 'pd-acct-toast'); toast.setAttribute('role', 'status'); toast.setAttribute('aria-live', 'polite');
+    // 團隊帳號登入後，入口左邊多一顆通往內版的按鈕（訪客與一般帳號看不到）
+    if (TEAM) { team = el('a', 'pd-acct-btn pd-acct-team'); team.href = TEAM; team.hidden = true; team.appendChild(el('span', 'pd-acct-chip', '內版')); root.appendChild(team); }
     root.appendChild(btn); root.appendChild(toast);
     render();
     window.addEventListener('pd-account', render);
@@ -99,6 +102,7 @@
   function render() {
     if (!root) return;
     var inNow = A.status === 'in' && A.me;
+    if (team) team.hidden = !(inNow && A.me.team);
     btn.textContent = '';
     var chip = el('span', 'pd-acct-chip');
     if (inNow) {
@@ -161,6 +165,7 @@
       menu.appendChild(c);
     }
     var list = el('div', 'pd-acct-rows');
+    if (TEAM && me.team) { var t = row('a', '內版（團隊）'); t.href = TEAM; list.appendChild(t); }
     var out = row('button', outBusy ? '登出中…' : '登出', '', function () { signOut(); });
     out.disabled = outBusy;
     list.appendChild(out);
