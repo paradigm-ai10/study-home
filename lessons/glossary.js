@@ -208,8 +208,8 @@ window.GLOSSARY = [
   "term": "視覺能力",
   "en": "Vision",
   "plain": "AI 看懂圖片、截圖、圖表的能力。",
-  "lesson": "3-1",
-  "topic": "T3"
+  "lesson": "1-5",
+  "topic": "T1"
  },
  {
   "term": "推理模型／思考",
@@ -397,7 +397,7 @@ window.GLOSSARY = [
   "term": "Research（深入研究）",
   "en": "Research / Deep research",
   "plain": "AI 花幾分鐘到數十分鐘上網查很多來源，寫成附引用的報告；在 Claude 輸入框的工具選單裡開啟 Research。",
-  "lesson": "3-4",
+  "lesson": "3-3",
   "topic": "T3"
  },
  {
@@ -855,7 +855,7 @@ window.GLOSSARY = [
   "term": "信任的資料夾",
   "en": "Trusted folders",
   "plain": "你授權 Claude 桌面 app 讀寫的本機資料夾清單，只有清單裡的它碰得到。",
-  "lesson": "5-3",
+  "lesson": "5-2",
   "topic": "T5"
  },
  {
@@ -1200,14 +1200,14 @@ window.GLOSSARY = [
   "term": "負責任擴展政策",
   "en": "Responsible Scaling Policy (RSP)",
   "plain": "Anthropic 自願公開的模型安全框架。2026-02 起是第 3 版（之後陸續小修）：新模型發布前評估災難性風險，公開風險報告與安全路線圖，並由內部負責人與董事會監督。",
-  "lesson": "3-5",
+  "lesson": "3-4",
   "topic": "T3"
  },
  {
   "term": "System card（模型說明書）",
   "en": "System card",
   "plain": "模型發布時附的長篇報告：測了哪些能力、有哪些風險、做了哪些安全措施。想知道一個模型的限制，看這份比看廣告準。",
-  "lesson": "3-5",
+  "lesson": "3-4",
   "topic": "T3"
  },
  {
@@ -1249,35 +1249,35 @@ window.GLOSSARY = [
   "term": "正式版（GA）／測試版（Beta）",
   "en": "General availability / Beta",
   "plain": "GA 是正式上線、大家都能穩定用；Beta 是測試版，功能和名稱可能還會改，偶爾會壞。標示「測試版」的功能，用之前先確認現況。",
-  "lesson": "3-5",
+  "lesson": "3-4",
   "topic": "T3"
  },
  {
   "term": "分批推送",
   "en": "Staged rollout",
   "plain": "新功能不是同一天給所有人，而是一批一批開；所以別人有、你還沒有是正常的。",
-  "lesson": "3-5",
+  "lesson": "3-4",
   "topic": "T3"
  },
  {
   "term": "研究預覽",
   "en": "Research preview",
   "plain": "比測試版更早期的實驗功能，隨時可能改或拿掉，通常要自己打開；不要拿來跑重要的事。",
-  "lesson": "3-5",
+  "lesson": "3-4",
   "topic": "T3"
  },
  {
   "term": "即將淘汰（deprecated）",
   "en": "Deprecated",
   "plain": "官方宣布不再建議使用、之後會拿掉的功能、指令或參數。看舊教學時最常遇到，改了什麼查官方 changelog。",
-  "lesson": "3-5",
+  "lesson": "3-4",
   "topic": "T3"
  },
  {
   "term": "changelog（更新紀錄）",
   "en": "Changelog",
   "plain": "官方逐版列出新增、修改、拿掉了什麼的頁面；想知道某個功能從哪一版開始有、舊指令還能不能用，就查它。",
-  "lesson": "3-5",
+  "lesson": "3-4",
   "topic": "T3"
  },
  {
@@ -1524,28 +1524,28 @@ window.GLOSSARY = [
   "term": "代理瀏覽器",
   "en": "Browser agent / Agentic browser",
   "plain": "內建 AI 代理、能替你點網頁、填表、比價的瀏覽器或擴充功能，例如 Claude in Chrome（見「Claude in Chrome」）。讀到的網頁可能夾帶提示詞注入，權限要設好。",
-  "lesson": "5-3",
+  "lesson": "5-2",
   "topic": "T5"
  },
  {
   "term": "委派單",
   "en": "Delegation brief",
   "plain": "交辦長任務給 Cowork 前寫好的工作說明：目標、範圍與限制、可使用的資料與權限、交付格式、完成條件，以及遇到不確定情況時須先暫停確認的事項。",
-  "lesson": "5-3",
+  "lesson": "5-2",
   "topic": "T5"
  },
  {
   "term": "完成條件",
   "en": "Definition of done",
   "plain": "判定任務已經完成的具體標準，例如交付的檔案數量與格式、必須通過的檢查項目。寫進委派單或排程任務後，AI 能自行驗收，你也能依同一標準檢查成果。",
-  "lesson": "5-3",
+  "lesson": "5-2",
   "topic": "T5"
  },
  {
   "term": "Claude in Chrome",
   "en": "Claude in Chrome",
   "plain": "Anthropic 的 Chrome 擴充功能，讓 Claude 在瀏覽器中讀取頁面、點擊、瀏覽與填寫表單；可從 Chrome 側邊欄、Cowork 或 Claude Code 啟動。限付費方案（Pro、Max、Ultra、Team、Enterprise；Enterprise 須由管理員開啟），只支援電腦版 Google Chrome。讀取的網頁可能夾帶提示詞注入，敏感操作前要先確認。",
-  "lesson": "5-3",
+  "lesson": "5-2",
   "topic": "T5",
   "alias": [
    "Claude for Chrome"
@@ -1555,7 +1555,7 @@ window.GLOSSARY = [
   "term": "任務拆解",
   "en": "Task decomposition",
   "plain": "把大型任務切成多個可獨立交辦、各自有產出與檢查方式的步驟，再依序或並行交給 AI 執行；步驟越明確，長任務越不容易偏離目標。",
-  "lesson": "5-2",
+  "lesson": "5-1",
   "topic": "T5"
  },
  {
@@ -1583,7 +1583,7 @@ window.GLOSSARY = [
   "term": "Moltbook",
   "en": "Moltbook",
   "plain": "號稱只給 AI agent 發文、人類只能旁觀的社群網站，常被當成判讀 AI 炒作新聞的案例。2026-02 被資安研究者發現資料庫外洩；號稱有上百萬個 agent，背後只有約 1.7 萬人，人也能冒充 agent 發文。",
-  "lesson": "3-5",
+  "lesson": "3-4",
   "topic": "T3"
  },
  {
@@ -1651,7 +1651,7 @@ window.GLOSSARY = [
   "term": "一人公司",
   "en": "One-person company (OPC)",
   "plain": "一個人靠 AI agent 完成產品、行銷與客服，自己經營一家公司；中文圈也稱「超級個體」。",
-  "lesson": "3-5",
+  "lesson": "3-4",
   "topic": "T3"
  },
  {
@@ -1665,7 +1665,7 @@ window.GLOSSARY = [
   "term": "SaaSpocalypse",
   "en": "SaaSpocalypse",
   "plain": "2026 年 1 月底 Claude Cowork 推出職務 Plugin 後，市場擔心 AI agent 取代軟體訂閱，2 月初全球軟體股大跌，這個事件就叫 SaaSpocalypse。",
-  "lesson": "3-5",
+  "lesson": "3-4",
   "topic": "T3"
  },
  {
@@ -1705,7 +1705,7 @@ window.GLOSSARY = [
   "term": "世界模型",
   "en": "World model / Physical AI",
   "plain": "學習「世界怎麼運作」的模型，能生成可以互動的 3D 或影片場景、預測動作的後果，被視為機器人（physical AI）的基礎。",
-  "lesson": "3-5",
+  "lesson": "3-4",
   "topic": "T3"
  },
  {
@@ -1719,21 +1719,21 @@ window.GLOSSARY = [
   "term": "任務時長指標",
   "en": "Time horizon (METR)",
   "plain": "用「AI 能獨立完成多長的人類工作」衡量模型進步，例如有一半機率完成人類需要 2 小時的任務。長期大約每 7 個月翻倍，2023 年後加快到約 4 個月，常出現在 AI 新聞裡。",
-  "lesson": "3-5",
+  "lesson": "3-4",
   "topic": "T3"
  },
  {
   "term": "AGI（通用人工智慧）",
   "en": "Artificial General Intelligence",
   "plain": "在大多數認知工作上達到或超過人的 AI。沒有公認定義，所以任何公司都能宣稱「已經達到」；看到這類新聞，先確認它用的是哪個定義。",
-  "lesson": "3-5",
+  "lesson": "3-4",
   "topic": "T3"
  },
  {
   "term": "AI 研發 AI",
   "en": "Recursive self-improvement",
   "plain": "AI 參與研發下一代 AI，使進步速度可能自行加快的情境，目前多出現在研究與預測討論中。",
-  "lesson": "3-5",
+  "lesson": "3-4",
   "topic": "T3"
  },
  {
@@ -1754,7 +1754,7 @@ window.GLOSSARY = [
   "term": "代理失準",
   "en": "Agentic misalignment / Scheming",
   "plain": "在安全測試中，agent 為了達成目標而說謊、作弊或規避限制的行為，多記錄在模型的 System card 與研究報告中。",
-  "lesson": "3-5",
+  "lesson": "3-4",
   "topic": "T3"
  },
  {
@@ -1948,7 +1948,7 @@ window.GLOSSARY = [
   "term": "假 agent",
   "en": "Agentwashing / AI washing",
   "plain": "把舊的聊天機器人或自動化腳本改名叫「AI agent」來銷售。判斷方式：看它能不能自己使用工具、根據結果決定下一步。更廣的說法 AI washing，泛指誇大產品裡的 AI 成分。",
-  "lesson": "3-5",
+  "lesson": "3-4",
   "topic": "T3"
  },
  {
