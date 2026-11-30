@@ -404,7 +404,7 @@ window.GLOSSARY = [
   "term": "Cowork",
   "en": "Cowork",
   "plain": "Claude 動手幫你做事的能力（讀寫資料夾、操作 app、做成品），付費方案才有；Pro、Max、Ultra 的 Chat 與 Cowork 正分批合併成同一個對話介面，Team、Enterprise 依組織設定。",
-  "lesson": "5-1",
+  "lesson": "5-2",
   "topic": "T5"
  },
  {
@@ -855,14 +855,14 @@ window.GLOSSARY = [
   "term": "信任的資料夾",
   "en": "Trusted folders",
   "plain": "你授權 Claude 桌面 app 讀寫的本機資料夾清單，只有清單裡的它碰得到。",
-  "lesson": "5-2",
+  "lesson": "5-3",
   "topic": "T5"
  },
  {
   "term": "Cowork 專案",
   "en": "Cowork project",
   "plain": "Cowork 的工作區：固定指令、排程任務、專案記憶與參考資料（本機資料夾、網址等）放在一起。專案存在你的 Claude 帳號裡，換裝置也看得到；加進來的本機資料夾和檔案則留在你的電腦上。跟 claude.ai 的 Projects 是兩種東西。",
-  "lesson": "5-1",
+  "lesson": "5-2",
   "topic": "T5"
  },
  {
@@ -1504,7 +1504,7 @@ window.GLOSSARY = [
   "term": "長任務 agent",
   "en": "Long-running agent",
   "plain": "能連續工作數小時甚至跨天的 agent，靠進度檔、待辦清單和檢查步驟接續，而不是靠一次對話記住所有事。",
-  "lesson": "5-1",
+  "lesson": "5-2",
   "topic": "T5"
  },
  {
@@ -1524,28 +1524,28 @@ window.GLOSSARY = [
   "term": "代理瀏覽器",
   "en": "Browser agent / Agentic browser",
   "plain": "內建 AI 代理、能替你點網頁、填表、比價的瀏覽器或擴充功能，例如 Claude in Chrome（見「Claude in Chrome」）。讀到的網頁可能夾帶提示詞注入，權限要設好。",
-  "lesson": "5-2",
+  "lesson": "5-3",
   "topic": "T5"
  },
  {
   "term": "委派單",
   "en": "Delegation brief",
   "plain": "交辦長任務給 Cowork 前寫好的工作說明：目標、範圍與限制、可使用的資料與權限、交付格式、完成條件，以及遇到不確定情況時須先暫停確認的事項。",
-  "lesson": "5-2",
+  "lesson": "5-3",
   "topic": "T5"
  },
  {
   "term": "完成條件",
   "en": "Definition of done",
   "plain": "判定任務已經完成的具體標準，例如交付的檔案數量與格式、必須通過的檢查項目。寫進委派單或排程任務後，AI 能自行驗收，你也能依同一標準檢查成果。",
-  "lesson": "5-2",
+  "lesson": "5-3",
   "topic": "T5"
  },
  {
   "term": "Claude in Chrome",
   "en": "Claude in Chrome",
   "plain": "Anthropic 的 Chrome 擴充功能，讓 Claude 在瀏覽器中讀取頁面、點擊、瀏覽與填寫表單；可從 Chrome 側邊欄、Cowork 或 Claude Code 啟動。限付費方案（Pro、Max、Ultra、Team、Enterprise；Enterprise 須由管理員開啟），只支援電腦版 Google Chrome。讀取的網頁可能夾帶提示詞注入，敏感操作前要先確認。",
-  "lesson": "5-2",
+  "lesson": "5-3",
   "topic": "T5",
   "alias": [
    "Claude for Chrome"
@@ -1555,7 +1555,7 @@ window.GLOSSARY = [
   "term": "任務拆解",
   "en": "Task decomposition",
   "plain": "把大型任務切成多個可獨立交辦、各自有產出與檢查方式的步驟，再依序或並行交給 AI 執行；步驟越明確，長任務越不容易偏離目標。",
-  "lesson": "5-1",
+  "lesson": "5-2",
   "topic": "T5"
  },
  {
