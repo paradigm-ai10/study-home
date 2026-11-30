@@ -240,7 +240,7 @@ window.R8 = (() => {
       const t = byT[id], st = byS[t.stage];
       return `<div class="kick">${st.name} · 主題 ${t.no} / ${TOPICS.length}</div><div class="nm">${esc(t.name)}</div>
         <div class="lab">實作成果</div><div class="txt">${esc(t.outcome)}</div>
-        ${groupsHtml(t)}<div class="cnt">必修 ${t.req.length} 課 · 選修 ${t.ele.length} 課</div>${frHtml(t)}<div class="more">點一下看全部課程</div>`;
+        ${groupsHtml(t)}<div class="cnt">必修 ${t.req.length} 課 · 選修 ${t.ele.length} 課${t.hours ? ` · 估計 ${t.hours} 小時` : ''}</div>${frHtml(t)}<div class="more">點一下看全部課程</div>`;
     }
     if (kind === 'r') {
       const r = byR[id];

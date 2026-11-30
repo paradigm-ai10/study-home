@@ -39,6 +39,24 @@
       }
     });
   }
+  // 「你在這裡」：在右側學習順序上，圈出下一課所在的主題，並在它的角色框寫「你在這裡」。還沒開始（沒有完成、沒有下一步）就不標，地圖上已有「從這裡開始」。
+  let here = null;
+  function markHere() {
+    if (here) { here.remove(); here = null; }
+    const R8 = window.R8, t = R8 && prog.topic && R8.byT[prog.topic];
+    if (!t || (!prog.next && !prog.done.length)) return;
+    const stop = svg.querySelector(`.stop[data-t="${t.id}"]`), band = [...svg.querySelectorAll(`[data-r="${t.role}"]`)].filter((n) => n.box).pop();   // 右側的角色框（樹上的角色節點也有 data-r，取最後畫的那個有 box 的）
+    if (!stop || !stop.box || !band || !band.box) return;
+    const NS = 'http://www.w3.org/2000/svg', g = document.createElementNS(NS, 'g');
+    g.setAttribute('class', 'here'); g.setAttribute('aria-label', `你在這裡：主題 ${t.no} ${t.name}`);
+    const c = document.createElementNS(NS, 'circle'), b = stop.box;
+    Object.entries({ cx: b.x + b.w / 2, cy: b.y + b.h / 2, r: b.w / 2 + 5, fill: 'none', stroke: '#C4532C', 'stroke-width': 2.4, 'stroke-dasharray': '5 3' }).forEach(([k, v]) => c.setAttribute(k, v));
+    g.appendChild(c);
+    svg.appendChild(g);
+    R8.hand(g, '你在這裡', band.box.x + band.box.w - 10, band.box.y + 12 + 59, { anchor: 'end', color: '#9A3F1E' });
+    here = g;
+  }
+
   const body = document.querySelector('#panel .body');
   if (body) new MutationObserver(decorate).observe(body, { childList: true });
 
@@ -47,7 +65,7 @@
     const m = e.data;
     if (m.t === 'map:play') play();
     else if (m.t === 'map:still') still();
-    else if (m.t === 'map:progress') { prog = { done: m.done || [], next: m.next || null, pages: m.pages || {} }; decorate(); }
+    else if (m.t === 'map:progress') { prog = { done: m.done || [], next: m.next || null, pages: m.pages || {}, topic: m.topic || null }; decorate(); markHere(); }
     else if (m.t === 'map:focus' && window.R8 && R8.byT[m.topic]) R8.openPanel('t', m.topic);
     else if (m.t === 'map:shut' && window.R8) R8.closePanel();
   });

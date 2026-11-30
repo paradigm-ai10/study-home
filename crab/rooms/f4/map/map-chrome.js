@@ -31,7 +31,11 @@ window.MapChrome = (() => {
     const pages = {};
     if (LINKS) Object.keys(PAGES).forEach((id) => { if (PAGES[id]) pages[id] = new URL(PAGES[id], window.MAP_PAGES_BASE || location.href).href; });
     const t = next ? topicOf[next] : null;
-    return { done: known, next, kind, nextTitle: next ? title[next] : '', topic: t ? t.id : 'T1', topicNo: t ? t.no : 1, openCount: open.length, doneOpen: open.filter((id) => known.includes(id)).length, pages };
+    // 你在第幾級：下一課所在主題的角色，用地圖上同一套編號（1、2-1、2-2、3）
+    const role = t && (R8.roles || []).find((r) => r.id === t.role);
+    const same = role ? (R8.roles || []).filter((r) => r.stage === role.stage) : [];
+    const level = role ? { code: same.length > 1 ? `${role.stage}-${same.indexOf(role) + 1}` : String(role.stage), name: role.name } : null;
+    return { done: known, next, kind, nextTitle: next ? title[next] : '', topic: t ? t.id : 'T1', topicNo: t ? t.no : 1, level, openCount: open.length, doneOpen: open.filter((id) => known.includes(id)).length, pages };
   }
 
   function mount(host, frame, o) {
@@ -43,12 +47,13 @@ window.MapChrome = (() => {
     let p = null;
     function sync() {
       p = progress();
-      const head = p.doneOpen ? `已完成 ${p.doneOpen} / ${p.openCount} 課` : '';
+      const lv = p.kind === 'lesson' && p.level ? `你在 ${p.level.code} ${p.level.name}` : '';
+      const head = [lv, p.doneOpen ? `已完成 ${p.doneOpen} / ${p.openCount} 課` : ''].filter(Boolean).join(' · ');
       const tail = p.kind === 'lesson' ? `下一步：${p.next} ${p.nextTitle}` : p.kind === 'done' ? '已開放課程全部完成' : `建議起點：${window.F4 && F4.LESSONS && F4.LESSONS[0] ? F4.LESSONS[0].id + ' ' + F4.LESSONS[0].title : '先完成程度評估'}`;
       chip.innerHTML = `${head ? `<span>${esc(head)}</span>` : ''}<b>${esc(tail)}</b><i aria-hidden="true">在地圖上顯示 ›</i>`;
       chip.setAttribute('aria-label', `${head ? head + '。' : ''}${tail}。在地圖上顯示`);
       chip.hidden = false;
-      post({ t: 'map:progress', done: p.done, next: p.next, pages: p.pages });
+      post({ t: 'map:progress', done: p.done, next: p.next, pages: p.pages, topic: p.kind === 'lesson' ? p.topic : null });
     }
     x.addEventListener('click', () => o.onClose());
     chip.addEventListener('click', () => post({ t: 'map:focus', topic: p ? p.topic : 'T1' }));
