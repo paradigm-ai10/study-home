@@ -261,7 +261,7 @@ window.GLOSSARY = [
   "term": "API 金鑰",
   "en": "API key",
   "plain": "用 API 時的密碼，外流別人就能用你的額度，不要貼進對話或公開檔案。",
-  "lesson": "14-4",
+  "lesson": "14-2",
   "topic": "T14"
  },
  {
@@ -432,21 +432,21 @@ window.GLOSSARY = [
   "term": "終端機",
   "en": "Terminal / CLI",
   "plain": "用打字下指令操作電腦的視窗（Mac 的「終端機」、Windows 的 PowerShell）；CLI 是「命令列介面」，指只能用打字操作的程式。",
-  "lesson": "10-E1",
+  "lesson": "10-3",
   "topic": "T10"
  },
  {
   "term": "整合開發環境",
   "en": "IDE (Integrated Development Environment)",
   "plain": "寫程式用的編輯軟體，例如 VS Code、Cursor。",
-  "lesson": "10-E4",
+  "lesson": "10-E3",
   "topic": "T10"
  },
  {
   "term": "版本控制",
   "en": "Git / Version control",
   "plain": "記錄每次修改的工具，改壞了可以回到之前的版本。",
-  "lesson": "10-E1",
+  "lesson": "10-3",
   "topic": "T10"
  },
  {
@@ -661,7 +661,7 @@ window.GLOSSARY = [
   "term": "AGENTS.md／CLAUDE.md",
   "en": "Agent instruction file",
   "plain": "放在專案資料夾裡給寫程式代理看的規則說明檔。Claude Code 優先讀 CLAUDE.md；2026-09 起，專案裡沒有 CLAUDE.md 時會改讀 AGENTS.md。",
-  "lesson": "10-5",
+  "lesson": "10-6",
   "topic": "T10"
  },
  {
@@ -694,21 +694,21 @@ window.GLOSSARY = [
   "term": "HTTP 狀態碼",
   "en": "HTTP status code",
   "plain": "伺服器回應附的三位數號碼：200 成功、400 請求格式錯誤、401 沒登入或金鑰錯、429 太頻繁或超過上限、500 對方出錯、529 Claude 伺服器暫時太忙（稍後重試）。",
-  "lesson": "14-5",
+  "lesson": "14-3",
   "topic": "T14"
  },
  {
   "term": "環境變數",
   "en": "Environment variable",
   "plain": "存在電腦或終端機視窗裡的設定值，程式執行時讀得到，例如 API 金鑰放在 ANTHROPIC_API_KEY 就不用寫進程式；金鑰怎麼放才安全見 14-4。",
-  "lesson": "14-4",
+  "lesson": "14-2",
   "topic": "T14"
  },
  {
   "term": "PATH",
   "en": "PATH",
   "plain": "一個環境變數，記錄電腦要去哪些資料夾找指令；「command not found」常是因為程式不在 PATH 裡。",
-  "lesson": "10-E1",
+  "lesson": "10-3",
   "topic": "T10"
  },
  {
@@ -729,7 +729,7 @@ window.GLOSSARY = [
   "term": "Node.js 與 npm",
   "en": "Node.js / npm",
   "plain": "Node.js 讓電腦能跑 JavaScript 程式；npm 是它的套件安裝工具，很多 AI 工具和 MCP server 用 npm 安裝。",
-  "lesson": "10-E1",
+  "lesson": "10-3",
   "topic": "T10"
  },
  {
@@ -785,35 +785,35 @@ window.GLOSSARY = [
   "term": "repo（儲存庫）",
   "en": "Repository",
   "plain": "用 git 管理的專案資料夾，裡面記著每一次修改；放上 GitHub 就能跟別人共用。",
-  "lesson": "10-E1",
+  "lesson": "10-3",
   "topic": "T10"
  },
  {
   "term": "commit（提交）",
   "en": "Commit",
   "plain": "在 git 裡存一個「存檔點」，寫一句說明這次改了什麼，之後可以倒回來。",
-  "lesson": "10-3",
+  "lesson": "10-4",
   "topic": "T10"
  },
  {
   "term": "branch（分支）",
   "en": "Branch",
   "plain": "從主線複製出一條平行的修改線，在上面修改不影響主線，確認沒問題再合併。",
-  "lesson": "10-E1",
+  "lesson": "10-3",
   "topic": "T10"
  },
  {
   "term": "PR（合併請求）",
   "en": "Pull request",
   "plain": "在 GitHub 上提出「請把我這條分支的修改合併進主線」，讓別人（或 Claude）先審過。",
-  "lesson": "10-E1",
+  "lesson": "10-3",
   "topic": "T10"
  },
  {
   "term": "diff（差異）",
   "en": "Diff",
   "plain": "兩個版本之間改了哪些行的對照，紅色是刪掉、綠色是加上。",
-  "lesson": "10-3",
+  "lesson": "10-4",
   "topic": "T10"
  },
  {
@@ -834,14 +834,14 @@ window.GLOSSARY = [
   "term": "權限模式",
   "en": "Permission mode",
   "plain": "決定 Claude 動手前要不要先問你：Claude Code 有 Ask permissions、Accept edits、Plan mode、Auto（要先在設定開啟）等模式。",
-  "lesson": "10-5",
+  "lesson": "10-6",
   "topic": "T10"
  },
  {
   "term": "沙盒",
   "en": "Sandbox",
   "plain": "把程式關進一個限制好的環境裡跑，能碰哪些檔案、連哪些網站要看設定，不是什麼都碰不到。Claude Code 的沙盒只限制它執行的指令；MCP、hooks、mod 不受沙盒限制。",
-  "lesson": "10-5",
+  "lesson": "10-6",
   "topic": "T10"
  },
  {
@@ -931,14 +931,14 @@ window.GLOSSARY = [
   "term": "API credits",
   "en": "API credits",
   "plain": "在 Claude Console 給 API 用的金額，跟 claude.ai 的訂閱額度分開。Max、Ultra、Team 方案每月另附一筆，要在帳單設定連結 Console 才領得到，當月沒用完不累積。",
-  "lesson": "14-4",
+  "lesson": "14-2",
   "topic": "T14"
  },
  {
   "term": "workspace（工作區）",
   "en": "Workspace",
   "plain": "Claude Console 裡分隔 API 金鑰、花費上限和用量的單位，一個組織最多 100 個；跟 claude.ai 的 Project 無關。",
-  "lesson": "14-4",
+  "lesson": "14-2",
   "topic": "T14"
  },
  {
@@ -952,7 +952,7 @@ window.GLOSSARY = [
   "term": "Remote Control（遠端操控）",
   "en": "Remote Control",
   "plain": "在手機或另一台裝置上，繼續操控你電腦上正在跑的 Claude Code 工作階段（session）；電腦要開著、不能休眠。",
-  "lesson": "10-E3",
+  "lesson": "10-E2",
   "topic": "T10"
  },
  {
@@ -966,21 +966,21 @@ window.GLOSSARY = [
   "term": "自動記憶",
   "en": "Auto memory",
   "plain": "Claude Code 自己記下的專案筆記（存在 MEMORY.md），跟你手寫的 CLAUDE.md 分開。",
-  "lesson": "10-5",
+  "lesson": "10-6",
   "topic": "T10"
  },
  {
   "term": "壓縮對話",
   "en": "Compaction",
   "plain": "對話太長時，把前面的內容濃縮成摘要繼續做；Claude Code 用 /compact，claude.ai 的長對話也會自動壓縮。",
-  "lesson": "10-E2",
+  "lesson": "10-E1",
   "topic": "T10"
  },
  {
   "term": "雲端 session",
   "en": "Cloud session",
   "plain": "在 Anthropic 的雲端電腦上跑的 Claude Code，關掉你的電腦也會繼續做，網址是 claude.ai/code。",
-  "lesson": "10-E3",
+  "lesson": "10-E2",
   "topic": "T10"
  },
  {
@@ -1001,7 +1001,7 @@ window.GLOSSARY = [
   "term": "channels（推訊息進 session）",
   "en": "Channels",
   "plain": "把 Telegram、Discord、iMessage 或 webhook 的訊息推進你正在跑的 Claude Code session，讓它在你不在電腦前時也能接到事情、回覆你。研究預覽；公司帳號要管理員先開啟。",
-  "lesson": "10-E3",
+  "lesson": "10-E2",
   "topic": "T10"
  },
  {
@@ -1158,7 +1158,7 @@ window.GLOSSARY = [
   "term": "先計畫再執行",
   "en": "Plan-and-execute",
   "plain": "先讓 AI 列出完整計畫、你看過，再讓它照計畫做；Claude Code 的 Plan mode 就是這個做法。",
-  "lesson": "10-4",
+  "lesson": "10-5",
   "topic": "T10"
  },
  {
@@ -1172,7 +1172,7 @@ window.GLOSSARY = [
   "term": "規格驅動開發",
   "en": "Spec-driven development",
   "plain": "寫程式前先寫一份規格檔（要做什麼、不做什麼、怎麼驗收），再叫 AI 照規格出計畫和程式，比直接說「幫我做」穩。",
-  "lesson": "10-4",
+  "lesson": "10-5",
   "topic": "T10"
  },
  {
@@ -1305,14 +1305,14 @@ window.GLOSSARY = [
   "term": "金鑰外洩",
   "en": "Leaked API key",
   "plain": "API 金鑰被貼到別人看得到的地方。公開 GitHub repo 裡的 Anthropic 金鑰會被自動停用並寄信通知；有開 push protection 的 repo 會在 push 時被擋下（見 push protection）。私人 repo、聊天群組、截圖沒有自動保護；不論有沒有被擋，都要自己換新金鑰、查用量。",
-  "lesson": "14-4",
+  "lesson": "14-2",
   "topic": "T14"
  },
  {
   "term": "push protection（推送保護）",
   "en": "GitHub push protection",
   "plain": "GitHub 在你 push 程式時檢查裡面有沒有金鑰、密碼，有就先擋下來，讓機密不會進到 repo。要那個 repo 有開 secret scanning 才有作用（免費的公開 repo 也算）；2026-10-13 起預設會擋 Anthropic 的金鑰。",
-  "lesson": "14-4",
+  "lesson": "14-2",
   "topic": "T14"
  },
  {
@@ -1381,14 +1381,14 @@ window.GLOSSARY = [
   "term": "金絲雀發布（canary）",
   "en": "Canary release",
   "plain": "新版本先只給一小部分使用者或流量（例如 5%）用，看指標沒變差再慢慢放大；出問題時影響的人最少。",
-  "lesson": "14-5",
+  "lesson": "14-3",
   "topic": "T14"
  },
  {
   "term": "回到上一版（rollback）",
   "en": "Rollback",
   "plain": "新版本出問題時退回上一版。模型 ID、提示詞版本放在設定檔或功能開關裡，要回到上一版只要把開關切回去，不用重新部署。",
-  "lesson": "14-5",
+  "lesson": "14-3",
   "topic": "T14"
  },
  {
@@ -1423,7 +1423,7 @@ window.GLOSSARY = [
   "term": "agentic engineering",
   "en": "Agentic engineering",
   "plain": "專業版的「叫 AI 寫程式」：人負責規格、審查、測試與方向，寫程式的 AI 代理（coding agent）負責實作。跟 vibe coding 不看程式碼的做法相反。",
-  "lesson": "10-4",
+  "lesson": "10-5",
   "topic": "T10"
  },
  {
@@ -1511,7 +1511,7 @@ window.GLOSSARY = [
   "term": "背景代理／雲端代理",
   "en": "Background agent / Cloud agent",
   "plain": "在雲端電腦上執行、你關掉電腦也會繼續做的 agent，完成後再通知你。Claude Code 的雲端 session 就是一種背景代理。",
-  "lesson": "10-E3",
+  "lesson": "10-E2",
   "topic": "T10"
  },
  {
@@ -1761,7 +1761,7 @@ window.GLOSSARY = [
   "term": "AI slop（AI 垃圾內容）",
   "en": "AI slop",
   "plain": "大量產出、品質低、一看就是 AI 隨手生成的內容，涵蓋文字、圖片與網頁設計。",
-  "lesson": "11-6",
+  "lesson": "11-3",
   "topic": "T11"
  },
  {
@@ -1793,7 +1793,7 @@ window.GLOSSARY = [
   "term": "Design System（設計系統）",
   "en": "Design system",
   "plain": "一套網站或產品共用的設計規則：色彩、字型、間距、圓角等設計標記（design tokens），加上元件與使用規範；寫成文件交給 AI，產出的頁面風格才會一致。",
-  "lesson": "11-4",
+  "lesson": "11-2",
   "topic": "T11",
   "alias": [
    "設計系統"
@@ -1803,14 +1803,14 @@ window.GLOSSARY = [
   "term": "Figma",
   "en": "Figma",
   "plain": "協作式介面設計工具，可在瀏覽器或桌面應用程式中繪製畫面、元件與原型；本課程透過 Figma 的 MCP 伺服器或 Connector 讓 Claude 讀取設計稿並轉成網頁。",
-  "lesson": "11-E1",
+  "lesson": "11-E2",
   "topic": "T11"
  },
  {
   "term": "Landing Page",
   "en": "Landing page",
   "plain": "為單一目標設計的獨立頁面，例如報名、下載或訂閱；結構通常依序為主標與價值主張、說明、佐證與行動按鈕，以轉換率衡量成效。",
-  "lesson": "11-E2",
+  "lesson": "11-E3",
   "topic": "T11",
   "alias": [
    "登陸頁",
@@ -1821,7 +1821,7 @@ window.GLOSSARY = [
   "term": "響應式設計",
   "en": "Responsive design",
   "plain": "讓同一個網頁依螢幕寬度自動調整版面，在手機、平板與電腦上都能正常閱讀與操作。版面在某個寬度出現文字溢出、元素重疊或需要左右捲動，稱為「破版」。",
-  "lesson": "11-E3",
+  "lesson": "11-E4",
   "topic": "T11",
   "alias": [
    "RWD",
@@ -1832,7 +1832,7 @@ window.GLOSSARY = [
   "term": "Motion（動畫函式庫）",
   "en": "Motion",
   "plain": "開源的網頁動畫函式庫，支援 JavaScript、React 與 Vue，舊名 Framer Motion；提供彈簧動畫、手勢與捲動效果。本課程用它製作 2D 動態效果。",
-  "lesson": "11-8",
+  "lesson": "11-4",
   "topic": "T11",
   "alias": [
    "Framer Motion"
@@ -1842,7 +1842,7 @@ window.GLOSSARY = [
   "term": "捲動動畫",
   "en": "Scroll-driven animation",
   "plain": "依頁面捲動位置推進的動畫，例如元素進入畫面時淡入、隨捲動放大或切換場景；可用 CSS 原生的 scroll-driven animations 或動畫函式庫實作，須顧及效能與減少動態設定。",
-  "lesson": "11-8",
+  "lesson": "11-4",
   "topic": "T11",
   "alias": [
    "scroll animation"
@@ -1852,28 +1852,28 @@ window.GLOSSARY = [
   "term": "WebGL",
   "en": "WebGL",
   "plain": "瀏覽器內建的圖形 API，讓網頁直接使用顯示卡繪製 2D 與 3D 畫面，不需安裝外掛；新一代的對應標準是 WebGPU。",
-  "lesson": "11-10",
+  "lesson": "11-E7",
   "topic": "T11"
  },
  {
   "term": "Three.js",
   "en": "Three.js",
   "plain": "開源的 JavaScript 3D 函式庫，建立在 WebGL（及 WebGPU）之上，提供場景、相機、燈光、材質與模型載入等功能；本課程用它製作 3D 網頁。",
-  "lesson": "11-10",
+  "lesson": "11-E7",
   "topic": "T11"
  },
  {
   "term": "Blender",
   "en": "Blender",
   "plain": "免費開源的 3D 製作軟體，涵蓋建模、材質、骨架、動畫與算圖；可用 Python 腳本或 MCP 讓 Claude 操作。本課程用它建立模型並匯出成網頁可用的 glTF。",
-  "lesson": "11-11",
+  "lesson": "11-E8",
   "topic": "T11"
  },
  {
   "term": "glTF",
   "en": "glTF (GL Transmission Format)",
   "plain": "Khronos Group 制定的 3D 模型交換格式，常被稱為「3D 的 JPEG」，可包含網格、材質、骨架與動畫；.glb 是打包成單一檔案的二進位版本，是網頁 3D 最常用的格式。",
-  "lesson": "11-11",
+  "lesson": "11-E8",
   "topic": "T11",
   "alias": [
    "GLB"
@@ -1883,7 +1883,7 @@ window.GLOSSARY = [
   "term": "烘焙（baking）",
   "en": "Baking",
   "plain": "把光影、陰影等耗時的計算預先算好並存進貼圖，網頁執行時直接讀取，不必即時運算；能以較低效能成本呈現較好的光影品質。",
-  "lesson": "11-11",
+  "lesson": "11-E8",
   "topic": "T11",
   "alias": [
    "baking",
@@ -1894,7 +1894,7 @@ window.GLOSSARY = [
   "term": "Shader",
   "en": "Shader",
   "plain": "在顯示卡上執行的小程式，決定每個頂點的位置與每個像素的顏色；雨滴、霧、霓虹發光等視覺效果都靠它實作，網頁上多以 GLSL 撰寫。",
-  "lesson": "11-E5",
+  "lesson": "11-E10",
   "topic": "T11",
   "alias": [
    "著色器"
