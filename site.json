@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30T11:24:51+08:00",
+ "generated": "2026-11-30T11:31:54+08:00",
  "lessons": [
   {
    "code": "L001",
@@ -293,7 +293,7 @@
    "title": "用別人的 Skills",
    "topic": 4,
    "type": "必修",
-   "first": false,
+   "first": true,
    "group": "",
    "ready": true,
    "video": "https://youtube.com/shorts/Lkh4pqwejYI",
