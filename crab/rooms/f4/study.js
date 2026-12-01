@@ -2094,17 +2094,22 @@ async function boot() {
   const clock = new THREE.Clock();
   let live = !document.hidden;
   document.addEventListener('visibilitychange', () => { live = !document.hidden; if (live) clock.getDelta(); });
-  let slowN = 0, slowSum = 0, tuned = false;
+  let slowN = 0, slowSum = 0, tuned = false, measured = false, slowRuns = 0;   // 效能（2026-12-01）：measured、slowRuns
   renderer.setAnimationLoop(() => {
     if (!live) return;
     const dt = clock.getDelta();
     frame(dt);
     // a device that cannot hold about 38 fps gives up the shadow map and some pixels; the soft blobs take over
+    // 效能（2026-12-01）：原本只在開頁面後量一次。登入後的擺飾、紀念品是之後才載進來的，場景變重就不會再量了。
+    // 現在量完第一次不收工：之後每 90 格再看一次，連續三次都慢（七八秒都撐不到約 38 fps）才降級，偶爾卡一下不算。
+    // 第一次量的規則沒變（那一次慢就降級）；降級之後不再量，也不會升回去。
     if (!tuned && S.t > 3.6 && dt < 0.2) {
       slowN++; slowSum += dt;
       if (slowN === 90) {
-        tuned = true;
-        if (slowSum / slowN > 0.026) { SHADOWS = false; spot.castShadow = false; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.25)); fit(); console.info('[f4] light mode: shadows off'); }
+        const slow = slowSum / slowN > 0.026;
+        slowN = 0; slowSum = 0; slowRuns = slow ? slowRuns + 1 : 0;
+        if (slow && (!measured || slowRuns >= 3)) { tuned = true; SHADOWS = false; spot.castShadow = false; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.25)); fit(); console.info('[f4] light mode: shadows off'); }
+        measured = true;
       }
     }
   });
