@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<script>(function(){var o={"paradigm-ai10.github.io": "/study-home", "paradigm-study.pages.dev": ""},h=location.hostname;if(!Object.prototype.hasOwnProperty.call(o,h))return;var p=location.pathname,x=o[h];if(x&&p.indexOf(x)===0)p=p.slice(x.length)||"/";location.replace("https://paradigmai10.com"+p+location.search+location.hash)})()</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="description" content="藥理機制圖 Skill：把一類藥做成會流動、可以點的機制圖。Paradigm AI 學習站的免費中文課程，附完整教學 PDF 與動手練習，不會寫程式也學得會。">
+<link rel="canonical" href="https://paradigmai10.com/lessons/4-E4.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Paradigm AI 學習站">
+<meta property="og:title" content="藥理機制圖 Skill：把一類藥做成會流動、可以點的機制圖｜Paradigm 學 AI">
+<meta property="og:description" content="藥理機制圖 Skill：把一類藥做成會流動、可以點的機制圖。Paradigm AI 學習站的免費中文課程，附完整教學 PDF 與動手練習，不會寫程式也學得會。">
+<meta property="og:url" content="https://paradigmai10.com/lessons/4-E4.html">
+<meta property="og:image" content="https://paradigmai10.com/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>藥理機制圖 Skill：把一類藥做成會流動、可以點的機制圖｜Paradigm 學 AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap">
+<link rel="stylesheet" href="media/4-E4/pdf.css">
+<link rel="stylesheet" href="pdf-lesson.css">
+<link rel="stylesheet" href="pdf-flip.css">
+<link rel="stylesheet" href="pdf-chapter.css">
+</head>
+<body data-flip="chapter">
+<!-- 網頁課（4-E4）：內容是定稿 PDF 的原文（lessons/13_互動機制圖Skill/PDF/index.html），由 tools/from_pdf.py 產生，不要手改；
+     要改字請改 PDF 那邊，再重跑這支工具。外框與互動在 pdf-lesson.js、pdf-lesson.css。 -->
+<header class="pl-top" id="top"></header>
+<div class="pl-map" id="map"></div>
+<div class="pl-strip" id="strip" aria-hidden="true"></div>
+<button type="button" class="pl-opener" id="opener" aria-controls="side" aria-expanded="false" hidden>目錄</button>
+<div class="pl-wrap">
+  <nav class="pl-side" id="side" aria-label="這課的章節"></nav>
+  <div class="pl-main">
+  <div class="pl-run" id="run"></div>
+  <main class="pdfdoc" id="doc">
+<section class="pdfpage cover" id="p1" data-n="1">
+  <div class="brand">PARADIGM · 4-E4</div>
+  <h1>藥理機制圖 Skill</h1>
+  <div class="tagline">把一類藥做成會流動、可以點的機制圖</div>
+  <p class="who">給正在讀藥理的醫學生，以及藥學、護理等要考藥理的學生。你用過 Claude、裝過一次 Skill 就可以開始，不用會寫程式。</p>
+  <div class="learn-t">學完這課，你能</div>
+  <ol class="pz-ol">
+    <li><b>裝好</b>藥理機制圖 Skill，用一句話請 Claude 做出一張互動機制圖，並說得出自己要的是哪一型：A 單一藥類、B 一個疾病的用藥、C 一整套疾病的用藥。</li>
+    <li><b>在圖上找到</b>任何一個藥作用的機轉點位，讀出它那一類的藥物、用處、考點。</li>
+    <li><b>看著圖解釋</b>一個藥的下游影響：哪一步被擋、哪些路徑還在走、有沒有真的代償，從這裡理解作用的方向、效果為什麼有上限，以及一部分副作用從哪來。</li>
+    <li><b>拿共筆或教科書核對</b>圖上的內容，找出一處不一致，請 Claude 修正。</li>
+  </ol>
+  <div class="make">
+    <p class="make-t">這課你會動手做</p>
+    <p>選一個你正在讀的藥理主題，做出一張機制圖。做完，你手上會有<b>一個可以離線打開的 HTML 檔</b>，考前拿來複習。</p>
+  </div>
+  <div class="meta"><span>閱讀約 20 分鐘</span><span>動手約 15–20 分鐘</span><span>免費方案也能做（實測約 7–10 分鐘一張）</span><span>不用寫程式</span></div>
+  <p class="need"><b>要有 Claude 帳號，免費方案就可以。</b>這個 Skill 只能在 Claude 用，ChatGPT、Gemini 等其他 AI 用不了：圖是用 Claude 的 Artifact 做出來的。</p>
+  <div class="skip">
+    <p><b>想直接動手？</b>翻到「動手做一張」。</p>
+    <p><b>已經有圖、只想知道怎麼看？</b>翻到「怎麼看圖」。</p>
+  </div>
+  <div class="toc" id="toc"><div class="toc-t">目錄</div></div>
+</section>
+<section class="pdfpage" id="p2" data-n="2" data-ch="what" data-tl="它做出什麼圖">
+  <p class="kicker">這個 Skill 做什麼</p>
+  <h1>藥理要背機制、作用方式、適應症，怎麼整理才記得住？</h1>
+  <p class="lead">我是醫學生，覺得最麻煩的課是藥理學：機制、作用方式、適應症都要背。我的做法是把一類藥畫成一張圖。<span class="em">藥理機制圖 Skill 會請 Claude 把你指定的藥理主題，做成一張會流動、可以點的機制圖。</span></p>
+
+  <figure class="shot"><img src="media/4-E4/img/asd_01_base.jpg" alt="抗癲癇藥機制圖剛打開的樣子：上方按鈕列、中間機制圖、下方面板"><figcaption>抗癲癇藥機制圖剛打開的樣子：上方按鈕列、中間機制圖、下方面板</figcaption></figure>
+
+  <h2>這張圖有四個特點</h2>
+  <ul class="pz-ul">
+    <li><b>整張圖一開始就全部在畫面上。</b>你先看到完整的生理或病生理路徑，再看藥作用在哪裡。它不是一頁一頁翻的投影片。</li>
+    <li><b>每條線都在流動。</b>線上有小點沿著箭頭走，代表這條路徑目前有訊號或物質在傳。線的粗細和顏色示意這條路徑相對變強或變弱，不看動畫也分得出來。它是示意，不是實際測到的量。</li>
+    <li><b>可以點。</b>點上方的任一個「點位」，圖上那一步會被標出來，下游的流量跟著改變，下方展開這個點位的藥物類別卡。</li>
+    <li><b>是一個 HTML 檔。</b>圖、樣式、互動都包在同一個檔案裡，不連外部資源。存在電腦裡，沒有網路也能雙擊用瀏覽器打開。</li>
+  </ul>
+  <p class="pl-key"><span>這段重點</span>會流動、可以點的一張圖，整條路徑一開始就全部在畫面上</p>
+</section>
+<section class="pdfpage" id="p3" data-n="3" data-ch="what" data-tl="畫面分三區">
+  <p class="kicker">這個 Skill 做什麼</p>
+  <h1>畫面分三區：按鈕列、機制圖、下方面板</h1>
+  <p class="lead">三區的位置每張圖都一樣，換主題不用重新適應。</p>
+  <table class="pz-table">
+    <thead><tr><th>位置</th><th>放什麼</th></tr></thead>
+    <tbody>
+      <tr><th>上方按鈕列</th><td>標題、「只看常見／全部都看」切換、「正常路徑」、「全部點位」，「重來」，以及每一個點位的按鈕。點位按鈕寫的是機轉，例如「阻斷 Na⁺」，不寫藥名。（合用模式的圖例外，按鈕是藥名，見「合用模式」。）</td></tr>
+      <tr><th>中間機制圖</th><td>受體、通道、酵素、訊號分子和它們之間的箭頭。箭頭旁的灰色小字是機制，例如 G 蛋白種類、二級訊號。</td></tr>
+      <tr><th>下方面板</th><td>還沒選點位時，用一兩行寫出整條路徑的摘要和治療方向。選了點位後，上半是「現在發生什麼」：一兩行說明這個點位在做什麼；下半是藥物類別卡。</td></tr>
+    </tbody>
+  </table>
+  <p class="small muted">這張圖是讀書用的整理工具。內容由 AI 生成，可能有錯，使用前要對照共筆（同學共同整理的上課筆記）或教科書；它不能當臨床用藥的依據。怎麼核對在「核對與修正」那一章。</p>
+  <p class="pl-key"><span>這段重點</span>一個 HTML 檔：整張圖都在、線會流動、點位可以點</p>
+</section>
+<section class="pdfpage snug" id="p4" data-n="4" data-ch="what" data-tl="為什麼依點位讀">
+  <p class="kicker">這個 Skill 做什麼</p>
+  <h1>為什麼依「機轉點位」讀藥理</h1>
+  <p class="lead">機轉點位，指的是藥在路徑上作用的那個位置：一個受體、一個通道、一個酵素或一個轉運蛋白。<span class="em">作用在同一個點位、作用方式也相近的藥，常有相同的作用方向和一部分共同的副作用。</span></p>
+
+  <p class="pz-p">讀藥理時如果照藥名一個一個背，每個藥都要各背一次機轉、適應症、副作用，藥一多就混在一起。</p>
+  <p class="pz-p">換成依點位讀，順序倒過來：先看懂正常路徑怎麼走，再問「這個藥擋在哪一步」。知道擋在哪裡，就能推測下游少了什麼，療效和一部分副作用的方向也跟著推得出來。各個藥的選擇性、藥物動力學和個別風險，還是要另外比較。</p>
+
+  <h2>一個例子：胃酸用藥</h2>
+  <p class="pz-p">壁細胞分泌胃酸，上游有三種刺激，最後匯到同一個出口：</p>
+  <ul class="pz-ul">
+    <li>histamine 結合壁細胞的 H2 受體，走 cAMP 路徑。</li>
+    <li>gastrin 主要刺激 ECL 細胞釋放 histamine，也直接結合壁細胞的 CCK2 受體，走 Ca²⁺ 路徑。</li>
+    <li>acetylcholine 結合 M3 受體，也走 Ca²⁺ 路徑。</li>
+    <li>這些路徑最後都活化 H⁺/K⁺ ATPase（proton pump），把 H⁺ 打進胃腔。這是最後共同步驟。</li>
+  </ul>
+  <p class="pz-p">把藥放回這張圖：</p>
+  <table class="pz-table">
+    <thead><tr><th>藥物類別</th><th>點位</th><th>從位置推得出什麼</th></tr></thead>
+    <tbody>
+      <tr><th>H2RA（-tidine）</th><td>拮抗 H2 受體</td><td>擋住 histamine 這一條，gastrin 經 ECL 細胞放出 histamine 的那部分作用也一起被削弱。gastrin 和 acetylcholine 直接作用在壁細胞的 Ca²⁺ 路徑沒有被擋，仍然能促進分泌，所以抑酸效果通常比 PPI 弱。</td></tr>
+      <tr><th>PPI（-prazole）</th><td>抑制 proton pump</td><td>擋在最後共同步驟，上游不管哪一條路徑送訊號進來，都要經過這一步，所以抑酸效果通常比 H2RA 強。它抑制的是活化中的 proton pump，胃酸不會完全停止分泌。</td></tr>
+    </tbody>
+  </table>
+  <p class="pz-p">「H2RA 比 PPI 弱」原本是一句要背的結論，放到圖上，兩個點位的位置能幫你理解為什麼 PPI 的抑酸通常比較強。實際效果還跟劑量、給藥時間有關，位置解釋的是道理。</p>
+
+  <h2>整類藥放在同一張圖上的好處</h2>
+  <ul class="pz-ul">
+    <li><b>一目瞭然：</b>一個疾病有哪些點位可以下手、每個點位有哪幾類藥，一張圖看完。</li>
+    <li><b>拿來做全局複習：</b>考前打開圖，一個點位一個點位點過去，等於把整章走一遍。</li>
+    <li><b>考題常考比較：</b>兩類藥差在哪，多半就是點位不同。圖上兩個點位的位置差異，就是答案的骨架。</li>
+  </ul>
+  <p class="small muted">依點位整理能幫你建立架構，藥名、劑型、特殊副作用這些細節還是要自己記、自己做題目。</p>
+  <p class="pl-key"><span>這段重點</span>先看懂路徑，再問這個藥擋在哪一步</p>
+</section>
+<section class="pdfpage" id="p5" data-n="5" data-ch="pick" data-tl="A、B、C 怎麼選">
+  <p class="kicker">三種類型</p>
+  <h1>A、B、C 三種類型，怎麼選</h1>
+  <p class="lead">這個 Skill 把藥理機制圖分成三型，差別在範圍多大。<span class="em">你說得出要哪一型，Claude 就不用猜，圖的範圍也比較準。</span></p>
+
+  <table class="pz-table">
+    <thead><tr><th>類型</th><th>範圍</th><th>圖怎麼畫</th><th>例子</th></tr></thead>
+    <tbody>
+      <tr><th>A　單一藥類</th><td>只看一類藥</td><td>一條藥理主軸：受體或酵素 → 訊號 → 作用。點位是這類藥內部的差別，例如可逆或不可逆、選擇性、周邊或中樞。</td><td>NSAID</td></tr>
+      <tr><th>B　一個疾病的用藥</th><td>一個疾病、好幾類藥</td><td>畫這個疾病的病生理機制圖，點位不多，打開就能一個一個看。依點位分類，一個點位底下再分藥物類別。</td><td>胃酸用藥（PUD／GERD）、抗癲癇藥</td></tr>
+      <tr><th>C　一整套疾病的用藥</th><td>範圍更大，點位很多</td><td>畫法同 B，但點位多到要先用「全部點位」看總覽，再逐一點開。</td><td>心衰竭用藥</td></tr>
+    </tbody>
+  </table>
+
+  <h2>三個問題判斷</h2>
+  <ol class="pz-ol">
+    <li><b>你要看的是「一類藥」還是「一個病」？</b>一類藥選 A。</li>
+    <li><b>是一個病的話，點位多不多？</b>打開就能一個一個點完的選 B。</li>
+    <li><b>點位多到一眼看不完、要先看總覽才知道從哪裡點？</b>選 C。</li>
+  </ol>
+  <p class="pz-p">分不出 B 和 C 也沒關係。直接講主題，Claude 會先判斷並告訴你它用哪一型，需要釐清範圍時才問你。你覺得範圍不對，再請它改。</p>
+
+  <h2>另外還有：合用模式</h2>
+  <p class="pz-p">主題是「兩種藥為什麼要一起用」的時候用，例如 aspirin 加 clopidogrel。這種圖的控制方式不同：每種藥一個開關，可以單開一個，也可以兩個同時開，用來比較單用和合用的差別。PBL 討論合併用藥時很好用，細節在「怎麼看圖」那一章的最後一節。</p>
+  <p class="pz-p"><b>B 和 C 怎麼分：</b>畫法一樣，差在點位數量。B 是點位不多、可以直接逐一點開；C 是點位多到要先按「全部點位」看總覽，再挑想看的點進去。分不出來就直接講主題。</p>
+  <p class="pl-key"><span>這段重點</span>一類藥選 A、一個病選 B、點位多到要先看總覽選 C</p>
+</section>
+<section class="pdfpage snug" id="p6" data-n="6" data-ch="pick" data-tl="三型各看一張">
+  <p class="kicker">三種類型</p>
+  <h1>三型各看一張成品</h1>
+  <p class="lead">這一頁和下一頁的三張，加上胃酸用藥，四張成品圖都是用這個 Skill 做的，連結會跟 Skill 一起給你，點開就能操作，不用下載。</p>
+
+  <h3 class="pz-h3">A 型：NSAID</h3>
+  <p class="pz-p">主軸是花生四烯酸（AA）經 COX-1 或 COX-2 變成 PGH₂，再由不同酵素做成各種前列腺素、PGI₂ 和 TXA₂。點位是這類藥內部的差別：不可逆乙醯化 COX（aspirin）、可逆抑制 COX-1／2（ibuprofen 等）、選擇性抑制 COX-2（-coxib）。圖上另外放了「抑制中樞 COX」的 acetaminophen 當對照，它嚴格說不算 NSAID。</p>
+  <figure class="shot w70"><img src="media/4-E4/img/nsaid_03_n.jpg" alt="NSAID 圖，點開「可逆抑制 COX-1／2」"><figcaption>NSAID 圖，點開「可逆抑制 COX-1／2」</figcaption></figure>
+
+  <h3 class="pz-h3">B 型：抗癲癇藥</h3>
+  <p class="pz-p">畫的是興奮性突觸和 GABA 抑制性突觸。點位有十個（其中一個少用，切到「全部都看」才出現），按鈕上寫的是「阻斷 Na⁺」「抑制 SV2A」「加強 GABA-A」「阻斷 T 型 Ca²⁺」這樣的機轉名稱。按鈕上的字是簡寫，例如「抑制 SV2A」，較精確的說法是藥物結合 SV2A、調節囊泡釋放。每個點位底下再分藥物類別，像「阻斷 Na⁺」底下有 Phenytoin、Carbamazepine、Lamotrigine 和其他 Na⁺ 阻斷四張卡。這課的示範主要用這一張。</p>
+  <figure class="shot w70"><img src="media/4-E4/img/asd_03_na_top.jpg" alt="抗癲癇藥圖，點開「阻斷 Na⁺」"><figcaption>抗癲癇藥圖，點開「阻斷 Na⁺」</figcaption></figure>
+  <p class="pl-key"><span>這段重點</span>A 看一類藥的內部差別，B 看一個病有哪些點位</p>
+</section>
+<section class="pdfpage" id="p7" data-n="7" data-ch="pick" data-tl="C 型成品">
+  <p class="kicker">三種類型</p>
+  <h1>C 型：一整套疾病的用藥</h1>
+  <h3 class="pz-h3">C 型：心衰竭用藥（點位很多的例子）</h3>
+  <p class="pz-p">心衰竭牽涉交感神經、RAAS、腎臟和血管，這張圖有 12 個點位（其中一個少用）。打開後先按「全部點位」，目前顯示的點位一次亮起來，下方依治療方向分成四組：擋 RAAS、擋交感與降心跳、腎臟排鈉排水、強心與擴血管，每組列出「點位、代表藥」，再挑想看的點進去。</p>
+  <figure class="shot"><img src="media/4-E4/img/hf_02_all.jpg" alt="心衰竭用藥圖，按「全部點位」"><figcaption>心衰竭用藥圖，按「全部點位」</figcaption></figure>
+
+  <p class="small muted">這些圖的內容同樣要對照你自己的共筆或教科書。每個學校、每位老師強調的考點不一樣，圖上的考點只是其中一種整理。</p>
+  <p class="pl-key"><span>這段重點</span>A 看一類藥的內部差別，B、C 看一個病有哪些點位</p>
+</section>
+<section class="pdfpage" id="p8" data-n="8" data-ch="do" data-tl="安裝 Skill">
+  <p class="kicker">動手做一張 ① 安裝</p>
+  <h1>安裝藥理機制圖 Skill</h1>
+  <p class="lead">留言 <b>diagram</b>，我們私訊你的連結裡有一個 <b>pharmacology-flow-mechanism.zip</b>，把它上傳到 Claude 就裝好了（Skill 是 Claude 的功能，裝在你的 Claude 帳號裡）。<span class="em">大約一分鐘，免費方案也能裝。</span></p>
+
+  <div class="warnbox">
+    <h3>⚠ 最常卡住的地方：要上傳的是 zip 檔</h3>
+    <p class="tight">下載後<b>不要解壓縮</b>，直接上傳 pharmacology-flow-mechanism.zip。</p>
+    <p class="tight">Mac 下載後常自動解壓成資料夾。變成資料夾的話，對它按右鍵 →「壓縮」，上傳壓出來的 zip。zip 裡面要是一個資料夾包著 SKILL.md。</p>
+  </div>
+
+  <h2>安裝四步</h2>
+  <ol class="steps">
+    <li>打開 Claude，點左側欄的「外掛程式」。</li>
+    <li>按右上的「新增」，選「上傳外掛程式」。</li>
+    <li>選 pharmacology-flow-mechanism.zip。畫面出現「預覽」，名字是 pharmacology-flow-mechanism。按「上傳」。</li>
+    <li>右下跳出「已新增 Pharmacology flow mechanism，可以開始使用」，清單裡出現它，就裝好了。</li>
+  </ol>
+  <figure class="shot w45"><img src="media/4-E4/img/upload_preview.jpg" alt="第 3 步：選好 zip 之後的預覽，按「上傳」"><figcaption>第 3 步：選好 zip 之後的預覽，按「上傳」</figcaption></figure>
+  <p class="pz-p">其他幾步的畫面，4-5「用別人的 Skills」的上傳教學有截圖，步驟完全一樣。</p>
+
+  <p class="pz-p"><b>裝不上去時：</b>確認傳的是 zip 本身，而且 zip 裡是「一個資料夾包著 SKILL.md」。找不到上傳的地方，到 設定 → 功能，確認「程式碼執行與檔案建立」是開的。</p>
+  <p class="small muted">第一次裝 Skill、想知道 Skill 是什麼，先看 4-4「Skills 入門」。裝別人寫的 Skill 之前該檢查什麼，看 4-5。這個 Skill 裡面是文字規則（SKILL.md）加上 A、B、C 三型各一張 HTML 範本，裝之前可以解開 zip 看一次。</p>
+  <p class="pl-key"><span>這段重點</span>上傳的是 zip 檔，不要先解壓縮</p>
+</section>
+<section class="pdfpage" id="p9" data-n="9" data-ch="do" data-tl="一句話做圖">
+  <p class="kicker">動手做一張 ② 請 Claude 做圖</p>
+  <h1>一句話請 Claude 做一張</h1>
+  <p class="lead">開一個新對話，講你要的主題就好。<span class="em">不用描述圖要長怎樣，版面和互動規則都寫在 Skill 裡。</span></p>
+
+  <div class="prompt"><span class="tag">可以直接複製</span>
+    <p>幫我做抗癲癇藥的藥理機制圖</p>
+  </div>
+  <h2>它會先問你要參考什麼資料</h2>
+  <p class="pz-p">開始做之前，Claude 會先說它判斷這是哪一型，再跳出一張小卡問「有沒有要我參考的檔案？」，兩個選項：</p>
+  <ul class="pz-ul">
+    <li><b>有，我現在上傳：</b>把共筆、講義或老師的投影片傳上去，圖的內容照這份資料做。</li>
+    <li><b>沒有，用你的知識做：</b>照樣做得出來，但內容沒有來源，回覆裡會標明。</li>
+  </ul>
+  <p class="pz-p">選一個它就開始做。不確定就選「沒有」，先做一張建立架構，之後再拿共筆核對。已經附了檔案，或第一句就講明有沒有參考檔，它就不會再問。同名的 Skill 已經裝過、要換新版時，上傳會多問一句要不要取代，按「取代」。</p>
+  <figure class="shot w60"><img src="media/4-E4/img/ask_card.jpg" alt="做圖前的詢問（免費方案實測，主題是甲狀腺亢進用藥）"><figcaption>做圖前的詢問（免費方案實測，主題是甲狀腺亢進用藥）</figcaption></figure>
+  <p class="pl-key"><span>這段重點</span>開新對話講主題；它會先問你要參考什麼資料</p>
+</section>
+<section class="pdfpage" id="p10" data-n="10" data-ch="do" data-tl="怎麼講、給不給共筆">
+  <p class="kicker">動手做一張 ② 請 Claude 做圖</p>
+  <h1>主題怎麼講、共筆要不要給</h1>
+  <p class="lead">類型不用背，講清楚你要的範圍就好。<span class="em">有共筆就一起給，圖的內容會照它做。</span></p>
+  <h2>三型和合用模式，各一句</h2>
+  <table class="pz-table">
+    <thead><tr><th>類型</th><th>怎麼講</th></tr></thead>
+    <tbody>
+      <tr><th>A　單一藥類</th><td>幫我做 NSAID 的藥理機制圖</td></tr>
+      <tr><th>B　一個疾病的用藥</th><td>幫我做抗癲癇藥的藥理機制圖</td></tr>
+      <tr><th>C　一整套疾病的用藥</th><td>幫我做心衰竭用藥的藥理機制圖</td></tr>
+      <tr><th>合用模式</th><td>用藥理機制圖 Skill 做一張圖，說明 aspirin 和 clopidogrel 為什麼要合用</td></tr>
+    </tbody>
+  </table>
+  <p class="pz-p">主題可大可小的時候才需要講類型。例如「降血壓藥」可以只看一類，也可以看一整套，這時候多講一句你要的範圍。老師上課特別強調的藥，也可以直接指定「常見用藥要包含某某藥」。</p>
+
+  <h2>有共筆或講義，就一起給</h2>
+  <p class="pz-p">把共筆、講義或老師的投影片上傳到對話，再講主題。共筆用 PDF 上傳就可以。Claude 會照這份資料的內容來做，資料裡自己標的考試重點（考古、年年考這類）Skill 的規則是照原字標在類別卡上，資料沒標的不自己加；做完還是要自己看一次有沒有照做。</p>
+  <div class="prompt"><span class="tag">可以直接複製</span>
+    <p>照這份講義做胃酸用藥的藥理機制圖</p>
+  </div>
+
+  <h2>沒有共筆也能做，但可信度不同</h2>
+  <p class="pz-p">沒給資料時，圖的內容是 Claude 依自己學到的知識生成的，沒有對應到任何一份來源。Claude 的回覆會寫明這一點，圖上不會標；這種圖上也不會有任何考試標記。這種圖適合先拿來建立架構，考前一定要用教科書或共筆核對一次。</p>
+  <div class="warnbox thin"><b>⚠ 做一張圖大約要等 7–10 分鐘，也會用掉比較多用量。</b>我們用免費方案實測，這一版做一張六個點位的 B 型約 10 分鐘；較早的版本做一張四個點位的 A 型約 7 分鐘。這是參考值，實際時間會變動。一次做一個主題；免費方案先從小主題開始。</div>
+  <p class="pl-key"><span>這段重點</span>講主題就好；有共筆就一起給，沒有共筆更要核對</p>
+</section>
+<section class="pdfpage snug" id="p11" data-n="11" data-ch="do" data-tl="打開與存檔">
+  <p class="kicker">動手做一張 ③ 打開</p>
+  <h1>拿到圖之後：打開、存起來</h1>
+  <p class="lead">Claude 做完，對話裡會出現一張可以直接操作的圖，或是一張 HTML 檔的下載卡。<span class="em">把它存成 HTML 檔放進電腦，之後離線也能開。</span></p>
+
+  <figure class="shot w45"><img src="media/4-E4/img/done_artifact.jpg" alt="做完後：左邊是 Claude 的說明，右邊是可以直接點的圖，右上有「匯出」"><figcaption>做完後：左邊是 Claude 的說明，右邊是可以直接點的圖，右上有「匯出」</figcaption></figure>
+
+  <h2>Claude 的回覆裡會有什麼</h2>
+  <ul class="pz-ul">
+    <li><b>這是哪一型：</b>A、B、C 或合用模式。</li>
+    <li><b>點位清單：</b>圖上有哪些點位，哪些被歸在少用。</li>
+    <li><b>有沒有講義：</b>這張圖是照你給的資料做的，還是 Claude 依自己的知識做的。</li>
+    <li><b>最後的提醒：</b>AI 生成、考前要核對、不是臨床用藥依據。這句只出現在回覆裡，圖上沒有，所以把圖傳給別人時要自己講。</li>
+    <li><b>操作鍵：</b>常用的鍵盤快速鍵。</li>
+  </ul>
+  <p class="pz-p">先看點位清單。少了你上課學過的類別，或多了沒聽過的，這時候就請它改，比整張圖看完再回頭改省事。</p>
+
+  <h2>存成檔案</h2>
+  <ol class="steps">
+    <li>圖有兩種交付方式，看你遇到哪一種：發佈成可以直接操作的頁面，就按右上的「匯出」；對話裡是一張 HTML 檔的下載卡，就按下載。兩種都會得到一個 HTML 檔。</li>
+    <li>放進你放這科講義的資料夾，檔名留著主題，例如「抗癲癇藥機制圖.html」。</li>
+    <li>要看的時候雙擊，它會用瀏覽器（Chrome、Safari 都可以）打開。</li>
+  </ol>
+  <p class="pz-p">HTML 檔不需要網路，也不用登入 Claude。傳給同學，對方雙擊就能開；傳的時候提醒對方這是 AI 做的整理，內容要自己核對。圖會自動縮放到視窗大小，可以直接投影。</p>
+
+  <div class="note"><b>做到這裡，你手上應該有：</b>一個雙擊就能打開的 HTML 檔；知道這張圖是哪一型、有哪些點位；知道它是照你的共筆做的，還是 Claude 依自己的知識做的。內容對不對，留到「核對與修正」那一章。</div>
+  <p class="pl-key"><span>這段重點</span>先看點位清單；下載 HTML 檔，離線雙擊就能開</p>
+</section>
+<section class="pdfpage snug" id="p12" data-n="12" data-ch="read" data-tl="正常路徑">
+  <p class="kicker">怎麼看圖 ① 正常路徑</p>
+  <h1>先走一遍正常路徑</h1>
+  <p class="lead">看藥之前，先看沒有藥的時候這條路怎麼走。畫疾病的圖，走的是生病時的過程，按鈕一樣叫「正常路徑」。<span class="em">按「正常路徑」，再用方向鍵一步一步看。</span></p>
+
+  <ol class="steps">
+    <li>按上方的「▶ 正常路徑」，或按鍵盤 <kbd>S</kbd>。圖會停在第 1 步。</li>
+    <li>按 <kbd>→</kbd> 到下一步，<kbd>←</kbd> 回上一步。它不會自動播放，你決定每一步停多久。</li>
+    <li>走到最後一步就停住。按 <kbd>S</kbd> 或 <kbd>Esc</kbd> 結束。</li>
+  </ol>
+  <p class="small muted">不用鍵盤也可以：演示開著時，右下會出現「結束｜◀ 上一步｜下一步 ▶」三顆按鍵，電腦、iPad 都能按；觸控裝置也可以左右滑（往左滑是下一步，往右滑是上一步）。</p>
+  <figure class="shot w55"><img src="media/4-E4/img/asd_02_demo_crop.jpg" alt="抗癲癇藥圖，正常路徑第 4 步（共 12 步）"><figcaption>抗癲癇藥圖，正常路徑第 4 步（共 12 步）</figcaption></figure>
+
+  <h2>每一步在畫面上的樣子</h2>
+  <ul class="pz-ul">
+    <li><b>這一步的線</b>變粗、變琥珀色，相關的節點加琥珀色框。</li>
+    <li><b>其他部分</b>淡出，讓你只看這一步。</li>
+    <li><b>下方面板</b>顯示「正常路徑 n／N」和一句說明，會寫出受體、G 蛋白、二級訊號這類機制細節。</li>
+  </ul>
+
+  <h2>步驟的順序</h2>
+  <p class="pz-p">一張圖通常有 8 到 12 步，排法固定：上游刺激 → 各條路徑分別走完 → 匯流到最後共同步驟 → 輸出 → 回饋或煞車路徑。</p>
+  <p class="pz-p">以抗癲癇藥這張為例：</p>
+  <ul class="pz-ul">
+    <li><b>興奮這一側：</b>Na⁺ 通道打開、去極化 → Ca²⁺ 通道打開 → 帶 SV2A 的囊泡釋放 glutamate → 活化 AMPA 和 NMDA 受體 → 同步放電。</li>
+    <li><b>煞車：</b>K⁺ 通道讓膜再極化。在成熟的神經元，GABA 經 GABA-A 增加 Cl⁻ 流入，降低興奮性。</li>
+    <li><b>GABA 訊號怎麼結束：</b>GAT-1 回收，GABA-T 分解。</li>
+  </ul>
+  <p class="small muted">演示是分步驟講解用的順序，不代表這些事在體內一件做完才做下一件。畫疾病的圖，走的是生病時的過程，操作方式一樣。演示中的琥珀色只表示「現在講到這一步」，跟代償無關。</p>
+  <p class="pl-key"><span>這段重點</span>按 S 進正常路徑，方向鍵一步一步看</p>
+</section>
+<section class="pdfpage" id="p13" data-n="13" data-ch="read" data-tl="點位與類別卡">
+  <p class="kicker">怎麼看圖 ② 點位</p>
+  <h1>點一個點位，看藥作用在哪</h1>
+  <p class="lead">上方每一顆點位按鈕代表一種機轉。<span class="em">點下去，圖上那一步被標出來，下方展開這個點位的藥物類別卡。</span>A、B、C 三型一次只開一個點位，再按一次或按 <kbd>Esc</kbd> 關掉。</p>
+  <div class="note"><b>讀法建議：</b>第一次看一張新的圖，先把正常路徑從頭走到尾一次，再開始點點位。路徑不熟就看藥，只會記到「這個藥擋這裡」，推不出下游少了什麼。</div>
+
+  <figure class="shot"><img src="media/4-E4/img/asd_03_na_top.jpg" alt="點開「阻斷 Na⁺」：NaV 打上紅 ×，下游變成紅色虛線，下方面板換成這個點位的說明"><figcaption>點開「阻斷 Na⁺」：NaV 打上紅 ×，下游變成紅色虛線，下方面板換成這個點位的說明</figcaption></figure>
+
+  <h2>點開之後，圖上有四種標示</h2>
+  <table class="pz-table">
+    <thead><tr><th>圖上的樣子</th><th>意思</th></tr></thead>
+    <tbody>
+      <tr><th>深灰虛線，有小點在走</th><td>沒有被這個藥直接抑制、仍然在走的路徑。灰線不保證實際強度完全不變。</td></tr>
+      <tr><th>紅 ×，上面寫藥的類別</th><td>被藥直接作用的那一步。表示直接抑制，不一定是完全阻斷。</td></tr>
+      <tr><th>淡紅色虛線，小點停下來</th><td>被擋那一步的下游，預期會減弱。小點停下來是示意，不代表完全沒有。相關的方塊一起變淡。</td></tr>
+      <tr><th>琥珀色粗線，流得比較快</th><td>變強的路徑：藥本身是活化劑，或用藥後活性增加的那一條，旁邊會有琥珀色的註解，例如「代償：…」。</td></tr>
+    </tbody>
+  </table>
+  <p class="pz-p">顏色只有兩種強調：紅是抑制、阻斷、拮抗；琥珀是活化、加強。琥珀色不等於代償，要看旁邊的註解寫什麼。右上角的紅字是這個點位的副作用。線條示意的是方向和相對變化，不是實際測到的量。</p>
+  <p class="pl-key"><span>這段重點</span>紅色是被直接擋住的那一步，琥珀色是加強或代償</p>
+</section>
+<section class="pdfpage snug" id="p14" data-n="14" data-ch="read" data-tl="藥物類別卡">
+  <p class="kicker">怎麼看圖 ② 點位</p>
+  <h1>讀藥物類別卡</h1>
+  <p class="lead">點開一個點位，下方面板會列出作用在這裡的藥物類別。<span class="em">一張卡是一個類別，只有一個代表藥的類別就直接用藥名當標題。</span></p>
+  <h2>固定三行</h2>
+  <p class="pz-p">每張卡介紹一個藥物類別，固定列出<b>藥物、用處、考點</b>。下面是「阻斷 Na⁺」點開後的其中兩張卡：</p>
+  <figure class="shot w85"><img src="media/4-E4/img/asd_03_cards2.jpg" alt="「阻斷 Na⁺」的類別卡（四張裡的兩張）"><figcaption>「阻斷 Na⁺」的類別卡（四張裡的兩張）</figcaption></figure>
+  <ul class="pz-ul">
+    <li><b>藥物那一行字最大、最粗</b>，因為考試最後要寫出來的是藥名。少用的藥用淡灰色。</li>
+    <li><b>卡片標題旁的小字</b>是字尾、別名這類辨認線索。</li>
+    <li><b>考點裡的紅色粗體</b>是這一類最該記的字。</li>
+  </ul>
+  <p class="pz-p">上方「現在發生什麼」那一兩行，是這個點位的機轉摘要。例如阻斷 Na⁺ 通道：以 phenytoin、carbamazepine 來說，藥偏好結合失活態（inactivated）的通道，讓通道比較慢恢復，所以比較能壓住高頻的反覆放電。圖上為了好記會寫得比較短、比較絕對，細節以教科書為準。同一個點位裡各個藥的細節不完全一樣，例如 lacosamide 是加強慢速失活。</p>
+  <h2>再點一個：加強 GABA-A</h2>
+  <p class="pz-p">這次是加強，不是擋掉，顏色換成琥珀色，卡片也換成這個點位的藥。<b>點位是「加強」的時候多想一層：</b>被加強的是抑制性的路徑，所以結果是神經元的興奮性下降。看琥珀色的線時，先確認它加強的那條路本身是在興奮還是在抑制。</p>
+  <figure class="shot w40"><img src="media/4-E4/img/asd_04_gabaa_top.jpg" alt="點開「加強 GABA-A」：這次是加強，被加強的那一步和線是琥珀色"><figcaption>點開「加強 GABA-A」：這次是加強，被加強的那一步和線是琥珀色</figcaption></figure>
+  <div class="note"><b>動手試一次：</b>打開抗癲癇藥那張成品圖，按 <kbd>/</kbd> 搜尋 lamotrigine，看它在哪個點位、卡片的三行各寫什麼。再點開另一個點位，說出它擋的是哪一步。</div>
+  <p class="pl-key"><span>這段重點</span>類別卡三行：藥物、用處、考點</p>
+</section>
+<section class="pdfpage snug" id="p15" data-n="15" data-ch="read" data-tl="全部點位與鍵盤">
+  <p class="kicker">怎麼看圖 ③ 找藥</p>
+  <h1>找藥的三個功能：全部點位、搜尋、只看常見</h1>
+  <p class="lead">全部點位、搜尋、只看常見，回答三個不同的問題：<span class="em">這個主題總共有哪些點位、某個藥在哪裡、哪些藥要先記。</span>這一頁看全部點位和鍵盤，搜尋和只看常見在下一頁。</p>
+
+  <h2>全部點位：看全局</h2>
+  <p class="pz-p">按「全部點位」或鍵盤 <kbd>A</kbd>，目前顯示的點位一次亮起（少用的點位要先切「全部都看」）：紅色是抑制類、琥珀色是活化類，每個點位旁邊標名稱。下方面板換成依大方向分組的總覽，每一列寫「點位、代表藥」。圖上的點位標籤可以直接點，點了就進那個點位。同一個點位的藥，作用、副作用和考點常常可以一起記。</p>
+  <figure class="shot"><img src="media/4-E4/img/asd_05_all.jpg" alt="抗癲癇藥圖的「全部點位」"><figcaption>抗癲癇藥圖的「全部點位」</figcaption></figure>
+  <p class="pz-p">考前複習可以從這裡開始：先看總覽，自己默背每個點位有哪些藥，再點進去對答案。</p>
+
+  <h2>鍵盤一覽</h2>
+  <div class="keys"><span><kbd>S</kbd> 正常路徑開始／結束</span><span><kbd>←</kbd><kbd>→</kbd> 上一步／下一步</span><span>字母鍵 開關一個點位</span><span><kbd>A</kbd> 全部點位</span><span><kbd>/</kbd> 搜尋</span><span><kbd>C</kbd> 常見／全部</span><span><kbd>D</kbd> 補充面板</span><span><kbd>Esc</kbd> 關閉</span><span><kbd>R</kbd> 重來</span></div>
+  <p class="small muted">不用鍵盤：正常路徑演示開著時，右下有「結束｜◀ 上一步｜下一步 ▶」三顆按鍵，電腦、iPad 都能按；觸控裝置也可以左右滑。</p>
+  <p class="small muted"><kbd>D</kbd> 會開一個共通補充面板，內容依主題而定，例如藥物動力學與交互作用（PK／DDI）、依疾病選藥、共通副作用，依主題選一種。每個點位按鈕上都標著它的字母鍵。合用模式的圖沒有「全部點位」，字母鍵改成開關各個藥。</p>
+  <p class="pl-key"><span>這段重點</span>按 A 看全局：先默背每個點位有哪些藥，再點進去對答案</p>
+</section>
+<section class="pdfpage snug" id="p16" data-n="16" data-ch="read" data-tl="搜尋與常見／全部">
+  <p class="kicker">怎麼看圖 ③ 找藥</p>
+  <h1>搜尋藥名、只看常見</h1>
+  <p class="lead">做題目遇到不熟的藥、考前要把少用藥補齊，用這兩個功能。</p>
+  <h2>搜尋：從藥名找回點位</h2>
+  <p class="pz-p">按 <kbd>/</kbd> 跳到左上的搜尋框，打藥名。下拉清單列出「藥名、點位、類別」，按 <kbd>Enter</kbd> 選第一個，或用 <kbd>↓</kbd> 往下選。同一個藥作用在不只一個點位時會出現好幾列，每一列都點進去看，才不會漏掉這張圖收錄的其他點位；完整的機轉還是要對照教科書。選了之後圖會跳到那個點位，並在類別卡裡把這個藥標出來。括號裡的商品名也搜得到。要照圖上的寫法打：這張圖寫的是 Valproic acid，打 valproate 找不到，打 valpro 就會出現。</p>
+  <figure class="shot w50"><img src="media/4-E4/img/asd_06_search_crop.jpg" alt="搜尋框打 val，下拉清單列出藥名、點位、類別"><figcaption>搜尋框打 val，下拉清單列出藥名、點位、類別</figcaption></figure>
+  <p class="pz-p">做題目看到不熟的藥名，用搜尋找它在圖上的位置，比翻講義快。</p>
+
+  <h2>只看常見／全部都看</h2>
+  <p class="pz-p">左上的切換鈕（鍵盤 <kbd>C</kbd>）預設是「只看常見」：少用的藥先藏起來，整個點位都少用的，連按鈕也不顯示。切到「全部都看」，少用藥會以淡灰色出現。</p>
+  <div class="shot1"><figure class="shot"><img src="media/4-E4/img/asd_04_cards.jpg" alt="「加強 GABA-A」：只看常見"><figcaption>「加強 GABA-A」：只看常見</figcaption></figure><figure class="shot"><img src="media/4-E4/img/asd_08_cards.jpg" alt="同一個點位：全部都看，多出少用的藥和類別"><figcaption>同一個點位：全部都看，多出少用的藥和類別</figcaption></figure></div>
+  <p class="pz-p">第一次讀用「只看常見」建立架構。<b>考前記得切成「全部都看」再走一遍</b>，少用藥常常出現在考古題。搜尋到的藥如果是少用藥，圖會自動切到「全部都看」。</p>
+  <p class="pl-key"><span>這段重點</span>A 看全局、/ 找藥、考前切「全部都看」</p>
+</section>
+<section class="pdfpage" id="p17" data-n="17" data-ch="read" data-tl="看下游影響">
+  <p class="kicker">怎麼看圖 ④ 下游影響</p>
+  <h1>看下游：被擋的一步、還在走的路徑、真的代償</h1>
+  <p class="lead">點開一個點位，最該看的是三件事。<span class="em">它們分別回答「療效從哪來」「為什麼效果有上限」「身體怎麼反應」。</span></p>
+
+  <table class="pz-table three-kinds">
+    <thead><tr><th>看什麼</th><th>定義</th><th>圖上的線</th><th>告訴你什麼</th></tr></thead>
+    <tbody>
+      <tr><th>被擋的一步</th><td>藥直接作用的那一步。只靠它供應的下游，流量跟著下降。</td><td>紅 ×；下游淡紅色虛線</td><td>療效，以及因為少了這條路而來的副作用。</td></tr>
+      <tr><th>還在走的路徑</th><td>藥沒有直接擋到、用藥後仍然能傳訊號的路徑。它<b>沒有因為這個藥而被調強</b>。</td><td>維持原本的深灰流動線，圖上不會特別標</td><td>這個藥做不到什麼、效果為什麼有上限。</td></tr>
+      <tr><th>真的代償</th><td>藥改變了生理狀態，身體經由回饋或適應，產生<b>抵銷這個變化的反應</b>。要說得出是哪個回饋機制。</td><td>琥珀色粗線，旁邊註解「代償：…」</td><td>有些耐受、停藥反彈、合併用藥，可以從這裡理解。</td></tr>
+    </tbody>
+  </table>
+
+  <h2>例一：H2RA 和 PPI</h2>
+  <p class="pz-p">點「阻斷 H2 受體」：histamine → H2 → cAMP 這條被擋。gastrin → CCK2 和 acetylcholine → M3 的 Ca²⁺ 路徑沒有被直接擋到，<b>還在走</b>，proton pump 仍然收得到訊號，所以 H2RA 的抑酸效果通常比 PPI 弱。這兩條路是原本就有的，不能因為它們沒被擋就標成代償。</p>
+  <p class="pz-p">「還在走」不代表強度一點都沒變：這幾條刺激彼此有協同作用，少了 histamine，其他路徑的效果也會打折。圖是簡化的示意，只標出哪裡被直接擋、哪裡沒有。</p>
+  <p class="pz-p">點「抑制 proton pump」：擋在最後共同步驟。上游的路徑都還在送訊號，但都要經過 proton pump 才能把 H⁺ 打出去，所以抑酸比較強。</p>
+  <p class="pz-p">在胃酸用藥圖上自己點一次「阻斷 H2 受體」和「抑制 proton pump」，對照這兩段看：哪一步打了紅 ×、哪幾條線還是深灰色在流動。</p>
+  <p class="pl-key"><span>這段重點</span>先分清楚：哪一步被直接擋、哪些路徑沒被擋到</p>
+</section>
+<section class="pdfpage" id="p18" data-n="18" data-ch="read" data-tl="還在走與代償">
+  <p class="kicker">怎麼看圖 ④ 下游影響</p>
+  <h1>「還在走」和「代償」怎麼分</h1>
+  <p class="lead">沒被擋到的路徑和身體的代償，意思完全不同。<span class="em">差別在身體有沒有因為這個藥啟動回饋。</span></p>
+  <h2>例二：選擇性 COX-2 抑制劑</h2>
+  <p class="pz-p">-coxib 擋 COX-2，由 COX-2 生成的 PGI₂ 下降。血小板的 COX-1 沒被擋，TXA₂ 的生成相對保留。TXA₂ <b>不是生成增加</b>，是少了 PGI₂ 跟它抗衡，平衡往血栓那邊偏，這是心血管血栓風險上升的機制之一。照上一頁的定義，這是「還在走的路徑」加上失去抗衡，身體並沒有啟動新的回饋。</p>
+
+  <h2>例三：什麼才算代償</h2>
+  <p class="pz-p">用 PPI 之後胃內 pH 上升，原本由胃酸促進的 D 細胞 somatostatin 分泌減少，對 G 細胞的抑制變弱，gastrin 分泌增加。這是身體經由回饋對藥產生的反應，說得出機制，才叫代償。持續的高 gastrin 跟停藥後可能出現的胃酸反彈有關。H2RA 抑酸後也可能有同樣方向的 gastrin 回饋。</p>
+  <p class="pz-p">心衰竭用藥圖上有更多例子，兩個都說得出回饋機制，算代償：</p>
+  <ul class="pz-ul">
+    <li><b>Loop 利尿劑：</b>容量減少，加上抑制了 macula densa 的 NKCC2，促進 renin 釋放。</li>
+    <li><b>Hydralazine：</b>擴張小動脈、血壓下降，經壓力感受器反射增加交感活性，出現心搏過速。</li>
+  </ul>
+  <p class="pz-p">心衰竭本身就會活化 RAAS，所以要比的是用藥前後，不是看 renin 高不高。下面是心衰竭圖點開「抑制 NKCC2」的樣子。</p>
+  <figure class="shot w70"><img src="media/4-E4/img/hf_04_loop_top.jpg" alt="心衰竭圖，點開「抑制 NKCC2」：琥珀色粗線和註解標出兩個代償"><figcaption>心衰竭圖，點開「抑制 NKCC2」：琥珀色粗線和註解標出兩個代償</figcaption></figure>
+  <div class="note"><b>看圖時問自己三句：</b>這個藥擋的是哪一步？哪些路徑沒被它碰到？身體有沒有因為這個藥啟動哪個回饋？第三句答不出機制，就不該出現代償。</div>
+  <p class="small muted">AI 做圖時最容易把「還在走的路徑」寫成「代償」。看到圖上標代償的地方，例如「代償：某條路徑還在」「代償：失去抗衡」這種寫法，特別拿教科書對一次：書上寫的是回饋反應，還是原本就有、只是沒被擋到的路徑。</p>
+  <p class="pl-key"><span>這段重點</span>沒被擋不等於代償：說得出回饋機制才算</p>
+</section>
+<section class="pdfpage snug" id="p19" data-n="19" data-ch="read" data-tl="合用模式">
+  <p class="kicker">怎麼看圖 ⑤ 合用模式</p>
+  <h1>合用模式：兩種藥為什麼要一起用</h1>
+  <p class="lead">合用模式的圖，上方是每種藥一個開關，可以同時開。<span class="em">先單開一個，看剩下哪條路；再兩個都開，看還剩什麼。</span></p>
+
+  <h2>以 aspirin 加 P2Y12 抑制劑為例</h2>
+  <p class="pz-p">血小板被活化後，會放出 TXA₂ 和 ADP 再去活化更多血小板，這是兩條主要的放大路徑：TXA₂ 經 TP 受體、ADP 經 P2Y12 受體（ADP 還有 P2Y1 受體，這張圖只看 P2Y12）。另外還有 thrombin 經 PAR-1 受體這類刺激。clopidogrel 是 P2Y12 抑制劑的代表。</p>
+  <ol class="pz-ol">
+    <li><b>只開 aspirin：</b>不可逆乙醯化血小板的 COX-1，這顆血小板的 TXA₂ 生成大幅下降。ADP → P2Y12 那條沒有被直接擋到，還能放大訊號，聚集只是變弱。</li>
+    <li><b>只開 P2Y12 抑制劑：</b>ADP 的受體被擋（clopidogrel 是靠活性代謝物不可逆阻斷；同一類的 ticagrelor 是可逆的）。TXA₂ → TP 那條沒有被直接擋到，情形跟上一步相反，同樣只是變弱。</li>
+    <li><b>兩個都開：</b>兩條放大路徑都被擋，放大訊號大幅下降，抗血小板效果通常比單用任何一個強。這是雙重抗血小板治療（DAPT）的理由。</li>
+  </ol>
+  <p class="pz-p">這兩條放大路徑會互相影響，單用一個藥時，另一條也不是完整照常運作。說它「還在走」，只表示它沒有被直接擋到。</p>
+
+  <h2>兩個都開，不等於全部關掉</h2>
+  <p class="pz-p">兩種藥都加了，thrombin 對 PAR-1 的活化這兩個藥都不直接阻斷，它還在走。血小板仍然可能被活化，只是其中靠 ADP、TXA₂ 放大的部分會變弱。所以合用是「兩條放大路徑都擋」，不是「血小板完全不會活化」。出血風險上升、血栓仍可能發生，這兩件事同時成立。</p>
+  <p class="pz-p">看任何一張合用圖，都用同一個順序：</p>
+  <ul class="pz-ul">
+    <li>單用 A，剩下哪些路徑？</li>
+    <li>單用 B，剩下哪些路徑？</li>
+    <li>兩個都用，還有哪些路徑兩個都擋不到？</li>
+  </ul>
+  <p class="pz-p">第三題的答案可以解釋為什麼合用後仍可能發生血栓。至於要不要再加別的藥，要看臨床證據和出血風險，不能只從機制圖推。</p>
+
+  <p class="small muted">這一版 Skill 附的範本是 A、B、C 三型各一張，沒有合用模式的範本，我們也還沒實測。Claude 做出來的合用圖，畫面和按鍵可能跟這一頁描述的不完全一樣，機轉的讀法不變。</p>
+  <div class="disclaim">合用圖用來理解「為什麼這兩個機轉要搭配」。要不要合用、用多久、病人適不適合，是臨床指引和醫師的判斷，這張圖不回答這些問題。</div>
+  <p class="pl-key"><span>這段重點</span>合用是兩條路都擋；兩個都擋不到的路徑還在</p>
+</section>
+<section class="pdfpage snug" id="p20" data-n="20" data-ch="check" data-tl="對照共筆或教科書">
+  <p class="kicker">核對與修正</p>
+  <h1>圖上的內容要核對</h1>
+  <p class="lead">這張圖是 AI 整理、生成的。<span class="em">AI 做的藥理內容可能有錯，而且錯的地方看起來跟對的一樣有把握。</span>考前拿共筆或教科書對一次，是用這個 Skill 的必要步驟。</p>
+
+  <h2>最常見的三種錯</h2>
+  <table class="pz-table">
+    <thead><tr><th>錯的類型</th><th>長什麼樣</th><th>怎麼發現</th></tr></thead>
+    <tbody>
+      <tr><th>機轉畫錯</th><td>受體亞型、G 蛋白種類、酵素名稱、箭頭方向寫錯，或把藥放到錯的點位。</td><td>對照教科書的機轉圖，一個箭頭一個箭頭看。</td></tr>
+      <tr><th>把還在走的路徑說成代償</th><td>一條只是沒被擋到的路徑，被標成「代償」或畫成加強。</td><td>問：這是哪個回饋機制？教科書有寫這個反應嗎？</td></tr>
+      <tr><th>合用時說成完全阻斷</th><td>兩種藥都加之後，整條下游畫成全部停止。</td><td>找有沒有兩個藥都擋不到的路徑被漏掉。</td></tr>
+    </tbody>
+  </table>
+
+  <h2>核對四件事</h2>
+  <ol class="pz-ol">
+    <li><b>正常路徑：</b>按 <kbd>S</kbd> 從頭走一遍，每一步跟教科書的機轉圖對。路徑錯，後面全部跟著錯，所以先對這個。</li>
+    <li><b>每個藥的點位：</b>按 <kbd>A</kbd> 看總覽，逐一確認每類藥是不是放在對的機轉上。</li>
+    <li><b>下游標示：</b>每個點位點開，看哪些線停了、哪些還在走、哪裡標了代償，用上一章的三句話檢查。</li>
+    <li><b>類別卡：</b>藥名拼字、適應症、副作用、考點，跟共筆對。共筆和圖不一樣時，以共筆和教科書為準。</li>
+  </ol>
+
+  <h2>共筆和教科書講的不一樣時</h2>
+  <p class="pz-p">先確認兩邊講的是不是同一件事：版本、劑型、適用的情況。還是不一樣，藥理事實以教科書為準，考試怎麼答以老師上課講的為準。分不出來就在自己的筆記記下那個點位、標成存疑，問老師或助教，不要急著請 Claude 改。</p>
+
+  <h2>沒有共筆做的圖，多做一步</h2>
+  <p class="pz-p">沒給資料做的圖沒有來源可以回頭查，核對時要拿教科書對，不能只憑印象覺得「看起來對」。對不到出處的內容先不要背。</p>
+
+  <div class="note"><b>核對不是多出來的工作。</b>一個箭頭一個箭頭對教科書的過程，本身就是在讀這一章。找到錯之後，試著自己講一次正確的機轉和依據。</div>
+  <p class="pl-key"><span>這段重點</span>先對正常路徑，再對點位、下游標示、類別卡</p>
+</section>
+<section class="pdfpage" id="p21" data-n="21" data-ch="check" data-tl="請 Claude 修正">
+  <p class="kicker">核對與修正</p>
+  <h1>發現不一致，請 Claude 改</h1>
+  <p class="lead">回到做圖的那個對話，講三件事：<span class="em">哪個點位、圖上怎麼寫、你的課本怎麼寫。</span>最後請它說明改了哪裡。</p>
+
+  <h2>實際改一次：甲狀腺亢進用藥</h2>
+  <p class="pz-p">這張圖是用免費方案、沒給共筆做的。核對到「抑制激素釋放」（高劑量碘）這個點位時，發現圖和它自己的說明對不起來：下方文字寫高劑量碘也會抑制碘化，圖上卻只有「釋放」那一步打紅 ×。查 Katzung《Basic ＆ Clinical Pharmacology》的 Thyroid ＆ Antithyroid Drugs 那一章：高劑量碘化物的急性作用，包括抑制有機化（Tg 上酪胺酸的碘化，也就是 Wolff–Chaikoff 效應）和抑制激素釋放。這張圖畫的是短期作用，兩步都該標；持續使用會脫逸，卡片上已經有寫。於是回到同一個對話，打了下面這段。</p>
+  <div class="prompt"><span class="tag">實際送出的訊息，格式可以照抄</span>
+    <p>圖上「抑制激素釋放」這個點位，下方文字寫高劑量碘也會抑制碘化（Wolff–Chaikoff），但圖上只有「釋放」打紅 ×，「碘化 Tg」沒有標。我的課本（Katzung）寫：碘化物抑制有機化（organification）和激素釋放。請照課本把「碘化 Tg」那一步也標成被抑制，其他地方不要動，改完告訴我改了哪裡。</p>
+  </div>
+  <div class="shot2"><figure class="shot"><img src="media/4-E4/img/rx_before.jpg" alt="改之前：只有「釋放」打紅 ×"><figcaption>改之前：只有「釋放」打紅 ×</figcaption></figure><figure class="shot"><img src="media/4-E4/img/rx_after.jpg" alt="改之後：「碘化 Tg」也打上紅 ×"><figcaption>改之後：「碘化 Tg」也打上紅 ×</figcaption></figure></div>
+  <p class="pz-p">大約一分鐘它就更新了同一張圖，回覆裡逐項說明：只動了這個點位、改了哪一步、其他都沒動。它還多問一句「碘化 Tg 到耦合那條線要不要也改」，並說明它沒有自己決定。這種地方一樣回去查課本再回答。</p>
+  <p class="pz-p">改外觀也是在同一個對話講。成品圖裡抗癲癇藥那張的螢光標記，就是我做完之後打一句「請幫我把藥物作用點位加上螢光筆」加上去的。</p>
+  <p class="pl-key"><span>這段重點</span>講清楚哪個點位、圖上怎麼寫、課本怎麼寫</p>
+</section>
+<section class="pdfpage" id="p22" data-n="22" data-ch="check" data-tl="修正的注意事項與界線">
+  <p class="kicker">核對與修正</p>
+  <h1>修正時注意三件事，以及這張圖的界線</h1>
+  <p class="lead">請它改很快，改對要靠你給的依據。</p>
+  <h2>改的時候注意三件事</h2>
+  <ul class="pz-ul">
+    <li><b>一次講清楚一處。</b>有好幾處就條列，每一條都寫「哪個點位、哪一行」。</li>
+    <li><b>附上依據。</b>貼教科書或共筆的那一段。只說「這裡好像怪怪的」，Claude 可能把對的改成錯的。</li>
+    <li><b>改完再對一次。</b>看它改的那一處對了沒，也看旁邊有沒有被連帶改動。新的 HTML 檔下載後，把舊檔換掉。</li>
+  </ul>
+  <p class="pz-p">Claude 對你的修正有疑問、或堅持原本的寫法時，以教科書為準，請它說明依據，再自己查證。它的說明聽起來合理不代表正確。</p>
+
+  <h2>這張圖的界線</h2>
+  <div class="disclaim">
+    <p class="tight"><b>它是讀書輔助。</b>用來整理機轉、建立架構、考前複習。</p>
+    <p class="tight"><b>它不是臨床用藥依據。</b>圖上沒有完整的劑量、禁忌和治療指引。病人該用什麼藥，看仿單、指引和臨床老師的判斷。</p>
+    <p class="tight"><b>它不取代共筆和教科書。</b>圖和它們不一樣時，以它們為準。</p>
+  </div>
+  <p class="small muted">每次都被你抓到同一種錯，想讓 Skill 以後不再犯，可以把修正寫回 Skill，做法在 4-E2「規則持續改善」。</p>
+  <p class="pl-key"><span>這段重點</span>一次改一處、附上依據；這張圖是讀書輔助，不是臨床依據</p>
+</section>
+<section class="pdfpage" id="p23" data-n="23" data-ch="end" data-tl="拿這張圖複習">
+  <p class="kicker">複習、領取與延伸</p>
+  <h1>拿這張圖複習</h1>
+  <p class="lead">圖做好、核對過，接下來是怎麼用它讀書。<span class="em">看得懂圖不等於考試寫得出來</span>，下面的用法都要你自己先回想，再用圖對答案。</p>
+
+  <h2>第一次讀這一章</h2>
+  <ol class="pz-ol">
+    <li>正常路徑走一遍，邊走邊對課本。</li>
+    <li>「只看常見」模式，一個點位一個點位點開，看藥擋在哪、下游少了什麼。</li>
+    <li>每看完一個點位，蓋住下方面板，自己講一次這類藥的用處和主要副作用。</li>
+  </ol>
+
+  <h2>考前複習</h2>
+  <ol class="pz-ol">
+    <li>切到「全部都看」。</li>
+    <li>按 <kbd>A</kbd> 開總覽。看著每個點位，先默背它有哪些藥、考點是什麼，再點進去對。</li>
+    <li>做考古題遇到不熟的藥，用搜尋找它的點位，順便看同一個點位的其他藥。</li>
+    <li>最後關掉圖，在白紙上把整條路徑和點位自己畫一次。畫不出來的地方，就是還沒記住的地方。</li>
+  </ol>
+
+  <h2>小組討論或 PBL</h2>
+  <ul class="pz-ul">
+    <li>投影機制圖，先一起走一遍正常路徑，再逐一討論各個點位。</li>
+    <li>題目在問合併用藥，做一張合用模式的圖，照「單用 A、單用 B、兩個都用」的順序講。</li>
+    <li>把 HTML 檔傳給組員，各自對照自己的筆記找錯，討論時一起訂正。</li>
+  </ul>
+
+  <div class="note"><b>圖幫你做的是整理。</b>記住藥名、分得出相近的藥、把題目做對，還是要靠自己回想和練習。回想的時候，可以照圖上的路徑和點位整理答案。</div>
+  <p class="pl-key"><span>這段重點</span>先自己回想，再用圖對答案；最後自己畫一次</p>
+</section>
+<section class="pdfpage" id="p24" data-n="24" data-ch="end" data-tl="領取">
+  <p class="kicker">複習、領取與延伸</p>
+  <h1>領取藥理機制圖 Skill</h1>
+  <p class="lead">到 Paradigm AI 的貼文留言 <b>diagram</b>，我們私訊你 Skill 和四張成品圖的連結。</p>
+
+  <h2>你會拿到什麼</h2>
+  <table class="pz-table">
+    <thead><tr><th>東西</th><th>是什麼</th><th>怎麼用</th></tr></thead>
+    <tbody>
+      <tr><th>藥理機制圖 Skill</th><td>pharmacology-flow-mechanism.zip</td><td>照「動手做一張」上傳到 Claude，只能在 Claude 用。不要解壓縮。</td></tr>
+      <tr><th>四張成品圖</th><td>NSAID、抗癲癇藥、胃酸用藥、心衰竭用藥，各一個連結（在下面）</td><td>點開就能操作，不用下載、不用裝任何東西。可以先拿來練習怎麼看圖。</td></tr>
+      <tr><th>藥理機制圖完整教學 PDF</th><td>就是你現在看的這份</td><td>卡住時回來翻。</td></tr>
+    </tbody>
+  </table>
+  <p class="small muted">成品圖是依我自己的課程整理的，卡片上的「年年考」「考古」是我們班的重點，考點和講法不一定跟你的學校一樣，同樣要對照你的共筆或教科書。你自己用 Skill 做的圖，沒有給共筆就不會有這些標記。</p>
+
+  <ul class="pz-ul links">
+    <li><b>NSAID（A 型）：</b>claude.ai/artifact/Tupz1xH7JFMPuGWcxQupTV</li>
+    <li><b>抗癲癇藥（B 型）：</b>claude.ai/artifact/YUBsrFWEDT93cwyUucRKZw</li>
+    <li><b>胃酸用藥（B 型）：</b>claude.ai/artifact/MivkeCU2WWSPKWWiqo39EA</li>
+    <li><b>心衰竭用藥（C 型）：</b>claude.ai/artifact/Dqgwk5Fuwt9WHuJTZjMqPk</li>
+  </ul>
+  <p class="pl-key"><span>這段重點</span>留言「diagram」領取 Skill 和四張成品圖的連結</p>
+</section>
+<section class="pdfpage" id="p25" data-n="25" data-ch="end" data-tl="卡住時">
+  <p class="kicker">複習、領取與延伸</p>
+  <h1>卡住時先看這裡</h1>
+  <div class="faq">
+    <div><h3>Claude 沒有用到這個 Skill，自己畫了一張簡單的圖</h3><p>在句子裡點名：「用藥理機制圖 Skill，幫我做 β blocker 的機制圖」。也可以在輸入框打「/」，選 pharmacology-flow-mechanism。</p></div>
+    <div><h3>圖做到一半停了，或說用量到了</h3><p>等用量恢復後，回到同一個對話說「繼續」。或改做小一點的主題，例如 A 型的單一藥類。</p></div>
+    <div><h3>打開 HTML 檔是一片空白或一堆文字</h3><p>看到一堆程式碼，是用文字編輯器開的，改用瀏覽器（Chrome、Safari、Edge 都可以）。已經用瀏覽器開還是空白，回到做圖的對話講這個情況，請 Claude 檢查後重新給一份。</p></div>
+    <div><h3>畫面太小、字擠在一起</h3><p>圖是照 1920×1080 的電腦畫面設計的，我們只在電腦上測過。用電腦看，瀏覽器視窗拉到最大。</p></div>
+    <div><h3>圖上的字疊在一起、內容不對</h3><p>直接跟 Claude 說哪個點位、哪裡有問題，請它改。</p></div>
+    <div><h3>想換成自己學校的考點</h3><p>把共筆給它，請它「照這份共筆更新類別卡的考點」。</p></div>
+  </div>
+  <p class="pl-key"><span>這段重點</span>叫不到 Skill 就點名；圖有問題就直接請它改</p>
+</section>
+<section class="pdfpage" id="p26" data-n="26" data-ch="end" data-tl="課後測驗">
+  <p class="kicker">複習、領取與延伸</p>
+  <h1>課後測驗</h1>
+  <p class="lead">三題，對應這課的三個重點：選類型、看下游、核對。</p>
+
+  <div class="quiz">
+    <p>1. 你要整理「心衰竭所有用藥」。點位很多，一眼看不完，要先看總覽再逐一點開。該請 Claude 做哪一型？</p>
+    <ol>
+      <li>A 單一藥類</li>
+      <li>B 一個疾病的用藥</li>
+      <li>C 一整套疾病的用藥</li>
+      <li>合用模式</li>
+    </ol>
+    <span class="ans">答案：C。點位多到要先用「全部點位」看總覽的，是 C 型。</span>
+  </div>
+  <div class="quiz">
+    <p>2. 選擇性 COX-2 抑制劑讓 PGI₂ 下降，血小板 COX-1 做的 TXA₂ 生成相對保留、沒有增加。TXA₂ 這條路徑在圖上應該怎麼標？</p>
+    <ol>
+      <li>被擋的一步</li>
+      <li>還在走的路徑</li>
+      <li>代償</li>
+      <li>不用畫出來</li>
+    </ol>
+    <span class="ans">答案：B。TXA₂ 沒有被直接擋到，生成也沒有增加，是少了 PGI₂ 抗衡，所以是還在走的路徑，不是代償。</span>
+  </div>
+  <div class="quiz">
+    <p>3. 你沒有給共筆，直接請 Claude 做了一張圖。這張圖的內容來源是什麼？</p>
+    <ol>
+      <li>Claude 上網查到的最新治療指引</li>
+      <li>Skill 裡內建的藥理資料庫</li>
+      <li>Claude 依自己學到的知識生成，沒有對應到任何一份來源</li>
+      <li>你學校的課程資料</li>
+    </ol>
+    <span class="ans">答案：C。所以沒有共筆做的圖，更要拿教科書核對。</span>
+  </div>
+  <p class="pl-key"><span>這段重點</span>三題都答對，就可以開始做自己的第一張圖</p>
+</section>
+<section class="pdfpage" id="p27" data-n="27" data-ch="end" data-tl="延伸">
+  <p class="kicker">複習、領取與延伸</p>
+  <h1>延伸閱讀與官方說明</h1>
+  <h2>延伸</h2>
+  <ul class="pz-ul">
+    <li><b>4-4　Skills 入門：</b>Skill 是什麼、怎麼自己做一個。</li>
+    <li><b>4-5　用別人的 Skills：</b>怎麼上傳，裝別人寫的 Skill 之前該看什麼。</li>
+    <li><b>4-E2　規則持續改善：</b>把每次修正寫回 Skill。</li>
+  </ul>
+  <div class="end-cta">
+    <div class="big">做好了？留言告訴我們<br>你做了哪一類藥的圖。</div>
+    <p>追蹤 @paradigmai_tw，我們一起把 AI 學起來。</p>
+  </div>
+  <h2>官方說明</h2>
+  <ul class="refs">
+    <li>Use skills in Claude｜support.claude.com/en/articles/12512180</li>
+    <li>How to create custom skills｜claude.com/docs/skills/how-to</li>
+  </ul>
+  <p class="small muted">介面名稱與畫面是 2026 年 11 月的 Claude 網頁版（中文介面）。藥理內容僅供學習整理，不作為臨床用藥依據。</p>
+  <p class="pl-key"><span>這段重點</span>選對類型、分清下游三種狀態、對過出處才背</p>
+</section>
+  </main>
+  </div>
+</div>
+<script>window.PDFLESSON = {"id": "4-E4", "title": "藥理機制圖 Skill：把一類藥做成會流動、可以點的機制圖", "pdf": "media/4-E4/pharm-mechanism-diagram-guide.pdf", "pdfName": "藥理機制圖完整教學.pdf", "chapters": [{"k": "what", "t": "這個 Skill 做什麼", "d": "做出什麼圖、為什麼依機轉點位讀藥理"}, {"k": "pick", "t": "三種類型", "d": "A 單一藥類、B 一個疾病、C 一整套疾病，另有合用模式"}, {"k": "do", "t": "動手做一張", "d": "安裝、一句話做圖、離線打開"}, {"k": "read", "t": "怎麼看圖", "d": "正常路徑、點位、類別卡、下游影響、合用模式"}, {"k": "check", "t": "核對與修正", "d": "對照共筆或教科書、請 Claude 改、這張圖的界線"}, {"k": "end", "t": "複習、領取與延伸", "d": "考前怎麼用、領取方式、常見問題、課後測驗"}], "source": "lessons/13_互動機制圖Skill/PDF", "built": "2026-12-01", "draft": false, "result": {"src": "media/4-E4/img/asd_01_base.jpg", "alt": "抗癲癇藥機制圖剛打開的樣子：上方按鈕列、中間機制圖、下方面板", "page": 2, "tl": "它做出什麼圖"}}</script>
+<script src="../pixel.js"></script>
+<script src="roadmap8.js"></script>
+<script src="glossary.js"></script>
+<script src="pdf-chapter-core.js"></script>
+<script src="pdf-chapter.js"></script>
+<footer style="margin:0;padding:20px 16px 28px;text-align:center;opacity:.72;font:12.5px/1.6 PingFang TC,Microsoft JhengHei,Noto Sans TC,sans-serif">Paradigm 獨立製作，與 Anthropic 無關。</footer>
+</body>
+</html>
