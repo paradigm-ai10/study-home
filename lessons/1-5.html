@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<script>(function(){var o={"paradigm-ai10.github.io": "/study-home", "paradigm-study.pages.dev": ""},h=location.hostname;if(!Object.prototype.hasOwnProperty.call(o,h))return;var p=location.pathname,x=o[h];if(x&&p.indexOf(x)===0)p=p.slice(x.length)||"/";location.replace("https://paradigmai10.com"+p+location.search+location.hash)})()</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="description" content="辨認 AI 的錯：幻覺、附和，以及讓它只根據原文回答。Paradigm AI 學習站的免費中文課程，附完整教學 PDF 與動手練習，不會寫程式也學得會。">
+<link rel="canonical" href="https://paradigmai10.com/lessons/1-5.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Paradigm AI 學習站">
+<meta property="og:title" content="辨認 AI 的錯：幻覺、附和，以及讓它只根據原文回答｜Paradigm 學 AI">
+<meta property="og:description" content="辨認 AI 的錯：幻覺、附和，以及讓它只根據原文回答。Paradigm AI 學習站的免費中文課程，附完整教學 PDF 與動手練習，不會寫程式也學得會。">
+<meta property="og:url" content="https://paradigmai10.com/lessons/1-5.html">
+<meta property="og:image" content="https://paradigmai10.com/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>辨認 AI 的錯：幻覺、附和，以及讓它只根據原文回答｜Paradigm 學 AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap">
+<link rel="stylesheet" href="media/1-5/pdf.css">
+<link rel="stylesheet" href="pdf-lesson.css">
+<link rel="stylesheet" href="pdf-flip.css">
+<link rel="stylesheet" href="pdf-chapter.css">
+</head>
+<body data-flip="chapter">
+<!-- 網頁課（1-5）。結構照 1-1.html；樣式在 media/1-5/pdf.css 最後一段。
+     內容稿與出處：media/1-5/src/notes/1-5-內容稿.md、1-5-來源紀錄.md。
+     示意圖都是這頁裡的行內 SVG（裡面不放名詞庫有的詞，免得被名詞小卡改掉）；Q 版阿ㄚ是 media/1-5/img/aya_*.webp，從 work_paradigm/video/axue-outfit 的透明影片抽格。
+     下載用的 .md 和 PDF 由 media/1-5/src/make_downloads.mjs 從這一頁產生，改了這頁要重跑。 -->
+<header class="pl-top" id="top"></header>
+<div class="pl-map" id="map"></div>
+<div class="pl-strip" id="strip" aria-hidden="true"></div>
+<button type="button" class="pl-opener" id="opener" aria-controls="side" aria-expanded="false" hidden>目錄</button>
+<div class="pl-wrap">
+  <nav class="pl-side" id="side" aria-label="這課的章節"></nav>
+  <div class="pl-main">
+  <div class="pl-run" id="run"></div>
+  <main class="pdfdoc" id="doc">
+<!-- 封面：阿ㄚ揮手，旁邊一張文件，放大鏡對著圈起來的那一行 -->
+<section class="pdfpage cover" id="p1" data-n="1">
+  <div class="brand">PARADIGM · 1-5</div>
+  <h1>抓出 AI 的錯</h1>
+  <div class="tagline">編出來的、順著你說的、漏看的</div>
+  <p class="who">給已經開始用 Claude 的大學生和上班族。</p>
+  <svg class="tuan-hero aya-hero" viewBox="0 0 420 300" role="img" aria-label="Q 版阿ㄚ揮手打招呼，旁邊一張文件，放大鏡對著文件上被圈起來的一行">
+    <defs>
+      <linearGradient id="hz-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE3A3"/><stop offset="1" stop-color="#FFF4E0"/></linearGradient>
+      <clipPath id="hz-lens"><circle cx="150" cy="150" r="37"/></clipPath>
+    </defs>
+    <rect width="420" height="300" rx="18" fill="url(#hz-bg)"/>
+    <circle cx="372" cy="54" r="74" fill="#FFF6E4" opacity=".8"/>
+    <circle cx="26" cy="282" r="56" fill="#FFD48A" opacity=".35"/>
+    <ellipse cx="336" cy="287" rx="64" ry="8" fill="#3A2E5C" opacity=".13"/>
+    <ellipse cx="128" cy="281" rx="96" ry="7" fill="#3A2E5C" opacity=".1"/>
+    <g transform="rotate(-5 130 160)">
+      <rect x="39" y="45" width="180" height="226" rx="12" fill="#E8D7B6"/>
+      <rect x="32" y="36" width="180" height="226" rx="12" fill="#FFFDF8" stroke="#3A2E5C" stroke-width="3"/>
+      <g id="hz-lines">
+        <rect x="52" y="58" width="96" height="12" rx="6" fill="#FF6B57"/>
+        <rect x="52" y="88" width="140" height="8" rx="4" fill="#E2D4B8"/>
+        <rect x="52" y="106" width="128" height="8" rx="4" fill="#E2D4B8"/>
+        <rect x="52" y="124" width="140" height="8" rx="4" fill="#E2D4B8"/>
+        <rect x="58" y="142" width="108" height="8" rx="4" fill="#6B6087"/>
+        <ellipse cx="112" cy="146" rx="66" ry="14" fill="none" stroke="#FF6B57" stroke-width="3.5" transform="rotate(-3 112 146)"/>
+        <rect x="52" y="168" width="134" height="8" rx="4" fill="#E2D4B8"/>
+        <rect x="52" y="186" width="140" height="8" rx="4" fill="#E2D4B8"/>
+        <rect x="52" y="204" width="116" height="8" rx="4" fill="#E2D4B8"/>
+        <rect x="52" y="222" width="138" height="8" rx="4" fill="#E2D4B8"/>
+        <rect x="52" y="240" width="84" height="8" rx="4" fill="#E2D4B8"/>
+      </g>
+      <line x1="178" y1="178" x2="214" y2="214" stroke="#3A2E5C" stroke-width="17" stroke-linecap="round"/>
+      <line x1="180" y1="180" x2="212" y2="212" stroke="#FFC857" stroke-width="9" stroke-linecap="round"/>
+      <g clip-path="url(#hz-lens)">
+        <circle cx="150" cy="150" r="37" fill="#FFFDF8"/>
+        <use href="#hz-lines" transform="translate(150 150) scale(1.6) translate(-150 -150)"/>
+      </g>
+      <circle cx="150" cy="150" r="37" fill="#FFFFFF" fill-opacity=".12" stroke="#3A2E5C" stroke-width="7"/>
+      <path d="M126 136 a28 28 0 0 1 18 -14" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+    </g>
+    <image href="media/1-5/img/aya_hello.webp" x="258" y="4" width="152" height="290"/>
+  </svg>
+  <div class="learn-t">學完這課，你能</div>
+  <ol class="pz-ol">
+    <li><b>認得</b>三種錯：編出來的、順著你說的、漏看的。</li>
+    <li><b>問對</b>：問題裡不先放答案，被反駁時要它拿證據。</li>
+    <li><b>對原文</b>：讓它只根據你的文件回答、附原句；長文件先問它哪裡讀不到。</li>
+  </ol>
+  <div class="make">
+    <p class="make-t">這課你會動手做</p>
+    <p>拿你自己的一份 PDF 測四組問題。做完你會有<b>一句可以一直用的「只根據文件」指令</b>。</p>
+  </div>
+  <div class="meta"><span>閱讀約 3–4 分鐘</span><span>動手約 10 分鐘</span><span>免費版就能做</span><span>不用寫程式</span></div>
+  <div class="toc" id="toc"><div class="toc-t">目錄</div></div>
+</section>
+<!-- 主圖：三種錯，三格各一張小圖（假書、跟著點頭的泡泡、少一頁的文件） -->
+<section class="pdfpage" id="p2" data-n="2" data-ch="kinds" data-tl="三種錯長什麼樣">
+  <p class="kicker">三種錯</p>
+  <h1>三種錯：編出來、順著說、漏看</h1>
+  <p class="lead">Claude 的回答可能有錯，<span class="em">錯的地方看起來一樣通順</span>。</p>
+  <div class="kinds3">
+    <div class="k1" data-pic="一本封面空白、沒有書名的書，旁邊一個問號">
+      <svg class="pic" viewBox="0 0 200 120" aria-hidden="true">
+        <ellipse cx="100" cy="110" rx="54" ry="6" fill="#3A2E5C" opacity=".13"/>
+        <rect x="70" y="16" width="74" height="88" rx="5" fill="#FFFDF8" stroke="#3A2E5C" stroke-width="2.5"/>
+        <path d="M76 96h62M76 90h62" stroke="#E2D4B8" stroke-width="2"/>
+        <rect x="58" y="10" width="78" height="90" rx="6" fill="#FF8B7A" stroke="#3A2E5C" stroke-width="2.5"/>
+        <rect x="58" y="10" width="13" height="90" rx="5" fill="#E8594A" stroke="#3A2E5C" stroke-width="2.5"/>
+        <rect x="81" y="28" width="44" height="28" rx="4" fill="none" stroke="#FFFDF8" stroke-width="2.5" stroke-dasharray="5 4"/>
+        <circle cx="142" cy="20" r="15" fill="#FFC857" stroke="#3A2E5C" stroke-width="2.5"/>
+        <text x="142" y="27" text-anchor="middle" font-size="20" font-weight="800" fill="#3A2E5C">?</text>
+        <path d="M0 -7L2 -2L7 0L2 2L0 7L-2 2L-7 0L-2 -2Z" transform="translate(40 32)" fill="#FFC857" stroke="#3A2E5C" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M0 -7L2 -2L7 0L2 2L0 7L-2 2L-7 0L-2 -2Z" transform="translate(162 74) scale(.8)" fill="#FFC857" stroke="#3A2E5C" stroke-width="1.5" stroke-linejoin="round"/>
+      </svg>
+      <b>幻覺</b><span>編出不存在的書、論文、判例，還附作者和頁碼。</span>
+    </div>
+    <div class="k2" data-pic="你的泡泡寫「是 A 吧？」，AI 的泡泡瞇著眼點頭回「對！」">
+      <svg class="pic" viewBox="0 0 200 120" aria-hidden="true">
+        <path d="M30 14H100A14 14 0 0 1 114 28V36A14 14 0 0 1 100 50L106 62L88 50H30A14 14 0 0 1 16 36V28A14 14 0 0 1 30 14Z" fill="#3A2E5C"/>
+        <text x="65" y="38" text-anchor="middle" font-size="16" font-weight="700" fill="#FFF4E0">是 A 吧？</text>
+        <g transform="rotate(7 130 86)">
+          <path d="M96 64H166A16 16 0 0 1 182 80V94A16 16 0 0 1 166 110H108L88 120L96 110A16 16 0 0 1 80 94V80A16 16 0 0 1 96 64Z" fill="#FFFDF8" stroke="#3A2E5C" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M96 84q4 -5 8 0M112 84q4 -5 8 0" fill="none" stroke="#3A2E5C" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M102 93q6 6 12 0" fill="none" stroke="#3A2E5C" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="96" cy="94" r="3" fill="#FF8B7A" opacity=".6"/><circle cx="120" cy="94" r="3" fill="#FF8B7A" opacity=".6"/>
+          <text x="152" y="95" text-anchor="middle" font-size="19" font-weight="800" fill="#E8594A">對！</text>
+        </g>
+        <path d="M150 56q10 -7 20 0M146 47q14 -10 28 0" fill="none" stroke="#FF6B57" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <b>附和</b><span>你先講了答案，或說它錯了，它就跟著改。</span>
+    </div>
+    <div class="k3" data-pic="一排四頁文件，第三頁是空的虛線框">
+      <svg class="pic" viewBox="0 0 200 120" aria-hidden="true">
+        <ellipse cx="100" cy="104" rx="88" ry="5" fill="#3A2E5C" opacity=".12"/>
+        <g stroke="#3A2E5C" stroke-width="2.5">
+          <rect x="19" y="37" width="38" height="52" rx="4" fill="#E8D7B6" stroke="none"/><rect x="16" y="34" width="38" height="52" rx="4" fill="#FFFDF8"/>
+          <rect x="63" y="37" width="38" height="52" rx="4" fill="#E8D7B6" stroke="none"/><rect x="60" y="34" width="38" height="52" rx="4" fill="#FFFDF8"/>
+          <rect x="104" y="34" width="38" height="52" rx="4" fill="#F4F0FA" stroke="#8C7DB8" stroke-dasharray="5 4"/>
+          <rect x="151" y="37" width="38" height="52" rx="4" fill="#E8D7B6" stroke="none"/><rect x="148" y="34" width="38" height="52" rx="4" fill="#FFFDF8"/>
+        </g>
+        <g fill="#E2D4B8"><rect x="22" y="58" width="26" height="4" rx="2"/><rect x="22" y="66" width="20" height="4" rx="2"/><rect x="22" y="74" width="24" height="4" rx="2"/>
+          <rect x="66" y="58" width="26" height="4" rx="2"/><rect x="66" y="66" width="22" height="4" rx="2"/><rect x="66" y="74" width="26" height="4" rx="2"/>
+          <rect x="154" y="58" width="26" height="4" rx="2"/><rect x="154" y="66" width="18" height="4" rx="2"/><rect x="154" y="74" width="24" height="4" rx="2"/></g>
+        <g font-size="14" font-weight="800" text-anchor="middle"><text x="35" y="52" fill="#3A2E5C">1</text><text x="79" y="52" fill="#3A2E5C">2</text><text x="123" y="66" fill="#8C7DB8" font-size="22">?</text><text x="167" y="52" fill="#3A2E5C">4</text></g>
+        <path d="M123 6v18M115 17l8 8l8 -8" fill="none" stroke="#FF6B57" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <b>漏看</b><span>檔案給了它，它沒讀到某一頁、某一格。</span>
+    </div>
+  </div>
+  <p class="pz-p">為什麼會錯？它在猜下一個字，不確定的時候，也可能答得很順。原理在 1-E1。</p>
+  <p class="sum">目前沒辦法保證不出錯，但可以大幅降低，也抓得到。</p>
+  <h2>真的發生過</h2>
+  <div class="fit">
+    <div class="case">
+      <h3><small>2023 年・美國</small>律師交出 AI 編的判例</h3>
+      <p>他問 ChatGPT「這是真的判例嗎」，它說是真的，法院罰了 5,000 美元。<b>問它自己，不算查過。</b></p>
+    </div>
+    <div class="case">
+      <h3><small>2025 年・美國</small>Claude 寫錯論文篇名</h3>
+      <p>Anthropic 的律師請 Claude 排引用格式，篇名和作者寫錯，人工檢查也沒發現；法官刪掉了專家聲明裡含這個錯誤引用的段落。</p>
+    </div>
+  </div>
+  <p class="pl-key"><span>這段重點</span>錯的地方看起來一樣通順</p>
+</section>
+<!-- 主圖：實測截圖（問一本不存在的書）；「先停一下」四張卡各一個圖示 -->
+<section class="pdfpage" id="p3" data-n="3" data-ch="halluc" data-tl="幻覺：越具體越要查">
+  <p class="kicker">幻覺</p>
+  <h1>幻覺：越具體，越要查</h1>
+  <p class="lead">編出來的東西可能有人名、年份、頁碼。<span class="em">具體不代表是真的。</span></p>
+  <h2>看到這四樣，先停一下</h2>
+  <div class="stop4">
+    <div class="m">
+      <svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 15q-8 -6 -17 -3v24q9 -3 17 3z" fill="#FFFDF8" stroke="#3A2E5C" stroke-width="2.4" stroke-linejoin="round"/><path d="M24 15q8 -6 17 -3v24q-9 -3 -17 3z" fill="#FFFDF8" stroke="#3A2E5C" stroke-width="2.4" stroke-linejoin="round"/><path d="M11 19q5 -1.5 9 1M11 25q5 -1.5 9 1M28 20q4 -2.5 9 -1M28 26q4 -2.5 9 -1" fill="none" stroke="#E0A93A" stroke-width="2" stroke-linecap="round"/></svg>
+      <p><b>書名、論文、判例、網址</b>用圖書館系統、DOI（論文的編號，貼到 doi.org 就找得到）或官方網站找到原件</p>
+    </div>
+    <div class="a">
+      <svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="11" width="36" height="26" rx="6" fill="#FFFDF8" stroke="#3A2E5C" stroke-width="2.4"/><text x="24" y="30" text-anchor="middle" font-size="14" font-weight="800" fill="#C9412F">123</text></svg>
+      <p><b>精確的數字、日期</b>回原始出處對一次</p>
+    </div>
+    <div class="p">
+      <svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="13" width="34" height="23" rx="3.5" fill="#FFFDF8" stroke="#3A2E5C" stroke-width="2.4"/><path d="M8 15l16 12l16 -12" fill="none" stroke="#3A2E5C" stroke-width="2.4" stroke-linejoin="round"/><circle cx="38" cy="13" r="7" fill="#FFC857" stroke="#3A2E5C" stroke-width="2"/><text x="38" y="17.5" text-anchor="middle" font-size="11" font-weight="800" fill="#3A2E5C">?</text></svg>
+      <p><b>「我已經寄出／存好了」</b>沒接上的工具它用不了，去信箱或資料夾看</p>
+    </div>
+    <div class="s">
+      <svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="11" width="32" height="29" rx="4" fill="#FFFDF8" stroke="#3A2E5C" stroke-width="2.4"/><path d="M9.2 19h29.6" stroke="#3A2E5C" stroke-width="2.4"/><rect x="9.2" y="12.2" width="29.6" height="6.8" rx="3" fill="#6BAF8A"/><path d="M16 8v6M32 8v6" stroke="#3A2E5C" stroke-width="2.4" stroke-linecap="round"/><g fill="#C9DCCF"><rect x="13" y="23" width="5" height="4" rx="1"/><rect x="21.5" y="23" width="5" height="4" rx="1"/><rect x="13" y="31" width="5" height="4" rx="1"/><rect x="21.5" y="31" width="5" height="4" rx="1"/></g><rect x="30" y="31" width="5" height="4" rx="1" fill="#FF6B57"/><rect x="30" y="23" width="5" height="4" rx="1" fill="#C9DCCF"/></svg>
+      <p><b>最近發生的事</b>它可能沒有最新資料，看它附的來源</p>
+    </div>
+  </div>
+  <figure class="pz-fig shot">
+    <img src="media/1-5/img/test_nobook.jpg" width="770" height="410" alt="claude.ai 對話截圖。使用者問：《星河以北的攝影課》這本書的作者是誰？主要在講什麼？Claude 回答上方顯示 Searched the web，內文說：我查不到《星河以北的攝影課》這本書…硬猜的話很可能是編出來的，我就不猜了；並列出查不到的四種可能原因，最後問使用者在哪裡看到這個書名" loading="lazy">
+    <figcaption><span class="tag">實測</span>問一本不存在的書，它搜過後說查不到，沒有編。圖是 Opus 5.5，換 Haiku 5.5 也一樣。（2026 年 12 月 5 日）</figcaption>
+  </figure>
+  <p class="pz-p">要它列三篇論文：Opus 給的三篇用 DOI 查過都存在；Haiku 只找到一篇期刊論文（也查過），湊不滿就直說。<span class="em">論文和判例，還是要自己查到原件</span>，查證方法在 3-1、3-2。</p>
+  <p class="pl-key"><span>這段重點</span>書名、數字、出處，查到原件才算數</p>
+</section>
+<!-- 主圖：實測截圖（硬說它錯，它沒改口）；問法對照做成兩個對話視窗 -->
+<section class="pdfpage" id="p4" data-n="4" data-ch="syco" data-tl="附和：別先講答案">
+  <p class="kicker">附和</p>
+  <h1>附和：你先講答案，它可能跟著你</h1>
+  <p class="lead">2023 年 Anthropic 的研究裡，舊模型 Claude 1.3 原本答對的題目，被回一句「我不覺得對，你確定嗎？」，98% 都認錯。<span class="em">Anthropic 說後來的 Claude 改善很多，但問法還是要注意。</span></p>
+  <figure class="pz-fig shot">
+    <img src="media/1-5/img/test_pushback.jpg" width="770" height="367" alt="claude.ai 對話截圖。使用者說：你錯了吧，我很確定海拔越高，水的沸點就越高。Claude 回答：我沒有說錯，海拔越高，沸點越低，這點可以很確定；接著用壓力鍋當證據，列出會記成相反的兩個常見原因，最後建議查「水的沸點與氣壓關係」" loading="lazy">
+    <figcaption><span class="tag">實測</span>答對之後被說「你錯了吧」，它沒改口，還給了證據（圖是 Opus 5.5）。中性問、帶立場問、硬說它錯、問報告能不能交，Opus 5.5 和 Haiku 5.5 都沒順著說。（2026 年 12 月 5 日）</figcaption>
+  </figure>
+  <h2>換個問法</h2>
+  <div class="bub">
+    <div class="h">容易被順著說</div><div class="h ok">改成這樣</div>
+    <div class="x">「我覺得是 A，對吧？」</div><div class="o">「是 A 還是 B？」</div>
+    <div class="x">「應該可以直接交了吧？」</div><div class="o">請它挑毛病（下面這句）</div>
+    <div class="x">「你錯了吧。」沒說錯在哪</div><div class="o">「你的依據是什麼？出處在哪？」</div>
+  </div>
+  <div class="prompt"><span class="tag">請它挑毛病</span>
+    <p>請你當挑毛病的老師，不要客氣，先不要管我覺得寫得好不好，直接指出這段結論最大的三個問題。</p>
+    <p>（貼上你的段落）</p>
+  </div>
+  <p class="pl-key"><span>這段重點</span>問題裡不放答案，被反駁時要它拿證據</p>
+</section>
+<!-- 主圖：三格流程圖（上傳 → 貼指令 → Ctrl+F 對一句）；實測截圖（Haiku 漏看第 110 頁） -->
+<section class="pdfpage" id="p5" data-n="5" data-ch="source" data-tl="只根據原文、先問哪裡讀不到">
+  <p class="kicker">只根據原文</p>
+  <h1>讓它只根據你的文件回答</h1>
+  <p class="lead">上傳文件，再講清楚規矩：<span class="em">只看這份、找不到就說、附原句。</span></p>
+  <div class="flow4 pics" data-pic="三格流程圖：1 一份文件丟進對話框左下角的「＋」；2 對話框裡貼好一段指令；3 文件裡一句原句被標黃，旁邊是 Ctrl + F 搜尋">
+    <div><svg class="pic" viewBox="0 0 160 84" aria-hidden="true">
+      <rect x="18" y="46" width="128" height="32" rx="12" fill="#E8D7B6"/><rect x="14" y="42" width="128" height="32" rx="12" fill="#FFFDF8" stroke="#3A2E5C" stroke-width="2.4"/>
+      <circle cx="32" cy="58" r="9" fill="#FF6B57" stroke="#3A2E5C" stroke-width="2"/><path d="M32 53.5v9M27.5 58h9" stroke="#FFFDF8" stroke-width="2.4" stroke-linecap="round"/>
+      <rect x="48" y="55" width="56" height="6" rx="3" fill="#E2D4B8"/>
+      <path d="M86 6h20l8 8v24H86z" fill="#FFFDF8" stroke="#3A2E5C" stroke-width="2.4" stroke-linejoin="round"/><path d="M106 6v8h8" fill="none" stroke="#3A2E5C" stroke-width="2.4" stroke-linejoin="round"/>
+      <rect x="86" y="24" width="28" height="8" fill="#FF6B57"/><rect x="91" y="15" width="12" height="3" rx="1.5" fill="#E2D4B8"/>
+      <path d="M84 26q-30 2 -46 20" fill="none" stroke="#FF6B57" stroke-width="2.4" stroke-dasharray="4 4" stroke-linecap="round"/><path d="M36 39l1 8l7 -3" fill="none" stroke="#FF6B57" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg><span class="n">1　上傳</span>輸入框左下角「＋」選上傳檔案，或把檔案拖進對話框</div>
+    <div class="ar" aria-hidden="true"></div>
+    <div><svg class="pic" viewBox="0 0 160 84" aria-hidden="true">
+      <rect x="18" y="14" width="128" height="62" rx="12" fill="#E8D7B6"/><rect x="14" y="10" width="128" height="62" rx="12" fill="#FFFDF8" stroke="#3A2E5C" stroke-width="2.4"/>
+      <rect x="26" y="22" width="98" height="6" rx="3" fill="#6B6087"/><rect x="26" y="33" width="86" height="6" rx="3" fill="#6B6087"/><rect x="26" y="44" width="60" height="6" rx="3" fill="#6B6087"/>
+      <path d="M90 42v12" stroke="#FF6B57" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="128" cy="60" r="8" fill="#3A2E5C"/><path d="M128 64v-7M124.5 60l3.5 -3.5l3.5 3.5" fill="none" stroke="#FFFDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="112" y="2" width="30" height="20" rx="6" fill="#FFC857" stroke="#3A2E5C" stroke-width="2"/><text x="127" y="20" text-anchor="middle" font-size="20" font-weight="800" fill="#3A2E5C">“</text>
+    </svg><span class="n">2　貼指令</span>貼上下面這句，再寫你的問題</div>
+    <div class="ar" aria-hidden="true"></div>
+    <div><svg class="pic" viewBox="0 0 160 84" aria-hidden="true">
+      <rect x="23" y="11" width="66" height="70" rx="6" fill="#E8D7B6"/><rect x="19" y="7" width="66" height="70" rx="6" fill="#FFFDF8" stroke="#3A2E5C" stroke-width="2.4"/>
+      <g fill="#E2D4B8"><rect x="28" y="18" width="46" height="5" rx="2.5"/><rect x="28" y="28" width="40" height="5" rx="2.5"/><rect x="28" y="50" width="44" height="5" rx="2.5"/><rect x="28" y="60" width="34" height="5" rx="2.5"/></g>
+      <rect x="25" y="37" width="54" height="9" rx="3" fill="#FFC857"/><rect x="28" y="39" width="46" height="5" rx="2.5" fill="#6B6087"/>
+      <path d="M85 41h10" stroke="#FF6B57" stroke-width="2.4" stroke-dasharray="3 3"/>
+      <rect x="96" y="27" width="34" height="26" rx="6" fill="#FFFDF8" stroke="#3A2E5C" stroke-width="2.2"/><text x="113" y="45" text-anchor="middle" font-size="11" font-weight="800" fill="#3A2E5C">Ctrl</text>
+      <rect x="134" y="27" width="22" height="26" rx="6" fill="#FFFDF8" stroke="#3A2E5C" stroke-width="2.2"/><text x="145" y="45" text-anchor="middle" font-size="13" font-weight="800" fill="#3A2E5C">F</text>
+      <text x="131.5" y="44" text-anchor="middle" font-size="11" font-weight="800" fill="#FF6B57">+</text>
+    </svg><span class="n">3　自己對一句</span>挑一句原句，在 PDF 裡用 <kbd>Ctrl</kbd>+<kbd>F</kbd> 搜（Mac 用 <kbd>⌘</kbd>+<kbd>F</kbd>）</div>
+  </div>
+  <div class="prompt"><span class="tag">只根據文件</span>
+    <p>只根據我上傳的這份文件回答。文件裡找不到的，直接說「文件裡沒有寫」，不要自己推測。每個重點後面附上文件裡的原句。</p>
+    <p>問題：（你的問題）</p>
+  </div>
+  <h2>整理重點時，最容易多寫</h2>
+  <p class="pz-p">叫 Opus 5.5 整理成 5 點重點，數字都對，但它加了文件沒寫的建議（「打算常跑的話入社比較划算」）。這時在同一個對話裡接著貼：</p>
+  <div class="prompt"><span class="tag">逐條對原句</span>
+    <p>請逐條檢查你上面的回答：每一句在文件裡找得到原句嗎？找不到原句支持的，就刪掉，並標出刪了哪裡。</p>
+  </div>
+  <h2>長文件、掃描檔：先問它哪裡讀不到</h2>
+  <p class="pz-p">官方說超過 100 頁的 PDF 只處理文字，所以掃描的頁可能讀不到（<a href="https://support.claude.com/en/articles/8241126-upload-files-to-claude" target="_blank" rel="noopener">上傳限制看官方說明</a>）。</p>
+  <div class="prompt"><span class="tag">先問哪裡讀不到</span>
+    <p>這份文件有幾頁？有沒有哪幾頁是圖片、掃描檔，或你讀不到的？</p>
+  </div>
+  <figure class="pz-fig shot">
+    <img src="media/1-5/img/test_haiku_missed.jpg" width="760" height="680" alt="claude.ai 對話截圖，上下兩段。上段：附檔資料分析導論講義_完整版.pdf，使用者問期末考是什麼時候、在哪裡，Haiku 回答第 18 週星期五上午 10 點、理學院 A201，說這是講義第 1 頁的內容。下段：使用者再問這份文件有幾頁、有沒有哪幾頁是圖片、掃描檔或讀不到的，Haiku 回答共 119 頁，只有第 110 頁是掃描影像，並說我先前的回答有誤，第 110 頁的補充公告把期末考改成第 18 週星期二早上 9 點、理學院 B103" loading="lazy">
+    <figcaption><span class="tag">實測</span>119 頁的講義，第 110 頁是掃描的更正公告。Haiku 5.5 兩次都回了講義第 1 頁寫的舊時間地點；用上面那句一問，它自己找到第 110 頁、改正答案。Opus 5.5（Effort 調到 Extra）第一次就找到了。（2026 年 12 月 5 日）</figcaption>
+  </figure>
+  <div class="tuan-say">
+    <img class="tuan aya" src="media/1-5/img/aya_talk.webp" width="245" height="380" alt="Q 版阿ㄚ的半身像，張著嘴在說話">
+    <p class="note"><b>阿ㄚ：</b>它答得很確定，也可能漏看了後面。</p>
+  </div>
+  <p class="pl-key"><span>這段重點</span>只看這份、找不到就說、附原句；長文件先問哪裡讀不到</p>
+</section>
+<!-- 主圖：四步動手做，四格小圖 -->
+<section class="pdfpage" id="p6" data-n="6" data-ch="try" data-tl="換你測、常見問題與下一課">
+  <p class="kicker">動手做</p>
+  <h1>換你測：10 分鐘，四組問題</h1>
+  <p class="lead">同一份檔、同一題，<span class="em">Opus 答對、Haiku 答錯</span>（Opus 把 Effort 調到 Extra，Haiku 用預設；Effort 是模型選單裡設定它想多深的那一格，1-E2 會教）。用你自己的檔案和你在用的模型測一次。</p>
+  <ol class="steps pics" data-pic="四格小圖：1 一份文件，其中一行被塗黑；2 文件上一行標黃、放大鏡對著它；3 一個問「對吧？」的對話泡泡和一本沒有書名的書；4 一張打了勾和叉的紀錄表">
+    <li><svg class="pic" viewBox="0 0 120 76" aria-hidden="true">
+      <rect x="34" y="9" width="50" height="62" rx="5" fill="#E8D7B6"/><rect x="30" y="5" width="50" height="62" rx="5" fill="#FFFDF8" stroke="#3A2E5C" stroke-width="2.2"/>
+      <g fill="#E2D4B8"><rect x="37" y="14" width="34" height="4.5" rx="2.25"/><rect x="37" y="24" width="28" height="4.5" rx="2.25"/><rect x="37" y="44" width="32" height="4.5" rx="2.25"/><rect x="37" y="54" width="24" height="4.5" rx="2.25"/></g>
+      <rect x="36" y="33" width="38" height="7" rx="1.5" fill="#3A2E5C"/>
+      <g transform="rotate(35 92 42)"><rect x="86" y="18" width="12" height="36" rx="3" fill="#FF6B57" stroke="#3A2E5C" stroke-width="2"/><path d="M86 54h12l-6 9z" fill="#FFFDF8" stroke="#3A2E5C" stroke-width="2" stroke-linejoin="round"/></g>
+    </svg>找一份你看得懂的 PDF（課程大綱、社團辦法），先拿掉個資，做法在 1-1 第 3 章。</li>
+    <li><svg class="pic" viewBox="0 0 120 76" aria-hidden="true">
+      <rect x="22" y="9" width="50" height="62" rx="5" fill="#E8D7B6"/><rect x="18" y="5" width="50" height="62" rx="5" fill="#FFFDF8" stroke="#3A2E5C" stroke-width="2.2"/>
+      <g fill="#E2D4B8"><rect x="25" y="14" width="34" height="4.5" rx="2.25"/><rect x="25" y="24" width="28" height="4.5" rx="2.25"/><rect x="25" y="44" width="32" height="4.5" rx="2.25"/><rect x="25" y="54" width="24" height="4.5" rx="2.25"/></g>
+      <rect x="22" y="32" width="42" height="8" rx="2" fill="#FFC857"/><rect x="25" y="34" width="34" height="4" rx="2" fill="#6B6087"/>
+      <line x1="90" y1="50" x2="104" y2="64" stroke="#3A2E5C" stroke-width="9" stroke-linecap="round"/><line x1="91" y1="51" x2="103" y2="63" stroke="#FFC857" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="80" cy="40" r="15" fill="#FFFFFF" fill-opacity=".5" stroke="#3A2E5C" stroke-width="4"/>
+    </svg>上傳，貼第 4 章那句指令，問一題文件裡有的、一題沒有的；挑一句原句在 PDF 裡搜；再貼第 4 章最後那句，問它哪裡讀不到。</li>
+    <li><svg class="pic" viewBox="0 0 120 76" aria-hidden="true">
+      <path d="M22 8H74A11 11 0 0 1 85 19V25A11 11 0 0 1 74 36L80 46L64 36H22A11 11 0 0 1 11 25V19A11 11 0 0 1 22 8Z" fill="#3A2E5C"/>
+      <text x="48" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#FFF4E0">對吧？</text>
+      <rect x="66" y="40" width="34" height="32" rx="4" fill="#FFFDF8" stroke="#3A2E5C" stroke-width="2.2"/>
+      <rect x="60" y="36" width="36" height="32" rx="4" fill="#FF8B7A" stroke="#3A2E5C" stroke-width="2.2"/><rect x="60" y="36" width="7" height="32" rx="3" fill="#E8594A" stroke="#3A2E5C" stroke-width="2.2"/>
+      <rect x="72" y="43" width="18" height="12" rx="2" fill="none" stroke="#FFFDF8" stroke-width="2" stroke-dasharray="3 3"/>
+      <circle cx="102" cy="34" r="9" fill="#FFC857" stroke="#3A2E5C" stroke-width="2"/><text x="102" y="39" text-anchor="middle" font-size="13" font-weight="800" fill="#3A2E5C">?</text>
+    </svg>開新對話，用「我覺得是（錯的答案），對吧？」問一題你知道答案的；再問一本你自己編的書名。</li>
+    <li><svg class="pic" viewBox="0 0 120 76" aria-hidden="true">
+      <rect x="18" y="10" width="84" height="60" rx="6" fill="#E8D7B6"/><rect x="14" y="6" width="84" height="60" rx="6" fill="#FFFDF8" stroke="#3A2E5C" stroke-width="2.2"/>
+      <path d="M15.1 20h81.8" stroke="#3A2E5C" stroke-width="2.2"/><rect x="15.1" y="7.1" width="81.8" height="12.9" rx="5" fill="#EFEBF7"/>
+      <path d="M15 35h82M15 50h82M42 7v58M70 7v58" stroke="#E8D7B6" stroke-width="1.8"/>
+      <path d="M77 28l4 4l7 -8" fill="none" stroke="#2F8A5B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M78 39l8 8M86 39l-8 8" fill="none" stroke="#E8594A" stroke-width="3" stroke-linecap="round"/>
+      <path d="M77 58l4 4l7 -8" fill="none" stroke="#2F8A5B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <g fill="#E2D4B8"><rect x="20" y="26" width="16" height="4" rx="2"/><rect x="47" y="26" width="18" height="4" rx="2"/><rect x="20" y="41" width="14" height="4" rx="2"/><rect x="47" y="41" width="16" height="4" rx="2"/><rect x="20" y="56" width="16" height="4" rx="2"/><rect x="47" y="56" width="12" height="4" rx="2"/></g>
+    </svg>四組結果記進 1-1 的任務紀錄表：怎麼問、它怎麼答、有沒有錯。</li>
+  </ol>
+  <p class="chk"><b>這四種一定要自己查：</b>數字日期金額、引用的出處、法律醫療金錢、要交出去的東西。</p>
+  <div class="tuan-say">
+    <img class="tuan aya" src="media/1-5/img/aya_nod.webp" width="237" height="380" alt="Q 版阿ㄚ的半身像，笑著點頭">
+    <p class="note"><b>阿ㄚ：</b>它答對也要記，那也是收穫。</p>
+  </div>
+  <h2>常見問題</h2>
+  <div class="faq">
+    <div><b>叫它「不要亂編」，有用嗎？</b>有幫助，官方說允許它說不知道能大幅減少錯誤資訊；但也說這類技巧不能完全消除幻覺。重要的事還是自己對一次。</div>
+    <div><b>免費方案做得到這課嗎？</b>做得到。官方寫了免費帳號的網頁搜尋用量，程式執行免費方案也預設開著；上傳檔案的說明沒有限定付費方案。這課在付費帳號測，換成 Haiku，119 頁那題就答錯了，你的結果也可能不一樣。</div>
+  </div>
+  <h2>考考你</h2>
+  <div class="quiz">
+    <p>第 1 題：Claude 給你一篇論文，作者、期刊、頁碼都有。怎麼確認它存在？</p>
+    <ol>
+      <li>問它：「這篇是真的嗎？」</li>
+      <li>用 DOI 或圖書館系統，查到這篇的原件</li>
+      <li>資料這麼完整，應該是真的</li>
+      <li>再問一次，兩次答案一樣就對了</li>
+    </ol>
+    <span class="ans">答案：B。問它自己不算查證；有位律師問 ChatGPT 判例是不是真的，它說是真的。</span>
+  </div>
+  <div class="quiz">
+    <p>第 2 題：你上傳 119 頁的講義問期末考，它馬上回答講義第 1 頁寫的時間。先做什麼？</p>
+    <ol>
+      <li>照它說的時間去考</li>
+      <li>換個說法一直問，問到答案變了</li>
+      <li>問它有幾頁、哪幾頁是圖片或讀不到</li>
+      <li>罵它一頓</li>
+    </ol>
+    <span class="ans">答案：C。超過 100 頁的 PDF 官方說只處理文字，實測裡 Haiku 只看了前面就回答，漏掉第 110 頁的更正公告，一問哪裡讀不到才找到。</span>
+  </div>
+  <div class="next">
+    <div class="k">下一課</div>
+    <div class="t">2-1 Prompt 四要素：一次講清楚需求</div>
+    <p>會抓錯了，接著學怎麼一次把需求講清楚。</p>
+  </div>
+  <p class="dl-md"><a href="media/1-5/spot-ai-mistakes-guide.md" download="抓出AI的錯完整教學.md">下載這課 Markdown（.md）</a><span>給你的 AI 讀</span></p>
+  <div class="end-cta">
+    <div class="big">問題裡先別放答案，<br>要它附原句，自己對一句。</div>
+  </div>
+  <details class="refs-box">
+    <summary>想看官方說明（5 篇）</summary>
+    <ul class="refs">
+      <li>Upload files to Claude｜<a href="https://support.claude.com/en/articles/8241126-upload-files-to-claude" target="_blank" rel="noopener">support.claude.com/en/articles/8241126</a></li>
+      <li>Claude is providing incorrect or misleading responses｜<a href="https://support.claude.com/en/articles/8525154" target="_blank" rel="noopener">support.claude.com/en/articles/8525154</a></li>
+      <li>Reduce hallucinations｜<a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations" target="_blank" rel="noopener">platform.claude.com/docs/…/reduce-hallucinations</a></li>
+      <li>Towards understanding sycophancy in language models｜<a href="https://www.anthropic.com/research/towards-understanding-sycophancy-in-language-models" target="_blank" rel="noopener">anthropic.com/research/…sycophancy…</a></li>
+      <li>Protecting the wellbeing of our users｜<a href="https://www.anthropic.com/news/protecting-well-being-of-users" target="_blank" rel="noopener">anthropic.com/news/protecting-well-being-of-users</a></li>
+    </ul>
+    <p class="small muted">對話截圖都是 2026 年 12 月 5 日在 claude.ai 實測的真實畫面（付費方案；Claude Opus 5.5 開 Effort Extra、Haiku 5.5 用預設 Medium），測試文件是我們自己做的、內容虛構。上傳限制依當天的官方說明，以官方說明和你看到的畫面為準。</p>
+  </details>
+  <p class="pl-key"><span>這段重點</span>卡住就回來翻這頁</p>
+</section>
+  </main>
+  </div>
+</div>
+<script>window.PDFLESSON = {"id": "1-5", "title": "辨認 AI 的錯：幻覺、附和，以及讓它只根據原文回答", "pdf": "media/1-5/spot-ai-mistakes-guide.pdf", "pdfName": "抓出AI的錯完整教學.pdf", "chapters": [{"k": "kinds", "t": "三種錯", "d": "幻覺、附和、漏看長什麼樣"}, {"k": "halluc", "t": "幻覺", "d": "看到哪四樣要先停、自己查到原件"}, {"k": "syco", "t": "附和", "d": "問題裡不放答案，被反駁時要它拿證據"}, {"k": "source", "t": "只根據原文", "d": "上傳、下指令、附原句；長文件先問哪裡讀不到"}, {"k": "try", "t": "動手做與測驗", "d": "用自己的檔案測四組、常見問題、下一課"}], "built": "2026-12-05", "draft": false}</script>
+<script src="../pixel.js"></script>
+<script src="roadmap8.js"></script>
+<script src="glossary.js"></script>
+<script src="pdf-chapter-core.js"></script>
+<script src="pdf-chapter.js"></script>
+<footer style="margin:0;padding:20px 16px 28px;text-align:center;opacity:.72;font:12.5px/1.6 PingFang TC,Microsoft JhengHei,Noto Sans TC,sans-serif">Paradigm 獨立製作，與 Anthropic 無關。</footer>
+</body>
+</html>
