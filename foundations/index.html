@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<script>(function(){var o={"paradigm-ai10.github.io": "/study-home", "paradigm-study.pages.dev": ""},h=location.hostname;if(!Object.prototype.hasOwnProperty.call(o,h))return;var p=location.pathname,x=o[h];if(x&&p.indexOf(x)===0)p=p.slice(x.length)||"/";location.replace("https://paradigmai10.com"+p+location.search+location.hash)})()</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://paradigmai10.com/foundations/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Paradigm AI 學習站">
+<meta property="og:title" content="AI 的底層｜Paradigm 學 AI">
+<meta property="og:description" content="從零學 AI 的底層：線性代數、機率與統計、資料結構與演算法、AI 基礎。每堂附研究所口試常見題與解答。">
+<meta property="og:url" content="https://paradigmai10.com/foundations/">
+<meta property="og:image" content="https://paradigmai10.com/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FFF4E0">
+<title>AI 的底層｜Paradigm 學 AI</title>
+<meta name="description" content="從零學 AI 的底層：線性代數、機率與統計、資料結構與演算法、AI 基礎。每堂附研究所口試常見題與解答。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Outfit:wght@500;600&display=swap">
+<style>
+  /* 獨立專案「AI 底層」的總覽頁：不在學習地圖裡。外觀跟課程總覽頁同一套。課上線時把那一列的 span.soon 換成連結。 */
+  :root {
+    --cream: #FFF4E0; --sheet: #FFFAF0; --grape: #3A2E5C;
+    --grape-2: rgba(58, 46, 92, .78); --grape-3: rgba(58, 46, 92, .74); --line: rgba(58, 46, 92, .18);
+    --coral-ink: #C0351F;
+    --la: #3A68AD; --ps: #7A55A3; --dsa: #2F7D55; --ai: #B0414F; --prep: #946510;
+    --zh: "Huninn", "PingFang TC", "Noto Sans TC", system-ui, sans-serif;
+    --en: "Outfit", "Huninn", system-ui, sans-serif;
+    --pad: clamp(16px, 4vw, 56px);
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--cream); }
+  body { margin: 0; background: var(--cream); color: var(--grape); font-family: var(--zh); font-size: 15.5px; line-height: 1.7; letter-spacing: .02em; -webkit-font-smoothing: antialiased; }
+  :focus-visible { outline: 3px solid var(--coral-ink); outline-offset: 3px; border-radius: 4px; }
+  a { color: inherit; }
+  h1, h2, p, ul { margin: 0; }
+  h1, h2 { font-weight: 400; }
+  ul { list-style: none; padding: 0; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 var(--pad) 64px; }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 18px; }
+  .wordmark { font: 600 13px/1 var(--en); letter-spacing: .26em; text-decoration: none; padding: 8px 0; }
+  .home { text-decoration: none; font-size: 14px; padding: 7px 13px 8px; border-radius: 8px; box-shadow: inset 0 0 0 1.5px var(--grape-3); line-height: 1.2; white-space: nowrap; }
+  .home:hover { box-shadow: inset 0 0 0 1.5px var(--grape); background: var(--sheet); }
+  .head { padding: clamp(28px, 6vh, 56px) 0 8px; display: grid; gap: 10px; }
+  .head h1 { font-size: clamp(30px, 2.7vw, 38px); line-height: 1.36; letter-spacing: .03em; }
+  .head p { font-size: 16px; color: var(--grape-2); max-width: 38em; }
+  section { margin-top: 36px; display: grid; gap: 12px; }
+  section h2 { font-size: 22px; letter-spacing: .03em; color: var(--hue); }
+  section h2 small { font: 500 14px var(--en); margin-left: 8px; color: var(--grape-3); letter-spacing: .04em; }
+  .list { background: var(--sheet); border-radius: 12px; box-shadow: inset 0 0 0 1px var(--line); }
+  .list li { display: grid; grid-template-columns: 72px 1fr auto; gap: 4px 14px; align-items: baseline; padding: 12px 18px; border-top: 1px solid var(--line); }
+  .list li:first-child { border-top: 0; }
+  .id { font: 600 15px/1.6 var(--en); color: var(--hue); white-space: nowrap; }
+  .soon { font-size: 13px; color: var(--grape-3); white-space: nowrap; }
+  @media (max-width: 520px) { .list li { grid-template-columns: 64px 1fr; } .soon { grid-column: 2; } }
+  .la { --hue: var(--la); } .ps { --hue: var(--ps); } .dsa { --hue: var(--dsa); } .ai { --hue: var(--ai); } .prep { --hue: var(--prep); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="wordmark" href="../crab/rooms/f4/index.html">PARADIGM</a>
+    <a class="home" href="../crab/rooms/f4/index.html">← 回首頁</a>
+  </div>
+
+  <div class="head">
+    <h1>AI 的底層</h1>
+    <p>線性代數、機率與統計、資料結構與演算法、AI 基礎。從零開始，不用先修過任何課；每堂先講直覺再講公式，最後附研究所口試常見題、自我檢測和解答。</p>
+  </div>
+
+  <section class="la">
+    <h2>線性代數<small>LA</small></h2>
+    <ul class="list">
+      <li><span class="id">LA-1</span><span>向量與矩陣：線性組合、矩陣乘法與線性轉換</span><span class="soon">即將推出</span></li>
+      <li><span class="id">LA-2</span><span>Ax=b、rank 與四個基本子空間</span><span class="soon">即將推出</span></li>
+      <li><span class="id">LA-3</span><span>行列式、特徵值與對角化</span><span class="soon">即將推出</span></li>
+      <li><span class="id">LA-4</span><span>正交投影、最小平方法與 SVD</span><span class="soon">即將推出</span></li>
+    </ul>
+  </section>
+
+  <section class="ps">
+    <h2>機率與統計<small>PS</small></h2>
+    <ul class="list">
+      <li><span class="id">PS-1</span><span>機率入門：計數、條件機率與貝氏定理</span><span class="soon">即將推出</span></li>
+      <li><span class="id">PS-2</span><span>隨機變數與常見分布</span><span class="soon">即將推出</span></li>
+      <li><span class="id">PS-3</span><span>期望值、變異數與極限定理</span><span class="soon">即將推出</span></li>
+      <li><span class="id">PS-4</span><span>統計推論：最大概似估計、信賴區間與假設檢定</span><span class="soon">即將推出</span></li>
+    </ul>
+  </section>
+
+  <section class="dsa">
+    <h2>資料結構與演算法<small>DSA</small></h2>
+    <ul class="list">
+      <li><span class="id">DSA-1</span><span>演算法與複雜度：Big-O、陣列、鏈結串列、堆疊與佇列</span><span class="soon">即將推出</span></li>
+      <li><span class="id">DSA-2</span><span>雜湊表、樹與堆積</span><span class="soon">即將推出</span></li>
+      <li><span class="id">DSA-3</span><span>排序、分治、貪婪與動態規劃</span><span class="soon">即將推出</span></li>
+      <li><span class="id">DSA-4</span><span>圖：走訪、最短路徑、最小生成樹與 NP 完全</span><span class="soon">即將推出</span></li>
+    </ul>
+  </section>
+
+  <section class="ai">
+    <h2>人工智慧基礎<small>AI</small></h2>
+    <ul class="list">
+      <li><span class="id">AI-1</span><span>機器學習基礎：模型、損失、梯度下降與過擬合</span><span class="soon">即將推出</span></li>
+      <li><span class="id">AI-2</span><span>神經網路：反向傳播、CNN 與 RNN</span><span class="soon">即將推出</span></li>
+      <li><span class="id">AI-3</span><span>Transformer、大型語言模型與生成模型</span><span class="soon">即將推出</span></li>
+    </ul>
+  </section>
+
+  <section class="prep">
+    <h2>口試準備<small>PREP</small></h2>
+    <ul class="list">
+      <li><span class="id">PREP</span><span>研究所口試怎麼準備：流程、題型與用 AI 模擬口試</span><span class="soon">即將推出</span></li>
+    </ul>
+  </section>
+</div>
+<footer style="margin:0;padding:20px 16px 28px;text-align:center;opacity:.72;font:12.5px/1.6 PingFang TC,Microsoft JhengHei,Noto Sans TC,sans-serif">Paradigm 獨立製作，與 Anthropic 無關。</footer>
+</body>
+</html>
