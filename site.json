@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05T18:44:05+08:00",
+ "generated": "2026-12-05T19:29:05+08:00",
  "lessons": [
   {
    "code": "L001",
@@ -30,15 +30,15 @@
   {
    "code": "L003",
    "id": "1-3",
-   "title": "Claude 網頁版、桌面版與手機 App：差在哪、該用哪一個",
+   "title": "Claude 網頁版與桌面版：差在哪、為什麼值得下載桌面版",
    "topic": 1,
    "type": "必修",
    "first": true,
    "group": "",
-   "ready": false,
+   "ready": true,
    "video": "",
    "case": "",
-   "live": false
+   "live": true
   },
   {
    "code": "L004",
