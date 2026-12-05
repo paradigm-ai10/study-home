@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05T11:25:02+08:00",
+ "generated": "2026-12-05T18:44:05+08:00",
  "lessons": [
   {
    "code": "L001",
@@ -1344,6 +1344,19 @@
    "code": "L142",
    "id": "12-E5",
    "title": "Hermes Agent：會自己長出 Skill 的開源個人 Agent",
+   "topic": 12,
+   "type": "選修",
+   "first": false,
+   "group": "",
+   "ready": false,
+   "video": "",
+   "case": "",
+   "live": false
+  },
+  {
+   "code": "L149",
+   "id": "12-E6",
+   "title": "Fusion MCP：讓 Claude 直接在 Fusion 裡建模",
    "topic": 12,
    "type": "選修",
    "first": false,
@@ -4336,6 +4349,7 @@
  "pages": [
   "L001",
   "L002",
+  "L003",
   "L009",
   "L023",
   "L024",
