@@ -487,19 +487,18 @@
 /* ── 1-5 自己的樣式（2026-12-05 草稿設計加的，同日頁面設計補上圖；以上是 1-1 的複本，字型沿用 media/1-1/fonts/）。
    選擇器一樣都用 .pdfdoc 開頭，課程審核台才吃得到。圖是頁面裡的行內 SVG，這裡只管外框和排版。 ── */
 
-/* 封面：阿ㄚ和放大鏡那張圖（SVG，網頁窄的時候不裁切，整張縮小） */
+/* 封面：實測截圖的局部（Haiku 認錯那段）＋阿ㄚ，兩張圖疊在暖色底上；網頁窄的時候不裁切，整張縮小 */
 .pdfdoc .cover .aya-hero { overflow: hidden; }
+.pdfdoc .aya-hero.real { position: relative; aspect-ratio: 42 / 30; background: linear-gradient(#FFE3A3, #FFF4E0); }
+.pdfdoc .aya-hero.real .shot { position: absolute; left: 4%; top: 27%; width: 74%; height: auto; border-radius: 2mm; border: 1.5px solid var(--grape); box-shadow: 1.2mm 1.4mm 0 0 rgba(58,46,92,.18); transform: rotate(-4deg); }
+.pdfdoc .aya-hero.real .aya { position: absolute; right: 1%; bottom: -1%; width: auto; height: 97%; }
 @media (max-width: 900px) {
-  .pdfdoc .pdfpage.cover > .aya-hero { aspect-ratio: auto; height: auto; max-width: 120mm; margin: 3mm 0 7mm; }
+  .pdfdoc .pdfpage.cover > .aya-hero { aspect-ratio: 42 / 30; height: auto; max-width: 120mm; margin: 3mm 0 7mm; }
 }
 
 /* 三種錯：三格，上面一張小圖，下面名稱和一句話 */
 .pdfdoc .kinds3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin: 2mm 0 6mm; }
 .pdfdoc .kinds3 > div { display: flex; flex-direction: column; background: var(--paper); border: 1.5px solid var(--line); border-radius: 3.5mm; overflow: hidden; box-shadow: 0 1.2mm 0 0 var(--line); }
-.pdfdoc .kinds3 .pic { display: block; width: 100%; height: auto; box-sizing: border-box; padding: 3.5mm 3mm 1.5mm; border-bottom: 1.5px solid var(--line); }
-.pdfdoc .kinds3 .k1 .pic { background: linear-gradient(#FFE6E0, #FFF6F3); }
-.pdfdoc .kinds3 .k2 .pic { background: linear-gradient(#FFEDC2, #FFF8E8); }
-.pdfdoc .kinds3 .k3 .pic { background: linear-gradient(#E9E2F6, #F7F4FC); }
 .pdfdoc .kinds3 b { display: block; padding: 2.8mm 4mm 0; font-size: 14pt; line-height: 1.3; }
 .pdfdoc .kinds3 .k1 b { color: #C9412F; }
 .pdfdoc .kinds3 .k2 b { color: #9A6A00; }
@@ -538,50 +537,37 @@
 .pdfdoc details.refs-box summary { cursor: pointer; font-weight: 700; color: var(--grape); font-size: 10.4pt; }
 .pdfdoc details.refs-box[open] summary { margin-bottom: 2mm; }
 
-/* 幻覺頁「看到這四樣先停」：2×2 小卡，左邊一個圖示（書、數字、信封、日曆） */
+/* 幻覺頁「看到這四樣先停」：2×2 小卡，只有字 */
 .pdfdoc .stop4 { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin: 2mm 0 5mm; }
-.pdfdoc .stop4 > div { display: grid; grid-template-columns: 12.5mm 1fr; gap: 3.2mm; align-items: start; border-radius: 3mm; padding: 3.2mm 4mm; border: 1.5px solid; font-size: 9.8pt; line-height: 1.6; color: var(--grape); box-shadow: 0 1mm 0 0 rgba(58,46,92,.08); }
+.pdfdoc .stop4 > div { border-radius: 3mm; padding: 3.2mm 4mm; border: 1.5px solid; font-size: 9.8pt; line-height: 1.6; color: var(--grape); box-shadow: 0 1mm 0 0 rgba(58,46,92,.08); }
 .pdfdoc .stop4 p { margin: 0; }
 .pdfdoc .stop4 > div b { display: block; font-size: 11.5pt; margin-bottom: .6mm; }
-.pdfdoc .stop4 .ic { display: block; width: 12.5mm; height: 12.5mm; border-radius: 3mm; }
-.pdfdoc .stop4 .m { background: #FFF7E2; border-color: #FFC857; } .pdfdoc .stop4 .m b { color: #9A6A00; } .pdfdoc .stop4 .m .ic { background: #FFE7AE; }
-.pdfdoc .stop4 .a { background: #FFF1EE; border-color: #FF6B57; } .pdfdoc .stop4 .a b { color: #C9412F; } .pdfdoc .stop4 .a .ic { background: #FFD9D1; }
-.pdfdoc .stop4 .p { background: #EFEBF7; border-color: #8C7DB8; } .pdfdoc .stop4 .p .ic { background: #DCD4EE; }
-.pdfdoc .stop4 .s { background: #EAF5EF; border-color: #6BAF8A; } .pdfdoc .stop4 .s b { color: #2F6B4A; } .pdfdoc .stop4 .s .ic { background: #CFE7DA; }
+.pdfdoc .stop4 .m { background: #FFF7E2; border-color: #FFC857; } .pdfdoc .stop4 .m b { color: #9A6A00; }
+.pdfdoc .stop4 .a { background: #FFF1EE; border-color: #FF6B57; } .pdfdoc .stop4 .a b { color: #C9412F; }
+.pdfdoc .stop4 .p { background: #EFEBF7; border-color: #8C7DB8; }
+.pdfdoc .stop4 .s { background: #EAF5EF; border-color: #6BAF8A; } .pdfdoc .stop4 .s b { color: #2F6B4A; }
 
-/* 只根據原文：三格流程圖，每格上面一張小圖；箭頭用 CSS 畫，不算一個段落 */
+/* 只根據原文：三格流程圖，每格上面一張真畫面（截圖左上角對齊、多的裁掉）；箭頭用 CSS 畫，不算一個段落 */
 .pdfdoc .flow4 .ar::before { content: "→"; }
 .pdfdoc .flow4.pics { font-size: 9.8pt; }
 .pdfdoc .flow4.pics .ar { font-size: 14pt; }
 .pdfdoc .flow4.pics > div:not(.ar) { padding: 0 3.4mm 3.4mm; border: 1.5px solid var(--line); border-radius: 3.5mm; overflow: hidden; box-shadow: 0 1.2mm 0 0 var(--line); }
-.pdfdoc .flow4.pics .pic { display: block; box-sizing: border-box; width: calc(100% + 6.8mm); height: auto; margin: 0 -3.4mm 2.6mm; padding: 3mm 3mm 2mm; background: linear-gradient(#FFEDC2, #FFF8E8); border-bottom: 1.5px solid var(--line); }
+.pdfdoc .flow4.pics .pic { display: block; width: calc(100% + 6.8mm); max-width: none; height: auto; aspect-ratio: 2 / 1; object-fit: cover; object-position: 0 0; margin: 0 -3.4mm 2.6mm; background: #fff; border-bottom: 1.5px solid var(--line); }
 .pdfdoc .flow4.pics .n { font-size: 11pt; }
-
-/* 動手做：四格，每格上面一張小圖，左上角是步驟號碼 */
-.pdfdoc ol.steps.pics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3.5mm; margin: 2mm 0 6mm; }
-.pdfdoc ol.steps.pics > li { margin: 0; padding: 0 3.2mm 3.4mm; background: var(--paper); border: 1.5px solid var(--line); border-radius: 3.5mm; overflow: hidden; box-shadow: 0 1.2mm 0 0 var(--line); font-size: 9.8pt; line-height: 1.6; }
-.pdfdoc ol.steps.pics > li::before { left: 2.2mm; top: 2.2mm; z-index: 1; }
-.pdfdoc ol.steps.pics .pic { display: block; box-sizing: border-box; width: calc(100% + 6.4mm); height: auto; margin: 0 -3.2mm 2.4mm; padding: 3mm 2mm 1.6mm; background: linear-gradient(#E9E2F6, #F7F4FC); border-bottom: 1.5px solid var(--line); }
 
 /* 角色那句：Q 版阿ㄚ半身＋圓角泡泡（1-1 的像素泡泡是配像素螃蟹的，這裡換成圓的） */
 .pdfdoc .tuan-say img.tuan.aya { width: auto; height: 34mm; }
 .pdfdoc .tuan-say .note { border-radius: 4mm; box-shadow: 0 0 0 1.5px var(--grape), 1.4mm 1.4mm 0 0 var(--sun); }
 .pdfdoc .tuan-say .note::before { left: -2.2mm; bottom: 3mm; width: 3.4mm; height: 3.4mm; transform: rotate(45deg); box-shadow: -1.5px 1.5px 0 0 var(--grape); }
 
-@media (max-width: 900px) {
-  .pdfdoc .flow4.pics .pic { height: 30mm; }
-}
 @media (max-width: 620px) {
   .pdfdoc .pz-fig.shot { max-width: 100%; }
   .pdfdoc .fit { flex-direction: column; }
   .pdfdoc .kinds3 { grid-template-columns: 1fr; gap: 3mm; }
-  .pdfdoc .kinds3 .pic { height: 30mm; }
   .pdfdoc .bub { gap: 2.4mm 7mm; padding: 3mm 3mm 3.4mm; }
   .pdfdoc .bub .h { font-size: 8.8pt; padding: .5mm 2.2mm; }
   .pdfdoc .bub .x, .pdfdoc .bub .o { font-size: 9.6pt; padding: 2mm 3mm; }
   .pdfdoc .bub .o::before { left: -5.4mm; font-size: 10pt; }
   .pdfdoc .stop4 { grid-template-columns: 1fr; }
-  .pdfdoc ol.steps.pics { grid-template-columns: 1fr 1fr; gap: 3mm; }
-  .pdfdoc ol.steps.pics > li { font-size: 9.4pt; }
   .pdfdoc .tuan-say img.tuan.aya { width: auto; height: 24mm; }
 }
