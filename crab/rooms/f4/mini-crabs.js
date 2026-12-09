@@ -59,8 +59,11 @@ async function main() {
     const hitFront = probe.intersectObject(holder, true)[0]; if (hitFront) front = hitFront.point.z;
     const bw = size.x * 0.4, badge = new THREE.Mesh(new THREE.PlaneGeometry(bw, bw * 0.375), new THREE.MeshStandardMaterial({ map: badgeTexture(s), transparent: true, roughness: 0.7, polygonOffset: true, polygonOffsetFactor: -2 }));
     badge.position.set(0, chestY, front + size.z * 0.012); turn.add(badge);
-    // its own small warm light from the front, so it is not lost in the dark at the edge of the desk
-    const glow = new THREE.PointLight(0xffd9a8, 1.6, size.y * 5, 2); glow.position.set(0, size.y * 1.4, size.z * 1.6); turn.add(glow);
+    // its own small warm light from the front, so it is not lost in the dark at the edge of the desk. The light itself comes from
+    // study.js, which put it in the scene (dark) before the shaders were built; here it only moves onto the crab. It is switched by
+    // its strength and never hidden or removed (see lit() below): a change in how many lights there are rebuilds every shader on the desk.
+    const glow = (f2.miniGlows && f2.miniGlows[i]) || new THREE.PointLight(0xffd9a8, 0, 0, 2);   // (an older study.js still in the cache: make one, as before)
+    glow.distance = size.y * 5; glow.position.set(0, size.y * 1.4, size.z * 1.6); turn.add(glow);
     // what the pointer hits: a box round the crab and its flag (drawn nowhere)
     const hit = new THREE.Mesh(new THREE.BoxGeometry(size.x * 0.82, size.y * 1.05, size.z * 0.9), new THREE.MeshBasicMaterial({ visible: false }));
     hit.position.set(0, size.y * 0.6, 0); hit.userData.mini = i; root.add(hit);
@@ -70,7 +73,7 @@ async function main() {
       const c = clipOf(n); if (!c) return; const act = mixer.clipAction(c); a[n] = act;
       if (n === 'idle') act.play(); else { act.setLoop(THREE.LoopOnce, 1); act.clampWhenFinished = false; }
     });
-    return { s, root, body, turn, badge, glow, hit, mixer, a, size, x: 0, to: 0, speed: 0, wait: 0.6 + i * 0.9, held: false, face: 0, phase: Math.random() * 6 };
+    return { s, root, body, turn, holder, badge, glow, hit, mixer, a, size, x: 0, to: 0, speed: 0, wait: 0.6 + i * 0.9, held: false, face: 0, phase: Math.random() * 6 };
   });
   const play = (c, n, speed = 1) => { const act = c.a[n]; if (!act) return; act.reset(); act.setEffectiveTimeScale(speed); act.setEffectiveWeight(1); act.play(); };
 
@@ -88,9 +91,12 @@ async function main() {
   /* who is on: the live desk, not while the crab packs up, the big map is open, or the poster is all there is */
   const active = () => html.classList.contains('is-3d') && !html.classList.contains('pk-leaving') && !html.dataset.arrive && !html.classList.contains('has-map') && S.introDone && bigW > 0;
   let shown = null;
+  const GLOW_I = 1.6;
+  // in or out of sight: the crab and its patch are hidden, its light only goes dark (it must stay in the scene, see where it is made)
+  const lit = (c, on) => { c.holder.visible = c.badge.visible = on; c.glow.intensity = on ? GLOW_I : 0; };
   function setShown(on) {
     if (on === shown) return; shown = on;
-    crabs.forEach((c) => { c.root.visible = on; });
+    crabs.forEach((c) => lit(c, on));
     if (window.__socialLane) window.__socialLane.hide(on);      // the flat crabs step aside while the clay ones are out
     if (!on) setHeld(null);
   }
@@ -222,8 +228,8 @@ async function main() {
     const cam = new THREE.PerspectiveCamera(28, 1, 0.01, 50);
     const out = {};
     crabs.forEach((c) => {
-      const keep = { p: c.root.position.clone(), parent: c.root.parent, by: c.body.position.y, bz: c.body.rotation.z, ty: c.turn.rotation.y, vis: c.root.visible };
-      sc.add(c.root); c.root.position.set(0, 0, 0); c.turn.rotation.y = 0; c.root.visible = true; c.body.position.y = 0; c.body.rotation.z = 0; c.root.updateMatrixWorld(true);
+      const keep = { p: c.root.position.clone(), parent: c.root.parent, by: c.body.position.y, bz: c.body.rotation.z, ty: c.turn.rotation.y, vis: c.holder.visible };
+      sc.add(c.root); c.root.position.set(0, 0, 0); c.turn.rotation.y = 0; lit(c, true); c.body.position.y = 0; c.body.rotation.z = 0; c.root.updateMatrixWorld(true);
       const box = new THREE.Box3().setFromObject(c.turn); const ctr = box.getCenter(new THREE.Vector3()); const sz = box.getSize(new THREE.Vector3());
       const d = Math.max(sz.x, sz.y) * 0.56 / Math.tan(14 * Math.PI / 180);
       cam.position.set(ctr.x, ctr.y + d * 0.32, ctr.z + d); cam.lookAt(ctr.x, ctr.y - sz.y * 0.04, ctr.z);
@@ -233,7 +239,7 @@ async function main() {
         else { c.mixer.update(0.001); c.body.position.y = 0; c.body.rotation.z = 0; }
         r.render(sc, cam); out[c.s.id + '-' + k] = r.domElement.toDataURL('image/png');
       });
-      keep.parent.add(c.root); c.root.position.copy(keep.p); c.body.position.y = keep.by; c.body.rotation.z = keep.bz; c.turn.rotation.y = keep.ty; c.root.visible = keep.vis;
+      keep.parent.add(c.root); c.root.position.copy(keep.p); c.body.position.y = keep.by; c.body.rotation.z = keep.bz; c.turn.rotation.y = keep.ty; lit(c, keep.vis);
     });
     r.dispose(); return out;
   }

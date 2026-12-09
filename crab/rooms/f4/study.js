@@ -645,6 +645,10 @@ async function boot() {
   glow.position.set(DOME.x, DOME.y + 0.1, DOME.z);
   const bounce = new THREE.HemisphereLight(0x000000, 0xffc890, 0);         // lamp light coming back up off the desk
   scene.add(hemi, rim, rim.target, spot, spot.target, glow, bounce);
+  // the two little social crabs (mini-crabs.js) each carry a small light. Those lights are made here, dark, before the shaders are
+  // built, and never leave the scene: a light that turns up later makes three.js rebuild every lit shader on the desk in the
+  // middle of a frame (2026-12-09: the desk froze for seconds right after it appeared). mini-crabs.js picks them up and turns them on.
+  const miniGlows = [0, 1].map(() => new THREE.PointLight(0xffd9a8, 0, 0, 2)); scene.add(...miniGlows);
   spot.castShadow = SHADOWS; spot.shadow.mapSize.setScalar(LIGHT ? 1024 : 2048); spot.shadow.camera.near = 0.3; spot.shadow.camera.far = 9;
   spot.shadow.focus = 0.9; spot.shadow.bias = LIGHT ? -0.001 : -0.0005; spot.shadow.normalBias = LIGHT ? 0.045 : 0.03;
   const SPOT_I = 21.5, GLOW_I = 2.2;
@@ -2089,6 +2093,7 @@ async function boot() {
     stats: () => ({ calls: renderer.info.render.calls, tris: renderer.info.render.triangles, tex: renderer.info.memory.textures, layout: S.layout, intro: S.intro }),
     S, L, scene, camera, renderer, props, LAYOUT, applyLayout, fit, canvas, acts,
     say, play, walkTo, crabRoot, later,          // for decor.js (書桌佈置, 2026-11-21): the crab hands the thing over itself
+    miniGlows,                                   // for mini-crabs.js: its two lights, already counted in every shader (see the lights above)
   };
   if (CAPTURE) return;
   const clock = new THREE.Clock();
