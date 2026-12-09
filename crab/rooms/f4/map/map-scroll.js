@@ -275,6 +275,7 @@ vec3 woodBump(vec3 n, vec3 vp, float h) {
       const rodLo = mkRod(), rodHi = mkRod();
       G.add(mF, mB, mBand, rodLo, rodHi);
       G.traverse((o) => { if (o.isMesh) o.castShadow = true; });
+      if (f2.warm) await f2.warm(G);   // paper, silk and rods are new to the desk: their shaders are built off to the side before the swap below (study.js warm)
       // This scroll IS the map on the desk: it lies there open, in the place of study.js's own sheet (which stays, unseen,
       // to carry the flags), and it is this same object that winds up and comes to you.
       sheet.material.visible = false;

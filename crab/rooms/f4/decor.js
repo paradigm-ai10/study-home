@@ -380,7 +380,8 @@ async function main() {
   for (let i = 0; i < BITS; i++) { const c = PAL[i % PAL.length]; bitsCol.set([c.r, c.g, c.b], i * 3); bitsVel.push(new V3()); }
   bitsGeo.setAttribute('position', new THREE.BufferAttribute(bitsPos, 3)); bitsGeo.setAttribute('color', new THREE.BufferAttribute(bitsCol, 3));
   const bits = new THREE.Points(bitsGeo, new THREE.PointsMaterial({ size: 0.075, vertexColors: true, transparent: true, opacity: 0, depthWrite: false, sizeAttenuation: true }));
-  bits.frustumCulled = false; bits.raycast = () => {}; scene.add(bits); let bitsAt = -99;
+  bits.frustumCulled = false; bits.raycast = () => {}; let bitsAt = -99;
+  (f2.warm ? f2.warm(bits) : Promise.resolve()).then(() => scene.add(bits));   // its shader is built off to the side first (study.js warm): drawn straight away it stalled a frame
   function burst(p) {
     if (REDUCED) return; bitsAt = now();
     for (let i = 0; i < BITS; i++) { bitsPos.set([p.x, p.y, p.z], i * 3); const a = Math.random() * 6.283, s = 0.6 + Math.random() * 1.1; bitsVel[i].set(Math.cos(a) * s * 0.7, 1.6 + Math.random() * 1.8, Math.sin(a) * s * 0.7); }
@@ -810,6 +811,7 @@ async function main() {
     keepRoot = new THREE.Group(); keepRoot.name = 'decor:keepshelf'; keepRoot.add(g.scene);
     keepRoot.position.fromArray(KS.pos); keepRoot.rotation.y = rad(KS.rotY || 0); keepRoot.visible = S.layout === 'wide';
     keepRoot.traverse((o) => { if (/^seat_(\d+)/.test(o.name)) seatAt[+RegExp.$1] = o.position.clone(); if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+    if (f2.warm) await f2.warm(keepRoot);   // brass and oak are new to the desk: their shaders are built off to the side first (study.js warm)
     scene.add(keepRoot);
     const hit = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.6, 0.9), new THREE.MeshBasicMaterial({ visible: false })); hit.position.set(0, 0.3, 0); keepRoot.add(hit);
     let looking = 0;

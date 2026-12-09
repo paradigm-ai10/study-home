@@ -58,6 +58,9 @@
 /* while the crab packs the page up (pack-fx), or a card covers the desk on a phone, the little ones step aside */
 html.pk-leaving .sc-lane, html[data-arrive] .sc-lane { opacity: 0; transition: opacity 160ms ease-out; }
 @media (max-width: 767px) { html.has-card .sc-lane { opacity: 0; pointer-events: none; } }
+/* the big map is open over the live desk: the clay crabs (mini-crabs.js) step off the desk and hand the lane back, but the flat
+   ones must not turn up under the unrolling scroll (2026-12-09: they showed at the foot of the page for the length of the move) */
+html.is-3d.has-map .sc-lane { opacity: 0; pointer-events: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .sc-crab .sc-body, .sc-crab .sc-legs-a, .sc-crab .sc-legs-b, .sc-crab .sc-claw-r { animation: none !important; }

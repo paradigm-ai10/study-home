@@ -2094,6 +2094,10 @@ async function boot() {
     S, L, scene, camera, renderer, props, LAYOUT, applyLayout, fit, canvas, acts,
     say, play, walkTo, crabRoot, later,          // for decor.js (書桌佈置, 2026-11-21): the crab hands the thing over itself
     miniGlows,                                   // for mini-crabs.js: its two lights, already counted in every shader (see the lights above)
+    // for whatever joins the desk after it is up (mini-crabs.js, decor.js, map-scroll.js): build its shaders off to the side first, then
+    // add it. A new material drawn for the first time otherwise links its shader in the middle of a frame (about 0.4 s each on a
+    // cold start, 2026-12-09). Give it a thing that is not in the scene yet and has no lights of its own; wait for the promise, then add.
+    warm: async (o) => { try { if (renderer.compileAsync) await renderer.compileAsync(o, camera, scene); } catch (e) { /* then it is built on first draw, as before */ } },
   };
   if (CAPTURE) return;
   const clock = new THREE.Clock();

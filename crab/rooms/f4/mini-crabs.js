@@ -89,11 +89,14 @@ async function main() {
   const bigPlay = (n) => { const x = acts[n]; if (!x || x.isRunning()) return; x.reset(); x.timeScale = 1; x.setEffectiveWeight(1); x.play(); };   // the same as study.js play()
 
   /* who is on: the live desk, not while the crab packs up, the big map is open, or the poster is all there is */
-  const active = () => html.classList.contains('is-3d') && !html.classList.contains('pk-leaving') && !html.dataset.arrive && !html.classList.contains('has-map') && S.introDone && bigW > 0;
+  let warmed = !f2.warm;   // the patch on the chest is the one new material here: its shader is built off to the side before the crabs come out (study.js warm)
+  const active = () => html.classList.contains('is-3d') && !html.classList.contains('pk-leaving') && !html.dataset.arrive && !html.classList.contains('has-map') && S.introDone && bigW > 0 && warmed;
   let shown = null;
   const GLOW_I = 1.6;
   // in or out of sight: the crab and its patch are hidden, its light only goes dark (it must stay in the scene, see where it is made)
   const lit = (c, on) => { c.holder.visible = c.badge.visible = on; c.glow.intensity = on ? GLOW_I : 0; };
+  crabs.forEach((c) => lit(c, false));   // out of sight until then (nothing of them is drawn before the first tick)
+  if (f2.warm) Promise.all(crabs.map((c) => f2.warm(c.badge))).then(() => { warmed = true; });
   function setShown(on) {
     if (on === shown) return; shown = on;
     crabs.forEach((c) => lit(c, on));
