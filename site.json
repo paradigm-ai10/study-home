@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06T00:44:33+08:00",
+ "generated": "2026-12-09T19:52:29+08:00",
  "lessons": [
   {
    "code": "L001",
@@ -36,7 +36,7 @@
    "first": true,
    "group": "",
    "ready": true,
-   "video": "",
+   "video": "https://youtube.com/shorts/mNPtF_mgAuw",
    "case": "",
    "live": true
   },
