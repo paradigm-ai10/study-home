@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T16:47:24+08:00",
+ "generated": "2026-12-19T21:48:47+08:00",
  "lessons": [
   {
    "code": "L001",
@@ -529,10 +529,10 @@
    "type": "必修",
    "first": true,
    "group": "",
-   "ready": false,
+   "ready": true,
    "video": "",
    "case": "",
-   "live": false
+   "live": true
   },
   {
    "code": "L040",
@@ -4369,6 +4369,7 @@
   "L024",
   "L032",
   "L038",
+  "L039",
   "L095",
   "L141"
  ],

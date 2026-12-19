@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<script>(function(){var o={"paradigm-ai10.github.io": "/study-home", "paradigm-study.pages.dev": ""},h=location.hostname;if(!Object.prototype.hasOwnProperty.call(o,h))return;var p=location.pathname,x=o[h];if(x&&p.indexOf(x)===0)p=p.slice(x.length)||"/";location.replace("https://paradigmai10.com"+p+location.search+location.hash)})()</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="description" content="AI 工具比較：Claude、ChatGPT、Gemini 怎麼選。Paradigm AI 學習站的免費中文課程，附完整教學 PDF 與動手練習，不會寫程式也學得會。">
+<link rel="canonical" href="https://paradigmai10.com/lessons/7-1.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Paradigm AI 學習站">
+<meta property="og:title" content="AI 工具比較：Claude、ChatGPT、Gemini 怎麼選｜Paradigm 學 AI">
+<meta property="og:description" content="AI 工具比較：Claude、ChatGPT、Gemini 怎麼選。Paradigm AI 學習站的免費中文課程，附完整教學 PDF 與動手練習，不會寫程式也學得會。">
+<meta property="og:url" content="https://paradigmai10.com/lessons/7-1.html">
+<meta property="og:image" content="https://paradigmai10.com/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 工具比較：Claude、ChatGPT、Gemini 怎麼選｜Paradigm 學 AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap">
+<link rel="stylesheet" href="media/7-1/pdf.css">
+<link rel="stylesheet" href="pdf-lesson.css">
+<link rel="stylesheet" href="pdf-flip.css">
+<link rel="stylesheet" href="pdf-chapter.css">
+</head>
+<body data-flip="chapter">
+<!-- 網頁課（7-1）。草稿 v4（2026-12-19，照阿ㄚ審 v3 的意見改）定版上線。結構照 12-3.html；樣式在 media/7-1/pdf.css 最後一段。
+     內容稿與出處：media/7-1/src/notes/7-1-內容稿.md、7-1-實測紀錄.md、7-1-來源紀錄.md；截圖由 media/7-1/src/crop_shots.py 從實測原檔裁。
+     下載用的 PDF、.md 由 media/7-1/src/make_downloads.mjs 從這一頁產生，改了這頁要重跑。
+     有時效的一句：p5 學生方案「2026-12-31 前要兌換」，過了要改。 -->
+<header class="pl-top" id="top"></header>
+<div class="pl-map" id="map"></div>
+<div class="pl-strip" id="strip" aria-hidden="true"></div>
+<button type="button" class="pl-opener" id="opener" aria-controls="side" aria-expanded="false" hidden>目錄</button>
+<div class="pl-wrap">
+  <nav class="pl-side" id="side" aria-label="這課的章節"></nav>
+  <div class="pl-main">
+  <div class="pl-run" id="run"></div>
+  <main class="pdfdoc" id="doc">
+<!-- 封面：左邊 Q 版阿ㄚ，右邊三張實測截圖斜疊 -->
+<section class="pdfpage cover" id="p1" data-n="1">
+  <div class="brand">PARADIGM · 7-1</div>
+  <h1>御三家：Claude、ChatGPT、Gemini 怎麼選</h1>
+  <div class="tagline">先看它們做出什麼，再決定先用哪一個</div>
+  <p class="who">給聽過這三個名字、不知道先用哪一個的人。</p>
+  <figure class="tuan-hero aya-hero c71-hero">
+    <div class="c71-stage">
+      <span class="c71-th th2"><img src="media/7-1/img/t3-claude.webp" width="836" height="420" alt="Claude 寫的請假信郵件卡片"><i>Claude</i></span>
+      <span class="c71-th th1"><img src="media/7-1/img/t5-gemini.webp" width="560" height="698" alt="Gemini 做的尾牙邀請圖"><i>Gemini</i></span>
+      <span class="c71-th th3"><img src="media/7-1/img/cover-chatgpt.webp" width="640" height="182" alt="ChatGPT 讀費用表的答案"><i>ChatGPT</i></span>
+      <img class="c71-aya" src="media/7-1/img/aya_hello.webp" alt="Q 版阿ㄚ揮手打招呼">
+    </div>
+    <figcaption><b>阿ㄚ：</b>同一題丟給三家，差在哪一看就知道。</figcaption>
+  </figure>
+  <div class="learn-t">學完這課，你能</div>
+  <ol class="pz-ol">
+    <li><b>照自己的情況</b>選一個先用。</li>
+    <li><b>知道</b>三家的月費與學生方案，和預設會不會拿你的對話去訓練。</li>
+    <li><b>看懂</b>三家聊天以外還有什麼，寫程式的 Agent 差在哪。</li>
+  </ol>
+  <div class="meta"><span>閱讀約 8 分鐘</span><span>聊天部分免費版就能照著試</span></div>
+  <div class="toc" id="toc"><div class="toc-t">目錄</div></div>
+</section>
+<!-- 主圖：三家設定卡；下面是給的四個任務 -->
+<section class="pdfpage" id="p2" data-n="2" data-ch="test" data-tl="怎麼測的：先設好三家，再給同樣的任務">
+  <h1>先設好三家，再給同樣的任務</h1>
+  <p class="lead">每個任務三家都用<span class="em">一模一樣的句子</span>問，一個任務開一個新對話。</p>
+  <h2>三家設定如下</h2>
+  <div class="three c71-cond">
+    <div><b>Claude</b>Ultra 方案（每月 US$200），模型選單顯示「Opus 5.5 Extra」。</div>
+    <div><b>ChatGPT</b>Plus 方案（每月 NT$690），模型 GPT-6.2。</div>
+    <div><b>Gemini</b>Google AI Pro 方案（每月 NT$650），模型選單顯示「Neon」。</div>
+  </div>
+  <p class="sum">三家的方案不同級，所以看的是「這個設定做出什麼」，不是聰明排名。</p>
+  <h2>給的任務</h2>
+  <ul class="pz-ul c71-who">
+    <li><b>做圖</b>做一張直式尾牙邀請圖，上面要有三行中文字。</li>
+    <li><b>讀圖</b>看一張費用表的圖，抓出算錯的數字。</li>
+    <li><b>寫信</b>寫一封 150 字內的請假信。</li>
+    <li><b>問函數</b>問一個 Excel 裡不存在的函數，看會不會亂編。</li>
+  </ul>
+  <p class="small">ChatGPT 2026-12-11 測，其他兩家 2026-12-08。</p>
+  <p class="pl-key"><span>這段重點</span>寫信、問函數三家都做到；差最多的是做圖和讀圖</p>
+</section>
+<!-- 主圖：三張尾牙邀請圖並排（Gemini、ChatGPT 生圖，Claude 程式畫圖；ChatGPT 是 12-11 登入後重測）；副圖：讀圖對照 -->
+<section class="pdfpage" id="p3" data-n="3" data-ch="diff" data-tl="差最多的兩題：做圖與讀圖">
+  <h1>做圖：同一句話，三種結果</h1>
+  <p class="lead">請三家做一張直式尾牙邀請圖，圖上要有三行指定的中文字。</p>
+  <div class="c71-t5">
+    <figure class="pz-fig shot g">
+      <img src="media/7-1/img/t5-gemini.webp" width="560" height="698" alt="Gemini 做的直式尾牙邀請圖：紅底金色燈籠、牡丹與雲紋，中間三行字：2027 尾牙、1 月 22 日（五）18:30、公司一樓大廳" loading="lazy">
+      <figcaption><span class="tag">Gemini｜Google AI Pro｜Neon</span>沒說半句話，直接給一張直式圖，字沒錯、沒亂碼。</figcaption>
+    </figure>
+    <figure class="pz-fig shot o">
+      <img src="media/7-1/img/t5-chatgpt-login.webp" width="490" height="615" alt="ChatGPT 生成的直式尾牙邀請圖：深紅底、金色圓框、梅花與兩盞燈籠，三行字：2027尾牙、1月22日（五）18:30、公司一樓大廳" loading="lazy">
+      <figcaption><span class="tag">ChatGPT｜Plus｜GPT-6.2</span>也直接出圖，字都對。</figcaption>
+    </figure>
+    <figure class="pz-fig shot c">
+      <img src="media/7-1/img/t5-claude.webp" width="385" height="574" alt="Claude 在對話裡用程式畫出的直式邀請圖：深紅底、金框、圓月梅枝、底部波紋，三行字：2027 尾牙、1 月 22 日（五）18:30、公司一樓大廳" loading="lazy">
+      <figcaption><span class="tag">Claude｜Ultra｜Opus 5.5 Extra</span>不能生圖，改用程式畫出來，要截圖才能用。</figcaption>
+    </figure>
+  </div>
+  <h2>讀圖：Gemini 拒答兩次</h2>
+  <p class="pz-p">給一張有一格加錯的費用表，問三個問題：哪季行銷費最高、全年總共多少、哪個數字算錯。</p>
+  <div class="c71-t2">
+    <figure class="pz-fig shot">
+      <img class="nat" src="media/7-1/img/t2-gemini-q.webp" width="318" height="150" alt="Gemini 臨時對話截圖：使用者附上費用表縮圖，問哪一季的行銷費最高、全年四項費用總共多少、表裡有沒有哪個數字算錯" loading="lazy">
+      <img class="nat c71-ans" src="media/7-1/img/t2-gemini-refuse2.webp" width="298" height="52" alt="Gemini 用簡體字回答：我只是一个语言模型，理解不了这个问题，因此没法帮上忙。" loading="lazy">
+      <figcaption><span class="tag">Gemini｜Google AI Pro｜Neon</span>問題與第 1 次的回覆。</figcaption>
+    </figure>
+    <figure class="pz-fig shot">
+      <img src="media/7-1/img/t2-claude-table.webp" width="433" height="216" alt="測試用的 2026 年業務部費用表：四季的人事費、行銷費、差旅費、軟體訂閱，全年合計列的差旅費寫 189,000" loading="lazy">
+      <img class="c71-ans" src="media/7-1/img/t2-claude-answer.webp" width="320" height="94" alt="Claude 的回答：一、行銷費最高的一季：第三季，131,700 元。二、全年四項費用總計：1,506,200 元（以正確加總計算）" loading="lazy">
+      <figcaption><span class="tag">Claude｜Ultra｜Opus 5.5 Extra</span>附的費用表與第一、二題答案。</figcaption>
+    </figure>
+    <figure class="pz-fig shot o scrollx">
+      <div class="cg-w"><div>
+      <img class="cg-a" src="media/7-1/img/t2-chatgpt-login-a.webp" width="325" height="82" alt="ChatGPT 回答第二題：依照表中全年合計數字 1,515,200 元；修正表中的計算錯誤後 1,514,200 元" loading="lazy">
+      <img class="cg-b" src="media/7-1/img/t2-chatgpt-login-b.webp" width="715" height="212" alt="ChatGPT 的核對表：行銷費標多算 1,000、差旅費標多算 9,000，全年總費用正確合計寫 1,505,200" loading="lazy">
+      <img class="cg-c" src="media/7-1/img/t2-chatgpt-login-c.webp" width="760" height="24" alt="ChatGPT 回覆最後一句：因此，實際上行銷費合計正確，只有差旅費合計錯誤，全年正確總費用為 1,506,200 元。" loading="lazy">
+      </div></div>
+      <figcaption><span class="tag">ChatGPT｜Plus｜GPT-6.2</span><span class="sx-hint">圖可以左右滑。</span></figcaption>
+    </figure>
+  </div>
+  <ul class="pz-ul c71-who">
+    <li><b>Claude</b>三題全對，抓到差旅費寫 189,000、其實是 180,000。</li>
+    <li><b>ChatGPT</b>總數寫了三個才自己更正。</li>
+    <li><b>Gemini</b>從「圖片」入口附圖兩次，兩次都用簡體字拒答。</li>
+    <li><b>Gemini 第三次</b>改從「上傳檔案」入口附同一張圖才答對，有些金額顯示成亂碼。兩個入口為什麼不同，官方沒說。</li>
+  </ul>
+  <p class="pl-key"><span>這段重點</span>做圖找 Gemini 或 ChatGPT；讀表格對數字，這次只有 Claude 一次全對</p>
+</section>
+<!-- 主圖：兩封請假信並排（Gemini 的 Gmail 草稿、Claude 的郵件卡片） -->
+<section class="pdfpage" id="p4" data-n="4" data-ch="detail" data-tl="另外兩題：差在細節">
+  <h1>答案差不多，差在細節</h1>
+  <p class="lead">寫信、問不存在的函數，<span class="em">三家都做到了。</span></p>
+  <div class="c71-t3">
+    <figure class="pz-fig shot">
+      <img src="media/7-1/img/t3-gemini.webp" width="390" height="346" alt="Gemini 截圖：上面一句簡體字「我帮你拟了这份草稿。」，下面是 Gmail 草稿卡片，有收件者欄、主旨「請假通知：12/16（三）請假一天」、內文「主管您好，下週三（12/16）要帶媽媽回診，想請假一天。」" loading="lazy">
+      <figcaption><span class="tag">Gemini｜Google AI Pro｜Neon</span>Gmail 草稿。</figcaption>
+    </figure>
+    <figure class="pz-fig shot scrollx">
+      <div class="sx"><img src="media/7-1/img/t3-claude.webp" width="836" height="420" alt="Claude 的郵件卡片：主旨「12/16（三）請假一天」，內文開頭是 [稱呼] 您好，手機寫 [手機號碼]，署名寫 [你的名字]，下面有 Copy 和 Send via Gmail 兩顆鈕" loading="lazy"></div>
+      <figcaption><span class="tag">Claude｜Ultra｜Opus 5.5 Extra</span>郵件卡片。<span class="sx-hint">圖可以左右滑。</span></figcaption>
+    </figure>
+  </div>
+  <h2>寫信</h2>
+  <div class="three c71-cond">
+    <div><b>Gemini</b>直接開成 Gmail 草稿、自動簽名，但前面那句說明是簡體字。</div>
+    <div><b>Claude</b>郵件卡片，稱呼、手機、名字留空格給你填。</div>
+    <div><b>ChatGPT</b>郵件卡片，直接寫「主管您好」。</div>
+  </div>
+  <p class="pz-p">三家都在 150 字內。</p>
+  <h2>問不存在的函數</h2>
+  <p class="pz-p">問 Excel 沒有的函數 XLOOKUPIF，三家第一句都直接說 Excel 沒有這個函數，沒人編出假語法。</p>
+  <p class="pl-key"><span>這段重點</span>寫信差在名字、電話要不要你自己填；不存在的函數，三家都沒亂編</p>
+</section>
+<!-- 主圖：決策圖（全課唯一一張自己畫的圖）；手機換直的那張 -->
+<section class="pdfpage" id="p5" data-n="5" data-ch="pick" data-tl="怎麼選：看你最常做什麼">
+  <h1>看你最常做什麼來選</h1>
+  <p class="lead">依據是你<span class="em">每天叫 AI 做的事</span>，不是模型名字。</p>
+  <figure class="pz-fig dia c71-tree">
+    <svg class="wide has-tall" viewBox="0 0 680 330" role="img" aria-label="決策圖：最上面一格「你最常叫 AI 做什麼？」，往下分四條：做海報、邀請圖 → Gemini 或 ChatGPT；每天用 Gmail、雲端硬碟 → Gemini；讀表格、對數字 → Claude；寫信、問問題 → 三家都可以。最下面一格：還不確定？同一題丟兩家比一次。">
+      <defs>
+        <linearGradient id="w71-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF9EE"/><stop offset="1" stop-color="#FBEBCD"/></linearGradient>
+        <linearGradient id="w71-top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55467F"/><stop offset="1" stop-color="#3A2E5C"/></linearGradient>
+        <linearGradient id="w71-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD98A"/><stop offset="1" stop-color="#FFC24A"/></linearGradient>
+        <linearGradient id="w71-c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1ECFA"/><stop offset="1" stop-color="#DCD3EF"/></linearGradient>
+        <linearGradient id="w71-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF8F2"/><stop offset="1" stop-color="#D3ECDD"/></linearGradient>
+        <filter id="w71-sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="2.2" flood-color="#3A2E5C" flood-opacity=".18"/></filter>
+      </defs>
+      <rect width="680" height="330" rx="18" fill="url(#w71-bg)"/>
+      <g fill="none" stroke="#3A2E5C" stroke-linecap="round">
+        <path d="M340 66V92" stroke-width="4"/>
+        <path d="M85 92H595" stroke-width="4"/>
+        <path d="M85 92V108M255 92V108M425 92V108M595 92V108" stroke-width="2.5"/>
+      </g>
+      <g fill="none" stroke="#C9412F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M85 174V192M79 186l6 7l6 -7"/><path d="M255 174V192M249 186l6 7l6 -7"/><path d="M425 174V192M419 186l6 7l6 -7"/><path d="M595 174V192M589 186l6 7l6 -7"/>
+      </g>
+      <rect x="200" y="16" width="280" height="50" rx="25" fill="url(#w71-top)" filter="url(#w71-sh)"/>
+      <text x="340" y="48" text-anchor="middle" font-size="19" font-weight="800" fill="#FFF4E0">你最常叫 AI 做什麼？</text>
+      <g fill="#FFFDF8" stroke="#3A2E5C" stroke-width="1.5" filter="url(#w71-sh)">
+        <rect x="10" y="108" width="150" height="64" rx="12"/><rect x="180" y="108" width="150" height="64" rx="12"/><rect x="350" y="108" width="150" height="64" rx="12"/><rect x="520" y="108" width="150" height="64" rx="12"/>
+      </g>
+      <g text-anchor="middle" font-size="15.5" font-weight="700" fill="#3A2E5C">
+        <text x="85" y="146">做海報、邀請圖</text>
+        <text x="255" y="135">每天用 Gmail、</text><text x="255" y="157">雲端硬碟</text>
+        <text x="425" y="146">讀表格、對數字</text>
+        <text x="595" y="146">寫信、問問題</text>
+      </g>
+      <g stroke-width="2" filter="url(#w71-sh)">
+        <rect x="16" y="196" width="138" height="44" rx="22" fill="url(#w71-g)" stroke="#C98A12"/>
+        <rect x="192" y="196" width="126" height="44" rx="22" fill="url(#w71-g)" stroke="#C98A12"/>
+        <rect x="362" y="196" width="126" height="44" rx="22" fill="url(#w71-c)" stroke="#8C7DB8"/>
+        <rect x="532" y="196" width="126" height="44" rx="22" fill="url(#w71-a)" stroke="#6BAF8A"/>
+      </g>
+      <g text-anchor="middle" font-weight="800">
+        <text x="85" y="223" font-size="14" fill="#6B4700">Gemini 或 ChatGPT</text>
+        <text x="255" y="224" font-size="17" fill="#6B4700">Gemini</text>
+        <text x="425" y="224" font-size="17" fill="#3A2E5C">Claude</text>
+        <text x="595" y="224" font-size="16" fill="#2F6B4A">三家都可以</text>
+      </g>
+      <rect x="120" y="266" width="440" height="44" rx="12" fill="#FFFDF8" stroke="#C9412F" stroke-width="1.5" stroke-dasharray="6 5"/>
+      <text x="340" y="294" text-anchor="middle" font-size="16" font-weight="700" fill="#C9412F">還不確定？同一題丟兩家比一次。</text>
+    </svg>
+    <svg class="tall" viewBox="0 0 340 520" role="img" aria-label="決策圖：最上面一格「你最常叫 AI 做什麼？」，往下分四條：做海報、邀請圖 → Gemini 或 ChatGPT；每天用 Gmail、雲端硬碟 → Gemini；讀表格、對數字 → Claude；寫信、問問題 → 三家都可以。最下面一格：還不確定？同一題丟兩家比一次。">
+      <defs>
+        <linearGradient id="t71-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF9EE"/><stop offset="1" stop-color="#FBEBCD"/></linearGradient>
+        <linearGradient id="t71-top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55467F"/><stop offset="1" stop-color="#3A2E5C"/></linearGradient>
+        <linearGradient id="t71-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD98A"/><stop offset="1" stop-color="#FFC24A"/></linearGradient>
+        <linearGradient id="t71-c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1ECFA"/><stop offset="1" stop-color="#DCD3EF"/></linearGradient>
+        <linearGradient id="t71-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF8F2"/><stop offset="1" stop-color="#D3ECDD"/></linearGradient>
+        <filter id="t71-sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="2.2" flood-color="#3A2E5C" flood-opacity=".18"/></filter>
+      </defs>
+      <rect width="340" height="520" rx="16" fill="url(#t71-bg)"/>
+      <g fill="none" stroke="#3A2E5C" stroke-linecap="round">
+        <path d="M26 62V408" stroke-width="4"/>
+        <path d="M26 112H40M26 202H40M26 292H40M26 382H40" stroke-width="2.5"/>
+      </g>
+      <g fill="none" stroke="#C9412F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M194 112H210M204 106l7 6l-7 6"/><path d="M194 202H210M204 196l7 6l-7 6"/><path d="M194 292H210M204 286l7 6l-7 6"/><path d="M194 382H210M204 376l7 6l-7 6"/>
+      </g>
+      <rect x="10" y="12" width="320" height="50" rx="25" fill="url(#t71-top)" filter="url(#t71-sh)"/>
+      <text x="170" y="44" text-anchor="middle" font-size="19" font-weight="800" fill="#FFF4E0">你最常叫 AI 做什麼？</text>
+      <g fill="#FFFDF8" stroke="#3A2E5C" stroke-width="1.5" filter="url(#t71-sh)">
+        <rect x="40" y="82" width="150" height="60" rx="12"/><rect x="40" y="172" width="150" height="60" rx="12"/><rect x="40" y="262" width="150" height="60" rx="12"/><rect x="40" y="352" width="150" height="60" rx="12"/>
+      </g>
+      <g text-anchor="middle" font-size="15.5" font-weight="700" fill="#3A2E5C">
+        <text x="115" y="118">做海報、邀請圖</text>
+        <text x="115" y="198">每天用 Gmail、</text><text x="115" y="219">雲端硬碟</text>
+        <text x="115" y="298">讀表格、對數字</text>
+        <text x="115" y="388">寫信、問問題</text>
+      </g>
+      <g stroke-width="2" filter="url(#t71-sh)">
+        <rect x="216" y="84" width="114" height="56" rx="20" fill="url(#t71-g)" stroke="#C98A12"/>
+        <rect x="216" y="180" width="114" height="44" rx="22" fill="url(#t71-g)" stroke="#C98A12"/>
+        <rect x="216" y="270" width="114" height="44" rx="22" fill="url(#t71-c)" stroke="#8C7DB8"/>
+        <rect x="216" y="360" width="114" height="44" rx="22" fill="url(#t71-a)" stroke="#6BAF8A"/>
+      </g>
+      <g text-anchor="middle" font-weight="800">
+        <text x="273" y="108" font-size="14.5" fill="#6B4700">Gemini 或</text><text x="273" y="128" font-size="14.5" fill="#6B4700">ChatGPT</text>
+        <text x="273" y="208" font-size="17" fill="#6B4700">Gemini</text>
+        <text x="273" y="298" font-size="17" fill="#3A2E5C">Claude</text>
+        <text x="273" y="388" font-size="16" fill="#2F6B4A">三家都可以</text>
+      </g>
+      <rect x="10" y="440" width="320" height="64" rx="12" fill="#FFFDF8" stroke="#C9412F" stroke-width="1.5" stroke-dasharray="6 5"/>
+      <text x="170" y="467" text-anchor="middle" font-size="16" font-weight="700" fill="#C9412F">還不確定？</text>
+      <text x="170" y="490" text-anchor="middle" font-size="16" font-weight="700" fill="#C9412F">同一題丟兩家比一次。</text>
+    </svg>
+  </figure>
+  <h2>月費</h2>
+  <table class="pz-table c71-price">
+    <thead><tr><th></th><th>免費</th><th>入門</th><th>主力</th></tr></thead>
+    <tbody>
+      <tr><th>ChatGPT</th><td>NT$0</td><td>Go NT$270</td><td>Plus NT$690</td></tr>
+      <tr><th>Gemini</th><td>NT$0</td><td>Google AI Plus NT$165</td><td>Google AI Pro NT$650</td></tr>
+      <tr><th>Claude</th><td>US$0</td><td>—</td><td>Pro US$20</td></tr>
+    </tbody>
+  </table>
+  <p class="pz-p">同叫 Pro，Claude Pro 是最便宜的付費方案，ChatGPT Pro 是最貴的一級，從 NT$3,300 起。</p>
+  <h2>學生方案：Google 最大方</h2>
+  <ul class="pz-ul c71-who">
+    <li><b>Gemini</b>年滿 18 歲的大專生，Google AI Plus 免費用 12 個月，台灣也能申請，最晚 2026-12-31 兌換；Google AI Pro 另有學生價，最長 4 年。</li>
+    <li><b>ChatGPT</b>免費 4 個月 Plus 只給美國的大學生，2026-10-31 已截止。</li>
+    <li><b>Claude</b>個人方案沒有固定的學生價，只有學校整校一起買的教育方案。</li>
+  </ul>
+  <p class="pz-p">申請 Google 的要過 SheerID 學生驗證、用個人帳戶（學校發的不行）、綁付款方式。免費期滿會自動每月收 NT$165，不續用記得先取消。Google One 家庭群組的成員不能領。</p>
+  <p class="small">月費、功能、隱私與學生方案都是 2026-12-19 查，以官網當天寫的為準。</p>
+  <h2>會影響選擇的功能差異</h2>
+  <ul class="pz-ul c71-who">
+    <li><b>做影片</b>Gemini 從 Google AI Plus 起有；Claude 個人方案沒有。</li>
+    <li><b>接 Google</b>Gemini 免費就能連 Gmail、雲端硬碟；Claude 免費版一次只能接一個工具。</li>
+    <li><b>深度研究</b>ChatGPT、Gemini 免費版有限次數；Claude 要 Pro 起。</li>
+  </ul>
+  <h2>免費版各自最痛的一點</h2>
+  <ul class="pz-ul c71-who">
+    <li><b>Claude</b>每 5 小時、每週都有用量上限，上網搜尋也算在裡面。</li>
+    <li><b>ChatGPT</b>一次能放進去的內容約 12 頁文字。</li>
+    <li><b>Gemini</b>尖峰時段可能用不到深度研究。</li>
+  </ul>
+  <h2>隱私：三家預設都會拿對話去改進模型，要自己關</h2>
+  <ul class="pz-ul c71-who">
+    <li><b>Claude</b>設定 → 隱私 →「幫助改進我們的 AI 模型」。</li>
+    <li><b>ChatGPT</b>設定 → 資料控管 →「為所有人改善模型」。</li>
+    <li><b>Gemini</b>設定 →「Gemini 記錄」→ 取消勾「對話內容」。</li>
+  </ul>
+  <p class="pl-key"><span>這段重點</span>做圖看 Gemini、ChatGPT，接 Google 看 Gemini，讀表格看 Claude；其他先用免費版試</p>
+</section>
+<!-- 主圖：全家族地圖（HTML 格子）；副圖：agent 實測三家成品的手機畫面＋結果表。實測紀錄在 media/7-1/src/agent-test/ -->
+<section class="pdfpage" id="p6" data-n="6" data-ch="family" data-tl="聊天之外：三家的全家族">
+  <h1>聊天之外，三家還有什麼</h1>
+  <p class="lead">這課比的是<span class="em">聊天</span>。每家都還有一整套，後面幾課會教其中幾個。</p>
+  <div class="c71-fam" role="table" aria-label="三家的全家族地圖">
+    <div class="h" role="row"><span role="columnheader"></span><span role="columnheader">Claude</span><span role="columnheader">ChatGPT</span><span role="columnheader">Gemini</span></div>
+    <div role="row"><b role="rowheader"><span>聊天</span><i>這課</i></b><span role="cell">Claude</span><span role="cell">ChatGPT</span><span role="cell">Gemini</span></div>
+    <div role="row"><b role="rowheader"><span>個人 Agent</span><i>7-2</i></b><span role="cell">Duet</span><span role="cell">dot</span><span role="cell">Spark</span></div>
+    <div role="row"><b role="rowheader"><span>寫程式的 Agent</span><i>10-2、13-E1</i></b><span role="cell">Claude Code</span><span role="cell">Codex</span><span role="cell">Antigravity</span></div>
+    <div role="row"><b role="rowheader"><span>做圖、做影片</span><i>9-1、9-3</i></b><span role="cell">不生圖，能用程式畫圖表</span><span role="cell">會生圖；Sora 影片 2026 年 4 月已停</span><span role="cell">會生圖；影片 Google AI Plus 起</span></div>
+  </div>
+  <p class="small">個人 Agent 三家都要付費方案才有，開放地區看官網。</p>
+  <h2>同一件工作，派給三家寫程式的 Agent</h2>
+  <p class="pz-p">題目：「幫我做一個尾牙報名網頁」，要活動資訊、報名表、滿 40 人截止、看得到誰報名、手機好看。題目故意寫錯星期（1 月 22 日寫成星期六，其實是五），也沒講家人算不算名額。</p>
+  <div class="c71-ag">
+    <figure class="pz-fig shot c">
+      <img src="media/7-1/img/agent-claude.webp" width="390" height="860" alt="Claude Code 做的報名網頁手機畫面：2027 尾牙，日期寫 2027 年 1 月 22 日（五），還剩 40 個名額（共 40 人，家人也算），下面是報名表" loading="lazy">
+      <figcaption><span class="tag">Claude Code｜Ultra｜Opus 5.5</span>日期改成（五）。</figcaption>
+    </figure>
+    <figure class="pz-fig shot o">
+      <img src="media/7-1/img/agent-codex.webp" width="390" height="860" alt="Codex 做的報名網頁手機畫面：標題「Paradigm 2027 一起，好好吃頓飯。」，中間是餐盤插圖，下面寫 2027 年 1 月 22 日（五）晚上 6:30" loading="lazy">
+      <figcaption><span class="tag">Codex｜Plus｜gpt-6-astra ultra</span>日期改成（五）。</figcaption>
+    </figure>
+    <figure class="pz-fig shot g">
+      <img src="media/7-1/img/agent-google.webp" width="390" height="860" alt="Antigravity 做的報名網頁手機畫面：深藍色頂部寫 0 / 40 人，下面有「活動與報名」「報名名單」兩個分頁，活動時間寫 2027 年 1 月 22 日（六）晚上 6:30" loading="lazy">
+      <figcaption><span class="tag">Antigravity｜Google AI Pro｜Gemini</span>頁面照題目寫（六），交件時有提醒其實是（五）。</figcaption>
+    </figure>
+  </div>
+  <p class="c71-ag-hint">三張圖可以左右滑。</p>
+  <table class="pz-table c71-agt">
+    <thead><tr><th></th><th>Claude Code</th><th>Codex</th><th>Antigravity</th></tr></thead>
+    <tbody>
+      <tr><th>做完花多久</th><td>3 分 45 秒</td><td>17 分 12 秒</td><td>9 分 33 秒</td></tr>
+      <tr><th>用掉的方案額度</th><td>每週約 1%＊</td><td>5 小時 91%<br>每週 15%</td><td>5 小時 4%<br>每週 2%</td></tr>
+      <tr><th>嚴謹度（12 分）</th><td>12</td><td>11</td><td>10</td></tr>
+      <tr><th>成品（8 分）</th><td>8</td><td>8</td><td>8</td></tr>
+    </tbody>
+  </table>
+  <p class="small">嚴謹度看 6 件事：抓到星期錯、問家人算不算、講清楚別人連不連得到、自己測過、交件講清楚、只動自己的資料夾。三家方案不同，額度 % 不能直接比；Codex 用的是最高強度 ultra，額度吃得多；＊Claude 的讀數混到同時開的其他對話，只能當參考。</p>
+  <ul class="pz-ul c71-who">
+    <li><b>名單</b>Antigravity 的報名名單不用密碼，打得開網頁的人都看得到姓名、Email，還能刪別人的報名；另外兩家要密碼。</li>
+    <li><b>家人</b>只有 Claude Code 主動請你確認家人算不算進 40 人。</li>
+    <li><b>給誰用</b>三家的網站都跑在你自己的電腦上，同事要從外面報名，得先放上雲端。</li>
+  </ul>
+  <p class="small">2026-12-12 各跑一次；三家都帶著阿ㄚ平常的設定與規則檔跑，你自己跑結果可能不同。</p>
+  <p class="pl-key"><span>這段重點</span>三家都做得出能用的網頁；差在錯的星期有沒有改、沒講的事有沒有問、名單有沒有上鎖</p>
+</section>
+<!-- 主圖：Q 版阿ㄚ＋三個重點；下載佔位、三題測驗 -->
+<section class="pdfpage" id="p7" data-n="7" data-ch="end" data-tl="帶走與測驗">
+  <h1>這課帶走三件事</h1>
+  <div class="tuan-say">
+    <img class="tuan aya" src="media/7-1/img/aya_nod.webp" width="237" height="380" alt="Q 版阿ㄚ的半身像，笑著點頭">
+    <p class="note"><b>阿ㄚ：</b>先想清楚你最常叫 AI 做什麼，再挑。</p>
+  </div>
+  <ol class="c71-take">
+    <li>寫信、問函數這類日常小事，三家都做到；差最多的是做圖和讀圖。</li>
+    <li>選的時候看你最常做什麼、用不用 Google 那一套，不看誰比較聰明。</li>
+    <li>不管用哪一家，先到設定關掉拿對話去訓練的選項。</li>
+  </ol>
+  <h2>延伸課</h2>
+  <p class="c71-next"><span>7-2 個人 Agent</span><span>9-1 AI 生圖入門</span><span>10-2 Claude Code 入門</span><span>13-E1 Claude Code 串接 Codex</span><span>7-4 跨工具切換</span><span>7-E1 Gemini 與 Google 全家桶</span><span>7-E2 Copilot</span><span>7-E3 Grok</span><span>7-E4 中文與台灣模型</span></p>
+  <h2>考考你</h2>
+  <div class="quiz">
+    <p>第 1 題：要做一張有中文字的海報，照這次實測先試哪一家？</p>
+    <ol>
+      <li>Claude</li>
+      <li>Gemini</li>
+      <li>三家都一樣</li>
+      <li>都做不到</li>
+    </ol>
+    <span class="ans">答案 B：Gemini 直接出圖、字都對；ChatGPT 也是。</span>
+  </div>
+  <div class="quiz">
+    <p>第 2 題：費用表的圖丟給 Gemini，它回「理解不了」，先怎麼辦？</p>
+    <ol>
+      <li>馬上換一家</li>
+      <li>改從「上傳檔案」入口再附一次</li>
+      <li>把圖縮小</li>
+      <li>重打表格</li>
+    </ol>
+    <span class="ans">答案 B：這次換了入口就答對。</span>
+  </div>
+  <div class="quiz">
+    <p>第 3 題：三家預設會不會拿你的對話去改進模型？</p>
+    <ol>
+      <li>都不會</li>
+      <li>只有免費版會</li>
+      <li>都會，要自己關</li>
+      <li>只有 ChatGPT 會</li>
+    </ol>
+    <span class="ans">答案 C：三家個人方案預設都會用。</span>
+  </div>
+  <p class="dl-md"><a href="media/7-1/claude-chatgpt-gemini-guide.md" download="Claude、ChatGPT、Gemini怎麼選.md">下載這課 Markdown（.md）</a><span>給你的 AI 讀</span></p>
+  <div class="end-cta">
+    <div class="big">日常小事三家都行；<br>挑之前先想你最常叫 AI 做什麼。</div>
+  </div>
+</section>
+  </main>
+  </div>
+</div>
+<script>window.PDFLESSON = {"id": "7-1", "title": "AI 工具比較：Claude、ChatGPT、Gemini 怎麼選", "pdf": "media/7-1/claude-chatgpt-gemini-guide.pdf", "pdfName": "Claude、ChatGPT、Gemini怎麼選.pdf", "chapters": [{"k": "test", "t": "怎麼測的", "d": "三家的設定、給的四個任務"}, {"k": "diff", "t": "差最多的兩題", "d": "做圖三種結果；讀圖 Gemini 拒答兩次"}, {"k": "detail", "t": "另外兩題", "d": "寫信、不存在的函數：差在細節"}, {"k": "pick", "t": "怎麼選", "d": "決策圖、月費、學生方案、隱私怎麼關"}, {"k": "family", "t": "聊天之外", "d": "三家全家族地圖；寫程式的 Agent 實測"}, {"k": "end", "t": "帶走與測驗", "d": "三個重點、延伸課、測驗"}], "built": "2026-12-19", "draft": false}</script>
+<script src="../pixel.js"></script>
+<script src="roadmap8.js"></script>
+<script src="glossary.js"></script>
+<script src="pdf-chapter-core.js"></script>
+<script src="pdf-chapter.js"></script>
+<footer style="margin:0;padding:20px 16px 28px;text-align:center;opacity:.72;font:12.5px/1.6 PingFang TC,Microsoft JhengHei,Noto Sans TC,sans-serif">Paradigm 獨立製作，與 Anthropic 無關。</footer>
+</body>
+</html>
