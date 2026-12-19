@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<script>(function(){var o={"paradigm-ai10.github.io": "/study-home", "paradigm-study.pages.dev": ""},h=location.hostname;if(!Object.prototype.hasOwnProperty.call(o,h))return;var p=location.pathname,x=o[h];if(x&&p.indexOf(x)===0)p=p.slice(x.length)||"/";location.replace("https://paradigmai10.com"+p+location.search+location.hash)})()</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="description" content="MCP 連接：讓 Agent 使用外部工具。Paradigm AI 學習站的免費中文課程，附完整教學 PDF 與動手練習，不會寫程式也學得會。">
+<link rel="canonical" href="https://paradigmai10.com/lessons/12-3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Paradigm AI 學習站">
+<meta property="og:title" content="MCP 連接：讓 Agent 使用外部工具｜Paradigm 學 AI">
+<meta property="og:description" content="MCP 連接：讓 Agent 使用外部工具。Paradigm AI 學習站的免費中文課程，附完整教學 PDF 與動手練習，不會寫程式也學得會。">
+<meta property="og:url" content="https://paradigmai10.com/lessons/12-3.html">
+<meta property="og:image" content="https://paradigmai10.com/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MCP 連接：讓 Agent 使用外部工具｜Paradigm 學 AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap">
+<link rel="stylesheet" href="media/12-3/pdf.css">
+<link rel="stylesheet" href="pdf-lesson.css">
+<link rel="stylesheet" href="pdf-flip.css">
+<link rel="stylesheet" href="pdf-chapter.css">
+</head>
+<body data-flip="chapter">
+<!-- 網頁課（12-3）。草稿 v2（2026-12-08）阿ㄚ 12-16 審完沒有意見，照 v2 定版上線。結構照 1-5.html；樣式在 media/12-3/pdf.css 最後一段。
+     內容稿與出處：media/12-3/src/notes/12-3-內容稿.md、12-3-來源紀錄.md；頁面上的字照內容稿。
+     示意圖都是這頁裡的行內 SVG，都包在 <figure> 裡（名詞小卡不碰 figure，所以圖上可以寫 MCP、連接器這些詞）；Q 版阿ㄚ借 1-5 的 aya_*.webp，複製在 media/12-3/img/。
+     p5 的對話框是示意圖，不是實拍截圖。
+     下載用的 PDF（media/12-3/mcp-api-connectors-guide.pdf）是影片專案 D:/work_paradigm/video/lesson-12-3-mcp 的 8 頁講義（tools/handout-12-3/），IG 私訊送的也是這份；
+     .md 由 media/12-3/src/make_md.mjs 從這一頁產生，改了這頁要重跑。 -->
+<header class="pl-top" id="top"></header>
+<div class="pl-map" id="map"></div>
+<div class="pl-strip" id="strip" aria-hidden="true"></div>
+<button type="button" class="pl-opener" id="opener" aria-controls="side" aria-expanded="false" hidden>目錄</button>
+<div class="pl-wrap">
+  <nav class="pl-side" id="side" aria-label="這課的章節"></nav>
+  <div class="pl-main">
+  <div class="pl-run" id="run"></div>
+  <main class="pdfdoc" id="doc">
+<!-- 封面：阿ㄚ拿著插頭，線分出去接信箱、資料夾、桌面軟體視窗 -->
+<section class="pdfpage cover" id="p1" data-n="1">
+  <div class="brand">PARADIGM · 12-3</div>
+  <h1>MCP、API、連接器，差在哪</h1>
+  <div class="tagline">三個詞一張圖，再自己接上一個</div>
+  <p class="who">給用過連接器、想知道它背後怎麼接的人。</p>
+  <svg class="tuan-hero aya-hero" viewBox="0 0 420 300" role="img" aria-label="接線圖：左邊一個方塊 Claude，接到中間一個標準插孔 MCP，插孔再分出四條線，接到右邊四個工具方塊：Gmail、Google Drive、DeepWiki、Fusion">
+    <defs>
+      <pattern id="c3-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#EFE4CF" stroke-width="1"/></pattern>
+    </defs>
+    <rect width="420" height="300" rx="6" fill="#FFFDF8"/>
+    <rect width="420" height="300" rx="6" fill="url(#c3-grid)"/>
+    <rect x="1" y="1" width="418" height="298" rx="6" fill="none" stroke="#3A2E5C" stroke-width="2"/>
+    <g font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#6B6087">
+      <text x="16" y="24">FIG.1  連接方式</text>
+      <text x="404" y="288" text-anchor="end">12-3</text>
+      <text x="189" y="104" text-anchor="middle">標準插孔</text>
+      <text x="346" y="24" text-anchor="middle">工具</text>
+    </g>
+    <g fill="none" stroke="#3A2E5C" stroke-width="2.5" stroke-linejoin="miter">
+      <path d="M110 150H150"/>
+      <path d="M228 150H262"/>
+      <path d="M262 62V245"/>
+      <path d="M262 62H290M262 124H290M262 186H290M262 245H290"/>
+    </g>
+    <g fill="#3A2E5C"><circle cx="262" cy="150" r="4"/><circle cx="262" cy="124" r="3"/><circle cx="262" cy="186" r="3"/></g>
+    <g fill="#FFFDF8" stroke="#3A2E5C" stroke-width="2"><rect x="286" y="58" width="8" height="8"/><rect x="286" y="120" width="8" height="8"/><rect x="286" y="182" width="8" height="8"/><rect x="286" y="241" width="8" height="8"/></g>
+    <rect x="22" y="122" width="88" height="56" rx="3" fill="#3A2E5C"/>
+    <text x="66" y="156" text-anchor="middle" font-size="18" font-weight="800" fill="#FFF4E0">Claude</text>
+    <rect x="150" y="114" width="78" height="72" rx="3" fill="#FFF1C9" stroke="#3A2E5C" stroke-width="2"/>
+    <rect x="167" y="128" width="44" height="18" rx="9" fill="#3A2E5C"/>
+    <rect x="175" y="134" width="28" height="6" rx="3" fill="#FFC857"/>
+    <text x="189" y="174" text-anchor="middle" font-size="17" font-weight="800" fill="#3A2E5C">MCP</text>
+    <g fill="#FFFDF8" stroke="#3A2E5C" stroke-width="2"><rect x="294" y="40" width="112" height="44" rx="3"/><rect x="294" y="102" width="112" height="44" rx="3"/><rect x="294" y="164" width="112" height="44" rx="3"/><rect x="294" y="223" width="112" height="44" rx="3"/></g>
+    <g text-anchor="middle" font-size="15" font-weight="700" fill="#3A2E5C"><text x="350" y="67">Gmail</text><text x="350" y="129">Google Drive</text><text x="350" y="191">DeepWiki</text><text x="350" y="250">Fusion</text></g>
+  </svg>
+  <div class="learn-t">學完這課，你能</div>
+  <ol class="pz-ol">
+    <li><b>說出</b> API、MCP、連接器各是什麼，誰在誰後面。</li>
+    <li><b>照順序找</b>：一套軟體有沒有 MCP，沒有的時候怎麼辦。</li>
+    <li><b>自己加</b>一個連接器：貼上對方給的網址，讓 Claude 用上清單裡沒有的工具。</li>
+  </ol>
+  <div class="make">
+    <p class="make-t">這課你會動手做</p>
+    <p>把 DeepWiki 加成自訂連接器，問它一個 GitHub 專案在做什麼。</p>
+  </div>
+  <div class="meta"><span>閱讀約 4 分鐘</span><span>動手約 10 分鐘</span><span>免費版就能做</span><span>不用寫程式</span></div>
+  <div class="toc" id="toc"><div class="toc-t">目錄</div></div>
+</section>
+<!-- 主圖：一條線五格（Claude ─ 連接器 ─ MCP server ─ API ─ 軟體）；手機換直的那張 -->
+<section class="pdfpage" id="p2" data-n="2" data-ch="three" data-tl="三個詞：一條線上的三段">
+  <h1>API、MCP、連接器：一條線上的三段</h1>
+  <p class="lead">6-1 你按「＋」接上的 Gmail 叫連接器。<span class="em">它背後是 MCP，再往後常常是那個軟體的 API。</span></p>
+  <figure class="pz-fig dia line5">
+    <svg class="wide has-tall" viewBox="0 0 680 196" role="img" aria-label="一條線由左到右五格：Claude、連接器、MCP server、API、軟體（例：Gmail）。連接器在 Claude 這一側，是 Claude 裡的名字；MCP 在中間，畫成一個插孔，是共通規格；API 在軟體那一側，是軟體給程式的窗口">
+      <path d="M68 92H612" stroke="#3A2E5C" stroke-width="6"/>
+      <g fill="#E8D7B6"><rect x="14" y="65" width="116" height="64" rx="14"/><rect x="150" y="65" width="116" height="64" rx="14"/><rect x="286" y="65" width="116" height="64" rx="14"/><rect x="422" y="65" width="116" height="64" rx="14"/><rect x="558" y="65" width="116" height="64" rx="14"/></g>
+      <rect x="10" y="60" width="116" height="64" rx="14" fill="#3A2E5C"/>
+      <text x="68" y="99" text-anchor="middle" font-size="21" font-weight="800" fill="#FFF4E0">Claude</text>
+      <rect x="146" y="60" width="116" height="64" rx="14" fill="#FFE3DC" stroke="#FF6B57" stroke-width="3"/>
+      <text x="204" y="99" text-anchor="middle" font-size="21" font-weight="800" fill="#C9412F">連接器</text>
+      <rect x="282" y="60" width="116" height="64" rx="14" fill="#FFF1C9" stroke="#E0A93A" stroke-width="3"/>
+      <rect x="318" y="70" width="44" height="17" rx="8.5" fill="#3A2E5C"/><rect x="326" y="75.5" width="28" height="6" rx="3" fill="#FFC857"/>
+      <text x="340" y="112" text-anchor="middle" font-size="17" font-weight="800" fill="#3A2E5C">MCP server</text>
+      <rect x="418" y="60" width="116" height="64" rx="14" fill="#E7E1F4" stroke="#8C7DB8" stroke-width="3"/>
+      <text x="476" y="100" text-anchor="middle" font-size="23" font-weight="800" fill="#5B4C8A">API</text>
+      <rect x="554" y="60" width="116" height="64" rx="14" fill="#FFFDF8" stroke="#3A2E5C" stroke-width="2.5"/>
+      <text x="612" y="92" text-anchor="middle" font-size="20" font-weight="800" fill="#3A2E5C">軟體</text>
+      <text x="612" y="113" text-anchor="middle" font-size="14" fill="#6B6087">例：Gmail</text>
+      <g fill="none" stroke-width="3" stroke-linecap="round"><path d="M152 140v8h104v-8" stroke="#FF6B57"/><path d="M288 140v8h104v-8" stroke="#E0A93A"/><path d="M424 140v8h104v-8" stroke="#8C7DB8"/></g>
+      <g text-anchor="middle" font-size="15" font-weight="700"><text x="204" y="172" fill="#C9412F">Claude 裡的名字</text><text x="340" y="172" fill="#9A6A00">共通規格</text><text x="476" y="172" fill="#5B4C8A">軟體給程式的窗口</text></g>
+      <g text-anchor="middle" font-size="13" fill="#6B6087"><text x="68" y="40">Claude 這一側</text><text x="612" y="40">軟體那一側</text></g>
+      <path d="M128 36H540" stroke="#B9AED6" stroke-width="2" stroke-dasharray="4 5"/>
+    </svg>
+    <svg class="tall" viewBox="0 0 340 452" role="img" aria-label="一條線由上到下五格：Claude、連接器、MCP server、API、軟體（例：Gmail）。連接器是 Claude 裡的名字；MCP 在中間，畫成一個插孔，是共通規格；API 是軟體給程式的窗口">
+      <path d="M95 40V412" stroke="#3A2E5C" stroke-width="6"/>
+      <g fill="#E8D7B6"><rect x="24" y="15" width="150" height="58" rx="14"/><rect x="24" y="105" width="150" height="58" rx="14"/><rect x="24" y="195" width="150" height="58" rx="14"/><rect x="24" y="285" width="150" height="58" rx="14"/><rect x="24" y="375" width="150" height="58" rx="14"/></g>
+      <rect x="20" y="10" width="150" height="58" rx="14" fill="#3A2E5C"/>
+      <text x="95" y="47" text-anchor="middle" font-size="22" font-weight="800" fill="#FFF4E0">Claude</text>
+      <rect x="20" y="100" width="150" height="58" rx="14" fill="#FFE3DC" stroke="#FF6B57" stroke-width="3"/>
+      <text x="95" y="137" text-anchor="middle" font-size="22" font-weight="800" fill="#C9412F">連接器</text>
+      <rect x="20" y="190" width="150" height="58" rx="14" fill="#FFF1C9" stroke="#E0A93A" stroke-width="3"/>
+      <rect x="73" y="197" width="44" height="16" rx="8" fill="#3A2E5C"/><rect x="81" y="202" width="28" height="6" rx="3" fill="#FFC857"/>
+      <text x="95" y="236" text-anchor="middle" font-size="19" font-weight="800" fill="#3A2E5C">MCP server</text>
+      <rect x="20" y="280" width="150" height="58" rx="14" fill="#E7E1F4" stroke="#8C7DB8" stroke-width="3"/>
+      <text x="95" y="318" text-anchor="middle" font-size="24" font-weight="800" fill="#5B4C8A">API</text>
+      <rect x="20" y="370" width="150" height="58" rx="14" fill="#FFFDF8" stroke="#3A2E5C" stroke-width="2.5"/>
+      <text x="95" y="398" text-anchor="middle" font-size="20" font-weight="800" fill="#3A2E5C">軟體</text>
+      <text x="95" y="418" text-anchor="middle" font-size="14" fill="#6B6087">例：Gmail</text>
+      <g stroke-width="4" stroke-linecap="round"><path d="M184 129h10" stroke="#FF6B57"/><path d="M184 219h10" stroke="#E0A93A"/><path d="M184 309h10" stroke="#8C7DB8"/></g>
+      <g font-size="16" font-weight="700"><text x="202" y="135" fill="#C9412F">Claude 裡的名字</text><text x="202" y="225" fill="#9A6A00">共通規格</text><text x="202" y="315" fill="#5B4C8A">軟體給程式的窗口</text></g>
+    </svg>
+  </figure>
+  <div class="words3">
+    <div class="w-api"><b>API</b>軟體本來就開給「程式」用的窗口。每家長得不一樣，要會寫程式才接得上。</div>
+    <div class="w-mcp"><b>MCP</b>一套公開的共通規格，讓 AI 應用程式接上外部的資料和工具，就像 AI 的 USB-C 孔。</div>
+    <div class="w-con"><b>連接器（Connector）</b>MCP server 加進 Claude 之後，在 Claude 裡看到的名字。</div>
+  </div>
+  <p class="sum">很多 MCP server 是包在軟體的 API 外面，把 API 整理成一份 AI 看得懂的「工具清單」。</p>
+  <p class="pz-p">MCP 是 Anthropic 提出的，現在交給 Linux 基金會底下的中立基金會管。</p>
+  <h2>連接器有兩種</h2>
+  <figure class="pz-fig dia roads">
+    <svg class="wide has-tall" viewBox="0 0 680 244" role="img" aria-label="兩條路。上面一條：工具在網路上（遠端連接器），網址 → Anthropic 的伺服器 → 網路上的服務（例：DeepWiki、Gmail）。下面一條：工具在你電腦上（桌面擴充），安裝檔 → 你的電腦 → 電腦裡的軟體（例：Fusion）">
+      <rect width="680" height="244" rx="6" fill="#FFFDF8" stroke="#3A2E5C" stroke-width="1.5"/>
+      <g font-size="15" font-weight="800"><text x="20" y="30" fill="#C9412F">① 工具在網路上<tspan font-size="12" font-weight="700" fill="#6B6087" dx="6">遠端連接器</tspan></text><text x="20" y="146" fill="#5B4C8A">② 工具在你電腦上<tspan font-size="12" font-weight="700" fill="#6B6087" dx="6">桌面擴充</tspan></text></g>
+      <path d="M12 122H668" stroke="#D9CDB4" stroke-width="1.5" stroke-dasharray="5 5"/>
+      <g fill="#FFFDF8" stroke-width="2"><rect x="20" y="44" width="150" height="58" rx="3" stroke="#FF6B57"/><rect x="240" y="44" width="190" height="58" rx="3" stroke="#FF6B57"/><rect x="500" y="44" width="160" height="58" rx="3" stroke="#FF6B57"/><rect x="20" y="160" width="150" height="58" rx="3" stroke="#8C7DB8"/><rect x="240" y="160" width="190" height="58" rx="3" stroke="#8C7DB8"/><rect x="500" y="160" width="160" height="58" rx="3" stroke="#8C7DB8"/></g>
+      <g fill="none" stroke-width="2.5" stroke-linecap="square"><path d="M174 73H230M222 66l8 7l-8 7M434 73H490M482 66l8 7l-8 7" stroke="#FF6B57"/><path d="M174 189H230M222 182l8 7l-8 7M434 189H490M482 182l8 7l-8 7" stroke="#8C7DB8"/></g>
+      <g text-anchor="middle" font-size="17" font-weight="800" fill="#3A2E5C"><text x="95" y="79">網址</text><text x="335" y="79">Anthropic 的伺服器</text><text x="580" y="70">網路上的服務</text><text x="95" y="195">安裝檔</text><text x="335" y="195">你的電腦</text><text x="580" y="186">電腦裡的軟體</text></g>
+      <g text-anchor="middle" font-size="12.5" fill="#6B6087" font-family="ui-monospace, Consolas, monospace"><text x="580" y="91">例：DeepWiki、Gmail</text><text x="580" y="207">例：Fusion</text></g>
+    </svg>
+    <svg class="tall" viewBox="0 0 340 300" role="img" aria-label="兩條路。左邊一條：工具在網路上（遠端連接器），網址 → Anthropic 的伺服器 → 網路上的服務（例：DeepWiki、Gmail）。右邊一條：工具在你電腦上（桌面擴充），安裝檔 → 你的電腦 → 電腦裡的軟體（例：Fusion）">
+      <rect width="340" height="300" rx="6" fill="#FFFDF8" stroke="#3A2E5C" stroke-width="1.5"/>
+      <g text-anchor="middle" font-size="15" font-weight="800"><text x="87" y="26" fill="#C9412F">① 工具在網路上</text><text x="253" y="26" fill="#5B4C8A">② 工具在你電腦上</text></g>
+      <g text-anchor="middle" font-size="12" font-weight="700" fill="#6B6087"><text x="87" y="44">遠端連接器</text><text x="253" y="44">桌面擴充</text></g>
+      <path d="M170 12V288" stroke="#D9CDB4" stroke-width="1.5" stroke-dasharray="5 5"/>
+      <g fill="#FFFDF8" stroke-width="2"><rect x="12" y="56" width="150" height="56" rx="3" stroke="#FF6B57"/><rect x="12" y="140" width="150" height="56" rx="3" stroke="#FF6B57"/><rect x="12" y="224" width="150" height="62" rx="3" stroke="#FF6B57"/><rect x="178" y="56" width="150" height="56" rx="3" stroke="#8C7DB8"/><rect x="178" y="140" width="150" height="56" rx="3" stroke="#8C7DB8"/><rect x="178" y="224" width="150" height="62" rx="3" stroke="#8C7DB8"/></g>
+      <g fill="none" stroke-width="2.5" stroke-linecap="square"><path d="M87 115V134M81 127l6 7l6 -7M87 199V218M81 211l6 7l6 -7" stroke="#FF6B57"/><path d="M253 115V134M247 127l6 7l6 -7M253 199V218M247 211l6 7l6 -7" stroke="#8C7DB8"/></g>
+      <g text-anchor="middle" font-size="15" font-weight="800" fill="#3A2E5C"><text x="87" y="89">網址</text><text x="87" y="173">Anthropic 的伺服器</text><text x="87" y="250">網路上的服務</text><text x="253" y="89">安裝檔</text><text x="253" y="173">你的電腦</text><text x="253" y="250">電腦裡的軟體</text></g>
+      <g text-anchor="middle" font-size="11.5" fill="#6B6087" font-family="ui-monospace, Consolas, monospace"><text x="87" y="272">例：DeepWiki、Gmail</text><text x="253" y="272">例：Fusion</text></g>
+    </svg>
+  </figure>
+  <table class="pz-table cmp2">
+    <thead><tr><th></th><th>工具在網路上<small>（遠端連接器）</small></th><th>工具在你電腦上<small>（桌面擴充）</small></th></tr></thead>
+    <tbody>
+      <tr><th>哪裡能用</th><td>網頁、桌面版、手機都可以</td><td>只有 Claude Desktop 和 Claude Code</td></tr>
+      <tr><th>例子</th><td>6-1 的 Gmail</td><td>12-E6 的 Fusion</td></tr>
+    </tbody>
+  </table>
+  <p class="pl-key"><span>這段重點</span>連接器是 Claude 裡的名字，背後是 MCP</p>
+</section>
+<!-- 主圖：五金行（左邊貨架＝MCP，右邊拿清單的店員＝Skill，店員是阿ㄚ） -->
+<section class="pdfpage" id="p3" data-n="3" data-ch="mix" data-tl="容易混的：MCP 與 Skill">
+  <h1>MCP 給工具，Skill 教做法</h1>
+  <p class="lead">MCP 讓 Claude <span class="em">連得到</span>工具，Skill 教它<span class="em">怎麼把事情做好</span>。兩個常常一起用。</p>
+  <figure class="pz-fig dia store">
+    <svg class="wide has-tall" viewBox="0 0 600 300" role="img" aria-label="五金行示意圖。左半是三排貨架，標「MCP：每一排貨架都走得進去」，每排之間都有箭頭走進去；右半是店員阿ㄚ拿著一張打勾的清單，指向貨架，標「Skill：知道該拿哪些、怎麼用」">
+      <defs>
+        <g id="s3-rack">
+          <rect x="4" y="4" width="76" height="186" rx="6" fill="#E8D7B6"/>
+          <rect x="0" y="0" width="76" height="186" rx="6" fill="#FFFDF8" stroke="#3A2E5C" stroke-width="2.5"/>
+          <path d="M1 46h74M1 92h74M1 138h74" stroke="#3A2E5C" stroke-width="2.5"/>
+          <rect x="8" y="22" width="20" height="24" rx="2" fill="#FF8B7A" stroke="#3A2E5C" stroke-width="1.6"/><rect x="31" y="14" width="14" height="32" rx="2" fill="#FFC857" stroke="#3A2E5C" stroke-width="1.6"/><rect x="48" y="26" width="20" height="20" rx="2" fill="#8C7DB8" stroke="#3A2E5C" stroke-width="1.6"/>
+          <rect x="8" y="70" width="28" height="22" rx="2" fill="#6BAF8A" stroke="#3A2E5C" stroke-width="1.6"/><rect x="40" y="62" width="12" height="30" rx="2" fill="#FF8B7A" stroke="#3A2E5C" stroke-width="1.6"/><rect x="55" y="72" width="14" height="20" rx="2" fill="#FFC857" stroke="#3A2E5C" stroke-width="1.6"/>
+          <rect x="8" y="112" width="16" height="26" rx="2" fill="#8C7DB8" stroke="#3A2E5C" stroke-width="1.6"/><rect x="27" y="118" width="24" height="20" rx="2" fill="#FFC857" stroke="#3A2E5C" stroke-width="1.6"/><rect x="54" y="110" width="14" height="28" rx="2" fill="#6BAF8A" stroke="#3A2E5C" stroke-width="1.6"/>
+          <rect x="8" y="160" width="22" height="24" rx="2" fill="#FFC857" stroke="#3A2E5C" stroke-width="1.6"/><rect x="33" y="156" width="16" height="28" rx="2" fill="#FF8B7A" stroke="#3A2E5C" stroke-width="1.6"/><rect x="52" y="164" width="16" height="20" rx="2" fill="#8C7DB8" stroke="#3A2E5C" stroke-width="1.6"/>
+        </g>
+      </defs>
+      <rect width="600" height="300" rx="18" fill="#FFF4E0"/>
+      <path d="M0 262H600V282A18 18 0 0 1 582 300H18A18 18 0 0 1 0 282Z" fill="#F1E2C4"/>
+      <g id="s3-scene">
+      <use href="#s3-rack" x="26" y="74"/><use href="#s3-rack" x="130" y="74"/><use href="#s3-rack" x="234" y="74"/>
+      <g fill="none" stroke="#FF6B57" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M117 284V214M108 223l9 -9l9 9"/><path d="M221 284V214M212 223l9 -9l9 9"/><path d="M325 284V214M316 223l9 -9l9 9"/>
+      </g>
+      </g>
+      <rect x="16" y="14" width="290" height="42" rx="21" fill="#FFC857" stroke="#3A2E5C" stroke-width="2.5"/>
+      <text x="161" y="42" text-anchor="middle" font-size="17" font-weight="800" fill="#3A2E5C">MCP：每一排貨架都走得進去</text>
+      <rect x="318" y="14" width="268" height="42" rx="21" fill="#E7E1F4" stroke="#3A2E5C" stroke-width="2.5"/>
+      <text x="452" y="42" text-anchor="middle" font-size="17" font-weight="800" fill="#3A2E5C">Skill：知道該拿哪些、怎麼用</text>
+      <g id="s3-scene2">
+      <ellipse cx="510" cy="282" rx="58" ry="7" fill="#3A2E5C" opacity=".14"/>
+      <image href="media/12-3/img/aya_nod.webp" x="448" y="74" width="128" height="206"/>
+      <path d="M392 156Q366 120 316 112" fill="none" stroke="#5B4C8A" stroke-width="2.5" stroke-dasharray="5 5" stroke-linecap="round"/>
+      <path d="M326 106l-11 6l9 8" fill="none" stroke="#5B4C8A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <g transform="rotate(-7 432 210)">
+        <rect x="396" y="156" width="74" height="100" rx="7" fill="#C9A86B" stroke="#3A2E5C" stroke-width="2.5"/>
+        <rect x="404" y="168" width="58" height="80" rx="3" fill="#FFFDF8" stroke="#3A2E5C" stroke-width="1.8"/>
+        <rect x="418" y="150" width="30" height="13" rx="4" fill="#8C7DB8" stroke="#3A2E5C" stroke-width="2"/>
+        <g fill="none" stroke="#2F8A5B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M410 184l3 3l6 -7"/><path d="M410 204l3 3l6 -7"/><path d="M410 224l3 3l6 -7"/></g>
+        <g fill="#B9AED6"><rect x="424" y="181" width="30" height="5" rx="2.5"/><rect x="424" y="201" width="26" height="5" rx="2.5"/><rect x="424" y="221" width="30" height="5" rx="2.5"/></g>
+      </g>
+      </g>
+    </svg>
+    <svg class="tall" viewBox="0 0 340 262" role="img" aria-label="五金行示意圖。上面兩個標語：「MCP：每一排貨架都走得進去」「Skill：知道該拿哪些、怎麼用」；下面左邊是三排貨架，每排之間都有箭頭走進去，右邊是店員阿ㄚ拿著一張打勾的清單，指向貨架">
+      <rect width="340" height="262" rx="16" fill="#FFF4E0"/>
+      <rect x="10" y="10" width="320" height="40" rx="20" fill="#FFC857" stroke="#3A2E5C" stroke-width="2.5"/>
+      <text x="170" y="36" text-anchor="middle" font-size="17" font-weight="800" fill="#3A2E5C">MCP：每一排貨架都走得進去</text>
+      <rect x="10" y="58" width="320" height="40" rx="20" fill="#E7E1F4" stroke="#3A2E5C" stroke-width="2.5"/>
+      <text x="170" y="84" text-anchor="middle" font-size="17" font-weight="800" fill="#3A2E5C">Skill：知道該拿哪些、怎麼用</text>
+      <path d="M0 235H340V246A16 16 0 0 1 324 262H16A16 16 0 0 1 0 246Z" fill="#F1E2C4"/>
+      <g transform="translate(4 90) scale(.555)"><use href="#s3-scene"/><use href="#s3-scene2"/></g>
+    </svg>
+  </figure>
+  <table class="pz-table cmp2">
+    <thead><tr><th></th><th>MCP（連接器）</th><th>Skill</th></tr></thead>
+    <tbody>
+      <tr><th>給 Claude 什麼</th><td>工具和資料的入口</td><td>做事的方法</td></tr>
+      <tr><th>它是什麼</th><td>一個 MCP server，多半由服務的提供者在跑</td><td>寫好的說明，可以附腳本；任務需要時才載入</td></tr>
+      <tr><th>例子</th><td>接上 Notion，Claude 能搜尋你的工作區</td><td>「會議準備」Skill：要抓哪幾頁、文件怎麼排</td></tr>
+    </tbody>
+  </table>
+  <div class="duo one">
+    <div><b>別家 AI 也能接</b>Anthropic 的公告列出 ChatGPT、Gemini、Microsoft Copilot、VS Code 都採用了 MCP。例如在 VS Code 裡，Copilot 一樣可以加 MCP server。</div>
+  </div>
+  <p class="pl-key"><span>這段重點</span>MCP 管連得到，Skill 管做得好</p>
+</section>
+<!-- 主圖：三層階梯（連接器 → 瀏覽器 → 接管電腦），右邊箭頭往下 -->
+<section class="pdfpage" id="p4" data-n="4" data-ch="find" data-tl="照順序找：連接器、瀏覽器、接管電腦">
+  <h1>想讓 Claude 用某個軟體，照這個順序找</h1>
+  <p class="lead">在 Cowork 裡，Claude 自己挑工具就是這個順序：<span class="em">有連接器就用連接器，沒有才用瀏覽器，最後才操作螢幕。</span>你找工具也照這個順序。</p>
+  <figure class="pz-fig dia stairs">
+    <svg class="wide has-tall" viewBox="0 0 600 306" role="img" aria-label="三層階梯，由上到下：第 1 層 連接器，直接叫軟體給的功能，最快最穩；第 2 層 瀏覽器（Claude in Chrome），沒有連接器時，開瀏覽器去操作網站；第 3 層 接管電腦，看螢幕截圖、動滑鼠鍵盤，最慢。右側一支箭頭往下，標「連接器最快最穩，操作螢幕最慢、最容易出錯」">
+      <rect width="600" height="306" rx="18" fill="#FFF9EE"/>
+      <g fill="#E8D7B6"><rect x="24" y="25" width="406" height="78" rx="14"/><rect x="74" y="121" width="356" height="78" rx="14"/><rect x="124" y="217" width="306" height="78" rx="14"/></g>
+      <rect x="20" y="20" width="406" height="78" rx="14" fill="#FFC857" stroke="#3A2E5C" stroke-width="2.5"/>
+      <rect x="70" y="116" width="356" height="78" rx="14" fill="#E7E1F4" stroke="#3A2E5C" stroke-width="2.5"/>
+      <rect x="120" y="212" width="306" height="78" rx="14" fill="#FFE3DC" stroke="#3A2E5C" stroke-width="2.5"/>
+      <g fill="#3A2E5C"><circle cx="56" cy="59" r="19"/><circle cx="106" cy="155" r="19"/><circle cx="156" cy="251" r="19"/></g>
+      <g text-anchor="middle" font-size="20" font-weight="800" fill="#FFF4E0"><text x="56" y="66">1</text><text x="106" y="162">2</text><text x="156" y="258">3</text></g>
+      <g font-size="22" font-weight="800" fill="#3A2E5C"><text x="88" y="54">連接器</text><text x="138" y="150">瀏覽器<tspan font-size="14" font-weight="700" fill="#5B4C8A" dx="8">Claude in Chrome</tspan></text><text x="188" y="246">接管電腦</text></g>
+      <g font-size="15" fill="#3A2E5C"><text x="88" y="82">直接叫軟體給的功能，最快最穩</text><text x="138" y="178">沒有連接器時，開瀏覽器去操作網站</text><text x="188" y="274">看螢幕截圖、動滑鼠鍵盤，最慢</text></g>
+      <path d="M450 30V272" stroke="#FF6B57" stroke-width="6" stroke-linecap="round"/>
+      <path d="M436 262l14 16l14 -16" fill="none" stroke="#FF6B57" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <g font-size="15" font-weight="700" fill="#C9412F"><text x="470" y="120">連接器最快最穩，</text><text x="470" y="160">操作螢幕最慢、</text><text x="470" y="182">最容易出錯</text></g>
+    </svg>
+    <svg class="tall" viewBox="0 0 340 372" role="img" aria-label="三層階梯，由上到下：第 1 層 連接器，直接叫軟體給的功能，最快最穩；第 2 層 瀏覽器（Claude in Chrome），沒有連接器時，開瀏覽器去操作網站；第 3 層 接管電腦，看螢幕截圖、動滑鼠鍵盤，最慢。右側一支箭頭往下，標「連接器最快最穩，操作螢幕最慢、最容易出錯」">
+      <rect width="340" height="372" rx="16" fill="#FFF9EE"/>
+      <g fill="#E8D7B6"><rect x="12" y="15" width="268" height="84" rx="14"/><rect x="24" y="111" width="256" height="84" rx="14"/><rect x="36" y="207" width="244" height="84" rx="14"/></g>
+      <rect x="8" y="10" width="268" height="84" rx="14" fill="#FFC857" stroke="#3A2E5C" stroke-width="2.5"/>
+      <rect x="20" y="106" width="256" height="84" rx="14" fill="#E7E1F4" stroke="#3A2E5C" stroke-width="2.5"/>
+      <rect x="32" y="202" width="244" height="84" rx="14" fill="#FFE3DC" stroke="#3A2E5C" stroke-width="2.5"/>
+      <g fill="#3A2E5C"><circle cx="34" cy="36" r="15"/><circle cx="46" cy="132" r="15"/><circle cx="58" cy="228" r="15"/></g>
+      <g text-anchor="middle" font-size="17" font-weight="800" fill="#FFF4E0"><text x="34" y="42">1</text><text x="46" y="138">2</text><text x="58" y="234">3</text></g>
+      <g font-size="21" font-weight="800" fill="#3A2E5C"><text x="58" y="44">連接器</text><text x="70" y="140">瀏覽器<tspan font-size="13" font-weight="700" fill="#5B4C8A" dx="6">Claude in Chrome</tspan></text><text x="82" y="236">接管電腦</text></g>
+      <g font-size="14.5" fill="#3A2E5C"><text x="22" y="78">直接叫軟體給的功能，最快最穩</text><text x="34" y="174">沒有連接器時，開瀏覽器去操作網站</text><text x="46" y="270">看螢幕截圖、動滑鼠鍵盤，最慢</text></g>
+      <path d="M306 18V278" stroke="#FF6B57" stroke-width="5" stroke-linecap="round"/>
+      <path d="M294 268l12 14l12 -14" fill="none" stroke="#FF6B57" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <g text-anchor="middle" font-size="16" font-weight="700" fill="#C9412F"><text x="170" y="324">連接器最快最穩，</text><text x="170" y="348">操作螢幕最慢、最容易出錯</text></g>
+    </svg>
+  </figure>
+  <p class="pz-p">沒有連接器，Claude 就開瀏覽器去操作那個網站（Claude Desktop 內建的瀏覽器，或 5-3 教過的 Claude in Chrome）。</p>
+  <p class="pz-p">例如用 Slack 連接器抓訊息只要幾秒，透過螢幕去操作 Slack 慢很多，也比較容易出錯。</p>
+  <h2>怎麼知道一套軟體有沒有 MCP</h2>
+  <ol class="find3">
+    <li><b>Claude 的連接器目錄</b>「自訂」→「連接器」→「探索」，搜尋軟體的名字。</li>
+    <li><b>軟體自己的官方說明</b>搜尋「MCP」。Fusion 的官方說明就有專頁在講，12-E6 有完整例子。</li>
+    <li><b>MCP 官方登錄站</b><a href="https://registry.modelcontextprotocol.io/" target="_blank" rel="noopener">registry.modelcontextprotocol.io</a>，找到之後看是誰發布的。</li>
+  </ol>
+  <div class="warnbox thin"><p><b>登錄站誰都能發布。</b>它只確認發布者的身分，不檢查程式安不安全。搜「taiwan」會看到二十幾個：天氣、台鐵高鐵、發票都有，多半不是原單位做的。</p></div>
+  <p class="pz-p">只接你信任的組織做的，來路不明的不要接。權限怎麼設在 6-2。</p>
+  <p class="pz-p">都找不到，才讓 Claude 用瀏覽器或接管電腦。有 MCP 但它沒辦法截圖給 Claude 看結果時，也可以請 Claude 接管電腦截一張。接管電腦要付費方案，怎麼開在 5-E1。</p>
+  <p class="pl-key"><span>這段重點</span>先找連接器，沒有才用瀏覽器，最後才接管電腦</p>
+</section>
+<!-- 主圖：新增自訂連接器的對話框（示意圖），連到 Anthropic 的雲端，再連到 DeepWiki -->
+<section class="pdfpage" id="p5" data-n="5" data-ch="do" data-tl="動手接一個：自訂連接器">
+  <h1>接一個目錄裡沒有的：自訂連接器</h1>
+  <p class="lead">目錄裡的和你自己加的，用的是同一套技術。<span class="em">對方有給 MCP 網址，就能自己加。</span></p>
+  <figure class="pz-fig dia dialog">
+    <svg class="wide has-tall" viewBox="0 0 640 290" role="img" aria-label="示意圖，不是實際畫面：新增自訂連接器的對話框，網址欄填 https://mcp.deepwiki.com/mcp，名稱欄填 DeepWiki，下面一顆「新增」按鈕。對話框旁邊一條線連到一朵雲（Anthropic 的雲端），雲再連到 DeepWiki">
+      <rect width="640" height="290" rx="18" fill="#EFEBF7"/>
+      <g id="s5-dialog">
+      <rect x="29" y="27" width="360" height="246" rx="16" fill="#D6CCEB"/>
+      <rect x="24" y="22" width="360" height="246" rx="16" fill="#FFFDF8" stroke="#3A2E5C" stroke-width="2.5"/>
+      <text x="48" y="60" font-size="19" font-weight="800" fill="#3A2E5C">新增自訂連接器</text>
+      <path d="M350 46l10 10M360 46l-10 10" stroke="#6B6087" stroke-width="2.4" stroke-linecap="round"/>
+      <text x="48" y="96" font-size="14" font-weight="700" fill="#6B6087">網址</text>
+      <rect x="48" y="104" width="312" height="38" rx="8" fill="#FFFFFF" stroke="#B9AED6" stroke-width="1.8"/>
+      <text x="62" y="128" font-size="14" font-family="ui-monospace, Consolas, monospace" fill="#3A2E5C">https://mcp.deepwiki.com/mcp</text>
+      <text x="48" y="166" font-size="14" font-weight="700" fill="#6B6087">名稱</text>
+      <rect x="48" y="174" width="312" height="38" rx="8" fill="#FFFFFF" stroke="#B9AED6" stroke-width="1.8"/>
+      <text x="62" y="199" font-size="16" fill="#3A2E5C">DeepWiki</text>
+      <rect x="272" y="222" width="88" height="34" rx="17" fill="#FF6B57" stroke="#3A2E5C" stroke-width="2"/>
+      <text x="316" y="245" text-anchor="middle" font-size="16" font-weight="800" fill="#FFFDF8">新增</text>
+      </g>
+      <g fill="none" stroke="#FF6B57" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M388 118H432" stroke-dasharray="6 6"/><path d="M426 111l8 7l-8 7"/>
+        <path d="M512 150V188" stroke-dasharray="6 6"/><path d="M505 182l7 8l7 -8"/>
+      </g>
+      <g id="s5-cloud">
+      <path d="M444 148a30 30 0 0 1 6 -60a44 44 0 0 1 84 -16a34 34 0 0 1 46 36a22 22 0 0 1 -6 40z" fill="#FFFFFF" stroke="#3A2E5C" stroke-width="2.5" stroke-linejoin="round"/>
+      <text x="512" y="128" text-anchor="middle" font-size="14" font-weight="700" fill="#3A2E5C">Anthropic 的雲端</text>
+      </g>
+      <rect x="436" y="201" width="160" height="52" rx="12" fill="#E8D7B6"/>
+      <rect x="432" y="196" width="160" height="52" rx="12" fill="#FFC857" stroke="#3A2E5C" stroke-width="2.5"/>
+      <text x="512" y="229" text-anchor="middle" font-size="20" font-weight="800" fill="#3A2E5C">DeepWiki</text>
+    </svg>
+    <svg class="tall" viewBox="0 0 340 490" role="img" aria-label="示意圖，不是實際畫面：新增自訂連接器的對話框，網址欄填 https://mcp.deepwiki.com/mcp，名稱欄填 DeepWiki，下面一顆「新增」按鈕。對話框下面一條線連到一朵雲（Anthropic 的雲端），雲再連到 DeepWiki">
+      <rect width="340" height="490" rx="16" fill="#EFEBF7"/>
+      <use href="#s5-dialog" transform="translate(-13 -11) scale(.9)"/>
+      <g fill="none" stroke="#FF6B57" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M170 244V272" stroke-dasharray="6 6"/><path d="M163 266l7 8l7 -8"/>
+        <path d="M170 400V420" stroke-dasharray="6 6"/><path d="M163 414l7 8l7 -8"/>
+      </g>
+      <use href="#s5-cloud" transform="translate(-342 248)"/>
+      <rect x="94" y="434" width="160" height="48" rx="12" fill="#E8D7B6"/>
+      <rect x="90" y="430" width="160" height="48" rx="12" fill="#FFC857" stroke="#3A2E5C" stroke-width="2.5"/>
+      <text x="170" y="461" text-anchor="middle" font-size="20" font-weight="800" fill="#3A2E5C">DeepWiki</text>
+    </svg>
+    <figcaption><span class="tag">示意圖</span>不是實際畫面。新增自訂連接器的對話框，加好之後從 Anthropic 的雲端連到 DeepWiki。</figcaption>
+  </figure>
+  <h2>先知道兩件事</h2>
+  <div class="duo one">
+    <div><span>免費版只能加 1 個自訂連接器。</span></div>
+    <div><b>差別不在你在哪裡按，在工具在哪裡跑</b><span>自訂連接器：你給 Claude 一個網址，由 Anthropic 的伺服器去連，所以只連得到網路上的服務，在 Claude Desktop 裡加也一樣。</span><span>桌面擴充：裝一個小程式在你電腦上，才碰得到電腦裡的軟體。就是第 1 章「兩條路」那張圖。</span></div>
+  </div>
+  <p class="pz-p"><b>DeepWiki</b> 是一個網站，把公開的 GitHub 專案整理成看得懂的說明，還能直接問它問題。這次接它的 MCP：做 Devin 的公司提供的，免費、不用登入。裝別人的 Skill 或 MCP 之前，先用它問那個專案在做什麼。</p>
+  <ol class="steps">
+    <li>左側欄「自訂」→「連接器」，按新增（Add），選新增自訂連接器（Add custom connector）。</li>
+    <li>貼上網址 <code>https://mcp.deepwiki.com/mcp</code>，按繼續（Continue）。名稱填 <code>DeepWiki</code>，登入方式選不用登入（No sign-in），按新增（Add）。</li>
+    <li>開一個新對話，按「＋」→「連接器」（付費版叫「外掛程式」），確認 DeepWiki 的開關開著。</li>
+    <li>貼下面這句。</li>
+    <li>它問你要不要用工具時，按「允許一次」。</li>
+  </ol>
+  <div class="prompt"><span class="tag">問一個 GitHub 專案</span>
+    <p>用 DeepWiki 看 anthropics/skills 這個 GitHub 專案：裡面有哪些 Skill？各用一句話說明。</p>
+  </div>
+  <div class="tuan-say">
+    <img class="tuan aya" src="media/12-3/img/aya_talk.webp" width="245" height="380" alt="Q 版阿ㄚ的半身像，張著嘴在說話">
+    <p class="note"><b>阿ㄚ：</b>它的說明是 AI 整理的，要裝之前，自己再打開那個專案看一眼。</p>
+  </div>
+  <h2>看一下工具權限</h2>
+  <p class="pz-p">打開 DeepWiki 的連接器頁，每個工具都能選「永遠允許／需核准／封鎖」。「永遠允許」只給你信任的；用不到的工具就封鎖。</p>
+  <h2>不用了就移除</h2>
+  <p class="pz-p">「自訂」→「連接器」→「您的項目」，打開 DeepWiki，按「⋯」選移除（Remove），再確認一次。免費版只有一個名額，要換別的得先移掉它。</p>
+  <p class="pl-key"><span>這段重點</span>有網址就能自己加，一開始都按「允許一次」</p>
+</section>
+<!-- 主圖：五個詞的總表（這頁的主視覺就是表） -->
+<section class="pdfpage" id="p6" data-n="6" data-ch="end" data-tl="帶走、常見問題與測驗">
+  <h1>五個詞，一張表</h1>
+  <p class="lead">下次看到這些詞，<span class="em">先想它是線上的哪一段。</span></p>
+  <table class="pz-table words5">
+    <thead><tr><th>詞</th><th>一句話</th><th>你在哪裡碰到</th></tr></thead>
+    <tbody>
+      <tr class="r-api"><th>API</th><td>軟體開給程式的窗口</td><td>寫程式的時候</td></tr>
+      <tr class="r-mcp"><th>MCP</th><td>AI 接工具的共通規格</td><td>連接器的背後</td></tr>
+      <tr class="r-con"><th>連接器</th><td>MCP server 在 Claude 裡的名字</td><td>「自訂」→「連接器」</td></tr>
+      <tr class="r-skill"><th>Skill</th><td>教 Claude 做事的方法</td><td>「自訂」裡，跟連接器同一個地方</td></tr>
+      <tr class="r-cu"><th>接管電腦</th><td>Claude 看螢幕、動滑鼠鍵盤</td><td>沒有連接器時的最後一招</td></tr>
+    </tbody>
+  </table>
+  <h2>常見問題</h2>
+  <div class="faq">
+    <div><b>自訂連接器能接我電腦上的程式嗎？</b>不行。它從 Anthropic 的雲端連過去，連不到你的電腦。電腦上的工具要用桌面擴充，例子在 12-E6。</div>
+    <div><b>目錄上標「Verified」就安全了嗎？</b>不等於。那表示 Anthropic 測過，不是資安稽核；開發者之後還能改工具。</div>
+  </div>
+  <h2>考考你</h2>
+  <div class="quiz">
+    <p>第 1 題：你想讓 Claude 操作一套桌面軟體。先做什麼？</p>
+    <ol>
+      <li>直接讓它接管電腦</li>
+      <li>先找這套軟體有沒有連接器或 MCP</li>
+      <li>上網找別人分享的 MCP，直接裝</li>
+      <li>這種事 Claude 做不到</li>
+    </ol>
+    <span class="ans">答案 B：連接器最快最穩，操作螢幕最慢、最容易出錯。</span>
+  </div>
+  <div class="quiz">
+    <p>第 2 題：朋友傳來一個 MCP 網址，說接上就能查資料。加之前先看什麼？</p>
+    <ol>
+      <li>名字取得專不專業</li>
+      <li>是誰做的，你信不信任這個組織</li>
+      <li>有沒有登在官方登錄站</li>
+      <li>不用看，反正能移除</li>
+    </ol>
+    <span class="ans">答案 B：登錄站只確認發布者身分，不檢查安全；官方提醒只接信任的組織做的。</span>
+  </div>
+  <div class="next">
+    <div class="k">下一課</div>
+    <div class="t">12-4 Hooks 與排程：讓 Agent 自動啟動</div>
+    <p>工具接上了，接著讓 Agent 自己開工。</p>
+  </div>
+  <p class="dl-md"><a href="media/12-3/mcp-api-connectors-guide.md" download="MCP、API、連接器差在哪.md">下載這課 Markdown（.md）</a><span>給你的 AI 讀</span></p>
+  <div class="end-cta">
+    <div class="big">先找連接器；沒有，找它有沒有 MCP；<br>都沒有，才讓 Claude 用瀏覽器或接管電腦。</div>
+  </div>
+  <details class="refs-box">
+    <summary>想看官方說明（6 篇）</summary>
+    <ul class="refs">
+      <li>What is the Model Context Protocol｜<a href="https://modelcontextprotocol.io/docs/getting-started/intro" target="_blank" rel="noopener">modelcontextprotocol.io/docs/getting-started/intro</a></li>
+      <li>Get started with connectors｜<a href="https://claude.com/docs/connectors/getting-started" target="_blank" rel="noopener">claude.com/docs/connectors/getting-started</a></li>
+      <li>When to use desktop and web connectors｜<a href="https://support.claude.com/en/articles/11725091" target="_blank" rel="noopener">support.claude.com/en/articles/11725091</a></li>
+      <li>Add a connector that isn't in the directory｜<a href="https://claude.com/docs/connectors/custom/add-unlisted" target="_blank" rel="noopener">claude.com/docs/connectors/custom/add-unlisted</a></li>
+      <li>Verified, Community, and Custom labels｜<a href="https://claude.com/docs/connectors/verification" target="_blank" rel="noopener">claude.com/docs/connectors/verification</a></li>
+      <li>Extending Claude's capabilities with skills and MCP servers｜<a href="https://claude.com/blog/extending-claude-capabilities-with-skills-mcp-servers" target="_blank" rel="noopener">claude.com/blog/…skills-mcp-servers</a></li>
+    </ul>
+  </details>
+  <p class="pl-key"><span>這段重點</span>連接器背後是 MCP；有網址就能自己接，先看是誰做的</p>
+</section>
+  </main>
+  </div>
+</div>
+<script>window.PDFLESSON = {"id": "12-3", "title": "MCP 連接：讓 Agent 使用外部工具", "pdf": "media/12-3/mcp-api-connectors-guide.pdf", "pdfName": "MCP、API、連接器差在哪.pdf", "chapters": [{"k": "three", "t": "三個詞", "d": "API、MCP、連接器各是什麼，連接器有兩種"}, {"k": "mix", "t": "容易混的", "d": "MCP 給工具、Skill 教做法；別家 AI 也能接"}, {"k": "find", "t": "照順序找", "d": "連接器 → 瀏覽器 → 接管電腦；怎麼找一套軟體有沒有 MCP"}, {"k": "do", "t": "動手接一個", "d": "自訂連接器：加上、用一次、看權限、移除"}, {"k": "end", "t": "帶走與測驗", "d": "一張總表、常見問題、測驗、下一課"}], "built": "2026-12-16", "draft": false}</script>
+<script src="../pixel.js"></script>
+<script src="roadmap8.js"></script>
+<script src="glossary.js"></script>
+<script src="pdf-chapter-core.js"></script>
+<script src="pdf-chapter.js"></script>
+<footer style="margin:0;padding:20px 16px 28px;text-align:center;opacity:.72;font:12.5px/1.6 PingFang TC,Microsoft JhengHei,Noto Sans TC,sans-serif">Paradigm 獨立製作，與 Anthropic 無關。</footer>
+</body>
+</html>

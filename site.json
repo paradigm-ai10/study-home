@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T09:56:06+08:00",
+ "generated": "2026-12-19T16:47:24+08:00",
  "lessons": [
   {
    "code": "L001",
@@ -426,7 +426,7 @@
    "first": true,
    "group": "",
    "ready": true,
-   "video": "",
+   "video": "https://youtube.com/shorts/-cqERHEOadA",
    "case": "一封開會通知，四句話交代完",
    "live": true
   },
@@ -507,6 +507,19 @@
    "video": "https://youtube.com/shorts/PSXT6xCMQQs",
    "case": "把 Threads 上的推薦，整理成一張能挑的店家清單",
    "live": true
+  },
+  {
+   "code": "L150",
+   "id": "6-E5",
+   "title": "好用 Connectors 與 MCP：搜不到的 App 也能自己接上 Claude",
+   "topic": 6,
+   "type": "選修",
+   "first": false,
+   "group": "",
+   "ready": false,
+   "video": "",
+   "case": "",
+   "live": false
   },
   {
    "code": "L039",
@@ -1257,10 +1270,10 @@
    "type": "必修",
    "first": false,
    "group": "",
-   "ready": false,
+   "ready": true,
    "video": "",
    "case": "",
-   "live": false
+   "live": true
   },
   {
    "code": "L096",
@@ -4356,6 +4369,7 @@
   "L024",
   "L032",
   "L038",
+  "L095",
   "L141"
  ],
  "casebodies": [
