@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<script>(function(){var o={"paradigm-ai10.github.io": "/study-home", "paradigm-study.pages.dev": ""},h=location.hostname;if(!Object.prototype.hasOwnProperty.call(o,h))return;var p=location.pathname,x=o[h];if(x&&p.indexOf(x)===0)p=p.slice(x.length)||"/";location.replace("https://paradigmai10.com"+p+location.search+location.hash)})()</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="description" content="Project 完整教學：從第一個專案到長期使用。Paradigm AI 學習站的免費中文課程，附完整教學 PDF 與動手練習，不會寫程式也學得會。">
+<link rel="canonical" href="https://paradigmai10.com/lessons/4-3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Paradigm AI 學習站">
+<meta property="og:title" content="Project 完整教學：從第一個專案到長期使用｜Paradigm 學 AI">
+<meta property="og:description" content="Project 完整教學：從第一個專案到長期使用。Paradigm AI 學習站的免費中文課程，附完整教學 PDF 與動手練習，不會寫程式也學得會。">
+<meta property="og:url" content="https://paradigmai10.com/lessons/4-3.html">
+<meta property="og:image" content="https://paradigmai10.com/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project 完整教學：從第一個專案到長期使用｜Paradigm 學 AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap">
+<link rel="stylesheet" href="media/4-3/pdf.css">
+<link rel="stylesheet" href="pdf-lesson.css">
+<link rel="stylesheet" href="pdf-flip.css">
+<link rel="stylesheet" href="pdf-chapter.css">
+</head>
+<body data-flip="chapter">
+<!-- 網頁課（4-3）：內容是定稿 PDF 的原文（lessons/04_Chat與Project/PDF/index.html），由 tools/from_pdf.py 產生，不要手改；
+     要改字請改 PDF 那邊，再重跑這支工具。外框與互動在 pdf-lesson.js、pdf-lesson.css。 -->
+<header class="pl-top" id="top"></header>
+<div class="pl-map" id="map"></div>
+<div class="pl-strip" id="strip" aria-hidden="true"></div>
+<button type="button" class="pl-opener" id="opener" aria-controls="side" aria-expanded="false" hidden>目錄</button>
+<div class="pl-wrap">
+  <nav class="pl-side" id="side" aria-label="這課的章節"></nav>
+  <div class="pl-main">
+  <div class="pl-run" id="run"></div>
+  <main class="pdfdoc" id="doc">
+<section class="pdfpage cover" id="p1" data-n="1">
+  <div class="brand">PARADIGM · 04</div>
+  <h1>Project 完整教學</h1>
+  <div class="tagline">從第一個專案到長期使用</div>
+  <p class="who">給已經會用 Claude 聊天、但同一種事常常要重講一次背景和格式的學生和上班族。不用會寫程式。</p>
+  <div class="learn-t">學完這課，你能</div>
+  <ol class="pz-ol">
+    <li><b>說得出</b> Project 的核心是什麼：Context（這個 Project 知道什麼）和 Workflow（這個 Project 習慣怎麼做）。</li>
+    <li><b>說得出</b>一個 Project 裡有哪幾樣：指示、背景資訊（上傳的檔案或連結的資料夾）、專案記憶、排程，各自管什麼。</li>
+    <li><b>從零建</b>一個 Project：上傳資料和範例、寫三到五行指示、交辦兩次，第二次只給新東西，檢查成品有沒有照格式。</li>
+    <li><b>知道</b>自己的版本能做到哪：網頁版只能上傳檔案、桌面版能連電腦上的資料夾；免費能開幾個、哪些要付費。</li>
+  </ol>
+  <div class="make">
+    <p class="make-t">這課你會動手做</p>
+    <p>挑一件你會一再重做的事（社團公告、每週報告、固定格式的作業、讀書筆記），照示範建一個 Project：上傳一份格式和一份做得好的範例，寫三到五行指示，交辦兩次。做完，你手上會有一個<b>之後每週都能用、每次只給新東西就照同一套規矩做事的專案</b>。</p>
+  </div>
+  <div class="meta"><span>閱讀約 10–12 分鐘</span><span>動手約 15 分鐘</span><span>免費網頁版就做得完</span><span>不用寫程式</span></div>
+  <div class="toc" id="toc"><div class="toc-t">目錄</div></div>
+</section>
+<section class="pdfpage" id="p2" data-n="2" data-ch="what" data-tl="Project 是什麼">
+  <p class="kicker">Project 是什麼</p>
+  <h1>Claude Project 是什麼？要如何設定應用？</h1>
+  <p class="lead">Project 是放一件工作的地方：<span class="em">把這件工作的資料、格式和範例放進去，寫好指示，之後每次在專案裡開新對話、只丟新的東西，它就照同一套規矩做。</span></p>
+  <p class="pz-p">今天這課，用<b>免費的網頁版</b>就做得完。</p>
+  <div class="note">還不確定該用 Chat、Project 還是 Claude Code？先看 1-2「Chat、Project 與 Claude Code：每件事該用哪一個」。</div>
+
+  <h2>像一位很了解你的理專</h2>
+  <p class="pz-p">去銀行談自己的事，行員會請你到旁邊的小辦公室，找一位很了解你的理專。你的資料、目標、習慣他都有，坐下來直接談，不用從頭講起。Project（介面上叫「專案」）就是這樣：同一件工作要用的資料、格式、範例都放在裡面，指示也寫好了；之後在這個專案裡開的每個對話，一開始就知道這件事的背景，不用重貼模板、重講一次。用得越久，指示、背景資訊和記憶越完整，它越懂這件工作。</p>
+
+  <figure class="pz-fig" style="max-width:48%">
+    <img src="media/4-3/img/bank_project_v4.svg" alt="銀行理專辦公室示意圖，標 Claude Project：書架上是每位客戶的檔案，桌上攤著王小姐的檔案，牆上是她的出國基金進度，理專說「王小姐，上次你說想存出國的錢，現在存到 60% 了！」">
+    <figcaption>理專已經從過往資料了解你，一坐下就接著上次聊。Project 裡的指示、背景資訊和記憶，就是這位理專手上的檔案。</figcaption>
+  </figure>
+  <p class="small muted">註：Cowork 從 2026 年 9 月起分批併進一般對話；還沒更新的帳號，畫面可能跟這課不同。</p>
+  <p class="pl-key"><span>這段重點</span>Project 是放一件工作的地方</p>
+</section>
+<section class="pdfpage" id="p3" data-n="3" data-ch="what" data-tl="Context 與 Workflow">
+  <p class="kicker">Project 是什麼</p>
+  <h1>跟 Chat 最大的差別：Project 可以建立這兩樣</h1>
+  <p class="lead">一句話：<span class="em">Context 是這個 Project「知道什麼」，Workflow 是這個 Project「習慣怎麼做」。</span>兩樣都只屬於這個 Project，而且會一直留著。一般聊天做不到這件事，所以它們是 Project 的核心。</p>
+  <figure class="core-fig">
+    <svg viewBox="0 0 680 226" role="img" aria-labelledby="core-t core-d" style="font-family:Outfit,Huninn,sans-serif">
+<title id="core-t">Project 的核心＝Context＋Workflow</title>
+<desc id="core-d">Context 是這個 Project 知道什麼：背景資訊的檔案、指示裡寫的背景。Workflow 是這個 Project 習慣怎麼做：指示裡的規矩、專案記憶裡累積的偏好和決定。</desc>
+<rect x="8" y="8" width="664" height="210" rx="14" fill="#FFF4E0" stroke="#3A2E5C" stroke-width="1.6"/>
+<text x="30" y="40" font-size="17" font-weight="700" fill="#3A2E5C">Project 的核心</text>
+<text x="650" y="40" font-size="13" fill="#6B6087" text-anchor="end">兩樣都只屬於這個 Project，會一直留著</text>
+<rect x="28" y="56" width="282" height="146" rx="10" fill="#FFFDF8" stroke="#FFC857" stroke-width="2.2"/>
+<text x="46" y="86" font-size="19" font-weight="700" fill="#3A2E5C">Context</text>
+<text x="128" y="86" font-size="15" font-weight="700" fill="#FF6B57">知道什麼</text>
+<text x="46" y="118" font-size="14" fill="#3A2E5C">・背景資訊：檔案、資料夾</text>
+<text x="46" y="144" font-size="14" fill="#3A2E5C">・指示裡寫的背景</text>
+<text x="46" y="184" font-size="12.5" fill="#6B6087">你放進去，比較固定</text>
+<text x="340" y="140" font-size="30" font-weight="700" fill="#FF6B57" text-anchor="middle">＋</text>
+<rect x="370" y="56" width="282" height="146" rx="10" fill="#FFFDF8" stroke="#FF6B57" stroke-width="2.2"/>
+<text x="388" y="86" font-size="19" font-weight="700" fill="#3A2E5C">Workflow</text>
+<text x="484" y="86" font-size="15" font-weight="700" fill="#FF6B57">習慣怎麼做</text>
+<text x="388" y="118" font-size="14" fill="#3A2E5C">・指示裡的規矩：格式、不要做的事</text>
+<text x="388" y="144" font-size="14" fill="#3A2E5C">・專案記憶：累積的偏好和決定</text>
+<text x="388" y="184" font-size="12.5" fill="#6B6087">慢慢累積，用越久越貼近你</text>
+    </svg>
+  </figure>
+
+  <h2>Context：這個 Project 知道什麼</h2>
+  <p class="pz-p">放在「背景資訊」的檔案（桌面 app 的付費方案也可以連一個資料夾），加上「指示」裡寫的背景。這些是你主動放進去的，比較固定，你不改就不變。以醫四上的 Project 為例，裡面放了共筆、考試範圍和課表；每次開新對話，Claude 一開始就掌握這些資料，你不用重新交代。</p>
+
+  <h2>Workflow：這個 Project 習慣怎麼做</h2>
+  <p class="pz-p">「指示」裡寫的規矩，例如成品格式、不要做的事，再加上專案記憶裡慢慢累積的偏好、慣例和決定。它會一直長，用越久越貼近你的做法。像醫四上那個 Project，用了一學期，就有「題庫用藥理那個版型」「先問要全做還是只做幾本」「重點附英文」這些習慣。你不用每次說明要怎麼做，它就照這個 Project 的方式做。</p>
+
+  <p class="pz-p">注意：專案裡的對話共用的是<b>指示、背景資訊和記憶</b>，不是把每個舊對話的全文都帶進新對話。要延續的東西怎麼放，後面會講。</p>
+  <p class="pl-key"><span>這段重點</span>知道什麼，加上習慣怎麼做</p>
+</section>
+<section class="pdfpage" id="p4" data-n="4" data-ch="what" data-tl="適合的工作">
+  <p class="kicker">Project 是什麼</p>
+  <h1>什麼樣的工作適合放進 Project？</h1>
+  <p class="pz-p">會一再做、有固定格式或語氣、每次都用同一批資料，或要分好幾次對話才做得完的事，就適合放進 Project。例如社團的每週貼文、組會週報、固定格式的作業、一門課整學期的複習、要寫好幾週的期末報告。</p>
+  <div class="note"><b>什麼時候用 Chat、Project 還是 Claude Code？</b>這課不細講，看 1-2「Chat、Project 與 Claude Code：每件事該用哪一個」。</div>
+  <h2>開一個，還是開好幾個？</h2>
+  <p class="pz-p">共用同一套模板、資料和規矩的事，放在同一個專案；每一次（每一篇貼文、每週的週報）在專案裡開一個新對話。資料或規矩明顯不同，例如社團貼文和期末報告，再另開一個專案。</p>
+  <p class="pl-key"><span>這段重點</span>會一再重做的事，放進專案</p>
+</section>
+<section class="pdfpage" id="p5" data-n="5" data-ch="what" data-tl="四個部分">
+  <p class="kicker">Project 是什麼</p>
+  <h1>一個 Project 裡有什麼</h1>
+  <p class="lead">打開一個專案，右邊會看到「指示」「記憶」「背景資訊」。各管一件事。</p>
+  <table class="pz-table">
+    <thead><tr><th></th><th>管什麼</th><th>社群貼文小編裡放的</th></tr></thead>
+    <tbody>
+      <tr><th>指示</th><td>這個專案的規矩。專案裡每個對話一開始都會照它做。</td><td>照貼文格式寫、語氣照品牌說明、不寫活動表上沒有的優惠、不確定的標「待確認」。</td></tr>
+      <tr><th>背景資訊</th><td>要參考的資料。網頁版是上傳檔案；用桌面 app 的付費方案，也可以連一個電腦上的資料夾。</td><td>品牌說明、貼文格式、本月活動表、寫得好的舊貼文、已發貼文紀錄。</td></tr>
+      <tr><th>記憶</th><td>專案自己的記憶，不會用到其他專案的記憶。預設會跟外面的聊天互相參考；想分開，在專案的記憶設定關掉「使用帳戶記憶」。</td><td>在這個專案裡做過、聊過的事。</td></tr>
+    </tbody>
+  </table>
+  <figure>
+    <img src="media/4-3/img/c_project_page_2x.png" alt="社群貼文小編專案頁：左邊是專案裡的對話，右邊圈出指示、記憶、背景資訊">
+    <figcaption>「社群貼文小編」打開的樣子：輸入框下面是在這個專案開過的對話，右邊圈起來的是「指示」「記憶」「背景資訊」。</figcaption>
+  </figure>
+  <p class="pl-key"><span>這段重點</span>指示、背景資訊、記憶</p>
+</section>
+<section class="pdfpage" id="p6" data-n="6" data-ch="result" data-tl="一行交出貼文和文宣圖">
+  <p class="kicker">先看成品</p>
+  <h1>先看成品：小編只打一行，交出貼文和文宣圖</h1>
+  <p class="lead">這是「社群貼文小編」專案，已經用了一陣子。<span class="em">今天這課，你會從空白做出一模一樣的。</span></p>
+  <h2>以前：小編每週要做的事</h2>
+  <p class="pz-p">青嶼咖啡是一間大學旁的咖啡店（虛構的，示範用），每週主推什麼，店裡早就排在活動表上。小編每週要發貼文，以前每一篇都要這樣做：</p>
+  <ol class="pz-ol">
+    <li>打開活動表，查這週主推哪個品項，抄下日期和價格。</li>
+    <li>翻舊貼文，把開頭、內文、hashtag 的格式抄一份。</li>
+    <li>開一個新對話，把格式、品牌語氣、這週的品項和價格再跟 Claude 講一次。</li>
+    <li>貼文寫好，再自己去找圖或做圖。</li>
+  </ol>
+  <h2>現在：一行就拿到整篇</h2>
+  <p class="pz-p">在專案裡開一個新對話，只打這一行：</p>
+  <div class="prompt show"><span class="tag">小編只打了這一行</span>
+    <p>生成這週的貼文</p>
+  </div>
+  <p class="pz-p">它自己去查活動表，挑出這週（第 2 週）主推的新品桂花拿鐵，交出四樣：<b>一句開頭、150 字內的內文、3 個 hashtag</b>，再加<b>一張文宣圖</b>。以前那四步，小編一步都不用做。</p>
+  <figure>
+    <img src="media/4-3/img/c0_result_week_2x.png" alt="只打「生成這週的貼文」，它查到這週主推桂花拿鐵，交出的貼文圈出開頭、內文、hashtag 和這週">
+    <figcaption>圈起來的是開頭、內文、hashtag，以及它在備註寫的「這週主推是第 2 週的新品桂花拿鐵」。日期、價格都照本月活動表。</figcaption>
+  </figure>
+  <figure>
+    <img src="media/4-3/img/c0b_promo_week_2x.png" alt="canvas-design 交出的桂花拿鐵 IG 文宣圖">
+    <figcaption>文宣圖：同一個對話再打一句，請會畫圖的 Skill（Anthropic 官方的 canvas-design）照品牌說明設計，約 2 分鐘交出 1080×1350 的圖。價格、日期照本月活動表。免費方案也做得到。</figcaption>
+  </figure>
+  <figure>
+    <img src="media/4-3/img/c0c_week_table_2x.png" alt="本月活動表的每週主推表，框出第 2 週主推新品桂花拿鐵">
+    <figcaption>它查的是背景資訊裡的「本月活動表」：店裡按週排好每週主推什麼，框起來的就是這週（第 2 週）。</figcaption>
+  </figure>
+  <h2>為什麼一行就夠：專案裡已經放好這三樣</h2>
+  <ul class="pz-ul">
+    <li><b>指示</b>：照貼文格式寫、語氣照品牌說明、不寫活動表上沒有的優惠、不確定的標「待確認」。</li>
+    <li><b>背景資訊</b>：品牌說明、貼文格式、本月活動表（按週排好每週主推什麼）、兩篇寫得好的舊貼文、已發貼文紀錄。</li>
+    <li><b>記憶</b>：之前在這個專案寫過的貼文和討論過的事。</li>
+  </ul>
+  <p class="pz-p">每週推什麼、店的個性、格式、價格都已經在專案裡，所以小編不用先查、也不用重講。文字一步、圖一步，每一步照同一套規矩，這就是 Workflow。下一頁一步一步帶你，把這個工作流從空白建起來。</p>
+  <p class="pl-key"><span>這段重點</span>只給新東西，照同一套規矩做</p>
+</section>
+<section class="pdfpage" id="p7" data-n="7" data-ch="do" data-tl="建立與上傳" data-step="1,2">
+  <p class="kicker">從零做一次 ①② 建立與上傳</p>
+  <h1>建一個專案，把資料放上桌</h1>
+  <p class="lead">用網頁版、免費帳號就做得到。</p>
+  <h2>① 建立專案</h2>
+  <ol class="steps">
+    <li>左邊側欄點「專案」，右上按「新增專案」。</li>
+    <li>跳出「建立專案」，在「您正在進行什麼工作？」填一個看得懂的名字，例如「社群貼文小編」。「您想達成什麼目標？」可以先空著。</li>
+    <li>按「建立專案」，就會進到這個專案的頁面。</li>
+  </ol>
+  <figure>
+    <img src="media/4-3/img/s1_project_list_2x.png" alt="專案列表頁，右上是新增專案">
+    <figcaption>① 左邊側欄點「專案」，② 右上按「新增專案」。</figcaption>
+  </figure>
+  <h2>② 上傳資料</h2>
+  <p class="pz-p">在專案頁的「背景資訊」按「＋」上傳。要上傳到專案的背景資訊，不是附在單次對話裡；這樣專案裡每個對話都讀得到。示範上傳 5 份：</p>
+  <ul class="pz-ul">
+    <li><b>品牌說明</b>：店的個性、客群（學生和上班族）、常用語氣、不能用的字。</li>
+    <li><b>貼文格式</b>：一句開頭、內文 150 字內、3 個 hashtag、配圖建議。</li>
+    <li><b>本月活動表</b>：按週排好每週主推什麼（期中考集點、新品桂花拿鐵、週末講座），附價格和日期。</li>
+    <li><b>舊貼文範例</b>：兩篇寫得好的舊貼文。Claude 看範例，比看說明更容易抓到語氣。</li>
+    <li><b>已發貼文紀錄</b>：日期加主題，一開始只有上週的兩篇。</li>
+  </ul>
+  <p class="pz-p">最少放一份格式和一份做得好的範例就能開始；上面是完整版。還沒有好範例？先只放格式交辦一次，改到滿意，再把那份成品上傳回來當範例。上傳之前先看一眼：別人的個資、電話、證件號、密碼不要放。</p>
+  <figure>
+    <img src="media/4-3/img/c2_uploaded_2x.png" alt="背景資訊裡上傳好的五份檔案">
+    <figcaption>「背景資訊」放好五份檔案（圈起來的地方），上方的「＋」是上傳鈕，旁邊顯示用掉多少專案容量。</figcaption>
+  </figure>
+  <p class="small muted">免費方案最多可以有 5 個專案，也能上傳檔案、寫指示。</p>
+  <p class="pl-key"><span>這段重點</span>一份格式、一份好範例</p>
+</section>
+<section class="pdfpage" id="p8" data-n="8" data-ch="do" data-tl="指示與第一篇" data-step="3,4">
+  <p class="kicker">從零做一次 ③④ 寫指示、交辦第一篇</p>
+  <h1>寫三到五行指示，交辦第一篇</h1>
+  <p class="lead">指示寫的是這件工作的規矩：<span class="em">成品要什麼格式、不能做什麼。</span></p>
+  <h2>③ 寫指示</h2>
+  <p class="pz-p">在專案頁的「指示」按「＋」，貼上指示，按「儲存指示」。不用寫長，三到五行就夠。示範用的是這五行：</p>
+  <div class="prompt filled"><span class="tag">社群貼文小編的指示</span>
+    <p>這個專案幫青嶼咖啡寫 IG 貼文，每次我只會給一行主題。</p>
+    <p>照「貼文格式」交出開頭、內文、3 個 hashtag、配圖建議；語氣照「品牌說明」。</p>
+    <p>活動資訊以最新的「本月活動表」為準，「舊貼文範例」只參考語氣。</p>
+    <p>不誇大，不寫活動表上沒有的優惠；不確定的地方標「待確認」。</p>
+    <p>排新主題前先對照「已發貼文紀錄」，不要重複。</p>
+  </div>
+  <figure>
+    <img src="media/4-3/img/c3_instructions_2x.png" alt="設定專案指示的視窗，貼好五行指示，圈出指示欄和儲存指示">
+    <figcaption>在「指示」按「＋」，跳出「設定專案指示」：把指示貼進框裡，按右下的「儲存指示」。</figcaption>
+  </figure>
+  <div class="prompt"><span class="tag">練習用，填空後複製</span>
+    <p>這個專案用來做＿＿＿＿。每次我會給你＿＿＿＿。</p>
+    <p>請照背景資訊裡的「＿＿＿＿格式」寫，語氣參考「＿＿＿＿範例」。</p>
+    <p>輸出成＿＿＿＿，長度＿＿＿＿。</p>
+    <p>一定要有：＿＿＿＿。不要：＿＿＿＿。</p>
+    <p>不確定的地方標「待確認」，不要自己補。</p>
+  </div>
+  <h2>④ 交辦第一篇：貼文加文宣圖</h2>
+  <p class="pz-p">先把畫圖的 Skill 加好：到「Skills」頁搜尋 canvas-design，按「新增」。Skill 怎麼找、怎麼用，下一課細講。</p>
+  <ol class="steps">
+    <li>在專案頁的輸入框打下面這一行，送出。</li>
+    <li>貼文出來後，在同一個對話再打第二句，請它設計文宣圖。</li>
+    <li>照固定清單檢查：格式對不對、字數有沒有超過、內容在活動表上找不找得到、缺的有沒有標「待確認」。</li>
+    <li>有做錯的地方，先請它改這一篇；然後把這條規矩補進「指示」。</li>
+  </ol>
+  <div class="prompt"><span class="tag">第一句：交辦貼文</span>
+    <p>期中考集點活動</p>
+  </div>
+  <div class="prompt"><span class="tag">第二句：請 Skill 設計文宣圖</span>
+    <p>用 canvas-design，照品牌說明的語氣和這篇貼文，設計一張 IG 文宣圖（1080×1350）。</p>
+  </div>
+  <figure>
+    <img src="media/4-3/img/c4_first_post_2x.png" alt="第一篇期中考集點活動的貼文，圈出開頭、內文、hashtag">
+    <figcaption>第一篇的貼文，圈起來的是開頭、內文、hashtag。它發現「期中考集點開跑」11/10 已經發過，自己換成「活動進行中的提醒」這個角度。</figcaption>
+  </figure>
+  <figure>
+    <img src="media/4-3/img/c4b_first_promo_2x.png" alt="canvas-design 交出的期中考集點活動 IG 文宣圖">
+    <figcaption>第二句交出的文宣圖。日期、點數規則要跟本月活動表對一次。</figcaption>
+  </figure>
+  <p class="pl-key"><span>這段重點</span>幾行規矩，照清單驗收</p>
+</section>
+<section class="pdfpage" id="p9" data-n="9" data-ch="do" data-tl="第二篇與延續" data-step="5,6">
+  <p class="kicker">從零做一次 ⑤⑥ 第二篇、把要延續的放進去</p>
+  <h1>另開新對話，第二篇只給一行</h1>
+  <p class="lead">這一步看的是：<span class="em">新對話裡不重講背景和格式，它還會不會照規矩做。</span></p>
+  <h2>⑤ 第二篇只給一行</h2>
+  <ol class="steps">
+    <li>回到專案頁，另開一個新對話。</li>
+    <li>只打一行：「週末講座：手沖入門」。故意不給日期和報名方式，也不重講品牌和格式。</li>
+    <li>看它有沒有照格式、照品牌語氣寫，缺的日期和報名方式有沒有標「待確認」。</li>
+  </ol>
+  <figure>
+    <img src="media/4-3/img/c5_second_post_2x.png" alt="第二篇週末講座，日期和報名方式標待確認">
+    <figcaption>新對話只打一行：圈起來的日期和報名方式都標了「待確認」。但它自己加了 #板橋咖啡（也圈起來了），品牌說明裡沒有地點，它在備註裡也請你確認。這就是為什麼每次都要驗收。</figcaption>
+  </figure>
+  <h2>⑥ 把要延續的東西放進背景資訊</h2>
+  <ol class="steps">
+    <li>在電腦上打開「已發貼文紀錄」，加上這週寫好的兩篇（日期和主題）。</li>
+    <li>回到「背景資訊」，刪掉舊的那份，上傳更新後的紀錄。網頁版不會自己讀到電腦上的修改，要重新上傳。</li>
+    <li>再開一個新對話，問：「下週排什麼比較不重複？」</li>
+    <li>它照紀錄排出下週的題目，已經發過的主題會避開。就算新對話記不得前面的對話，照紀錄也排得出來。</li>
+  </ol>
+  <figure>
+    <img src="media/4-3/img/c6b_next_week_2x.png" alt="新對話照已發貼文紀錄排出下週的兩篇">
+    <figcaption>重新上傳紀錄後，新對話照紀錄排出下週兩篇（圈起來的地方）：還沒發過的桂花拿鐵、集點截止。</figcaption>
+  </figure>
+  <h2>這就是 Workflow 的樣子</h2>
+  <p class="pz-p">同一個專案裡，選題、寫貼文、做文宣圖各是一步，每一步都照同一套規矩。上一步的成果存進背景資訊，下一步就接得上。</p>
+  <div class="note"><b>設好之後，每次還是要驗收。</b> 專案讓它更容易照規矩做，不代表不會出錯。日期、價格、活動內容，每次都要自己對一次。</div>
+  <p class="pl-key"><span>這段重點</span>上一步的成果，交給下一步</p>
+</section>
+<section class="pdfpage" id="p10" data-n="10" data-ch="pbl" data-tl="醫四上 Project">
+  <p class="kicker">真實案例</p>
+  <h1>真實案例：用了一學期的醫四上 Project</h1>
+  <p class="lead">我是醫學系學生，這個專案從開學用到現在，管我整學期的讀書進度。<span class="em">先看它怎麼接一句話。</span></p>
+  <figure>
+    <img src="media/4-3/img/med_m1_project_home.png" alt="醫四上專案首頁，右邊圈出指示、背景資訊、資料夾、記憶、排程">
+    <figcaption>「醫四上」專案打開的樣子（桌面 app，英文介面）。右邊圈起來的是 Instructions（指示）、Context（背景資訊，20 份檔案加一個連著的資料夾）、Folder（連進來的「醫四上」資料夾），下面是 Memory（記憶）和 Scheduled（排程）。</figcaption>
+  </figure>
+  <h2>一句「幫我建立藥理學期末考的互動考古題庫」</h2>
+  <p class="pz-p">在一般對話打這句，得先交代有哪幾份共筆、考古題在哪裡、題庫要做成什麼樣子。在這個專案裡打這一句就夠，它會接著做：</p>
+  <ul class="pz-ul">
+    <li>讀專案記憶，查到藥理期末有 9 份共筆（1013 到 1117），先問我要不要派 9 個子代理同時處理。</li>
+    <li>每個子代理抽一份共筆的考古題，合併類似題、標出必考題，再套進之前做好的題庫介面。</li>
+    <li>題庫存回電腦上的資料夾，最後交一張表：每一堂有幾題、合併成幾組、幾題必考。</li>
+  </ul>
+  <figure>
+    <img src="media/4-3/img/med_q1_ask.png" alt="只打一句建立考古題庫，它讀了記憶、查了電腦上的資料夾，問要不要派 9 個子代理">
+    <figcaption>我只打了一句。它先讀記憶、查電腦上的資料夾，找到 9 份共筆，再問我要怎麼分工。右邊「這個工作階段用到的」列出專案記憶和連著的資料夾。</figcaption>
+  </figure>
+  <figure>
+    <img src="media/4-3/img/med_q3_done.png" alt="題庫做好的回報：每一堂的原題、組數、必考題數，右邊打開互動測驗">
+    <figcaption>做完的回報：每一堂的原題數、合併後的組數、必考題數，右邊直接打開題庫開始作答。</figcaption>
+  </figure>
+  <p class="pz-p">一句話就夠，靠的是專案裡事先放好的規則、筆記和工具，分成三點來看。</p>
+  <h2>一、規則講一次，一直有效</h2>
+  <p class="pz-p">讀書的做法寫在專案的「指示」，讀書方法和各科進度存在專案記憶。每開一個新對話，這些都會自動帶入，我只要說一句觸發詞：</p>
+  <ul class="pz-ul">
+    <li><b>「讀 1028」</b>：同時找老師的投影片和共筆，照檔名日期對上；先講整堂課的架構，再照共筆順序整理重點。</li>
+    <li><b>「考古題」</b>：把考古題做成旁邊開的互動測驗，記下錯題，考前只看錯的。</li>
+    <li><b>「讀完了」「考古做完了」</b>：當下改進度總表。</li>
+  </ul>
+  <p class="pz-p">總表的顏色規則也寫在指示裡：讀完但考古題沒做是黃色，兩樣都做完是綠色，考前一天還沒碰是紅色。</p>
+  <figure>
+    <img src="media/4-3/img/med_m2_instructions.png" alt="醫四上專案的指示：寫著兩個資料來源怎麼對應，以及「讀 XXXX」「考古題」「讀完了」三條觸發規則">
+    <figcaption>專案的「指示」：資料放哪、三句觸發詞各做什麼，寫一次就一直有效。</figcaption>
+  </figure>
+  <figure>
+    <img src="media/4-3/img/med_m4_memory.png" alt="醫四上專案的記憶：皮膚、神經、精神、病理、藥理等各科一條，記著讀書進度">
+    <figcaption>專案記憶：一科一條，記著讀到哪、考古題做了沒，開新對話也接得上。</figcaption>
+  </figure>
+  <figure>
+    <img src="media/4-3/img/med_m5_bank.png" alt="藥理學期末考古題庫：依堂次列出，可以照急迫程度、題數篩選，有考前複習和錯題重練">
+    <figcaption>「考古題」做成的題庫：照堂次排好，可以依距離考試的急迫程度和題數篩選，上面有考前複習、跨堂錯題重練。</figcaption>
+  </figure>
+  <p class="pl-key"><span>這段重點</span>規則寫一次，一句話就觸發</p>
+</section>
+<section class="pdfpage" id="p11" data-n="11" data-ch="pbl" data-tl="越用越準、自己做事">
+  <p class="kicker">真實案例</p>
+  <h1>踩過的雷記下來，你不在它也在做</h1>
+  <h2>二、踩過的雷記下來</h2>
+  <p class="pz-p">每出一次錯，我就請它把原因和解法寫成一份筆記，放進專案的背景資訊。一學期下來累積了 20 份，是寫給「下一次的自己」看的技術筆記，例如：</p>
+  <ul class="pz-ul">
+    <li>雲端硬碟的搜尋索引會落後，曾經漏報 12 份共筆，之後改成直接開網頁讀。</li>
+    <li>Excel 用 openpyxl 存過會壞，之後改成直接改檔案裡的 XML。</li>
+    <li>下載超過約 5 MB 會斷線，先查檔案大小，大檔走另一條路。</li>
+    <li>學校調課時以共筆檔名的日期為準，但先確認那不是作者上傳的日期。</li>
+  </ul>
+  <p class="pz-p">之後的對話開工前會參考這些筆記，同樣的錯就比較少再犯。</p>
+  <h2>三、你不在，它也在做</h2>
+  <p class="pz-p">這個專案用桌面 app、付費方案，連著電腦上的「醫四上」資料夾，所以它能做的不只是回話：</p>
+  <ul class="pz-ul">
+    <li><b>排程</b>：每 3 天下午 1 點，自動到雲端硬碟抓新的共筆，依科目和日期放進考試資料夾，在總表打勾，做完傳通知回報。</li>
+    <li><b>讀寫電腦資料夾</b>：讀共筆、跑固定的腳本、改 Excel 總表；要刪檔一定先問我。</li>
+    <li><b>叫自己做的 Skill</b>：例如把講義轉成文字、用考古題出測驗的 Skill，一句話就叫得出來。</li>
+  </ul>
+  <figure>
+    <img src="media/4-3/img/med_m10_notification.png" alt="手機鎖定畫面上的「共筆同步」通知：掃過 Drive 上 13 個資料夾，這次沒有新共筆">
+    <figcaption>排程跑完自己傳通知：這次掃了 13 個資料夾，沒有新共筆。</figcaption>
+  </figure>
+  <h2>它也有限制</h2>
+  <ul class="pz-ul">
+    <li><b>只記得寫進去的東西。</b>進度記憶沒更新，它就不知道我後來讀到哪。</li>
+    <li><b>要靠電腦開著。</b>中途斷線，排程就會失敗；Excel 開著時，腳本也寫不進去。</li>
+    <li><b>有些 Skill 只裝在電腦上。</b>在雲端開的對話叫不到它們。</li>
+  </ul>
+  <div class="note"><b>Project 和 Claude Code 怎麼分：</b>Project 讓你不用重講背景，它記得這件工作；用桌面 app 的付費方案，還能讀寫連著的資料夾、跑排程。要看 context 用量、寫 CLAUDE.md、自己加工具和 mods、做網站，就換 Claude Code，在 1-2「Chat、Project 與 Claude Code：每件事該用哪一個」。</div>
+  <p class="pl-key"><span>這段重點</span>錯誤寫成筆記，排程自己跑</p>
+</section>
+<section class="pdfpage" id="p12" data-n="12" data-ch="pbl" data-tl="補充：PBL 專案">
+  <p class="kicker">補充</p>
+  <h1>補充：PBL 專案，每次照同一份模板回報</h1>
+  <figure>
+    <img src="media/4-3/img/pbl_project_home.png" alt="PBL agent 專案首頁，右邊圈出指示、連著的資料夾、記憶">
+    <figcaption>我的「PBL agent」專案（桌面 app）：右邊是 Instructions（指示）、Context（連著一個資料夾）和 Memory（記憶），左邊是每次病例開的對話。</figcaption>
+  </figure>
+  <p class="pz-p">PBL（Problem-Based Learning，問題導向學習）是醫學院的分組課：大約每兩週一個病例，每個人分到一個待查問題，查完交一份固定格式的回報。這個專案特別的地方有兩個：</p>
+  <ul class="pz-ul">
+    <li><b>對照模板</b>：回報模板、做法說明和一份做得好的範例放在背景資訊，每次只丟這次的待查問題，它就照模板的段落起草。</li>
+    <li><b>固定回報格式</b>：交稿前它會再對一次模板，列出哪幾段齊了、哪些資料要我補、哪幾篇參考文獻要我自己確認。</li>
+  </ul>
+<figure>
+    <img src="media/4-3/img/pbl_first_reply.png" alt="新教案進來只打一句，它讀了兩幕教案和記憶，整理出病人重點">
+    <figcaption>新病例進來，我只打「新的 PBL 教案進來了，你看一下」。它讀了兩幕教案和專案記憶，先整理出病人重點和可能的學習議題（病人姓名已糊掉）。</figcaption>
+  </figure>
+  <figure>
+    <img src="media/4-3/img/pbl_result.png" alt="PBL 專案：只丟待查問題，它照模板交出 Word 回報，並列出檢查結果">
+    <figcaption>示範帳號重做的 PBL 專案，檔案都是示範用。左邊是只丟待查問題後的回覆，列出對照模板的檢查結果；右邊是照模板交出的 Word 回報。</figcaption>
+  </figure>
+  <div class="note">它幫忙整理和起草，<b>引用和出處還是要自己核對</b>。</div>
+  <p class="pz-p">醫四上和 PBL 都用桌面版、連著電腦上的資料夾，剛好接下一段。</p>
+  <p class="pl-key"><span>這段重點</span>它幫忙起草，引用自己核對</p>
+</section>
+<section class="pdfpage" id="p13" data-n="13" data-ch="ver" data-tl="網頁版與桌面版">
+  <p class="kicker">你的版本能做到哪</p>
+  <h1>網頁版和桌面版，差在哪？</h1>
+  <p class="lead">大部分人是在瀏覽器打開 claude.ai。<span class="em">兩邊的專案是同一個，差別在電腦上的資料怎麼放進去。</span></p>
+  <table class="pz-table">
+    <thead><tr><th></th><th>網頁版（claude.ai）</th><th>桌面 app</th></tr></thead>
+    <tbody>
+      <tr><th>資料怎麼放</th><td>不能直接存取電腦上的資料夾，本機檔案要一份份上傳</td><td>付費方案可以授權一個本機資料夾連進專案，它可以讀那個資料夾，也能把檔案建在裡面</td></tr>
+      <tr><th>檔案改了</th><td>要刪掉舊的、重新上傳新的</td><td>〔定稿前實測：檔案更新後它怎麼重讀、成品存到哪裡〕</td></tr>
+      <tr><th>要注意</th><td>免費方案也能用，最多 5 個專案</td><td>要付費方案，桌面 app 要開著</td></tr>
+      <tr><th>指示、記憶</th><td colspan="2">兩邊一樣，在哪一邊改，另一邊打開同一個專案都看得到</td></tr>
+      <tr class="plus"><th>優勢</th><td><b>方便</b>，打開瀏覽器就能用，<b>免費</b>方案也行</td><td><b>比較好管理資源</b>：本機資料夾可以自己搬移、整理架構；檔案數量和大小也<b>比較不受上傳限制</b></td></tr>
+    </tbody>
+  </table>
+  <h2>桌面版連資料夾怎麼做</h2>
+  <ol class="steps">
+    <li>打開 Claude 桌面 app，在側欄「專案」開一個專案，指示照前面那樣寫。</li>
+    <li>在「背景資訊」選連接本機資料夾，選電腦上這件工作專用的資料夾。</li>
+    <li>交辦一次，看它讀不讀得到資料夾裡的檔案。</li>
+  </ol>
+  <figure>
+    <img src="media/4-3/img/med_m11_folder.png" alt="醫四上專案右側：背景資訊有 1 個連著的資料夾，資料夾欄是醫四上">
+    <figcaption>桌面 app 裡的「醫四上」專案：Context（背景資訊）寫著 1 linked folder，下面的 Folder 就是連進來的「醫四上」資料夾，按 Remove 可以取消連結。</figcaption>
+  </figure>
+  <p class="pz-p">連資料夾時，它可以讀、也可以寫那個資料夾，所以只連這件工作專用的資料夾，重要的檔案先備份。只用網頁版也完全可以；檔案常常在改、又有付費方案的人，桌面版會省事很多。</p>
+  <p class="small muted">官方說明裡寫到的差別就是連本機資料夾這一項（2026-11-17 查）；雲端服務的連接不在這課範圍。</p>
+  <p class="pl-key"><span>這段重點</span>網頁版上傳檔案，桌面版能連資料夾</p>
+</section>
+<section class="pdfpage" id="p14" data-n="14" data-ch="ver" data-tl="免費與付費">
+  <p class="kicker">你的版本能做到哪</p>
+  <h1>免費版能做到哪？</h1>
+  <p class="lead">這課的練習，<span class="em">免費版都做得到。</span>付費版多的是連資料夾和排程。</p>
+  <table class="pz-table">
+    <thead><tr><th></th><th>免費版</th><th>付費版</th></tr></thead>
+    <tbody>
+      <tr><th>專案數量</th><td>最多 5 個</td><td>不受這個限制</td></tr>
+      <tr><th>上傳檔案、寫指示</th><td>可以</td><td>可以</td></tr>
+      <tr><th>使用量</th><td>有限制，用完要等</td><td>比較多</td></tr>
+      <tr><th>連本機資料夾</th><td>不行</td><td>可以（桌面 app）</td></tr>
+      <tr><th>排程</th><td>不能用</td><td>可以設定固定時間自動做一件事</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>付費版的優勢：</b>專案數量不受 5 個限制，能用的量也比較多；可以設定<b>排程</b>，讓 Claude 在固定時間自己把事情做完；用桌面 app，還能把電腦上的資料夾連進專案。</div>
+  <h2>排程能做什麼：一個例子</h2>
+  <p class="pz-p">前面的「醫四上」專案設了幾個排程，最常用的是共筆同步：每 3 天下午 1 點，Claude 自動到雲端硬碟抓新的共筆和講義，依科目和日期放進電腦上的考試資料夾，做完傳通知回報。我不用記得去下載，打開資料夾就是最新的。排程怎麼設，在主題 6 細講。</p>
+  <figure>
+    <img src="media/4-3/img/med_m9_scheduled_row.png" alt="醫四上專案右側的排程欄：共筆同步（每 3 天）">
+    <figcaption>「醫四上」專案頁最下面的 Scheduled（排程）：設好的「共筆同步（每 3 天）」。</figcaption>
+  </figure>
+  <p class="pz-p">其他方案差別（模型、用量、價格），在「方案比較」那一課。</p>
+  <p class="pl-key"><span>這段重點</span>免費版就能開始</p>
+</section>
+<section class="pdfpage" id="p15" data-n="15" data-ch="ver" data-tl="安全">
+  <p class="kicker">你的版本能做到哪</p>
+  <h1>放進專案之前，先想一下</h1>
+  <ul class="pz-ul">
+    <li><b>專案裡的指示和檔案，專案內的每個對話都會拿來參考。</b> 密碼、證件號碼、電話、別人的個資（例如同學名單、客戶資料）不要放進去。</li>
+    <li><b>連電腦上的資料夾時，它可以讀、也可以改那個資料夾裡的檔案。</b> 只連這件工作專用的資料夾，重要的檔案先備份一份。</li>
+    <li><b>公司或學校的資料，先確認規定允不允許放進 AI 工具。</b></li>
+    <li><b>別人分享給你的範例或模板，先打開看過再放。</b> 檔案裡寫的東西，Claude 也會讀到、可能照著做。</li>
+  </ul>
+  <p class="pl-key"><span>這段重點</span>不放密碼和別人的個資</p>
+</section>
+<section class="pdfpage" id="p16" data-n="16" data-ch="end" data-tl="Project 總整理">
+  <p class="kicker">總整理</p>
+  <h1>Project 總整理</h1>
+  <p class="lead">一個 Project 裡能放的五樣，<span class="em">看這張表就能自己設一個。</span></p>
+  <table class="pz-table">
+    <thead><tr><th></th><th>放什麼</th><th>什麼時候用</th><th>免費能不能用</th></tr></thead>
+    <tbody>
+      <tr><th>指示</th><td>這件工作的規矩：成品格式、語氣、不能做的事</td><td>建好專案就先寫三到五行；做錯的地方再補進來</td><td>可以</td></tr>
+      <tr><th>背景資訊</th><td>每次都要參考的檔案：格式、範例、資料表、紀錄</td><td>同一批資料每次都要用；要延續的東西（例如已發貼文紀錄）也放這裡</td><td>可以，上傳檔案</td></tr>
+      <tr><th>記憶</th><td>在這個專案裡做過、聊過的事，專案自己一份</td><td>自動累積；想跟專案外的聊天分開，關「使用帳戶記憶」</td><td>可以；免費新帳號的記憶預設關著，開關在 設定 → 記憶</td></tr>
+      <tr><th>桌面資料夾</th><td>電腦上的一個資料夾，它能讀，也能把檔案建在裡面</td><td>檔案多、常更新，不想一份份重新上傳</td><td>不行，要付費方案和桌面 app</td></tr>
+      <tr><th>排程</th><td>固定時間自己做的工作</td><td>每隔幾天就要做一次的事，例如抓新的共筆</td><td>不行，要付費方案</td></tr>
+    </tbody>
+  </table>
+  <h2>接下來</h2>
+  <ul class="pz-ul">
+    <li><b>想把固定做法變成一句話叫得出來</b>：4-4 Skills 入門。</li>
+    <li><b>想看 context 用量、改 CLAUDE.md、自己加工具、做網站</b>：10-2 Claude Code 入門。</li>
+    <li><b>還在想 Chat、Project、Claude Code 怎麼選</b>：1-2「Chat、Project 與 Claude Code：每件事該用哪一個」。</li>
+  </ul>
+  <p class="pl-key"><span>這段重點</span>五樣放好，就能自己設一個</p>
+</section>
+<section class="pdfpage" id="p17" data-n="17" data-ch="end" data-tl="常見問題與下一課">
+  <p class="kicker">常見問題</p>
+  <h1>常見問題</h1>
+  <div class="faq">
+    <div><b>專案裡的對話好像沒照專案指示做？</b>確認你是在專案頁裡開的對話，而不是首頁的新對話。還是不行，把指示寫得更具體，例如直接寫出段落名稱。</div>
+    <div><b>免費版能用嗎？</b>可以，這課的練習都做得到。連電腦上的資料夾要用桌面 app 和付費方案。</div>
+    <div><b>專案裡的新對話，記不得上一個對話做了什麼？</b>新對話一定看得到指示和背景資訊，其他對話的內容不一定。要延續的東西存進背景資訊的紀錄檔。</div>
+    <div><b>已經在一般對話裡聊到一半，怎麼整理進專案？</b>原對話不會自動搬過去。把做得好的那份成品存下來，放進專案當範例，再把你在對話裡講過的要求整理成專案指示。</div>
+    <div><b>開不了新專案？</b>免費方案最多 5 個專案，刪掉一個不用的再開。</div>
+    <div><b>它混用了舊的資料？</b>「背景資訊」裡只留現在在用的那一份，或在指示寫清楚以哪一份為準。</div>
+    <div><b>Project 跟 Skill 差在哪？</b>Project 是為一件工作準備好的地方，裡面的東西只在這個專案用；Skill 是一套做法，在任何對話都能叫出來。下一課會講。</div>
+  </div>
+  <h2>做到這三件，就學會了</h2>
+  <ul class="dots">
+    <li>說得出 Project 幫你建立的兩樣：Context 和 Workflow</li>
+    <li>建好一個專案，放了格式、範例和指示</li>
+    <li>在專案裡交辦過兩次，第二次只給新東西，並照格式驗收</li>
+  </ul>
+  <h2>考考你</h2>
+  <div class="quiz">
+    <p>第 1 題：下面哪一件事，最值得開一個 Project？</p>
+    <ol>
+      <li>臨時請它翻譯一句英文</li>
+      <li>問它一個名詞是什麼意思</li>
+      <li>每週五用同一個模板，把這週的會議紀錄寫成週報</li>
+      <li>請它幫你想今天晚餐吃什麼</li>
+    </ol>
+    <span class="ans">答案：C。會一再重做、有固定格式、每次用同一套規矩，就值得開專案；其他都是一次問完的事。</span>
+  </div>
+  <div class="quiz">
+    <p>第 2 題：你在一個專案裡寫了指示，也開著「使用帳戶記憶」。下面哪一個說法是對的？</p>
+    <ol>
+      <li>專案指示會自動套用到專案外的所有聊天</li>
+      <li>這個專案預設跟專案外的聊天共用記憶；關掉「使用帳戶記憶」，兩邊的記憶就分開</li>
+      <li>專案會逐字記住每一次對話的所有細節</li>
+      <li>上傳到專案的檔案，會自動附在專案外的每個新對話裡</li>
+    </ol>
+    <span class="ans">答案：B。記憶共不共用、指示用在哪裡、檔案會不會帶出去，是三件不同的事：指示和檔案只在專案裡用，記憶預設跟外面共用。</span>
+  </div>
+  <div class="next">
+    <div class="k">下一課</div>
+    <div class="t">Skills 入門</div>
+    <p>把一套固定做法存成 Skill，在任何對話一句話就能叫出來。</p>
+  </div>
+  <div class="end-cta">
+    <div class="big">挑一件你會一再重做的事，<br>今天就開第一個專案。</div>
+    <p>下一課學 Skill：把一套做法存起來，在任何對話都叫得出來。</p>
+  </div>
+  <h2>想看官方說明</h2>
+  <ul class="refs">
+    <li>What are projects?｜support.claude.com/en/articles/9517075</li>
+    <li>Organize your tasks with projects｜support.claude.com/en/articles/14116274</li>
+  </ul>
+  <p class="small muted">介面名稱與畫面是 2026 年 11 月的 Claude 網頁版與桌面 app。</p>
+  <p class="pl-key"><span>這段重點</span>卡住就回來翻這頁</p>
+</section>
+  </main>
+  </div>
+</div>
+<script>window.PDFLESSON = {"id": "4-3", "title": "Project 完整教學：從第一個專案到長期使用", "pdf": "media/4-3/project-guide.pdf", "pdfName": "Project完整教學.pdf", "chapters": [{"k": "what", "t": "Project 是什麼", "d": "Project 是什麼、Context 與 Workflow、適合的工作、裡面有什麼"}, {"k": "result", "t": "先看成品", "d": "一行字，交出貼文和文宣圖"}, {"k": "do", "t": "從零做一次", "d": "建立 → 上傳 → 指示 → 第一篇 → 第二篇 → 延續"}, {"k": "pbl", "t": "真實案例", "d": "用了一學期的醫四上 Project，補充 PBL 專案"}, {"k": "ver", "t": "你的版本能做到哪", "d": "網頁版與桌面版、免費與付費、安全"}, {"k": "end", "t": "總整理與延伸", "d": "Project 總整理、接下來、常見問題、課後測驗"}], "source": "lessons/04_Chat與Project/PDF", "built": "2026-12-20", "draft": false}</script>
+<script src="../pixel.js"></script>
+<script src="roadmap8.js"></script>
+<script src="glossary.js"></script>
+<script src="pdf-chapter-core.js"></script>
+<script src="pdf-chapter.js"></script>
+<footer style="margin:0;padding:20px 16px 28px;text-align:center;opacity:.72;font:12.5px/1.6 PingFang TC,Microsoft JhengHei,Noto Sans TC,sans-serif">Paradigm 獨立製作，與 Anthropic 無關。</footer>
+</body>
+</html>
