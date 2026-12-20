@@ -1,7 +1,7 @@
 /* Shared by the three map-integration options (map-int.js on the home page, ../map.html):
    - MapChrome.progress(): what this browser has learned, read-only (home page: from F4; elsewhere: from the same storage keys)
-   - MapChrome.mount(host, frame, opts): the two small controls that float over the framed map (bottom-left, where the
-     drawing is empty at every size it fits): a close/back button and a progress chip. The map's drawing is not touched.
+   - MapChrome.mount(host, frame, opts): the small controls that float over the framed map (bottom-left, where the
+     drawing is empty at every size it fits): a close/back button, 已發布課程 (opens/closes the list of lessons that have a page) and a progress chip. The map's drawing is not touched.
    Needs ../../routes.js (LESSON_PAGES) and ../../../roadmap8.js (ROADMAP8) on the page. */
 window.MapChrome = (() => {
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -40,9 +40,9 @@ window.MapChrome = (() => {
 
   function mount(host, frame, o) {
     const bar = document.createElement('div'); bar.className = 'mc';
-    bar.innerHTML = `<button type="button" class="mc-x">${esc(o.closeLabel)}</button><button type="button" class="mc-prog" hidden></button>`;
+    bar.innerHTML = `<button type="button" class="mc-x">${esc(o.closeLabel)}</button><button type="button" class="mc-live" aria-pressed="false" hidden></button><button type="button" class="mc-prog" hidden></button>`;
     host.appendChild(bar);
-    const x = bar.querySelector('.mc-x'), chip = bar.querySelector('.mc-prog');
+    const x = bar.querySelector('.mc-x'), chip = bar.querySelector('.mc-prog'), live = bar.querySelector('.mc-live');
     const post = (m) => { try { frame.contentWindow.postMessage(m, location.origin); } catch (e) { /* not loaded yet */ } };
     let p = null;
     function sync() {
@@ -53,9 +53,14 @@ window.MapChrome = (() => {
       chip.innerHTML = `${head ? `<span>${esc(head)}</span>` : ''}<b>${esc(tail)}</b><i aria-hidden="true">在地圖上顯示 ›</i>`;
       chip.setAttribute('aria-label', `${head ? head + '。' : ''}${tail}。在地圖上顯示`);
       chip.hidden = false;
+      live.innerHTML = `已發布課程<b>${p.openCount}</b>`; live.hidden = !p.openCount || !LINKS;
       post({ t: 'map:progress', done: p.done, next: p.next, pages: p.pages, topic: p.kind === 'lesson' ? p.topic : null });
     }
     x.addEventListener('click', () => o.onClose());
+    live.addEventListener('click', () => post({ t: live.getAttribute('aria-pressed') === 'true' ? 'map:shut' : 'map:live' }));
+    addEventListener('message', (e) => {   // the button stays pressed while the list is open, also when the list is closed inside the map
+      if (e.origin === location.origin && e.source === frame.contentWindow && e.data && e.data.t === 'map:panel') { live.setAttribute('aria-pressed', String(e.data.key === 'p:live')); bar.classList.toggle('has-panel', !!e.data.key); }
+    });
     chip.addEventListener('click', () => post({ t: 'map:focus', topic: p ? p.topic : 'T1' }));
     return { bar, x, sync, post };
   }

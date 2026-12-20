@@ -234,7 +234,7 @@ window.R8 = (() => {
     }
     if (kind === 'f') {
       return `<div class="kick">首版開放 · ${D.first.length} 課</div><div class="nm">首版開放課程</div>
-        ${D.first.map((l) => `<div class="fr">${esc(l.title)}</div>`).join('')}<div class="more">點一下看清單</div>`;
+        <div class="frs">${D.first.map((l) => `<div class="fr">${esc(l.title)}</div>`).join('')}</div><div class="more">點一下看清單</div>`;
     }
     if (kind === 't') {
       const t = byT[id], st = byS[t.stage];
@@ -259,6 +259,7 @@ window.R8 = (() => {
   function related(kind, id) {
     if (kind === 'o' || kind === 'g') return { t: byS[id].topics, r: byS[id].roles, s: [+id], o: [id], g: [id] };
     if (kind === 'f') { const ts = [...new Set(D.first.map((l) => l.topic))]; return { t: ts, r: [], s: [], f: [id] }; }
+    if (kind === 'p') return { t: livePages().map((x) => x.t.id), r: [], s: [] };
     if (kind === 't') return { t: [id], r: [byT[id].role], s: [byT[id].stage] };
     if (kind === 'r') return { t: byR[id].topics, r: [id], s: [byR[id].stage] };
     return { t: byS[id].topics, r: byS[id].roles, s: [+id], o: [id], g: [id] };
@@ -289,13 +290,21 @@ window.R8 = (() => {
     card.style.left = Math.round(best[0]) + 'px'; card.style.top = Math.round(best[1]) + 'px';
   }
   function boxRect(b) { const [l, t] = SPEC.toScreen(b.x, b.y), [r, bt] = SPEC.toScreen(b.x + b.w, b.y + b.h); return { left: l, top: t, right: r, bottom: bt }; }
+  // the card cannot be scrolled (it never takes the pointer): when its list is taller than the window, cut the list and say how many are left
+  function fitCard() {
+    const frs = [...card.querySelectorAll('.fr')], max = innerHeight - 56;
+    if (card.offsetHeight <= max || frs.length < 2) return;
+    const rest = document.createElement('div'); rest.className = 'cnt'; card.insertBefore(rest, card.querySelector('.more'));
+    let n = 0;
+    while (card.offsetHeight > max && frs.length > 1) { frs.pop().remove(); n++; rest.textContent = `還有 ${n} 課`; }
+  }
   let hoverN = null, leaveT = 0;
   function enter(n) {
     clearTimeout(leaveT); hoverN = n;
     const [k, id] = kindOf(n);
     // the panel already shows this one: just light it, no card on top of the map
     if (panelKey === k + ':' + id || (panelKey === 's:' + id && (k === 'o' || k === 'g'))) { light(related(k, id)); card.classList.remove('show'); return; }
-    card.innerHTML = cardHtml(k, id);
+    card.innerHTML = cardHtml(k, id); card.classList.toggle('wide', k === 'f'); fitCard();
     light(related(k, id));
     placeCard(n); card.classList.add('show');
   }
@@ -304,6 +313,11 @@ window.R8 = (() => {
   // ---------- side panel ----------
   let panelSet = null;
   let opener = null, panelKey = null, panelSide = 'auto';
+  const tellPanel = () => dispatchEvent(new CustomEvent('r8:panel', { detail: panelKey }));   // embed.js: the page's 已發布課程 button follows the panel
+  // 已發布課程: the lessons that have a page (ids from the framing page, setLive), by topic in map order
+  let live = new Set();
+  const livePages = () => TOPICS.map((t) => ({ t, ls: t.req.concat(t.ele.map((l) => Object.assign({ ele: true }, l))).filter((l) => live.has(l.id)) })).filter((x) => x.ls.length);
+  function setLive(ids) { live = new Set(ids); if (panelKey === 'p:live') openPanel('p', 'live'); }
   function openPanel(kind, id, from, viaKey) {
     if (kind === 'o' || kind === 'g') kind = 's';
     panelKey = kind + ':' + id;
@@ -326,6 +340,10 @@ window.R8 = (() => {
         ${r.hours ? `<div class="cnt">${r.topics.length} 個主題 · 必修 ${r.req} 課 · 選修 ${r.ele} 課 · 估計 ${r.hours} 小時（${esc(D.hours_note)}）</div>` : ''}
         <h3>學完你能</h3><ul>${r.can.map((c) => `<li class="can"><span>${esc(c)}</span></li>`).join('')}</ul>
         <h3>要學的主題</h3><ol>${r.topics.map((tid) => `<li><span class="id">${byT[tid].no}</span><button class="lnk" data-open="${tid}">${esc(byT[tid].name)}</button></li>`).join('')}</ol>`;
+    } else if (kind === 'p') {
+      const g = livePages(), n = g.reduce((a, x) => a + x.ls.length, 0);
+      h = `<div class="kick">可以直接上課 · ${n} 課</div><h2>已發布課程</h2>
+        ${g.map(({ t, ls }) => `<h3>主題 ${t.no}　${esc(t.name)}</h3><ol>${ls.map((l) => `<li><span class="id">${l.id}</span><span>${esc(l.title)}${l.ele ? '<span class="e">選修</span>' : ''}</span></li>`).join('')}</ol>`).join('')}`;
     } else if (kind === 'f') {
       h = `<div class="kick">首版開放 · ${D.first.length} 課</div><h2>首版開放課程</h2>
         <ol>${D.first.map((l) => `<li><span class="id">${l.id}</span><button class="lnk" data-open="${l.topic}">${esc(l.title)}</button></li>`).join('')}</ol>`;
@@ -342,6 +360,7 @@ window.R8 = (() => {
     // decide again on every open, also when stepping to the next topic inside the panel
     const ref = from || svg.querySelector(`[data-${kind}="${id}"]`) || opener;
     if (panelSide !== 'auto') panel.classList.toggle('left', panelSide === 'left');
+    else if (kind === 'p') panel.classList.remove('left');   // opened from the page's own button, not from a thing on the map
     else if (panel.classList.contains('open') && !from) {
       // stepping inside the panel: stay on the same side, unless the new topic would be hidden under the panel
       if (ref) {
@@ -355,7 +374,7 @@ window.R8 = (() => {
     panel.classList.add('open'); document.body.classList.add('panel-open');
     if (viaKey) setTimeout(() => panel.querySelector('.x').focus(), 30);
     panelSet = related(kind, id); light(panelSet);
-    card.classList.remove('show');
+    card.classList.remove('show'); tellPanel();
   }
   function closePanel() {
     if (!panel.classList.contains('open')) return;
@@ -363,6 +382,7 @@ window.R8 = (() => {
     panel.classList.remove('open'); document.body.classList.remove('panel-open'); panelSet = null; panelKey = null; light(null);
     panel.inert = true; panel.setAttribute('aria-hidden', 'true');
     if (back && back.focus) back.focus({ preventScroll: true });
+    tellPanel();
   }
   panel.inert = true; panel.setAttribute('aria-hidden', 'true');
   panel.addEventListener('click', (e) => {
@@ -470,5 +490,5 @@ window.R8 = (() => {
 
   return { D, TOPICS, STAGES, ROLES, byT, byR, byS, topicsOf, rolesOf, roleOf, PEN, ST, CFG, col, el, txt, esc, ems, textW, wrap,
     svg, W, H, rc, L, rr, mk, hatch, solid, sketchBox, stageBox, line, head, arrow, hand, num, dots, mark, work, legend, medal,
-    header, topicCard, roleBadge, stageHead, light, openPanel, closePanel, timeline, finish, SPEED };
+    header, topicCard, roleBadge, stageHead, light, openPanel, closePanel, setLive, timeline, finish, SPEED };
 })();

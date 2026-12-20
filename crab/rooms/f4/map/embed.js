@@ -2,8 +2,10 @@
    From the frame:  {t:'map:play'}      show the map and run its own opening growth from the start
                     {t:'map:still'}     show the map finished, no growth
                     {t:'map:progress', done:[lesson ids], next:'1-4'|null, pages:{id: absolute url}}
+                    {t:'map:live'}      open the list of published lessons (the ids in pages) in the map's own panel
                     {t:'map:focus', topic:'T1'}   open that topic in the map's own panel (its own highlight)
    To the frame:    {t:'map:ready'}     drawn and listening
+                    {t:'map:panel', key}   the map's panel changed ('p:live' = the published list, null = closed)
                     {t:'map:close'}     Esc pressed with no panel open
    The drawing itself is never touched: progress shows only as small notes beside lessons in the map's panel. */
 (() => {
@@ -22,14 +24,17 @@
     const iv = setInterval(finishAll, 60); setTimeout(() => clearInterval(iv), 1600);
   }
 
+  let panelKey = null;
+  addEventListener('r8:panel', (e) => { panelKey = e.detail; decorate(); up({ t: 'map:panel', key: panelKey }); });
+
   // progress notes in the panel's lesson lists
   function decorate() {
-    const done = new Set(prog.done);
+    const done = new Set(prog.done), inLive = panelKey === 'p:live';   // every lesson in the published list is live: no need to say it on each line
     document.querySelectorAll('#panel .body li').forEach((li) => {
       const idEl = li.querySelector(':scope > .id'); if (!idEl) return;
       const id = idEl.textContent.trim(); if (!/^\d+-/.test(id)) return;
       li.querySelectorAll('.pg').forEach((x) => x.remove());
-      const note = done.has(id) ? ['done', '✓ 已完成'] : id === prog.next ? ['next', '下一步'] : prog.pages && prog.pages[id] ? ['live', '已上線'] : null;   // 有課程頁的課標「已上線」，跟其他頁同一個說法
+      const note = done.has(id) ? ['done', '✓ 已完成'] : id === prog.next ? ['next', '下一步'] : prog.pages && prog.pages[id] && !inLive ? ['live', '已上線'] : null;   // 有課程頁的課標「已上線」，跟其他頁同一個說法
       if (note) { const s = document.createElement('span'); s.className = 'pg ' + note[0]; s.textContent = note[1]; if (!li.querySelector('.f')) s.style.marginLeft = 'auto'; li.appendChild(s); }
       const href = prog.pages && prog.pages[id], title = idEl.nextElementSibling;
       if (href && title && title.tagName === 'SPAN' && !title.querySelector('a.go')) {
@@ -65,8 +70,9 @@
     const m = e.data;
     if (m.t === 'map:play') play();
     else if (m.t === 'map:still') still();
-    else if (m.t === 'map:progress') { prog = { done: m.done || [], next: m.next || null, pages: m.pages || {}, topic: m.topic || null }; decorate(); markHere(); }
+    else if (m.t === 'map:progress') { prog = { done: m.done || [], next: m.next || null, pages: m.pages || {}, topic: m.topic || null }; if (window.R8) R8.setLive(Object.keys(prog.pages)); decorate(); markHere(); }
     else if (m.t === 'map:focus' && window.R8 && R8.byT[m.topic]) R8.openPanel('t', m.topic);
+    else if (m.t === 'map:live' && window.R8) R8.openPanel('p', 'live');
     else if (m.t === 'map:shut' && window.R8) R8.closePanel();
   });
   // Esc: the map closes its own panel first; with nothing open, tell the frame

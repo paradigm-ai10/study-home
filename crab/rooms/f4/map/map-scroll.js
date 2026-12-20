@@ -457,10 +457,11 @@ vec3 woodBump(vec3 n, vec3 vp, float h) {
     }
     // The map sits on the paper clear of the silk at both ends, with a little more room on its right, where its own
     // column of text runs to the edge. It needs about 1300 × 724 to show whole: on a smaller paper the frame keeps that
-    // size inside and is scaled down to fit, so nothing is cut off.
+    // size inside and is scaled down to fit, so nothing is cut off. On a phone that would be a fifth of its size, too small
+    // to read: there the map keeps its own size and is moved by finger, the same as on map.html.
     function fitFrame() {
       if (!frame) return;
-      const l = WX ? 34 : 18, r = WX ? 54 : 18, t = WX ? 0 : 36, b = WX ? 0 : 36, aw = W - l - r, ah = H - t - b, k = Math.min(1, aw / 1300, ah / 724);
+      const l = WX ? 34 : 18, r = WX ? 54 : 18, t = WX ? 0 : 36, b = WX ? 0 : 36, aw = W - l - r, ah = H - t - b, k = innerWidth <= 700 ? 1 : Math.min(1, aw / 1300, ah / 724);
       Object.assign(frame.style, { left: l + 'px', top: t + 'px', right: 'auto', bottom: 'auto', width: (aw / k).toFixed(1) + 'px', height: (ah / k).toFixed(1) + 'px', transformOrigin: '0 0', transform: k < 1 ? `scale(${k.toFixed(4)})` : '' });
     }
     function ensureFrame() {

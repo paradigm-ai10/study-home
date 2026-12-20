@@ -19,7 +19,19 @@
   const M = window.PDFLESSON, R = window.ROADMAP, P = window.PIXEL, body = document.body
   const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)]
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
-  const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v) } catch { return d } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch {} } }
+  const store = {
+    get(k, d) {
+      try {
+        const v = JSON.parse(localStorage.getItem(k))
+        // 舊資料即使是合法 JSON，也可能無法當作進度清單或填空紀錄使用。
+        if (Array.isArray(d)) return Array.isArray(v) ? v : d
+        if (d && typeof d === 'object') return v && typeof v === 'object' && !Array.isArray(v) ? v : d
+        if (d === null) return Number.isInteger(v) ? v : null  // 單選題索引（含直接看答案的 -1）
+        return typeof v === typeof d ? v : d
+      } catch { return d }
+    },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch {} }
+  }
   const CALM = +body.dataset.calm || 0   // 風格光譜試做（2026-11-17）：1＝最像我們、5＝最像文章網站（Moksa）；正式課沒有 data-calm＝0，不受影響
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches || CALM >= 4   // 4、5：圖解不播動畫，直接顯示做完的樣子
   const touch = matchMedia('(hover: none)').matches   // 手機、平板：提示寫「點」，桌機寫「滑鼠移到」
@@ -234,7 +246,7 @@
   const toast = (() => { const t = document.createElement('div'); t.className = 'pl-toast'; t.setAttribute('role', 'status'); body.append(t); let h; return s => { t.textContent = s; t.classList.add('on'); clearTimeout(h); h = setTimeout(() => t.classList.remove('on'), 1800) } })()
   const copy = async (text, btn) => {
     try { await navigator.clipboard.writeText(text); toast('已複製，貼到 Claude 的對話框就好') }
-    catch { toast('這個瀏覽器不讓網頁複製，請手動選取文字') }
+    catch { toast('這個瀏覽器不讓網頁複製，請手動選取文字'); return }   // 沒複製成功，按鈕不能寫「已複製」（2026-12-20）
     if (btn) { const o = btn.textContent; btn.textContent = '已複製'; btn.classList.add('ok'); setTimeout(() => { btn.textContent = o; btn.classList.remove('ok') }, 1600) }
   }
   $$('.prompt', doc).forEach((box, bi) => { if (box.classList.contains('show')) return  // 只是展示的句子（.prompt.show）不放複製和開啟鈕（2026-11-17 Thomas）
@@ -294,7 +306,7 @@
   const show = i => {
     li = (i + shots.length) % shots.length; const im = shots[li], fig = im.closest('figure'), cap = fig && fig.querySelector('figcaption')
     const tag = im.closest('.shot') && $('.lbl', im.closest('.shot'))   // 截圖框上 CSS 疊的「示意畫面」標籤，放大時寫進圖說，不會不見
-    $('img', lb).src = im.src; $('img', lb).alt = im.alt; $('figcaption', lb).textContent = (cap ? cap.textContent : im.alt) + (tag ? `（${tag.textContent.trim()}）` : '')
+    $('img', lb).src = im.currentSrc || im.src; $('img', lb).alt = im.alt; $('figcaption', lb).textContent = (cap ? cap.textContent : im.alt) + (tag ? `（${tag.textContent.trim()}）` : '')
   }
   const openLb = i => { back = document.activeElement; show(i); lb.hidden = false; $('.x', lb).focus() }
   const closeLb = () => { lb.hidden = true; back && back.focus() }
@@ -551,17 +563,19 @@
     const z = store.get('pd-quiz', {}) || {}; if (z[ID]) return
     z[ID] = 1; store.set('pd-quiz', z); acctSync(); if (fresh) coinToast(`測驗全對，得到 ${COINS_QUIZ} 代幣`, '回首頁時，螃蟹會把代幣交給你。', 6000)   // 帳號（2026-11-28）：記下測驗全對後馬上跟帳號對一次（acctSync）。
   }
+  // 一頁有好幾個 .quiz 就一題存一格，不然重整後每題都會被填成最後點的那個（2026-12-20）；只有一個的照舊鍵，以前答過的還在
+  const quizKey = q => { const all = $$('.quiz', doc); return all.length > 1 ? K('quiz-' + (all.indexOf(q) + 1)) : K('quiz') }
   // 考考你（多題，答案寫「答案：1 B　2 B　3 B」，02 起）：每題各自點選項，全部答完或按「直接看答案」才顯示答案那行
   function multiQuiz(q, ans) {
     const ols = $$(':scope > ol', q), pairs = ans ? [...ans.textContent.matchAll(/(\d+)\s*([A-Z])/g)] : []
     if (!ols.length || pairs.length !== ols.length) return
-    const right = pairs.map(x => x[2].charCodeAt(0) - 65), saved = store.get(K('quiz'), [])
+    const right = pairs.map(x => x[2].charCodeAt(0) - 65), saved = store.get(quizKey(q), [])
     const picked = Array.isArray(saved) ? saved.slice() : []
     let restoring = true
     const pick = (qi, i) => {
       const ol = ols[qi], opts = $$(':scope > li', ol); ol.classList.add('pl-qdone'); picked[qi] = i
       opts.forEach((o, k) => { o.classList.toggle('pl-right', k === right[qi]); o.classList.toggle('pl-wrong', k === i && i !== right[qi]); o.removeAttribute('tabindex') })
-      store.set(K('quiz'), picked)
+      store.set(quizKey(q), picked)
       if (ols.every(o => o.classList.contains('pl-qdone'))) { q.classList.add('pl-answered'); btn.remove(); quizOk(q, right.every((r, k) => picked[k] === r), !restoring) }
     }
     ols.forEach((ol, qi) => $$(':scope > li', ol).forEach((o, i) => { o.tabIndex = 0; o.setAttribute('role', 'button')
@@ -569,24 +583,24 @@
       o.onclick = go; o.onkeydown = e => { if (e.key === 'Enter') go() } }))
     const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'pl-quizbtn'; btn.textContent = '直接看答案'
     btn.onclick = () => ols.forEach((ol, qi) => { if (!ol.classList.contains('pl-qdone')) pick(qi, -1) }); ans.before(btn)
-    picked.forEach((v, qi) => { if (v !== null && v !== undefined && ols[qi]) pick(qi, v) })
+    picked.forEach((v, qi) => { if (ols[qi] && Number.isInteger(v) && v >= -1 && v < $$(':scope > li', ols[qi]).length) pick(qi, v) })
     restoring = false
   }
   // 考考你：點選項才看答案
   $$('.quiz', doc).forEach(q => {
     const opts = $$('ol > li', q), ans = $('.ans', q)
-    const m = ans && ans.textContent.match(/答案[：:]\s*([A-Z])/)
+    const m = ans && ans.textContent.match(/答案\s*[：:]?\s*([A-Z])/)   // 「答案：B」「答案 B：」都認得；7-1、12-3 是後一種，以前點不動（2026-12-20）
     if (!m) { multiQuiz(q, ans); return }
     const right = m[1].charCodeAt(0) - 65
     const pick = i => {
       q.classList.add('pl-answered')
       opts.forEach((o, k) => { o.classList.toggle('pl-right', k === right); o.classList.toggle('pl-wrong', k === i && i !== right); o.removeAttribute('tabindex') })
-      btn.remove(); store.set(K('quiz'), i); quizOk(q, i === right, !restoring1)
+      btn.remove(); store.set(quizKey(q), i); quizOk(q, i === right, !restoring1)
     }
     opts.forEach((o, i) => { o.tabIndex = 0; o.setAttribute('role', 'button'); o.onclick = () => { if (!q.classList.contains('pl-answered')) pick(i) }; o.onkeydown = e => { if (e.key === 'Enter' && !q.classList.contains('pl-answered')) pick(i) } })
     const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'pl-quizbtn'; btn.textContent = '直接看答案'
     btn.onclick = () => pick(-1); ans.before(btn)
-    let restoring1 = true; const s = store.get(K('quiz'), null); if (s !== null) pick(s); restoring1 = false
+    let restoring1 = true; const s = store.get(quizKey(q), null); if (s !== null && s >= -1 && s < opts.length) pick(s); restoring1 = false
   })
   // 最後一頁：完成、下載
   const lastPg = pages[pages.length - 1], cta = $('.end-cta', lastPg)

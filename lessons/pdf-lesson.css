@@ -331,6 +331,7 @@ body.pl-finished .pl-fin .note-done { display: inline; }
   .pl-top nav a:not(.home) { display: none; }
   .pl-mods { display: none; }
   .pl-modline { margin-top: 4px; }
+  .pl-dots { margin-top: 14px; } /* 圓點換行時，留位置給上方的螃蟹，避免蓋住主題文字 */
   .pl-wrap { display: block; padding: 20px 16px 120px; }
   .pl-side { display: none; }
   .pl-strip { display: block; position: sticky; top: 0; z-index: 20; background: rgba(255,244,224,.96); backdrop-filter: blur(6px); box-shadow: 0 1px 0 var(--line); }

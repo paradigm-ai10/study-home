@@ -583,9 +583,12 @@ const cache = {
   clear() { try { localStorage.removeItem('paradigm.team.cache') } catch {} },
 }
 function show() { $('#gate').hidden = true; $('#app').hidden = false; render() }
+let loadSeq = 0
 async function load(fresh) {
+  const seq = ++loadSeq
   $('#amsg').textContent = ''; syncing = true; if (D) render()
   const d = await call({ action: 'list', fresh: !!fresh })
+  if (seq !== loadSeq) return false   // 已離開或有更新的清單請求，舊回應不能再顯示或寫進快取
   syncing = false
   if (!d.ok) {
     if (d.error === 'key' || d.error === 'setup') { key = ''; D = null; store.set('paradigm.team.key', ''); cache.clear(); showGate(ERR[d.error]); return false }
@@ -716,7 +719,7 @@ $('#app').addEventListener('change', e => {
 $('#app').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input[data-pnext]')) e.target.blur() })
 $('#app').addEventListener('input', e => { if (e.target.id !== 'q') return; q = e.target.value; const at = e.target.selectionStart; $('#panel').innerHTML = panelGlossary(); const i = $('#q'); i.focus(); i.setSelectionRange(at, at) })
 $('#reload').addEventListener('click', () => { ask = null; if (pub && (pub.done || pub.late)) pub = null; load(true) })
-$('#leave').addEventListener('click', () => { key = ''; D = null; pub = null; store.set('paradigm.team.key', ''); cache.clear(); showGate('') })
+$('#leave').addEventListener('click', () => { loadSeq++; syncing = false; key = ''; D = null; pub = null; store.set('paradigm.team.key', ''); cache.clear(); showGate('') })
 
 // 網站目前多大（build.py 每次產生網站時寫的 size.json）；在自己電腦上沒有這個檔就不顯示
 fetch('../size.json').then(r => r.ok ? r.json() : null).then(s => { size = s; if (D) renderOut() }).catch(() => {})

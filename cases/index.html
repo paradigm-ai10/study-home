@@ -359,10 +359,11 @@ document.querySelectorAll('.case').forEach(c => {
       await wait(520); if (me !== run) return
       t.classList.add('done')
       pencil.firstElementChild.animate([{ rotate: '0deg', translate: '0 0' }, { rotate: '-7deg', translate: '5px 5px' }, { rotate: '8deg', translate: '14px -12px' }, { rotate: '0deg', translate: '0 0' }], { duration: 330, easing: 'ease-out' })
-      await wait(620); t.classList.remove('now')
+      await wait(620); if (me !== run) return
+      t.classList.remove('now')
     }
     if (me !== run) return
-    c.classList.add('solved'); await wait(300); rest()
+    c.classList.add('solved'); await wait(300); if (me === run) rest()
   }
   c.querySelector('.again').addEventListener('click', play)
   // 捲到這個案例才開始，只自動播一次

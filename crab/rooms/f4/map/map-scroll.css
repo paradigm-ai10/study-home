@@ -40,6 +40,7 @@ html[data-mapmode="s"] .mv { display: none !important; }
 
 /* the two controls (map-chrome.js) come once the paper is open; they sit clear of the roll beside them */
 .ms .mc { left: 48px; opacity: 0; transition: opacity 200ms ease-out; }
+@media (max-width: 700px) { .ms .mc { left: 42px; max-width: calc(100% - 92px); } }
 .ms[data-scroll="s2"] .mc { left: 18px; bottom: 44px; }
 .ms.is-open .mc { opacity: 1; transition-delay: 160ms; }
 
