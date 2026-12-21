@@ -14,10 +14,10 @@
     const nextId = n.kind === 'lesson' ? n.lesson.id : null;
 
     /* the note */
-    $('#note-next').textContent = n.kind === 'done' ? `已開放 ${F4.TOTAL} 課全部完成` : n.kind === 'task' ? '起點：60 秒體驗' : n.kind === 'pick' ? '下一步：程度評估' : `下一步：${n.short}`;
+    $('#note-next').textContent = n.kind === 'done' ? `已開放 ${F4.TOTAL} 課全部完成` : n.kind === 'task' ? '起點：60 秒測程度' : n.kind === 'pick' ? '起點：60 秒測程度（3 題）' : `下一步：${n.short}`;
     const what = $('#note-what'); what.hidden = n.kind !== 'lesson'; what.textContent = n.kind === 'lesson' ? n.lesson.title : '';
     $('#note-min').textContent = n.kind === 'done' ? '其他課陸續推出' : n.kind === 'pick' ? '3 題・約 1 分鐘' : (n.min ? `約 ${n.min} 分鐘` : n.lesson && F4.STAGES[n.lesson.stage] ? `主題 ${F4.STAGES[n.lesson.stage].name}` : '');
-    $('#note-count').textContent = `已完成 ${k} / ${F4.TOTAL} 課` + (st.done.t1 ? '・60 秒體驗已完成' : '') + (w >= 2 ? `・本週 ${w} 項` : '');
+    $('#note-count').textContent = `已完成 ${k} / ${F4.TOTAL} 課` + (st.start ? '・已測過程度' : '') + (w >= 2 ? `・本週 ${w} 項` : '');
     strip.innerHTML = F4.STAGES.map((s, i) => '<span>' + F4.LESSONS.filter((l) => l.stage === i).map((l) => `<i class="${known.has(l.id) ? 'is-known' : l.id === nextId ? 'is-next' : ''}"></i>`).join('') + '</span>').join('');
 
     /* the map (version 7): stage 1's five modules with the lessons open now, then what comes later */
@@ -70,7 +70,7 @@
      功能關著（status 'off'）或帳號的程式沒載到，這一行根本不加。帳號程式比這支晚載入，所以聽 pd-account，也在 DOMContentLoaded 再看一次（那時 account-ui.js 也到了）。 */
   function acctLine() {
     const A = window.PD_ACCOUNT, UI = window.PD_ACCOUNT_UI, st = A && A.status, coins = st === 'in' && A.coins;
-    const k = coins ? 'in' : st === 'guest' && UI ? 'guest' : '';
+    const k = coins && A.me && A.me.team ? 'in' : '';   // 2026-12-21 Thomas：佈置書桌先只給團隊帳號（原本：coins ? 'in' : st === 'guest' && UI ? 'guest' : ''）
     let p = $('#acct-line');
     if (!k) { if (p) p.remove(); return; }
     if (!p) { p = document.createElement('p'); p.id = 'acct-line'; p.className = 'acct-line'; $('#note-count').after(p); }

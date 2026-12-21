@@ -38,6 +38,7 @@ const mine = { owned: [], placed: {}, seen: 0, paid: [], kept: [] };   // paid �
 const save = () => acctSave();   // 帳號（2026-11-30）：舊的本機 save 拿掉了
 /* 帳號（2026-11-24）：登入以後餘額、兌換、擺了什麼聽帳號（PD_ACCOUNT）的；帳號（2026-11-30）：'off' 當成沒有佈置功能的訪客（佈置鈕不出現） */
 const acct = () => { const A = window.PD_ACCOUNT; return !A || A.status === 'off' ? 'off' : A.status === 'in' ? 'in' : 'guest'; };
+const isTeam = () => acct() === 'in' && !!(window.PD_ACCOUNT.me && window.PD_ACCOUNT.me.team);   // 2026-12-21 Thomas：日誌、佈置鈕先只給團隊帳號看，網站穩定後再開放
 const arr = (v) => (Array.isArray(v) ? v.slice() : []);
 const local = () => { try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); return s && typeof s === 'object' && !Array.isArray(s) ? s : {}; } catch (e) { return {}; } };
 const putLocal = (part) => { try { localStorage.setItem(KEY, JSON.stringify(Object.assign(local(), part))); } catch (e) { /* private mode */ } };   // 只改給的那幾欄，其他照留
@@ -552,7 +553,7 @@ async function main() {
     if (ba < 1.3) { for (let i = 0; i < BITS; i++) { const v = bitsVel[i]; v.y -= 6.5 * dt; bitsPos[i * 3] += v.x * dt; bitsPos[i * 3 + 1] += v.y * dt; bitsPos[i * 3 + 2] += v.z * dt; } bitsGeo.attributes.position.needsUpdate = true; bits.material.opacity = clamp(1.3 - ba, 0, 1); } else if (bits.material.opacity) bits.material.opacity = 0;
     if (ghost && ghost.root) { const k = 0.34 + 0.12 * Math.sin((t - ghost.at) * 3.2); ghost.root.traverse((o) => { if (o.isMesh) o.material.opacity = k; }); }
     const wide = S.layout === 'wide';
-    if (wide !== wasWide && uiReady) { wasWide = wide; btn.hidden = !wide || acct() === 'off' /* 帳號（2026-11-30）：'off' 沒有佈置鈕 */; jr.btn.hidden = !wide; if (!wide) jr.show(false, false); if (!wide && decorating) decorate(false); for (const k in live) if (live[k].root && !live[k].wear) live[k].root.visible = wide; if (keepRoot) keepRoot.visible = wide; }
+    if (wide !== wasWide && uiReady) { wasWide = wide; btn.hidden = !wide || !isTeam() /* 2026-12-21：只給團隊帳號 */; jr.btn.hidden = !wide || !isTeam(); if (!wide) jr.show(false, false); if (!wide && decorating) decorate(false); for (const k in live) if (live[k].root && !live[k].wear) live[k].root.visible = wide; if (keepRoot) keepRoot.visible = wide; }
     if (decorating || showing) S.lastInteract = S.t;
     if (decorating && !showing) placeMarks();
     requestAnimationFrame(tick);
@@ -588,7 +589,7 @@ async function main() {
   acctTell = tell;   // 帳號（2026-11-28）
   const COIN = '<svg class="coin" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.2"/><circle cx="8" cy="8" r="4.6"/></svg>';
   const btn = document.createElement('button'); btn.type = 'button'; btn.id = 'btn-decor'; btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'decor-tray');
-  btn.hidden = acct() === 'off';   // 帳號（2026-11-30）：'off'（帳號功能關著或 account.js 沒載到）當成沒有佈置功能的訪客：佈置鈕不出現
+  btn.hidden = !isTeam();   // 2026-12-21：只給團隊帳號（原本：'off' 才藏）；帳號（2026-11-30）：'off'（帳號功能關著或 account.js 沒載到）當成沒有佈置功能的訪客：佈置鈕不出現
   ctl.prepend(btn); uiReady = true;
   const tray = document.createElement('section'); tray.className = 'decor-tray'; tray.id = 'decor-tray'; tray.setAttribute('aria-label', '書桌佈置'); tray.inert = true;
   tray.innerHTML = `<header><div><h2>書桌佈置</h2><p class="how"></p></div><p class="purse" aria-live="polite"></p><div class="share"><button type="button" class="snap">存成圖片</button><button type="button" class="copy">複製文字</button></div><button type="button" class="done">完成佈置</button></header><p class="tabs" role="tablist"><button type="button" role="tab" data-tab="things" aria-selected="true">擺飾</button><button type="button" role="tab" data-tab="keeps" aria-selected="false">紀念品</button></p><ul class="shelf"></ul><ul class="shelf keeps" hidden></ul>`;
@@ -689,7 +690,7 @@ async function main() {
      代幣是畫在頁面上的小圓（不是 3D、沒有燈）。點一下或 Esc 直接結束。這一筆一開始就記成「給過了」，播到一半關掉也不會再發一次。
      本機可以用 ?payout=demo 看一次假的。 */
   const jr = mountJournal({ ctl, stage, currency: cat.currency, tell, busy: () => showing || paying || decorating });
-  jr.btn.hidden = S.layout !== 'wide';
+  jr.btn.hidden = S.layout !== 'wide' || !isTeam();
   let paying = false;
   const PAY_AT = new V3(1.15, 0, 0.95);                  // where the crab stands to hand them over: the near right of the desk, toward the button
   const payLayer = document.createElement('div'); payLayer.className = 'decor-pay'; payLayer.setAttribute('aria-hidden', 'true'); stage.appendChild(payLayer);
@@ -997,6 +998,7 @@ async function main() {
     for (const slot of Object.keys(live)) if (live[slot].id !== mine.placed[slot]) { if (live[slot].wear) undress(live[slot]); remove(slot); }
     Object.values(mine.placed).forEach((id) => { if (!live[byId[id].slot]) mount(id); });
     acctKeeps(); acctBars(); draw(); drawKeeps();
+    btn.hidden = jr.btn.hidden = S.layout !== 'wide' || !isTeam(); if (!isTeam()) jr.show(false, false);   // 2026-12-21：登入／登出團隊帳號時跟著顯示或藏起
   }
   let keepChain = Promise.resolve();
   function acctKeeps(again = true) {                      // 紀念品台上只留 mine.kept 裡、而且這台完成過的

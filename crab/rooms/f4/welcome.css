@@ -1,0 +1,80 @@
+/* 歡迎選單（2026-12-21 Thomas）：第一次來，書桌暗下來，桌上遞來兩樣東西：一張便條（測程度）和一卷地圖（直接看地圖）。
+   程式在 welcome.js。質感跟書桌、捲軸地圖同一套：紙色 #FBF8F1／#F4E3CB、木軸、檯燈暖光、字重 400。 */
+.wel { position: fixed; inset: 0; z-index: 900; display: grid; place-items: center; padding: 28px 24px; overflow: auto;
+  font-family: "Huninn", "Outfit", system-ui, sans-serif; color: #FFF4E0; opacity: 0; transition: opacity 420ms ease;
+  background: radial-gradient(70% 60% at 50% 38%, rgba(255, 196, 120, .16), rgba(255, 196, 120, 0) 70%),
+    radial-gradient(120% 100% at 50% 40%, rgba(20, 12, 34, .5), rgba(10, 6, 22, .9) 78%);
+  backdrop-filter: blur(3px) saturate(.85); -webkit-backdrop-filter: blur(3px) saturate(.85); }
+.wel.is-on { opacity: 1; }
+.wel-in { width: min(820px, 100%); text-align: center; }
+.wel-k { margin: 0 0 14px; font-family: "Outfit", sans-serif; font-weight: 600; font-size: 12px; letter-spacing: .34em; color: #FFC857; opacity: 0; translate: 0 8px; transition: opacity 500ms ease 120ms, translate 600ms cubic-bezier(.2, .8, .2, 1) 120ms; }
+.wel h2 { margin: 0 0 40px; font-weight: 400; font-size: clamp(26px, 4.4vw, 40px); letter-spacing: .08em; line-height: 1.35; text-shadow: 0 2px 24px rgba(10, 6, 22, .7); opacity: 0; translate: 0 10px; transition: opacity 500ms ease 200ms, translate 600ms cubic-bezier(.2, .8, .2, 1) 200ms; }
+.wel-sub { margin: 0 0 38px; font-size: clamp(14px, 1.9vw, 16px); letter-spacing: .06em; color: rgba(255, 244, 224, .78); opacity: 0; transition: opacity 500ms ease 300ms; }
+.wel.is-on .wel-k, .wel.is-on h2 { opacity: 1; translate: 0 0; }
+.wel.is-on .wel-sub { opacity: 1; }
+
+.wel-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: stretch; padding: 0 10px; }
+.wel-opt { --tilt: 0deg; position: relative; display: flex; flex-direction: column; align-items: stretch; padding: 0; border: 0; text-align: left; cursor: pointer; font: inherit; color: #3A2E5C;
+  rotate: var(--tilt); opacity: 0; translate: 0 46px; scale: .96;
+  transition: opacity 420ms ease, translate 700ms cubic-bezier(.2, 1.15, .3, 1), rotate 420ms cubic-bezier(.2, .8, .2, 1), scale 420ms cubic-bezier(.2, .8, .2, 1), filter 300ms ease;
+  filter: drop-shadow(0 2px 3px rgba(14, 10, 30, .4)) drop-shadow(0 22px 28px rgba(8, 4, 20, .55)); background: none; }
+.wel.is-on .wel-opt { opacity: 1; translate: 0 0; scale: 1; }
+.wel.is-on .wel-note { transition-delay: 380ms, 380ms, 0ms, 0ms, 0ms; }
+.wel.is-on .wel-map { transition-delay: 500ms, 500ms, 0ms, 0ms, 0ms; }
+.wel-opt:hover, .wel-opt:focus-visible { rotate: 0deg; scale: 1.025; translate: 0 -8px; filter: drop-shadow(0 3px 4px rgba(14, 10, 30, .4)) drop-shadow(0 34px 36px rgba(8, 4, 20, .6)); transition-delay: 0ms; }
+.wel-opt:active { scale: .99; translate: 0 -2px; }
+.wel-opt:focus-visible { outline: none; }
+.wel-opt:focus-visible .wel-body { box-shadow: inset 0 0 0 2px #FF6B57; }
+
+/* 紙面：細紙紋＋檯燈從左上照下來 */
+.wel-body { position: relative; flex: 1; display: flex; flex-direction: column; overflow: hidden; border-radius: 4px;
+  background: radial-gradient(90% 80% at 8% 0%, rgba(255, 214, 160, .34), rgba(255, 214, 160, 0) 60%), #FBF8F1; }
+.wel-body::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45  0 0 0 0 .36  0 0 0 0 .26  0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.wel-art { display: block; width: 100%; height: auto; }
+.wel-txt { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 8px; flex: 1; padding: 4px 26px 24px; }
+.wel-tag { align-self: flex-start; font-size: 12.5px; letter-spacing: .14em; color: #B4482F; }
+.wel-opt b { font-weight: 400; font-size: clamp(21px, 2.9vw, 27px); letter-spacing: .06em; line-height: 1.35; }
+.wel-opt .d { text-wrap: balance; font-size: 17px; line-height: 1.7; letter-spacing: .03em; color: rgba(58, 46, 92, .8); }
+.wel-go { align-self: flex-start; margin-top: auto; padding: 11px 16px; border-radius: 10px; font-style: normal; font-size: 15px; letter-spacing: .06em; line-height: 1; transition: translate 160ms ease, background-color 160ms ease; }
+.wel-note .wel-go { background: #FFC857; box-shadow: 0 2px 0 #c9942a, 0 8px 16px -8px rgba(10, 6, 24, .6); }
+.wel-map .wel-go { box-shadow: inset 0 0 0 1.5px rgba(58, 46, 92, .55); }
+.wel-go::after { content: " →"; display: inline-block; transition: translate 200ms ease; }
+.wel-opt:hover .wel-go::after, .wel-opt:focus-visible .wel-go::after { translate: 4px 0; }
+.wel-txt .d + .wel-go { margin-top: 14px; }
+
+/* 便條：上緣一條膠帶黏在桌上，紙有橫線 */
+.wel-note { --tilt: -1.8deg; }
+.wel-note .wel-body { background-image: radial-gradient(90% 80% at 8% 0%, rgba(255, 214, 160, .34), rgba(255, 214, 160, 0) 60%), repeating-linear-gradient(#0000 0 27px, rgba(74, 110, 160, .16) 27px 28px); background-color: #FBF8F1; }
+.wel-note::before { content: ""; position: absolute; z-index: 2; left: 50%; top: -11px; width: 92px; height: 24px; translate: -50% 0; rotate: -2.5deg;
+  background: repeating-linear-gradient(90deg, rgba(255, 200, 87, .9) 0 7px, rgba(255, 214, 128, .9) 7px 14px); box-shadow: 0 1px 2px rgba(14, 10, 30, .25);
+  clip-path: polygon(0 12%, 3% 0, 6% 14%, 9% 0, 12% 12%, 100% 0, 97% 16%, 100% 30%, 97% 46%, 100% 62%, 97% 78%, 100% 100%, 0 100%, 3% 84%, 0 68%, 3% 52%, 0 36%); }
+/* 地圖：左右兩根木軸，紙是絹布色 */
+.wel-map { --tilt: 1.4deg; margin: 0 12px; }
+.wel-map .wel-body { border-radius: 0; background: radial-gradient(90% 80% at 8% 0%, rgba(255, 224, 180, .5), rgba(255, 214, 160, 0) 60%), #F4E3CB; }
+.wel-map::before, .wel-map::after { content: ""; position: absolute; z-index: 2; top: -12px; bottom: -12px; width: 17px; border-radius: 9px;
+  background: linear-gradient(90deg, #4a2a18, #9a6238 38%, #c08a55 52%, #7a4a2a 74%, #3e2212);
+  box-shadow: inset 0 9px 0 -2px rgba(255, 220, 170, .18), inset 0 -9px 0 -2px rgba(20, 8, 4, .3); }
+.wel-map::before { left: -12px; } .wel-map::after { right: -12px; }
+
+/* 插圖：筆畫自己畫出來 */
+.wel-art [pathLength] { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 700ms cubic-bezier(.6, 0, .3, 1); }
+.wel.is-on .wel-art [pathLength] { stroke-dashoffset: 0; }
+.wel.is-on .wel-art .s1 { transition-delay: 900ms; } .wel.is-on .wel-art .s2 { transition-delay: 1150ms; } .wel.is-on .wel-art .s3 { transition-delay: 1400ms; } .wel.is-on .wel-art .s4 { transition-delay: 1650ms; }
+.wel-art .pop { opacity: 0; scale: .4; transform-box: fill-box; transform-origin: center; transition: opacity 260ms ease, scale 420ms cubic-bezier(.2, 1.6, .4, 1); }
+.wel.is-on .wel-art .pop { opacity: 1; scale: 1; transition-delay: 1900ms; }
+.wel-art text { font-family: "Huninn", sans-serif; }
+
+.wel-skip { margin-top: 34px; padding: 8px 12px; border: 0; background: none; color: rgba(255, 244, 224, .82); font: inherit; font-size: 17px; letter-spacing: .08em; text-decoration: underline; text-decoration-color: rgba(255, 244, 224, .4); text-underline-offset: 5px; cursor: pointer; opacity: 0; transition: opacity 500ms ease 900ms, color 160ms ease; }
+.wel.is-on .wel-skip { opacity: 1; }
+.wel-skip:hover, .wel-skip:focus-visible { color: #FFF4E0; text-decoration-color: #FFC857; }
+
+@media (max-width: 680px) {
+  .wel { place-items: start center; padding-top: 34px; }
+  .wel h2 { margin-bottom: 28px; }
+  .wel-opts { grid-template-columns: 1fr; gap: 30px; padding: 0 14px; }
+  .wel-art { max-height: 96px; }
+  .wel-txt { padding: 2px 22px 20px; }
+  .wel-skip { margin-top: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .wel, .wel *, .wel *::after { transition: none !important; } }

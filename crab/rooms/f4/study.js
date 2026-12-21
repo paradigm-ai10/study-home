@@ -1740,7 +1740,7 @@ async function boot() {
     skipIntro();
     if (LIFE.mode) endLife(LIFE.mode === 'doze');
     S.boing.v += 3.2; S.lastInteract = S.t; pokes++;
-    if (!F4.state.done.t1 && !F4.card) { F4.openTask(); return; }       // first things first: it hands you the 60-second task
+    if (!F4.state.start && !F4.card) { F4.openPick(); return; }       // first things first: it hands you the level check (2026-12-21: was the 60-second task)
     if (pokes % 3 === 0) {                       // every third poke: headphones on, or off again
       LIFE.phones = !LIFE.phones; LIFE.phK.target = LIFE.phones ? 1 : 0; phones.visible = true;
       if (!REDUCED) play('shell_puff', { force: true });
@@ -2002,10 +2002,10 @@ async function boot() {
     mapFlags.forEach((f) => { const fk = f.k.step(dt); f.g.visible = fk > 0.02; f.g.scale.setScalar(Math.max(0.001, fk)); f.g.rotation.z = (f.k.target - fk) * 0.5; });
     { const fk = flagK.step(dt); crabFlag.visible = fk > 0.02; crabFlag.scale.copy(crabFlag.userData.s0).multiplyScalar(Math.max(0.0001, fk)); }
     /* nobody has pressed anything for a while: say where to start, once */
-    if (!S.hinted && !STILL && t > 9.5 && t - S.lastInteract > 9 && !F4.card && !F4.state.done.t1 && !sayKind && !hot) {
+    if (!S.hinted && !STILL && t > 9.5 && t - S.lastInteract > 9 && !F4.card && !F4.state.start && !sayKind && !hot) {
       S.hinted = true; LIFE.lastActive = t;
       if (!REDUCED) play('wave_L', { force: true });
-      say('不知道點哪個？按左上的「開始 60 秒體驗」就好。', { hold: 5.5 });
+      say('不知道點哪個？按左上的「60 秒測程度」就好。', { hold: 5.5 });
     }
 
     wiper.step(renderer, dt); skyMat.uniforms.tWipe.value = wiper.texture;

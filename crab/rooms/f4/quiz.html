@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<script>(function(){var o={"paradigm-ai10.github.io": "/study-home", "paradigm-study.pages.dev": ""},h=location.hostname;if(!Object.prototype.hasOwnProperty.call(o,h))return;var p=location.pathname,x=o[h];if(x&&p.indexOf(x)===0)p=p.slice(x.length)||"/";location.replace("https://paradigmai10.com"+p+location.search+location.hash)})()</script>
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://paradigmai10.com/crab/rooms/f4/quiz.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Paradigm AI 學習站">
+<meta property="og:title" content="60 秒測程度｜Paradigm">
+<meta property="og:description" content="回答幾題，看看你現在用 AI 的程度，拿到一條適合你的學習路線。">
+<meta property="og:url" content="https://paradigmai10.com/crab/rooms/f4/quiz.html">
+<meta property="og:image" content="https://paradigmai10.com/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>60 秒測程度｜Paradigm</title>
+<meta name="description" content="回答幾題，看看你現在用 AI 的程度，拿到一條適合你的學習路線。">
+<!-- 程度測驗（2026-12-21 Thomas）：獨立一頁，像 MBTI 測驗。v8 題目：三個畫面（選身分、六句自評、網站線多一題），題目和計分在最下面的 ITEMS；
+     做完把結果寫進首頁用的 localStorage 'paradigm.f4'（start、self、level、done.t1），再帶回首頁的地圖。
+     網址帶 ?fresh 時不存（檢查用）。首頁的「60 秒測程度」都連到這裡（app.js openPick）。 -->
+<style>
+  @font-face { font-family: "Huninn"; src: url("fonts/huninn-f4.woff2") format("woff2"); font-display: swap; }
+  @font-face { font-family: "Outfit"; font-weight: 500; src: url("fonts/outfit-500.woff2") format("woff2"); font-display: swap; }
+  @font-face { font-family: "Outfit"; font-weight: 600; src: url("fonts/outfit-600.woff2") format("woff2"); font-display: swap; }
+  :root { --cream: #FFF4E0; --paper: #FBF8F1; --grape: #3A2E5C; --coral: #FF6B57; --coral-ink: #B4482F; --sun: #FFC857; --en: "Outfit", sans-serif; --spring: cubic-bezier(.2, 1.15, .3, 1); }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { font-family: "Huninn", "Outfit", system-ui, sans-serif; color: var(--cream); background: #140c22; overflow-x: hidden; }
+  .bg { position: fixed; inset: -30px; z-index: 0; background: url("poster.webp") center / cover; filter: blur(14px) saturate(.8) brightness(.5); }
+  .bg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(70% 55% at 50% 30%, rgba(255, 196, 120, .16), rgba(255, 196, 120, 0) 70%), radial-gradient(120% 100% at 50% 40%, rgba(20, 12, 34, .2), rgba(10, 6, 22, .82) 80%); }
+  .page { position: relative; z-index: 1; min-height: 100%; display: flex; flex-direction: column; align-items: center; padding: 22px 20px 40px; }
+  .top { width: min(880px, 100%); display: flex; align-items: center; gap: 16px; }
+  #view { flex: 1; width: 100%; display: grid; place-items: center; padding: clamp(20px, 4vh, 48px) 0 clamp(20px, 8vh, 90px); }
+  .brand { font-family: var(--en); font-weight: 600; font-size: 12px; letter-spacing: .3em; color: var(--grape); background: var(--cream); padding: 8px 12px; border-radius: 6px; text-decoration: none; }
+  .bar { flex: 1; height: 6px; border-radius: 3px; background: rgba(255, 244, 224, .18); overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; border-radius: 3px; background: var(--sun); transition: width 480ms var(--spring); }
+  .count { font-family: var(--en); font-weight: 500; font-size: 14px; letter-spacing: .08em; color: rgba(255, 244, 224, .8); min-width: 44px; text-align: right; }
+  .quit { color: rgba(255, 244, 224, .7); font-size: 14px; letter-spacing: .05em; text-underline-offset: 5px; }
+  .quit:hover { color: var(--cream); }
+
+  .sheet { position: relative; width: min(clamp(680px, 52vw, 860px), 100%); padding: clamp(40px, 3.2vw, 56px) clamp(44px, 3.4vw, 60px) 38px; border-radius: 4px; color: var(--grape); rotate: -.5deg;
+    background: radial-gradient(90% 80% at 8% 0%, rgba(255, 214, 160, .34), rgba(255, 214, 160, 0) 60%), repeating-linear-gradient(#0000 0 35px, rgba(74, 110, 160, .12) 35px 36px), var(--paper);
+    filter: drop-shadow(0 2px 3px rgba(14, 10, 30, .4)) drop-shadow(0 26px 34px rgba(8, 4, 20, .6)); }
+  .sheet::before { content: ""; position: absolute; left: 50%; top: -12px; width: 104px; height: 26px; translate: -50% 0; rotate: -2deg; background: repeating-linear-gradient(90deg, rgba(255, 200, 87, .92) 0 7px, rgba(255, 214, 128, .92) 7px 14px); box-shadow: 0 1px 2px rgba(14, 10, 30, .25); }
+  .sheet.swap { animation: swap 460ms var(--spring); }
+  @keyframes swap { from { opacity: 0; translate: 34px 0; rotate: 1.2deg; } to { opacity: 1; translate: 0 0; rotate: -.5deg; } }
+  .kicker { margin: 0 0 10px; font-size: 13px; letter-spacing: .16em; color: var(--coral-ink); }
+  h1 { margin: 0 0 30px; font-weight: 400; font-size: clamp(21px, 2.1vw, 34px); line-height: 1.5; letter-spacing: .04em; }
+  h1:focus { outline: none; }
+  .opts { display: grid; gap: 12px; }
+  .opt { display: flex; align-items: center; gap: 14px; width: 100%; padding: 15px 18px; border: 0; border-radius: 10px; cursor: pointer; text-align: left; font: inherit; font-size: clamp(17px, 1.25vw, 20px); line-height: 1.55; letter-spacing: .03em; color: var(--grape);
+    background: #fff; box-shadow: inset 0 0 0 1.5px rgba(58, 46, 92, .22), 0 2px 0 rgba(58, 46, 92, .12); transition: translate 140ms ease, box-shadow 140ms ease, background-color 140ms ease; }
+  .opt kbd { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 7px; font-family: var(--en); font-weight: 600; font-size: 13px; color: var(--grape); background: rgba(58, 46, 92, .08); }
+  .opt:hover, .opt:focus-visible { translate: 0 -2px; outline: none; background: #FFFBEF; box-shadow: inset 0 0 0 2px var(--sun), 0 5px 0 rgba(201, 148, 42, .5); }
+  .opt.is-on { background: var(--sun); box-shadow: inset 0 0 0 2px #c9942a, 0 2px 0 #c9942a; }
+  .opt.is-on kbd { background: var(--grape); color: var(--cream); }
+  .foot { display: flex; justify-content: space-between; align-items: center; margin-top: 22px; min-height: 30px; }
+  .back { border: 0; background: none; cursor: pointer; font: inherit; font-size: 14.5px; letter-spacing: .05em; color: rgba(58, 46, 92, .7); text-decoration: underline; text-underline-offset: 5px; padding: 4px 0; }
+  .back:hover { color: var(--grape); }
+  .hint { font-size: 13px; letter-spacing: .04em; color: rgba(58, 46, 92, .5); }
+
+  /* 結果 */
+  .res { width: min(clamp(760px, 56vw, 940px), 100%); text-align: center; animation: swap 560ms var(--spring); }
+  .res .kicker { color: var(--sun); }
+  .res h1 { margin-bottom: 8px; font-size: clamp(30px, 6vw, 48px); letter-spacing: .1em; color: var(--cream); text-shadow: 0 2px 24px rgba(10, 6, 22, .7); }
+  .res .say { margin: 0 auto 30px; max-width: 30em; font-size: 16.5px; line-height: 1.8; letter-spacing: .04em; color: rgba(255, 244, 224, .86); text-wrap: balance; }
+  .cols { display: grid; grid-template-columns: 1fr 1.15fr; gap: 22px; text-align: left; }
+  .box { position: relative; padding: 24px 26px; border-radius: 4px; color: var(--grape); background: radial-gradient(90% 80% at 8% 0%, rgba(255, 214, 160, .34), rgba(255, 214, 160, 0) 60%), var(--paper); filter: drop-shadow(0 2px 3px rgba(14, 10, 30, .4)) drop-shadow(0 20px 26px rgba(8, 4, 20, .55)); }
+  .box.a { rotate: -1deg; } .box.b { rotate: .8deg; background-color: #F4E3CB; }
+  .box h2 { margin: 0 0 16px; font-weight: 400; font-size: 14px; letter-spacing: .16em; color: var(--coral-ink); }
+  .skill { margin-bottom: 13px; }
+  .skill p { display: flex; justify-content: space-between; margin: 0 0 6px; font-size: 15px; letter-spacing: .04em; }
+  .skill p span { font-size: 13px; color: rgba(58, 46, 92, .66); }
+  .meter { height: 8px; border-radius: 4px; background: rgba(58, 46, 92, .12); overflow: hidden; }
+  .meter i { display: block; height: 100%; width: 0; border-radius: 4px; background: var(--coral); transition: width 900ms var(--spring) 300ms; }
+  .route { list-style: none; margin: 0; padding: 0; counter-reset: r; }
+  .route li { position: relative; padding: 0 0 16px 40px; counter-increment: r; font-size: 16px; line-height: 1.55; letter-spacing: .03em; }
+  .route li::before { content: counter(r); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; font-family: var(--en); font-weight: 600; font-size: 13px; color: var(--cream); background: var(--grape); }
+  .route li:first-child::before { background: var(--coral); }
+  .route li:not(:last-child)::after { content: ""; position: absolute; left: 12px; top: 30px; bottom: 4px; border-left: 2px dashed rgba(58, 46, 92, .3); }
+  .route small { display: block; font-size: 13px; color: rgba(58, 46, 92, .66); }
+  .route li:first-child small { color: var(--coral-ink); }
+  .known { margin: 4px 0 0; font-size: 13.5px; line-height: 1.7; color: rgba(58, 46, 92, .72); }
+  .acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 18px; margin-top: 34px; align-items: center; }
+  .go { display: inline-block; border: 0; cursor: pointer; font: inherit; font-size: 17px; letter-spacing: .05em; line-height: 1; padding: 16px 22px; border-radius: 10px; text-decoration: none; color: var(--grape); background: var(--sun); box-shadow: 0 2px 0 #c9942a, 0 10px 22px -8px rgba(10, 6, 24, .8); transition: translate 120ms ease, background-color 140ms ease; }
+  .go:hover { background: #ffd373; translate: 0 -2px; }
+  .go.alt { background: var(--cream); box-shadow: 0 2px 0 #cdbf9f, 0 10px 22px -8px rgba(10, 6, 24, .8); }
+  .again { border: 0; background: none; cursor: pointer; font: inherit; font-size: 14.5px; color: rgba(255, 244, 224, .75); text-decoration: underline; text-underline-offset: 5px; }
+  .again:hover { color: var(--cream); }
+
+  /* 光譜題：5 格量尺，兩端大、中間小（像 MBTI） */
+  h1 { text-align: center; text-wrap: balance; }
+  .sheet .kicker { text-align: center; }
+  .scale { display: flex; align-items: center; justify-content: center; gap: clamp(12px, 2.2vw, 30px); margin: 8px 0 6px; }
+  .end { flex: 0 1 5.5em; font-size: 14.5px; letter-spacing: .05em; line-height: 1.4; }
+  .end.lo { text-align: right; color: var(--coral-ink); } .end.hi { text-align: left; color: #2f6b4f; }
+  .dot { --c: #B4482F; flex: none; width: var(--s); height: var(--s); border-radius: 50%; border: 0; padding: 0; cursor: pointer; background: #fff; box-shadow: inset 0 0 0 2.5px var(--c), 0 2px 0 rgba(58, 46, 92, .14); transition: scale 160ms var(--spring), background-color 140ms ease, box-shadow 140ms ease; }
+  .d0 { --s: clamp(46px, 5.4vw, 66px); } .d1 { --s: clamp(38px, 4.4vw, 52px); --c: #cf7a5c; } .d2 { --s: clamp(30px, 3.4vw, 40px); --c: rgba(58, 46, 92, .45); } .d3 { --s: clamp(38px, 4.4vw, 52px); --c: #5f9b7c; } .d4 { --s: clamp(46px, 5.4vw, 66px); --c: #2f6b4f; }
+  .dot:hover, .dot:focus-visible { outline: none; scale: 1.1; background: color-mix(in srgb, var(--c) 22%, #fff); }
+  .dot.is-on { background: var(--c); scale: 1.08; box-shadow: inset 0 0 0 2.5px var(--c), 0 0 0 5px color-mix(in srgb, var(--c) 22%, transparent); }
+  .picked { margin: 10px 0 0; text-align: center; font-size: 15px; letter-spacing: .08em; color: rgba(58, 46, 92, .7); min-height: 1.6em; }
+  .spec { margin-bottom: 15px; } .spec .nm { margin: 0 0 7px; font-size: 15px; letter-spacing: .05em; }
+  .track { position: relative; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #e9b9a6, rgba(58, 46, 92, .14) 50%, #a9cdb9); }
+  .track i { position: absolute; top: 50%; left: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: var(--grape); box-shadow: 0 0 0 3px var(--paper), 0 2px 4px rgba(14, 10, 30, .4); transition: left 1000ms var(--spring) 300ms; }
+  .ends { display: flex; justify-content: space-between; gap: 12px; margin: 7px 0 0; font-size: 12.5px; letter-spacing: .02em; color: rgba(58, 46, 92, .62); }
+  .ends span:last-child { text-align: right; }
+
+  /* 一整頁的題目清單 */
+  .top { position: sticky; top: 0; z-index: 5; padding: 14px 0; margin-top: -14px; }
+  .top::before { content: ""; position: absolute; inset: -22px -100vw 0; z-index: -1; background: linear-gradient(rgba(16, 9, 28, .92) 55%, rgba(16, 9, 28, 0)); pointer-events: none; }
+  body:not(.is-res) #view { place-items: start center; }
+  .sheet.list { rotate: 0deg; padding-bottom: 44px; background: radial-gradient(60% 420px at 8% 0%, rgba(255, 214, 160, .34), rgba(255, 214, 160, 0) 70%), var(--paper); }
+  .sheet.list.swap { animation: none; }
+  .lead { margin: -18px 0 8px; text-align: center; font-size: 15.5px; letter-spacing: .05em; color: rgba(58, 46, 92, .7); }
+  .qs { list-style: none; margin: 0; padding: 0; }
+  .q { padding: clamp(30px, 5vh, 48px) 0; border-bottom: 1.5px dashed rgba(58, 46, 92, .16); transition: opacity 300ms ease; }
+  .q:last-child { border-bottom: 0; }
+  .q.is-done:not(.is-cur):not(:hover):not(:focus-within) { opacity: .42; }
+  .st { margin: 0 auto 24px; max-width: 26em; text-align: center; text-wrap: balance; font-size: clamp(19px, 1.6vw, 25px); line-height: 1.6; letter-spacing: .04em; }
+  .st b { display: block; margin-bottom: 8px; font-family: var(--en); font-weight: 600; font-size: 13px; letter-spacing: .14em; color: var(--coral-ink); }
+  .end-row { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 30px; }
+  .end-row p { margin: 0; font-size: 14.5px; letter-spacing: .05em; color: rgba(58, 46, 92, .66); }
+  .go:disabled { opacity: .4; cursor: not-allowed; translate: 0 0; }
+  @media (max-width: 640px) { .scale { flex-wrap: wrap; gap: 10px; } .end { flex: 1 1 100%; text-align: center !important; order: 9; } .end.lo { order: -1; } }
+  @media (max-width: 640px) { .sheet { padding: 34px 22px 26px; } .opt { font-size: 16px; padding: 14px 14px; } .cols { grid-template-columns: 1fr; } .hint { display: none; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+  /* 2026-12-21 照 Thomas 給的參考頁：進度條上方標百分比；每題一張厚卡片；5 個圈一樣大，最上面一排說明 */
+  .prog { flex: 1; display: flex; flex-direction: column; gap: 7px; }
+  .prog .bar { flex: none; height: 9px; border-radius: 5px; } .prog .bar i { border-radius: 5px; }
+  .count { text-align: left; min-width: 0; font-family: inherit; font-size: 13.5px; letter-spacing: .06em; color: rgba(255, 244, 224, .72); }
+  .count b { font-family: var(--en); font-weight: 600; font-size: 19px; letter-spacing: .04em; color: var(--sun); margin-right: 10px; }
+  .list { width: min(clamp(680px, 54vw, 900px), 100%); color: var(--cream); }
+  .list h1 { color: var(--cream); margin-bottom: 12px; }
+  .list .lead { margin: 0 0 26px; color: rgba(255, 244, 224, .74); }
+  .legend { display: flex; justify-content: center; gap: clamp(14px, 3.4vw, 46px); margin-bottom: 30px; }
+  .legend span { display: flex; flex-direction: column; align-items: center; gap: 9px; width: 5.2em; text-align: center; font-size: 13.5px; letter-spacing: .04em; line-height: 1.35; color: rgba(255, 244, 224, .86); }
+  .legend .dot { --s: 38px; cursor: default; pointer-events: none; background: color-mix(in srgb, var(--c) 30%, #fff); box-shadow: inset 0 0 0 2.5px var(--c); }
+  .qs .q { position: relative; margin: 0 0 22px; padding: clamp(40px, 5.6vh, 60px) clamp(24px, 3vw, 48px) clamp(44px, 6vh, 64px); border: 0; border-radius: 10px; color: var(--grape);
+    background: radial-gradient(70% 200px at 10% 0%, rgba(255, 214, 160, .3), rgba(255, 214, 160, 0) 70%), var(--paper); box-shadow: 0 2px 0 rgba(255, 255, 255, .5) inset, 0 18px 40px -18px rgba(6, 3, 14, .75); transition: opacity 300ms ease, translate 300ms var(--spring); }
+  .qs .q.is-cur { translate: 0 -2px; box-shadow: 0 2px 0 rgba(255, 255, 255, .5) inset, 0 0 0 3px rgba(255, 200, 87, .7), 0 22px 46px -18px rgba(6, 3, 14, .8); }
+  .q.is-done:not(.is-cur):not(:hover):not(:focus-within) { opacity: .55; }
+  .st { margin-bottom: 30px; }
+  .q .scale { gap: clamp(14px, 3.4vw, 46px); margin: 0; }
+  .q .dot { --s: clamp(46px, 4.6vw, 60px); background: color-mix(in srgb, var(--c) 14%, #fff); }
+  .q .dot.is-on { background: var(--c); }
+  .q .end { display: none; }
+  .end-row p { color: rgba(255, 244, 224, .74); }
+  @media (max-width: 640px) { .legend span { width: auto; flex: 1; font-size: 11.5px; } .legend .dot { --s: 26px; } .q .scale { flex-wrap: nowrap; gap: 8px; justify-content: space-between; } .q .dot { --s: min(13vw, 52px); } .count b { font-size: 16px; } }
+
+  /* 題號做大（左上角圓章＋「第 N 題／共 M 題」）、卡片之間拉開；黏在上面的進度列改成不透明 */
+  .top::before { inset: -22px -100vw -14px; background: linear-gradient(rgba(16, 9, 28, .97) 78%, rgba(16, 9, 28, 0)); backdrop-filter: blur(10px); }
+  .qs .q { margin-bottom: clamp(40px, 6vh, 64px); padding-top: clamp(30px, 4vh, 40px); }
+  .qs .q:not(:last-child)::after { content: ""; position: absolute; left: 50%; top: 100%; width: 0; height: clamp(40px, 6vh, 64px); border-left: 2px dashed rgba(255, 244, 224, .3); }
+  .no { display: flex; align-items: center; gap: 12px; margin: 0 0 clamp(18px, 3vh, 30px); }
+  .no b { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; font-family: var(--en); font-weight: 600; font-size: 21px; color: var(--cream); background: var(--grape); transition: background-color 240ms ease; }
+  .q.is-cur .no b { background: var(--coral); }
+  .q.is-done .no b { background: #2f6b4f; }
+  .no span { font-size: 16px; letter-spacing: .08em; color: var(--grape); }
+  .no small { margin-left: 8px; font-size: 13px; color: rgba(58, 46, 92, .55); }
+
+  /* 題目卡變薄（Thomas 2026-12-21：一個畫面至少看得到三題）。題號在左，句子和五個圈在右。 */
+  .list h1 { margin-bottom: 6px; font-size: clamp(24px, 2.4vw, 32px); } .list .lead { margin-bottom: 14px; }
+  .legend { margin-bottom: 18px; } .legend span { gap: 5px; font-size: 12.5px; } .legend .dot { --s: 26px; }
+  .qs .q { margin-bottom: 18px; padding: 16px clamp(18px, 2.4vw, 32px) 20px; }
+  .qs .q:not(:last-child)::after { height: 18px; }
+  .no { margin-bottom: 8px; gap: 9px; } .no b { width: 34px; height: 34px; font-size: 17px; } .no span { font-size: 14px; }
+  .st { margin-bottom: 14px; font-size: clamp(18px, 1.45vw, 21px); line-height: 1.5; }
+  .q .dot { --s: clamp(38px, 3.4vw, 44px); }
+  @media (min-width: 641px) {
+    .qs .q { display: grid; grid-template-columns: 62px 1fr 62px; align-items: center; }
+    .no { grid-row: 1 / span 2; flex-direction: column; gap: 5px; margin: 0; } .no span { font-size: 12.5px; letter-spacing: .04em; white-space: nowrap; }
+    .st, .q .scale { grid-column: 2; }
+  }
+
+  /* v8 題目（2026-12-21）：三個畫面。第 1、3 個畫面是選擇題（.opt），第 2 個畫面六句自評；.tip＝句子下面的小字說明 */
+  .list .opts { max-width: 640px; margin: 22px auto 0; }
+  .tip { margin: -6px auto 14px; max-width: 30em; text-align: center; font-size: 13.5px; line-height: 1.55; letter-spacing: .03em; color: rgba(58, 46, 92, .64); }
+  .end-row .back { color: rgba(255, 244, 224, .72); } .end-row .back:hover { color: var(--cream); }
+  @media (min-width: 641px) { .no { grid-row: 1 / span 3; } .tip { grid-column: 2; } }
+  /* 2026-12-21 測試後修：黏在上面的底色原本左右各伸出 100vw，手機上整頁變兩倍寬（進度條跑掉、按下一步後畫面空白）；改成剛好到畫面兩邊 */
+  .top::before { left: calc(50% - 50vw); right: calc(50% - 50vw); }
+  @media (max-width: 640px) { .q .dot { --s: min(13vw, 52px); } }   /* 手機的圈被後面的規則蓋成 38px，放回來 */
+  .q:focus-within .no b { background: var(--coral); }
+
+  /* ---------------------------------------------------------------- 結果頁（2026-12-21 Thomas 選定，第七輪 r7-book-flip）：暗色書桌上一本攤開的筆記本，共兩個跨頁、四頁。
+     第 1 跨頁：左「一、你的程度」（印章、類型稱號、三句評語、等級階梯）＋「二、這一級常見的盲點」；右「三、能力分析」（雷達、每項能力現在怎樣、怎麼升一級）。
+     第 2 跨頁：左「四、接下來的功課」（三堂課、到下一級要多久、按鈕）；右「五、你的路線」（整條線、小蝦 quiz-crab.js）。
+     按右下角摺起來的頁角（或鍵盤 → ←）翻頁：右頁繞書脊翻到左邊（flip()）。窄螢幕（≤820px）不翻頁，四頁由上往下排。
+     文字內容在 script 裡的 REPORT。選版紀錄在 工作流/程度測驗實驗/結果頁選版/。class 一律 nb- 開頭。 */
+  .nb-rul span.lg { font-size: .78em; letter-spacing: 0; white-space: nowrap; }   /* 「Claude Code」比較長，縮小才不會折行壓到下一列 */
+  body.is-res .bg { filter: blur(5px) saturate(.85) brightness(.5); }
+  body.is-res .prog { visibility: hidden; }
+  body.is-res .top::before { display: none; }
+  body.is-res .top { position: relative; }
+  body.is-res #view { place-items: start center; padding-top: clamp(16px, 3vh, 34px); }
+  .nb { --px: clamp(22px, 4vw, 60px); position: relative; width: min(1320px, 100%); padding: 24px var(--px) 0; border-radius: 6px; color: var(--grape); line-height: 1.6;
+    background: repeating-linear-gradient(transparent 0 39px, rgba(58, 46, 92, .09) 39px 40px) 0 8px, var(--paper); animation: nb-in 520ms var(--spring) both;
+    box-shadow: 0 2px 3px rgba(14, 10, 30, .4), 5px 5px 0 -1px #efe5d3, 5px 5px 0 0 rgba(58, 46, 92, .35), 10px 10px 0 -1px #eadfcb, 10px 10px 0 0 rgba(58, 46, 92, .35), 15px 15px 0 -1px #e4d8c2, 15px 15px 0 0 rgba(58, 46, 92, .4), 22px 46px 60px rgba(8, 4, 20, .7); }
+  @keyframes nb-in { from { opacity: 0; translate: 0 26px; } }
+  .nb h2, .nb p, .nb ol, .nb ul { margin: 0; font-weight: 400; } .nb ol, .nb ul { padding: 0; list-style: none; }
+  .nb-hd { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 15px; letter-spacing: .12em; opacity: .8; padding-bottom: 10px; border-bottom: 3px double var(--grape); }
+  .nb-hd b { font-family: var(--en); font-weight: 600; letter-spacing: .3em; }
+  .nb-book { position: relative; display: grid; perspective: 2800px; perspective-origin: 50% 35%; }
+  .nb-sp { grid-area: 1 / 1; display: grid; grid-template-columns: 1fr 1fr; min-height: 760px; }
+  .nb-book[data-s="1"] #nb2, .nb-book[data-s="2"] #nb1, .nb-book[data-s="flip"] #nb1 > .nb-R, .nb-book[data-s="flip"] #nb2 > .nb-L { visibility: hidden; }
+  .nb-L { position: relative; min-width: 0; padding: 28px 44px 84px 0; }
+  .nb-R { position: relative; min-width: 0; padding: 28px var(--px) 84px 44px; margin-right: calc(-1 * var(--px)); border-left: 2px solid rgba(58, 46, 92, .5); border-radius: 0 6px 6px 0; background: linear-gradient(90deg, rgba(58, 46, 92, .14), rgba(58, 46, 92, 0) 26px), #F4E3CB; }
+  .nb-R::before { content: ""; position: absolute; left: -9px; top: 30px; bottom: 30px; width: 16px; background: radial-gradient(circle, var(--grape) 0 5px, transparent 6px) 0 0 / 16px 46px; }
+  .nb-h { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 26px 0 12px !important; outline: none; } .nb-h:first-child { margin-top: 0 !important; }
+  .nb-h i { font-style: normal; font-size: 15px; letter-spacing: .1em; color: var(--cream); background: var(--grape); padding: 3px 11px; border-radius: 3px; }
+  .nb-h b { font-weight: 400; font-size: 27px; letter-spacing: .12em; } .nb-h small { font-size: 15px; opacity: .7; }
+  .nb-h em { font-style: normal; font-size: 27px; letter-spacing: .12em; line-height: 1.3; padding: 3px 16px; border-radius: 5px; color: var(--cream); background: var(--coral-ink); rotate: -1.5deg; }
+  /* 一、你的程度 */
+  .nb-who { display: grid; grid-template-columns: 150px 1fr; gap: 20px; align-items: center; }
+  .nb-stamp { width: 150px; height: 150px; border-radius: 50%; display: grid; place-content: center; text-align: center; color: var(--coral-ink); border: 5px solid var(--coral-ink); outline: 2px solid var(--coral-ink); outline-offset: 5px; rotate: -8deg; animation: nb-thump 520ms var(--spring) 600ms both; }
+  .nb-stamp b { display: block; font-weight: 400; font-size: 31px; letter-spacing: .1em; line-height: 1.2; } .nb-stamp span { font-family: var(--en); font-weight: 600; font-size: 28px; } .nb-stamp small { font-size: 13px; letter-spacing: .2em; } .nb-stamp small:first-child { display: block; font-size: 15px; }
+  @keyframes nb-thump { from { scale: 2.2; opacity: 0; } to { scale: 1; opacity: 1; } }
+  .nb-nick { font-size: 28px; letter-spacing: .08em; line-height: 1.3; } .nb-nick small { display: block; font-size: 15px; letter-spacing: .14em; opacity: .7; }
+  .nb-essay { margin-top: 12px !important; font-size: 17px; line-height: 1.75; color: var(--coral-ink); }
+  .nb-lad { margin: 44px 0 0 !important; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; position: relative; }
+  .nb-lad::before { content: ""; position: absolute; left: 12%; right: 12%; top: 10px; height: 3px; background: rgba(58, 46, 92, .25); }
+  .nb-lad li { position: relative; text-align: center; padding: 0 5px; } .nb-lad i { display: block; position: relative; width: 22px; height: 22px; margin: 0 auto 6px; border-radius: 50%; border: 3px solid var(--grape); background: var(--paper); }
+  .nb-lad b { display: block; font-weight: 400; font-size: 18px; } .nb-lad li:not(.on):not(.dn) { opacity: .6; } .nb-lad .dn i { background: var(--grape); }
+  .nb-lad .on i { background: var(--coral); border-color: var(--coral-ink); scale: 1.35; } .nb-lad .on b { color: var(--coral-ink); font-size: 21px; }
+  .nb-lad em { position: absolute; left: 50%; top: -30px; translate: -50% 0; font-style: normal; font-size: 13px; white-space: nowrap; color: var(--cream); background: var(--coral-ink); padding: 1px 9px; border-radius: 3px; }
+  .nb-lad em::after { content: ""; position: absolute; left: 50%; bottom: -5px; margin-left: -5px; border: 5px solid transparent; border-bottom: 0; border-top-color: var(--coral-ink); }
+  /* 為什麼放這一級（用他自己的回答）＋自己調等級的入口（2026-12-21，全自評擋不住講太高或太低的人） */
+  .nb-why { margin-top: 10px !important; font-size: 15.5px; line-height: 1.7; } .nb-why b { font-weight: 400; font-size: 13px; letter-spacing: .1em; margin-right: 9px; padding: 1px 8px; border: 1.5px solid currentColor; border-radius: 3px; white-space: nowrap; }
+  .nb-adj { margin-top: 16px !important; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 14px; font-size: 16px; }
+  .nb-adj button { font: inherit; color: var(--grape); background: rgba(255, 255, 255, .55); border: 2px solid var(--grape); border-radius: 5px; padding: 8px 16px; cursor: pointer; box-shadow: 0 3px 0 rgba(58, 46, 92, .22); transition: translate 120ms, box-shadow 120ms, background 120ms; }
+  .nb-adj button:hover, .nb-adj button:focus-visible { background: var(--sun, #FFC857); } .nb-adj button:active { translate: 0 3px; box-shadow: none; }
+  .nb-adj span { opacity: .8; }
+  /* 二、這一級常見的盲點 */
+  .nb-blind li { display: grid; grid-template-columns: 30px 1fr; gap: 0 8px; padding: 9px 0; border-bottom: 1.5px dashed rgba(58, 46, 92, .3); }
+  .nb-blind i { grid-row: 1 / 3; font-style: normal; font-family: var(--en); font-weight: 600; font-size: 26px; line-height: 1.1; color: var(--coral-ink); } .nb-blind b { font-weight: 400; font-size: 18px; } .nb-blind span { font-size: 14.5px; line-height: 1.6; opacity: .88; }
+  /* 三、能力分析 */
+  .nb-rdrow { display: grid; grid-template-columns: 250px 1fr; gap: 20px; align-items: center; } .nb-rd svg { display: block; width: 100%; height: auto; }
+  .nb-two { display: flex; flex-direction: column; gap: 8px; } .nb-two div { padding: 8px 16px; border: 1.5px solid rgba(58, 46, 92, .35); border-radius: 4px; background: rgba(251, 248, 241, .8); } .nb-two small { display: block; font-size: 13px; letter-spacing: .1em; opacity: .75; } .nb-two b { font-weight: 400; font-size: 18px; }
+  .nb-zh { display: grid; grid-template-columns: 6em 4fr 3fr 3fr 2.6em; gap: 0 12px; margin-top: 10px; font-size: 13px; letter-spacing: .1em; opacity: .75; } .nb-zh span { text-align: center; border-bottom: 1.5px solid rgba(58, 46, 92, .4); padding-bottom: 3px; margin: 0 -6px; }
+  .nb-ab { padding: 2px 0 6px; border-bottom: 1.5px dashed rgba(58, 46, 92, .22); } .nb-ab p { font-size: 15px; line-height: 1.5; } .nb-ab .up { color: var(--coral-ink); margin-top: 2px; } .nb-ab .up::before { content: "↗ "; font-family: var(--en); }
+  .nb-ab em { font-style: normal; margin-left: 10px; white-space: nowrap; }
+  .nb-rul { display: grid; grid-template-columns: 6em 1fr 2.6em; gap: 12px; align-items: center; height: 34px; font-size: 19px; }
+  .nb-rul .l { position: relative; height: 20px; border-bottom: 2px solid var(--grape); background: repeating-linear-gradient(90deg, var(--grape) 0 1.5px, transparent 1.5px 10%) bottom / 100% 8px no-repeat, linear-gradient(90deg, rgba(255, 107, 87, .16) 0 40%, rgba(255, 200, 87, .3) 40% 70%, rgba(58, 46, 92, .12) 70%); }
+  .nb-rul .l u { position: absolute; left: 0; bottom: 3px; height: 9px; width: 0; background: var(--grape); transition: width 900ms var(--spring) 500ms; }
+  .nb-rul .l i { position: absolute; left: 0; bottom: -2px; width: 20px; height: 20px; margin-left: -10px; border-radius: 50%; border: 3.5px solid var(--coral-ink); background: var(--paper); transition: left 900ms var(--spring) 500ms; }
+  .nb-rul b { font-family: var(--en); font-weight: 600; font-size: 20px; color: var(--coral-ink); text-align: right; }
+  .nb-z { text-decoration: none; font-size: 12.5px; letter-spacing: .08em; padding: 1px 7px; margin-right: 8px; border-radius: 3px; white-space: nowrap; } .nb-z0 { background: rgba(255, 107, 87, .22); color: var(--coral-ink); } .nb-z1 { background: rgba(255, 200, 87, .45); } .nb-z2 { background: var(--grape); color: var(--cream); }
+  /* 四、接下來的功課 */
+  .nb-hw li { display: grid; grid-template-columns: 26px 2.9em 1fr auto; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1.5px dashed rgba(58, 46, 92, .3); }
+  .nb-hw .bx { width: 26px; height: 26px; border: 2.5px solid var(--grape); border-radius: 4px; background: var(--paper); }
+  .nb-hw .id { font-family: var(--en); font-weight: 600; font-size: 24px; color: var(--coral-ink); }
+  .nb-hw .t { font-size: 18px; line-height: 1.45; } .nb-hw .t small { display: block; font-size: 14px; opacity: .78; } .nb-hw .t .can { font-size: 15px; opacity: 1; color: var(--coral-ink); margin-top: 3px; }
+  .nb-hw .to { font-size: 15px; letter-spacing: .06em; padding: 9px 16px; border-radius: 6px; text-decoration: none; color: var(--grape); box-shadow: inset 0 0 0 1.5px rgba(58, 46, 92, .5); white-space: nowrap; }
+  .nb-hw li:first-child .to { background: var(--sun); box-shadow: 0 3px 0 #c99024; }
+  .nb-sum { font-size: 14px; opacity: .8; margin-top: 8px !important; }
+  .nb-nx { padding: 14px 18px 16px; margin-top: 14px; border: 2px solid var(--grape); border-radius: 6px; background: var(--paper); } .nb-nx .k { font-size: 15px; letter-spacing: .12em; opacity: .75; }
+  .nb-nx .n { display: flex; flex-wrap: wrap; gap: 4px 26px; margin: 4px 0 6px; font-size: 16px; } .nb-nx .n b { font-family: var(--en); font-weight: 600; font-size: 36px; line-height: 1.1; color: var(--coral-ink); margin-right: 5px; }
+  .nb-nx .s { font-size: 14px; opacity: .75; margin-bottom: 8px; } .nb-nx ul { list-style: disc; padding-left: 1.2em; margin-top: 4px; font-size: 15.5px; line-height: 1.7; }
+  .nb-acts { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; margin-top: 16px; }
+  .nb-btn { display: inline-block; font: inherit; font-size: 18px; letter-spacing: .06em; padding: 13px 24px; border-radius: 8px; border: 0; cursor: pointer; text-decoration: none; color: var(--grape); background: var(--sun); box-shadow: 0 4px 0 #c99024, 0 10px 18px -8px rgba(14, 10, 30, .6); transition: translate 160ms var(--spring); }
+  .nb-btn:hover { translate: 0 -2px; } .nb-btn.alt { background: transparent; box-shadow: inset 0 0 0 1.5px rgba(58, 46, 92, .55); }
+  .nb .again { font: inherit; font-size: 15px; color: var(--grape); opacity: .75; background: none; border: 0; padding: 6px 2px; cursor: pointer; text-decoration: underline; text-underline-offset: 5px; }
+  /* 五、你的路線 */
+  /* 你的課表＝直式時間軸（2026-12-22 Thomas 選的 A 版）：左邊時數、中間一條線、右邊內容；每段的長度照時數（--w） */
+  .nb-tl { margin-top: 20px !important; } .nb-tl li { display: grid; grid-template-columns: 6.2em 24px 1fr; gap: 0 12px; }
+  .nb-tl .wk { text-align: right; font-size: 15px; color: var(--coral-ink); padding-top: 3px; white-space: nowrap; }
+  .nb-tl .ax { position: relative; } .nb-tl .ax::before { content: ''; position: absolute; left: 10px; top: 0; bottom: 0; width: 4px; border-radius: 2px; background: var(--c); } .nb-tl .ax::after { content: ''; position: absolute; left: 2px; top: 5px; width: 20px; height: 20px; box-sizing: border-box; border-radius: 50%; background: var(--paper); border: 4px solid var(--c); }
+  .nb-tl .bd { padding-bottom: calc(16px + var(--w, 0) * 14px); } .nb-tl b { display: block; font-weight: 400; font-size: 22px; line-height: 1.35; } .nb-tl p { margin: 3px 0 2px !important; font-size: 16.5px; line-height: 1.55; } .nb-tl small { font-size: 14px; color: var(--coral-ink); }
+  .nb-tl .now .ax::after { background: #FF6B57; } .nb-tl .now b { font-size: 18px; padding-top: 2px; } .nb-tl .dn { opacity: .6; } .nb-tl .dn b { text-decoration: line-through; text-decoration-thickness: 1.5px; }
+  .nb-tl .end .ax::before { display: none; } .nb-tl .end .ax::after { border-radius: 4px; background: var(--c); } .nb-tl .end .bd { padding-bottom: 0; } .nb-tl .end b { font-size: 18px; padding-top: 2px; }
+  .nb-map { display: grid; gap: 20px; margin-top: 22px !important; }
+  .nb-map li { position: relative; display: grid; grid-template-columns: minmax(4.4em, max-content) 1fr auto; gap: 2px 14px; align-items: baseline; padding: 14px 16px 12px; border: 1.5px solid rgba(58, 46, 92, .35); border-radius: 4px; background: rgba(251, 248, 241, .85); }
+  .nb-map em { position: absolute; left: 12px; top: -13px; font-style: normal; font-size: 13px; padding: 1px 9px; border-radius: 3px; background: #F4E3CB; border: 1.5px solid rgba(58, 46, 92, .35); white-space: nowrap; }
+  .nb-map b { font-weight: 400; font-size: 22px; white-space: nowrap; } .nb-map strong { font-weight: 400; font-size: 18px; line-height: 1.45; } .nb-map small { font-size: 14px; color: var(--coral-ink); white-space: nowrap; } .nb-map span { grid-column: 2 / -1; font-size: 14px; line-height: 1.55; opacity: .85; }
+  .nb-map .dn { opacity: .6; } .nb-map .dn b { text-decoration: line-through; text-decoration-thickness: 1.5px; } .nb-map .on { border: 2.5px solid var(--coral-ink); background: var(--paper); } .nb-map .on em { background: var(--coral-ink); border-color: var(--coral-ink); color: var(--cream); } .nb-map .on b { color: var(--coral-ink); }
+  .nb-R.last { padding-bottom: 250px; }
+  .nb-crab { position: absolute; left: 50%; translate: -50% 0; bottom: 30px; width: 190px; aspect-ratio: 1 / 1; cursor: pointer; opacity: 0; transition: opacity 500ms ease; } .nb-crab.is-on { opacity: 1; } .nb-crab canvas { width: 100%; height: 100%; display: block; }
+  .nb-say { position: absolute; left: 50%; translate: -50% 0; bottom: 206px; width: max-content; max-width: min(20em, 80%); padding: 9px 16px; font-size: 16px; line-height: 1.55; text-align: center; background: var(--paper); border: 2px solid var(--grape); border-radius: 14px; box-shadow: 4px 4px 0 rgba(58, 46, 92, .16); }
+  /* 頁碼、摺起來的頁角（翻頁鈕） */
+  .nb-pno { position: absolute; bottom: 22px; font-family: var(--en); font-size: 15px; letter-spacing: .2em; opacity: .6; } .nb-pno.a { left: 0; } .nb-pno.b { left: 44px; } .nb-pno.c { right: 44px; } .nb-pno.d { right: var(--px); }
+  .nb-curl { position: absolute; bottom: 0; width: 84px; height: 84px; padding: 0; border: 0; cursor: pointer; font: inherit; color: var(--grape); transition: width 260ms var(--spring), height 260ms var(--spring); }
+  .nb-curl.nx { right: 0; border-radius: 0 0 6px 0; background: linear-gradient(135deg, #fffaf0 0 12%, #e7d6ba 46%, #cdb894 50%, #eadfcb 50.5% 100%); filter: drop-shadow(-3px -3px 5px rgba(20, 12, 34, .28)); }
+  .nb-curl.bk { left: calc(-1 * var(--px)); border-radius: 0 0 0 6px; background: linear-gradient(225deg, #fffaf0 0 12%, #ece4d4 46%, #cfc4ae 50%, #eadfcb 50.5% 100%); filter: drop-shadow(3px -3px 5px rgba(20, 12, 34, .28)); }
+  .nb-curl:hover, .nb-curl:focus-visible { width: 124px; height: 124px; }
+  .nb-curl span { position: absolute; bottom: 16px; white-space: nowrap; font-size: 17px; letter-spacing: .08em; padding: 9px 16px; border-radius: 8px; color: var(--cream); background: var(--grape); box-shadow: 0 3px 0 #1f1736; }
+  .nb-curl.nx span { right: 96px; } .nb-curl.nx span::after { content: "　→"; } .nb-curl.bk span { left: 96px; background: var(--paper); color: var(--grape); box-shadow: inset 0 0 0 1.5px rgba(58, 46, 92, .55); } .nb-curl.bk span::before { content: "←　"; }
+  @keyframes nb-peek { 0%, 70%, 100% { width: 84px; height: 84px; } 82% { width: 112px; height: 112px; } } .nb-book[data-s="1"] .nb-curl.nx { animation: nb-peek 3.2s var(--spring) 1.6s 3; }
+  /* 翻動中的那一張紙：正面是第 1 跨頁的右頁，背面是第 2 跨頁的左頁 */
+  .nb-leaf { position: absolute; left: 50%; top: 0; bottom: 0; right: calc(-1 * var(--px)); transform-origin: 0 50%; transform-style: preserve-3d; z-index: 5; pointer-events: none; }
+  .nb-face { position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 0 6px 6px 0; }
+  .nb-face.b { transform: rotateY(180deg); border-radius: 6px 0 0 6px; background: repeating-linear-gradient(transparent 0 39px, rgba(58, 46, 92, .09) 39px 40px) 0 8px, var(--paper); }
+  .nb-face > section { margin: 0 !important; height: 100%; } .nb-face.b > section { margin-left: var(--px) !important; }
+  .nb-shade { position: absolute; inset: 0; pointer-events: none; opacity: 0; } .nb-face.f .nb-shade { background: linear-gradient(90deg, rgba(20, 12, 34, .5), rgba(20, 12, 34, .08) 60%, rgba(20, 12, 34, 0)); } .nb-face.b .nb-shade { background: linear-gradient(270deg, rgba(20, 12, 34, .5), rgba(20, 12, 34, .08) 60%, rgba(20, 12, 34, 0)); }
+  .nb-cast { position: absolute; top: 0; bottom: 0; pointer-events: none; opacity: 0; z-index: 4; } .nb-cast.r { left: 50%; right: calc(-1 * var(--px)); background: linear-gradient(90deg, rgba(20, 12, 34, .42), rgba(20, 12, 34, 0) 70%); } .nb-cast.l { left: calc(-1 * var(--px)); right: 50%; background: linear-gradient(270deg, rgba(20, 12, 34, .42), rgba(20, 12, 34, 0) 70%); }
+  /* 寬螢幕：一個跨頁要一個畫面看完，由 fit() 依視窗高度等比縮小（Thomas 2026-12-21）。 */
+  @media (min-width: 821px) { body.is-res .top { padding: 8px 0; margin-top: -8px; } body.is-res #view { padding: 8px 0 14px; } body.is-res .page { padding-bottom: 0; } }
+  @media (max-width: 1100px) and (min-width: 821px) { .nb { --px: 26px; } .nb-L { padding-right: 26px; } .nb-R { padding-left: 30px; } .nb-pno.b { left: 30px; } .nb-pno.c { right: 26px; }
+    .nb-who { grid-template-columns: 124px 1fr; gap: 16px; } .nb-stamp { width: 124px; height: 124px; } .nb-stamp b { font-size: 26px; } .nb-stamp span { font-size: 24px; } .nb-nick { font-size: 24px; }
+    .nb-rdrow { grid-template-columns: 200px 1fr; gap: 12px; } .nb-rul, .nb-zh { grid-template-columns: 5em 1fr 2.2em; gap: 8px; } .nb-zh { grid-template-columns: 5em 4fr 3fr 3fr 2.2em; } .nb-rul { font-size: 17px; }
+    .nb-hw li { grid-template-columns: 26px 2.6em 1fr; } .nb-hw .to { grid-column: 2 / -1; justify-self: start; } .nb-map li { grid-template-columns: minmax(4.4em, max-content) 1fr; } .nb-map small { grid-column: 2; } }
+  /* 窄螢幕：不翻頁，四頁由上往下排 */
+  @media (max-width: 820px) {
+    .nb { overflow: hidden; box-shadow: 0 2px 3px rgba(14, 10, 30, .4), 0 30px 50px rgba(8, 4, 20, .6); }
+    .nb-book { display: block; perspective: none; } .nb-book[data-s] .nb-sp, .nb-book[data-s] .nb-sp > section { visibility: visible !important; } .nb-sp { grid-template-columns: 1fr; min-height: 0; }
+    .nb-L { padding: 24px 0 30px; } .nb-R { margin: 0 calc(-1 * var(--px)); padding: 24px var(--px) 30px; border-left: 0; border-radius: 0; border-top: 2px solid rgba(58, 46, 92, .5); border-bottom: 2px solid rgba(58, 46, 92, .5); background: #F4E3CB; } .nb-R::before, .nb-curl, .nb-pno { display: none; }
+    .nb-R.last { padding-bottom: 310px; border-bottom: 0; } .nb-hd span:nth-child(2) { display: none; }
+    .nb-hw li { grid-template-columns: 26px 2.6em 1fr; } .nb-hw .to { grid-column: 2 / -1; justify-self: start; } .nb-map li { grid-template-columns: minmax(4.4em, max-content) 1fr; } .nb-map small { grid-column: 2; }
+  }
+  @media (max-width: 560px) { .nb-hd { font-size: 13px; letter-spacing: .04em; flex-wrap: wrap; gap: 0 12px; } .nb-hd b { letter-spacing: .2em; } .nb-h b, .nb-h em { font-size: 24px; } .nb-h small { flex-basis: 100%; }
+    .nb-who { grid-template-columns: 116px 1fr; gap: 14px; } .nb-stamp { width: 116px; height: 116px; border-width: 4px; } .nb-stamp b { font-size: 24px; } .nb-stamp span { font-size: 22px; } .nb-stamp small:first-child { font-size: 13px; } .nb-nick { font-size: 23px; }
+    .nb-lad b { font-size: 16px; } .nb-lad .on b { font-size: 18px; } .nb-rdrow { grid-template-columns: 1fr; } .nb-rd { max-width: 300px; margin: 0 auto; } .nb-two { flex-direction: row; } .nb-two div { flex: 1; padding: 8px 12px; } .nb-two b { font-size: 16px; }
+    .nb-rul { grid-template-columns: 5em 1fr 2.2em; font-size: 17px; } .nb-zh { display: none; } .nb-ab em { display: block; margin: 0; } .nb-nx .n b { font-size: 30px; } .nb-btn { font-size: 17px; padding: 12px 18px; } }
+  @media (prefers-reduced-motion: reduce) { .nb, .nb-stamp, .nb-curl { animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<main class="page" id="page">
+  <div class="top">
+    <a class="brand" href="./" aria-label="回 Paradigm 首頁">PARADIGM</a>
+    <div class="prog"><span class="count" id="count"></span><div class="bar" aria-hidden="true"><i id="bar"></i></div></div>
+    <a class="quit" id="quit" href="./">先不測</a>
+  </div>
+  <div id="view"></div>
+  <p id="live" aria-live="polite" style="position:absolute;left:-9999px"></p>
+</main>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+<script src="../../routes.js"></script>
+<script src="../../../roadmap8.js"></script>
+<script>
+(() => {
+  /* ---------------------------------------------------------------- 題目 v9（2026-12-22 Thomas 定的新做法，實驗中）。說明與原型：工作流/程度測驗實驗/新做法/plan.py。
+     地圖不是一條直線，所以不再把人放進固定路線：
+     (1) Q0 你是誰：只拿來顯示，不決定課。
+     (2) 七句 5 格自評（A1、A2、A4–A7、A9）。前六句＝學習地圖第一階段的六樣能力，第 4 格以上＝會；A9 Claude Code 熟悉度只算等級、不排課。
+         2026-12-22 Thomas：查證（A3）、選工具（A8）兩句拿掉、不算分；那兩塊的課（主題 3、1-5、主題 7）沒問就不排。
+         沒會的那樣，它的必修課一律排進課表、排在最前面（Thomas：第一階段全會才進第二、三階段）。
+     (3) G 想做什麼（可複選）：選了的那一塊，必修課＋缺的先修排在後面。選了網站或產品的多問 W1（做出來沒），做過的跳過對應的課。
+     等級：七句每句 0–4 分直接加總（滿分 28，權重一樣），只是標籤，不影響課表。 */
+  const SCALE = ['完全不像我', '不太像我', '一半一半', '蠻像我', '完全就是我'];
+  const ITEMS = {
+    Q0: { text: '先選一個最像你的', opts: ['學生', '上班族', '都不是，只是想把 AI 用好'], lines: ['S', 'O', 'G'] },
+    A1: { text: '幾乎每天都用 AI 做正事（功課、工作、創作）。' },
+    A2: { text: '請 AI 動手前，會先交代背景、對象和格式。' },
+    A4: { text: '有固定在用的 Project（或自訂 GPT、Gem），資料和指示都放在裡面。', hint: 'Project：把資料和指示存在一起的工作區，每次開新對話都不用重講。' },
+    A5: { text: '自己做過或改過 Skill。', hint: 'Skill：教 AI 照你的步驟做某件事的說明檔。' },
+    A6: { text: '交給 AI 做過要跑 30 分鐘以上的整理工作，事先講好範圍和完成條件。' },
+    A7: { text: '用 Connector 讓 AI 直接讀信箱、日曆或雲端硬碟。', hint: 'Connector：讓 AI 連到 Gmail、日曆、雲端硬碟這些服務。' },
+    A9: { text: '常用 Claude Code，讓 AI 直接在我的電腦裡讀寫檔案、做完一件事。', hint: 'Claude Code：讓 AI 直接動你電腦裡檔案的工具，不只在聊天視窗裡回答。' },
+    G: { text: '接下來想用 AI 做什麼？', opts: ['報告、簡報、互動小工具', '圖片、短片、社群內容', '網站或 App', '會自己跑的 Agent、自動化', '讓別人登入使用的產品', '帶團隊或客戶導入 AI', '還沒想到，先把 AI 用好'], keys: ['doc', 'media', 'web', 'agent', 'product', 'team', 'none'] },
+    W1: { text: '你用 AI 做過網站或小工具嗎？', opts: ['還沒有，或只拿到一段程式碼、沒真的打開來用過', '做過，在我的電腦或 Lovable、Artifact 這類工具裡能用，還沒放上網', '已經上線，有網址，別人用手機也打得開'] },
+  };
+  const SCR = [['Q0'], ['A1', 'A2', 'A4', 'A5', 'A6', 'A7', 'A9'], ['G'], ['W1']];
+  const WHO = { S: '學生', O: '上班族', G: '通用' };
+  // 等級：七句加總 0–28，CUTS＝基礎、中階、中高階、進階的起始分
+  const CUTS = [6, 12, 18, 24], FULL = 28;
+  // 能力條和雷達的七個軸：每軸就是一句自評。lesson＝這一項要補時先上哪堂（還沒開的課不會顯示）。topic／only＝沒會時要上的必修（only 沒給就是整個主題）
+  const DIMS = [
+    { key: 'U', item: 'A1', name: '上手', lo: '還沒固定拿 AI 做正事', hi: '每天都拿 AI 做正事', lesson: '1-1', only: ['1-1', '1-2', '1-3', '1-4'] },
+    { key: 'P', item: 'A2', name: '講清楚', lo: '一句話丟出去', hi: '先交代背景、對象和格式', lesson: '2-1', topic: 2 },
+    { key: 'J', item: 'A4', name: '工作區', lo: '每次從頭講一遍', hi: '有固定在用的 Project', lesson: '4-3', only: ['4-3', '4-1', '4-2', '4-6'] },
+    { key: 'S', item: 'A5', name: 'Skill', lo: '重複的事每次重新打', hi: '自己做過或改過 Skill', lesson: '4-4', only: ['4-4', '4-5'] },
+    { key: 'D', item: 'A6', name: '交辦', lo: '每一步都自己帶', hi: '長任務交出去、講好完成條件', lesson: '5-1', topic: 5 },
+    { key: 'C', item: 'A7', name: '接工具', lo: '複製貼上給 AI', hi: 'AI 直接讀信箱、日曆', lesson: '6-1', topic: 6 },
+    { key: 'X1', item: 'A9', name: 'Claude Code', lo: '只在聊天視窗裡用', hi: '常用 Claude Code 做事', lesson: '10-2', only: [], rank: true },   // rank＝只算等級，不排課、不進評語
+  ];
+  const LEVELS = [{ name: '新手' }, { name: '基礎' }, { name: '中階' }, { name: '中高階' }, { name: '進階' }];
+  // 想做什麼：topics＝那一塊的主題；only＝只上這幾堂；pre＝先修（第一階段沒會的本來就會排，這裡是另外要補的）；needs＝要先有哪一塊
+  const GOALS = {
+    doc: { name: '報告、簡報、互動小工具', topics: [8], can: '交出一份可以直接用的報告或簡報，加一個互動小工具' },
+    media: { name: '圖片、短片、社群內容', topics: [9], can: '做出一支短片或一組社群圖卡' },
+    web: { name: '網站或 App', topics: [10, 11], can: '做出有自己風格的網站，上線、有網址可以分享', pre: ['1-2', '5-1', '5-2', '4-5'] },
+    agent: { name: '會自己跑的 Agent、自動化', topics: [12, 13], can: '有一個會自己跑的個人系統，多個 AI 分工做事', pre: ['4-3', '4-4', '6-1', '6-3', '10-2', '7-1'] },
+    product: { name: '讓別人登入使用的產品', topics: [14, 16], can: '把網站做成別人能登入、會持續改版的產品', plus: ['15-1', '15-2', '15-5'], needs: 'web' },
+    team: { name: '帶團隊或客戶導入 AI', topics: [17], can: '交出一份給團隊或客戶的 AI 導入提案，附試行計畫', plus: ['15-3', '15-4'], pre: ['7-1', '7-4'] },
+  };
+  const WEB_SKIP = { 1: [], 2: [10], 3: [10, 11] };   // W1：2＝做過沒上線 → 跳過 Claude Code；3＝已上線 → 連網站設計也跳過
+  const HRS = 1 / 6;   // 一堂課算幾小時（看＋動手做）。Thomas 2026-12-22：課表寫小時、不寫週
+  const BACKUP = ['12-3', '6-E4', '4-E4', '7-1', '6-1', '4-5'];   // 課表裡沒有已上線的課時，先給這幾堂
+
+  const Q = new URLSearchParams(location.search), KEY = 'paradigm.f4', store = !Q.has('fresh') || Q.has('keep');
+  const PAGES = window.LESSON_PAGES || {}, M8 = window.ROADMAP8;
+  const title = {}; if (M8) M8.topics.forEach((t) => (t.all || []).forEach(([id, ti]) => { title[id] = ti; }));
+  const open = (id) => !!PAGES[id];
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const $ = (s) => document.querySelector(s);
+  const view = $('#view'), bar = $('#bar'), count = $('#count'), live = $('#live');
+  const home = './' + (Q.has('fresh') ? '?fresh' + (Q.has('keep') ? '&keep' : '') : '');
+  $('#quit').href = home; document.querySelector('.brand').href = home;
+
+  /* 四個畫面：(0) 你是誰，點了直接到下一個畫面；(1) 七句自評放同一頁，都點了才能下一步；(2) 想做什麼，可複選；(3) 選了網站或產品的再問一題。
+     ans[題號]＝選的第幾個（從 1 起算）；量尺也是 1–5；ans.G＝選的目標代號陣列。上方進度條照已答題數算（10 題，有網站的 11 題）。 */
+  const ans = {}; let scr = 0, t0 = 0;
+  const line = () => (ans.Q0 ? ITEMS.Q0.lines[ans.Q0 - 1] : null);
+  const goals = () => (ans.G || []).filter((g) => g !== 'none');
+  const needW = () => goals().some((g) => g === 'web' || g === 'product');
+  const lastScr = () => (needW() ? 3 : 2);
+  const asked = () => SCR[0].concat(SCR[1], SCR[2], needW() ? SCR[3] : []);
+  const rest = () => SCR[scr].filter((id) => ans[id] == null);
+  function paintTop() {
+    const ids = asked(), n = ids.length, d = ids.filter((id) => ans[id] != null).length, pc = Math.round(d / n * 100);
+    bar.style.width = pc + '%'; count.innerHTML = `<b>${pc}%</b>${d < n ? `還剩 ${n - d} 題` : '都答完了'}`;
+    const b = $('#see'); if (!b) return; const r = rest().length;
+    b.disabled = r > 0; b.textContent = scr < lastScr() ? '下一步' : '看我的結果';
+    $('#need').textContent = r ? (scr === 1 ? `還有 ${r} 句沒點` : scr === 2 ? '至少選一個，可以選好幾個' : '選一個就可以看結果') : scr < lastScr() ? '這一頁好了，還有一題' : '都答完了';
+  }
+  const choice = (id) => `<div class="opts" role="radiogroup" aria-labelledby="t">${ITEMS[id].opts.map((t, k) => `<button type="button" class="opt${ans[id] === k + 1 ? ' is-on' : ''}" role="radio" aria-checked="${ans[id] === k + 1}" data-q="${id}" data-v="${k + 1}"><kbd>${k + 1}</kbd><span>${esc(t)}</span></button>`).join('')}</div>`;
+  const endRow = () => `<div class="end-row"><p id="need"></p><button type="button" class="go" id="see" disabled>下一步</button><button type="button" class="back">← 回上一步</button></div>`;
+  function show(k) {
+    scr = Math.max(0, Math.min(lastScr(), k)); document.body.classList.remove('is-res'); $('#quit').textContent = '先不測';
+    if (scr === 0) view.innerHTML = `<section class="list" aria-labelledby="t">
+      <h1 id="t" tabindex="-1">${esc(ITEMS.Q0.text)}</h1>
+      <p class="lead">選完之後只有幾句話要點，全部照自己的感覺，沒有對錯。</p>
+      ${choice('Q0')}
+    </section>`;
+    else if (scr === 2) view.innerHTML = `<section class="list" aria-labelledby="t">
+      <h1 id="t" tabindex="-1">${esc(ITEMS.G.text)}</h1>
+      <p class="lead">可以選好幾個。選了的，我會把那一塊的課排進你的課表。</p>
+      <div class="opts" role="group" aria-labelledby="t">${ITEMS.G.opts.map((t, k) => { const on = (ans.G || []).includes(ITEMS.G.keys[k]); return `<button type="button" class="opt${on ? ' is-on' : ''}" role="checkbox" aria-checked="${on}" data-q="G" data-v="${k + 1}"><kbd>${k + 1}</kbd><span>${esc(t)}</span></button>`; }).join('')}</div>${endRow()}
+    </section>`;
+    else if (scr === 3) view.innerHTML = `<section class="list" aria-labelledby="t">
+      <h1 id="t" tabindex="-1">${esc(ITEMS.W1.text)}</h1>
+      <p class="lead">最後一題。</p>
+      ${choice('W1')}${endRow()}
+    </section>`;
+    else { const cur = rest()[0];
+      view.innerHTML = `<section class="list" aria-labelledby="t">
+      <h1 id="t" tabindex="-1">下面每句話，像不像你？</h1>
+      <p class="lead">照直覺點就好，沒有對錯。沒聽過的東西，就點最左邊。</p>
+      <div class="legend" aria-hidden="true">${SCALE.map((t, v) => `<span><i class="dot d${v}"></i>${t}</span>`).join('')}</div>
+      <ol class="qs">${SCR[1].map((id, i) => { const q = ITEMS[id], a = ans[id];
+        return `<li class="q${id === cur ? ' is-cur' : ''}${a != null ? ' is-done' : ''}" id="q-${id}" data-id="${id}">
+        <p class="no" aria-hidden="true"><b>${i + 1}</b><span>第 ${i + 1} 句</span></p>
+        <p class="st" id="s-${id}">${esc(q.text)}</p>${q.hint ? `<p class="tip" id="h-${id}">${esc(q.hint)}</p>` : ''}
+        <div class="scale" role="radiogroup" aria-labelledby="s-${id}"${q.hint ? ` aria-describedby="h-${id}"` : ''}>
+          ${SCALE.map((t, v) => `<button type="button" class="dot d${v}${a === v + 1 ? ' is-on' : ''}" role="radio" aria-checked="${a === v + 1}" aria-label="${t}" title="${t}" data-v="${v + 1}"></button>`).join('')}
+        </div></li>`; }).join('')}</ol>
+      ${endRow()}
+    </section>`; }
+    paintTop(); scrollTo({ top: 0 }); const h = $('#t'); if (h && t0) h.focus({ preventScroll: true });
+  }
+  function choose(id, v) {
+    const q = ITEMS[id]; if (!q || !q.opts || v < 1 || v > q.opts.length) return;
+    if (id === 'G') {                                        // 複選：再點一次取消；「還沒想到」跟其他的互斥
+      const k = q.keys[v - 1]; let g = ans.G || []; t0 = t0 || Date.now();
+      g = g.includes(k) ? g.filter((x) => x !== k) : k === 'none' ? ['none'] : g.filter((x) => x !== 'none').concat(k);
+      if (g.length) ans.G = g; else delete ans.G; if (!needW()) delete ans.W1;
+      view.querySelectorAll('.opt[data-q="G"]').forEach((x) => { const on = g.includes(q.keys[+x.dataset.v - 1]); x.classList.toggle('is-on', on); x.setAttribute('aria-checked', String(on)); });
+      paintTop(); return;
+    }
+    ans[id] = v; t0 = t0 || Date.now();
+    view.querySelectorAll(`.opt[data-q="${id}"]`).forEach((x) => { const on = +x.dataset.v === v; x.classList.toggle('is-on', on); x.setAttribute('aria-checked', String(on)); });
+    paintTop(); if (id === 'Q0') setTimeout(() => { if (scr === 0) show(1); }, 240);
+  }
+  function pick(id, v) {
+    if (v < 1 || v > 5) return;
+    const li = $('#q-' + id); if (!li) return; const was = ans[id] != null; ans[id] = v; t0 = t0 || Date.now();
+    li.querySelectorAll('.dot').forEach((x) => { const on = +x.dataset.v === v; x.classList.toggle('is-on', on); x.setAttribute('aria-checked', String(on)); });
+    li.classList.add('is-done'); paintTop();
+    const r = rest(), at = SCR[1].indexOf(id), next = r.find((k) => SCR[1].indexOf(k) > at) ?? r[0];
+    view.querySelectorAll('.q').forEach((x) => x.classList.toggle('is-cur', x.dataset.id === next));
+    const to = next != null ? $('#q-' + next) : $('#see'); if (was && next == null) return;
+    setTimeout(() => { if (!to || !to.isConnected) return; to.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }); if (next == null) $('#see').focus({ preventScroll: true }); }, 220);
+  }
+  view.addEventListener('click', (e) => {
+    const op = e.target.closest('.opt'); if (op) { choose(op.dataset.q, +op.dataset.v); return; }
+    const o = e.target.closest('.q .dot'); if (o) { pick(o.closest('.q').dataset.id, +o.dataset.v); return; }
+    const q = e.target.closest('.q'); if (q) view.querySelectorAll('.q').forEach((x) => x.classList.toggle('is-cur', x === q));
+    if (e.target.closest('#see') && !rest().length) { if (scr < lastScr()) show(scr + 1); else result(); }
+    if (e.target.closest('.back')) show(scr - 1);
+    if (e.target.closest('.again')) { for (const k of Object.keys(ans)) delete ans[k]; t0 = 0; show(0); $('#t').focus({ preventScroll: true }); }
+  });
+  view.addEventListener('focusin', (e) => { const q = e.target.closest('.q'); if (q) view.querySelectorAll('.q').forEach((x) => x.classList.toggle('is-cur', x === q)); });
+  document.addEventListener('keydown', (e) => {
+    if (!view.querySelector('.list') || e.metaKey || e.ctrlKey || e.altKey || !/^[1-7]$/.test(e.key)) return;
+    if (scr === 1) { const c = view.querySelector('.q.is-cur'); if (c) pick(c.dataset.id, +e.key); } else choose(SCR[scr][0], +e.key);
+  });
+
+  /* ---------------------------------------------------------------- 結果頁的文字（2026-12-21 接上 v8 題目時由主 session 寫的第一版，Thomas 還沒審過）。
+     levels[i] 對 LEVELS[i]：稱號、三句評語、三個盲點、can＝到下一級能做到的三件事（最高級沒有）。網站線中階以上的意思不一樣（看做出網站了沒），用 wLevels。
+     whyW＝網站線「為什麼是這一級」那句（其他線直接講總分）。dims[key] 對 DIMS：待加強／普通／熟練 各一句現況、兩句怎麼升一區。can[課號]＝上完能做到什麼。 */
+  const REPORT = {
+    // 稱號看等級（等級＝八句加總，只是標籤）；評語和盲點不看等級，照他八句的答案組（say）
+    levels: [{ nick: '剛開始的人' }, { nick: '有在用、還在打底的人' }, { nick: '基本功過半的人' }, { nick: '第一階段快畢業的人' }, { nick: '第一階段畢業的人' }],
+    // say[題號]：has＝點 4–5 格時「你已經…」；lo＝點 1–2 格、mid＝點 3 格時的缺口；next＝下一步；blind＝盲點 [標題, 說明]
+    say: {
+      A1: { has: '每天都拿 AI 做正事', lo: '你還沒有固定拿 AI 做正事，後面的技巧都要靠天天用才練得起來。', mid: '你有在用 AI，但還不是每天；後面的技巧都要靠天天用才練得起來。', next: '先挑一件每天都要做的事交給 AI，連續做一週。', blind: ['想到才用', '沒有固定拿它做的事，每次都像第一次用。'] },
+      A2: { has: '動手前會先交代背景、對象和格式', lo: '你卡在開口那一下：一句話丟出去，AI 只能用猜的。', mid: '你有時會先交代背景，有時一句話就丟出去，結果時好時壞。', next: '學會一次把背景、對象和格式講清楚。', blind: ['一句話就丟出去', '沒講背景和對象，AI 只能用猜的。'] },
+      A3: { has: '重要的內容會查證', lo: 'AI 的答案讀起來通順，你多半就直接用了。', mid: '你有時會查證，但趕時間就直接用了。', next: '學會看出 AI 哪裡講錯，重要的內容要它附出處。', blind: ['答案通順就直接用', '讀起來順不代表對，重要的內容要查。'] },
+      A4: { has: '有固定在用的 Project', lo: '你每次都從零開始：資料要重貼，背景要重講。', mid: '你開過 Project，但還沒變成固定在用的工作區。', next: '替一件長期的事建一個 Project，把資料放進去。', blind: ['每件事都開新對話', '資料、要求每次重貼一遍，AI 不記得上次講到哪。'] },
+      A5: { has: '做過或改過 Skill', lo: '重複的事你還是每次重新帶一遍。', mid: '你碰過 Skill，但重複的事多半還是每次重新帶。', next: '把最常做的一件事做成 Skill。', blind: ['重複的事每次重帶', '同一套步驟每次都重新講一遍，沒做成 Skill。'] },
+      A6: { has: '會把長任務交出去', lo: '你還沒把一整段工作交給 AI 過，每一步都自己帶。', mid: '你交辦過長任務，但範圍和完成條件常常沒先講好。', next: '挑一件要做半小時以上的整理工作，寫清楚範圍和完成條件再交出去。', blind: ['每一步都自己盯', '沒放手讓 AI 把一整段跑完，自己只看結果。'] },
+      A7: { has: '讓 AI 直接讀信箱、日曆', lo: '資料還是靠你複製貼上搬給 AI。', mid: '你接過工具，但資料多半還是靠複製貼上。', next: '接上信箱或日曆，讓 AI 自己去讀。', blind: ['資料還是手動搬', '信件、行事曆、檔案都靠複製貼上給 AI。'] },
+      A8: { has: '有自己的主力和輔助工具', lo: '你只用一個 AI 工具，沒比過別的適合做什麼。', mid: '你試過幾個 AI 工具，但還沒定下哪個做什麼。', next: '比一次 Claude、ChatGPT、Gemini，定下主力和輔助。', blind: ['什麼都丟同一個工具', '每個工具強項不同，沒比過就不知道哪件事該換一個。'] },
+    },
+    sayNone: '你才剛要開始。', saySome: '你每樣都碰過一點，還沒有一樣變成習慣。', sayAll: ['第一階段問的六樣你都會了。', '接下來不用再補基本功，看你想做什麼。', '照後面的課表往下走。'],
+    blindMore: [['做了沒在用', '做過的 Skill、接過的工具放著，沒變成每天的習慣。'], ['做錯只改那一次', 'AI 做錯時只修那一次，沒把修正寫回 Skill 或 Project。'], ['只用在自己身上', '流程都跑順了，還沒做成別人也能用的東西。']],
+    dims: {
+      U: { now: ['還沒固定拿 AI 做正事。', '偶爾拿 AI 做正事，還不是每天。', '幾乎每天都拿 AI 做正事。'], up: ['這週挑一件真的要交的事，從頭到尾讓 AI 幫你做完。', '每天固定一件事交給 AI，做成習慣。'] },
+      P: { now: ['常常一句話就丟出去。', '多半會先講背景，對象和格式有時漏掉。', '動手前會先交代背景、對象和格式。'], up: ['開口前先講背景和對象。', '每次都附上想要的格式。'] },
+      J: { now: ['每次開新對話都從頭講一遍。', '有在用 Project，還不是每件長期的事都放進去。', '有固定在用的 Project，資料和指示都放在裡面。'], up: ['替一件長期的事建一個 Project，把資料放進去。', '把常用的資料和指示都搬進 Project，每次從那裡開始。'] },
+      S: { now: ['還沒做過 Skill。', '做過或改過一點 Skill，還不熟。', '自己做過或改過 Skill。'], up: ['先裝一個別人做好的 Skill 用用看。', '把一件每週都做的事做成自己的 Skill。'] },
+      C: { now: ['資料都靠複製貼上給 AI。', '接過 Connector，還不是每天在用。', 'AI 直接讀你的信箱、日曆或雲端硬碟。'], up: ['接上一個 Connector，讓 AI 自己讀一次你的檔案。', '把信箱或行事曆接上，每天都用得到。'] },
+      X1: { now: ['還沒用過 Claude Code。', '用過 Claude Code，還不算熟。', '熟 Claude Code 的介面，也會用 mods。'], up: ['裝好 Claude Code，請它整理一個資料夾試試。', '裝一個 mod，改成自己順手的樣子。'] },
+    },
+    can: { '1-1': '註冊好帳號，拿 AI 完成第一件事。', '1-2': '知道一件事該用 Chat、Project 還是 Claude Code。', '1-3': '知道網頁版和桌面版差在哪。', '1-5': '知道答案哪裡要查、怎麼查。', '2-1': '一次把需求講清楚，不用來回問三次。',
+      '4-3': '一件事的資料和要求放在一處，之後不用再貼。', '4-4': '常做的事變成一句話就叫得出來。', '4-5': '會找、會裝別人做好的 Skill。', '4-E4': '看一個完整的 Skill 是怎麼做出來的。',
+      '6-1': 'AI 直接讀你雲端硬碟的檔案和行事曆。', '6-E4': '用 Connector 從 Threads 找餐廳，存進 Google Maps 清單。', '7-1': '知道 Claude、ChatGPT、Gemini 各適合什麼。', '12-3': '讓 Agent 用 MCP 接上外部工具。' },
+  };
+
+  /* 寬螢幕時讓筆記本剛好佔滿整個畫面、不用捲（2026-12-21 Thomas：要整個面板）。
+     寬度拉到畫面兩邊，高度拉到畫面底；字的大小用 zoom 調：找「內容還放得下」的最大倍率（0.4–1.3）。畫面越寬，每頁越寬、內容越矮，字就能越大。
+     窄螢幕（≤820px）不縮放，四頁照常往下捲。 */
+  function fit() {
+    const nb = $('.nb'); if (!nb) return; const sps = [...nb.querySelectorAll('.nb-sp')];
+    nb.style.zoom = ''; nb.style.width = ''; sps.forEach((x) => { x.style.minHeight = ''; }); if (innerWidth <= 820) return;
+    const W = document.documentElement.clientWidth - 28, H = innerHeight - (nb.getBoundingClientRect().top + scrollY) - 14;
+    const tall = (z) => { nb.style.zoom = z; nb.style.width = Math.min(2400, W / z) + 'px'; sps.forEach((x) => { x.style.minHeight = '0px'; }); return nb.getBoundingClientRect().height; };
+    let a = .4, b = 1.3;
+    if (tall(b) > H) { for (let k = 0; k < 9; k++) { const m = (a + b) / 2; if (tall(m) <= H) a = m; else b = m; } } else a = b;
+    const h = tall(a), book = $('.nb-book').getBoundingClientRect().height;
+    if (h < H) sps.forEach((x) => { x.style.minHeight = ((book + H - h) / a) + 'px'; });   // 內容比畫面矮：把頁面拉長到畫面底
+  }
+  addEventListener('resize', fit);
+  // 翻頁：to＝'1' 或 '2'。右頁繞書脊翻到左邊；往回翻就倒著播。窄螢幕和減少動態時不做動畫。
+  let flipping = false;
+  function flip(to) {
+    const book = $('.nb-book'); if (!book || flipping || innerWidth <= 820) return;
+    const from = book.dataset.s; if (from === to || from === 'flip') return;
+    const done = () => { book.dataset.s = to; flipping = false; const h = book.querySelector(to === '2' ? '.nb-curl.bk' : '.nb-curl.nx'); if (h) h.focus({ preventScroll: true }); live.textContent = to === '2' ? '第 2 頁：功課和課表' : '第 1 頁：程度和能力分析'; };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !book.animate) { done(); return; }
+    flipping = true;
+    const leaf = document.createElement('div'); leaf.className = 'nb-leaf'; leaf.setAttribute('aria-hidden', 'true');
+    const face = (cls, src) => { const f = document.createElement('div'); f.className = 'nb-face ' + cls; const c = src.cloneNode(true); c.querySelectorAll('[id]').forEach((e) => e.removeAttribute('id')); c.querySelectorAll('canvas').forEach((e) => e.remove()); f.append(c); const sh = document.createElement('div'); sh.className = 'nb-shade'; f.append(sh); return f; };
+    const f = face('f', book.querySelector('#nb1 > .nb-R')), b = face('b', book.querySelector('#nb2 > .nb-L')); leaf.append(f, b);
+    const cr = document.createElement('div'), cl = document.createElement('div'); cr.className = 'nb-cast r'; cl.className = 'nb-cast l';
+    book.append(cr, cl, leaf); book.dataset.s = 'flip';
+    const o = { duration: 1050, easing: 'cubic-bezier(.5, .05, .25, 1)', fill: 'both', direction: to === '2' ? 'normal' : 'reverse' };
+    const a = leaf.animate([{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(-90deg) skewY(-1.2deg)', offset: .5 }, { transform: 'rotateY(-180deg)' }], o);
+    f.lastChild.animate([{ opacity: 0 }, { opacity: .9, offset: .5 }, { opacity: .9 }], o);
+    b.lastChild.animate([{ opacity: .9 }, { opacity: .9, offset: .5 }, { opacity: 0 }], o);
+    cr.animate([{ opacity: .9 }, { opacity: .5, offset: .5 }, { opacity: 0 }], o);
+    cl.animate([{ opacity: 0 }, { opacity: 0, offset: .5 }, { opacity: .8, offset: .8 }, { opacity: 0 }], o);
+    const end = () => { leaf.remove(); cr.remove(); cl.remove(); done(); }; a.finished.then(end, end);
+  }
+  view.addEventListener('click', (e) => { const g = e.target.closest('[data-go]'); if (g) flip(g.dataset.go); const j = e.target.closest('[data-adj]'); if (j) result(+j.dataset.adj); });
+  document.addEventListener('keydown', (e) => { if (!$('.nb-book') || e.metaKey || e.ctrlKey || e.altKey) return; if (e.key === 'ArrowRight') flip('2'); if (e.key === 'ArrowLeft') flip('1'); });
+  /* a＝自己調的等級：+1 跳到下一級、-1 從前一級開始、0 改回測驗結果；不給＝剛測完。只能比測出來的高或低一級。
+     調了以後整頁重畫：直接拿調過後的等級去取那一站的課表。localStorage 的 level／start／self 也一起改（quiz.tested＝測出來的那一級、quiz.adj＝調了多少）。
+     功課＝那一站現在可上的課（AT）；已經會的＝這條線前面各站現在可上的課（routes.json：進某一站＝前面的站視為已會）。 */
+  let tDone = 0;
+  // 課表：第一階段沒會的（第 3 格以下）＋想做的那幾塊和先修，照地圖順序排。回傳 [[課號, 為什麼排, 哪一組]]
+  const REQ = M8 ? M8.topics.flatMap((t) => (t.all || []).filter((x) => x[2] === '必修').map((x) => x[0])) : [];
+  const ofTopic = (n) => REQ.filter((id) => id.split('-')[0] === String(n));
+  const lessonsOf = (x) => (x.only || ofTopic(x.topic).concat(x.plus || [])).filter((id) => REQ.includes(id));
+  function timetable() {
+    const out = new Map(), owner = {}, knows = (x) => (ans[x.item] || 1) >= 4;
+    DIMS.forEach((x) => lessonsOf(x).forEach((id) => { owner[id] = owner[id] || x; }));
+    DIMS.forEach((x) => { if (!knows(x)) lessonsOf(x).forEach((id) => { if (!out.has(id)) out.set(id, [`補「${x.name}」`, 's1']); }); });
+    let gs = goals(); gs.slice().forEach((g) => { const nd = GOALS[g].needs; if (nd && !gs.includes(nd)) gs = [nd].concat(gs); });
+    gs.forEach((g) => { const G = GOALS[g], skip = g === 'web' ? (WEB_SKIP[ans.W1 || 1] || []).flatMap(ofTopic) : [];
+      (G.pre || []).forEach((id) => { if (!(owner[id] && knows(owner[id])) && !out.has(id) && REQ.includes(id)) out.set(id, [`「${G.name}」要先會`, 'pre']); });
+      G.topics.flatMap(ofTopic).concat(G.plus || []).forEach((id) => { if (!skip.includes(id) && !out.has(id)) out.set(id, [`想做：${G.name}`, g]); }); });
+    return [...out].map(([id, v]) => [id, v[0], v[1]]).sort((a, b) => REQ.indexOf(a[0]) - REQ.indexOf(b[0]));
+  }
+  function result(a) {
+    if (a == null) tDone = Date.now();
+    const ln = line() || 'G', LN = { name: WHO[ln] };
+    const sum = DIMS.reduce((t, x) => t + (ans[x.item] || 1) - 1, 0), base = CUTS.filter((c) => sum >= c).length, level = base, adj = 0;
+    const plan = timetable(), planOpen = plan.filter(([id]) => open(id)), whyOf = Object.fromEntries(plan.map(([id, w]) => [id, w]));
+    let route = planOpen.slice(0, 3).map(([id]) => id);
+    if (!route.length) route = BACKUP.filter(open).slice(0, 3);
+    if (!route.length) route = Object.keys(PAGES).slice(0, 3);
+    const known = [...new Set(DIMS.filter((x) => (ans[x.item] || 1) >= 4).flatMap(lessonsOf))].filter((id) => open(id) && !route.includes(id));
+    const start = route[0];
+    const pc = DIMS.map((d) => Math.round(((ans[d.item] || 1) - 1) / 4 * 100)), total = sum;
+    if (store) try {
+      const s = JSON.parse(localStorage.getItem(KEY) || '{}') || {};
+      s.self = known; s.start = start; s.level = level; s.goal = null;
+      s.done = s.done || {}; const first = !s.done.t1; s.done.t1 = s.done.t1 || Date.now();
+      s.log = Array.isArray(s.log) ? s.log : []; if (first) s.log.push(Date.now()); s.last = 'pick';
+      s.quiz = { v: 9, at: Date.now(), ans: { ...ans }, line: ln, goals: goals(), dims: pc, route, plan: plan.map(([id]) => id), level, tested: base, adj };
+      localStorage.setItem(KEY, JSON.stringify(s)); localStorage.setItem('paradigm.f4.welcomed', String(Date.now()));
+    } catch (e) { /* private mode */ }
+    try { sessionStorage.setItem('paradigm.f4.route', '1'); } catch (e) { /* then the map just opens */ }
+
+    const L = LEVELS[level], RL0 = REPORT.levels[level] || {}, B = LEVELS[base];
+    // 評語與盲點：照八句的答案組。已經有的（4–5 格）講前三樣；缺口照 A1→A8 的順序取第一個；盲點取前三個缺口
+    const ids = DIMS.filter((x) => !x.rank).map((x) => x.item), got = ids.filter((id) => (ans[id] || 1) >= 4), gaps = ids.filter((id) => (ans[id] || 1) < 4), g0 = gaps[0];
+    const nameOf = Object.fromEntries(DIMS.map((x) => [x.item, x.name])), gN = goals().map((g) => GOALS[g].name);
+    const tail = gN.length ? `第一階段補完之後，就接到你想做的：${gN.join('、')}。` : '你還沒選想做的東西，先把第一階段補完，之後再回來挑。';
+    const RL = Object.assign({}, RL0, {
+      essay: !g0 ? REPORT.sayAll.concat(gN.length ? `你想做的是${gN.join('、')}，可以直接從那一塊開始。` : [])
+        : [got.length ? `你已經${got.map((id) => REPORT.say[id].has).join('、')}。` : ids.some((id) => (ans[id] || 1) >= 3) ? REPORT.saySome : REPORT.sayNone]
+          .concat(gaps.slice(0, 3).map((id) => REPORT.say[id][(ans[id] || 1) === 3 ? 'mid' : 'lo']), `下一步：${REPORT.say[g0].next}`,
+            gaps.length > 3 ? `其他還沒會的（${gaps.slice(3).map((id) => nameOf[id]).join('、')}）照課表的順序補就好。` : [], tail) });
+    const n = asked().length, gNames = goals().map((g) => GOALS[g].name), lineWhy = gNames.length ? `你想做：${gNames.join('、')}` : '你說先把 AI 用好';
+    bar.style.width = '100%'; count.textContent = ''; $('#quit').textContent = '回首頁'; document.body.classList.add('is-res');
+    const hi = pc.indexOf(Math.max(...pc)), lo = pc.lastIndexOf(Math.min(...pc)), flat = Math.max(...pc) === Math.min(...pc);
+    const zi = (v) => (v < 40 ? 0 : v < 70 ? 1 : 2), ZN = ['待加強', '普通', '熟練'];
+    const secs = t0 ? Math.round(((tDone || Date.now()) - t0) / 1000) : 0, d = new Date();
+    const day = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    // 為什麼放這一級：八句加總。等級只是標籤，課表另外照每一句排
+    const sLo = base ? CUTS[base - 1] : 0, sHi = base < CUTS.length ? CUTS[base] - 1 : FULL;
+    const whyLv = `${esc(`你的七句加起來 ${sum} 分（滿分 ${FULL}），${sLo}–${sHi} 分是這一級${base < CUTS.length ? `，離下一級還差 ${CUTS[base] - sum} 分` : ''}`)}，所以把你放在「${esc(B.name)}」。課表不看等級，是照你每一句的回答排的。`;
+    const adjRow = '';
+    const why = (id) => whyOf[id] || '';
+    const radar = (() => {                                   // 雷達圖：每個向度一個軸
+      const N = DIMS.length, S = 340, c = S / 2, rr = 100, side = 70;
+      const pt = (k, f) => { const a = -Math.PI / 2 + k * 2 * Math.PI / N; return [c + Math.cos(a) * rr * f, c + Math.sin(a) * rr * f]; };
+      const poly = (f) => DIMS.map((x, k) => pt(k, typeof f === 'function' ? f(k) : f).map((v) => v.toFixed(1)).join(',')).join(' ');
+      let g = '';
+      for (let k = 1; k <= 4; k++) g += `<polygon points="${poly(k / 4)}" fill="none" stroke="rgba(58,46,92,.42)" stroke-width="${k === 4 ? 1.6 : 1}"${k < 4 ? ' stroke-dasharray="3 5"' : ''}/>`;
+      DIMS.forEach((x, k) => { const [px, py] = pt(k, 1); g += `<line x1="${c}" y1="${c}" x2="${px.toFixed(1)}" y2="${py.toFixed(1)}" stroke="rgba(58,46,92,.42)"/>`; });
+      const f = (k) => Math.max(.06, pc[k] / 100);
+      g += `<polygon points="${poly(f)}" fill="rgba(255,107,87,.2)" stroke="#B4482F" stroke-width="3" stroke-linejoin="round"/>`;
+      DIMS.forEach((x, k) => { const [px, py] = pt(k, f(k)); g += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="5" fill="#B4482F"/>`; });
+      DIMS.forEach((x, k) => { const [px, py] = pt(k, 1.22); const an = Math.abs(px - c) < 8 ? 'middle' : px > c ? 'start' : 'end';
+        g += `<text x="${px.toFixed(1)}" y="${py.toFixed(1)}" text-anchor="${an}" dominant-baseline="middle" font-size="21" fill="#3A2E5C">${esc(x.name)}</text>`; });
+      return `<svg viewBox="${-side} 0 ${S + 2 * side} ${S}" role="img" aria-label="各項能力雷達圖">${g}</svg>`;
+    })();
+    const ab = DIMS.map((x, k) => { const z = zi(pc[k]), R = REPORT.dims[x.key] || { now: [], up: [] }, up = z < 2 ? R.up[z] : '';
+      return `<div class="nb-ab"><div class="nb-rul"><span${x.name.length > 5 ? ' class="lg"' : ''}>${esc(x.name)}</span><div class="l"><u data-w="${pc[k]}"></u><i data-x="${pc[k]}"></i></div><b>${pc[k]}</b></div>
+        <p><u class="nb-z nb-z${z}">${ZN[z]}</u>${esc(R.now[z] || (z < 2 ? x.lo : x.hi))}</p>
+        <p class="up">${z === 2 ? '已經到頂，這一項不用補。' : `升到${ZN[z + 1]}：${esc(up || x.hi)}${open(x.lesson) && !known.includes(x.lesson) ? `<em>補這堂：${esc(x.lesson)}</em>` : ''}`}</p></div>`; }).join('');
+    // 課表摘要：一共幾堂、幾小時（一堂 HRS 小時）、幾堂已上線
+    const hr = (n) => String(Math.round(n * HRS * 10) / 10);
+    const nx = plan.length
+      ? `<p class="k">你的課表一共</p><p class="n"><span><b>${plan.length}</b>堂課</span><span><b>${hr(plan.length)}</b>小時</span></p><p class="s">其中 ${planOpen.length} 堂已經上線，其他陸續推出；一堂連動手做算 ${Math.round(HRS * 60)} 分鐘。</p>`
+      : `<p class="k">你的課表是空的</p><ul><li>第一階段你都會了，也還沒選想做的事</li><li>重測一次、選一個想做的，我再幫你排</li></ul>`;
+    // 學習時間軸：第一階段要補的一格；每個想做的各一格。不列課號，只講上哪一塊、從哪到哪、大概幾小時
+    const grp = (key) => plan.filter((x) => x[2] === key).map((x) => x[0]);
+    const tn = (arr) => [...new Set(arr.map((id) => +id.split('-')[0]))].map((no) => `「${(M8.topics.find((t) => t.no === no) || {}).name || ''}」`).join('');
+    const s1 = grp('s1'), s1dims = DIMS.filter((x) => !x.rank && (ans[x.item] || 1) < 4).map((x) => x.name), pre = grp('pre');
+    const dur = (n) => `${hr(n)} 小時`;   // Thomas：不到一小時也寫小時，不用換成分鐘
+    let acc = 0; const TC = ['#B4482F', '#3A2E5C', '#C9942A', '#2F6B4F', '#7A4E8C', '#3A2E5C'], rows = [];
+    const add = (t, sub, c) => { acc += c.length; rows.push([t, sub, c, acc]); };
+    if (s1.length) add('第一階段：把 AI 用好', `補${s1dims.join('、')}。從「${L.name}」走到第一階段畢業，後面的東西才接得上。`, s1);
+    if (pre.length) add('銜接', `先上${tn(pre)}裡的幾堂，你想做的東西會用到。`, pre);
+    Object.keys(GOALS).forEach((g) => { const c = grp(g); if (!c.length) return; const G = GOALS[g];
+      add(G.name, `${goals().includes(g) ? '' : '做產品要先有網站，所以這一塊一起上。'}上${tn(c)}。學完你能${G.can}。`, c); });
+    const map = `<li class="now" style="--c:${TC[0]}"><span class="wk">現在</span><span class="ax"></span><div class="bd"><b>你在「${esc(L.name)}」</b></div></li>`
+      + (s1.length ? '' : `<li class="dn" style="--c:${TC[0]}"><span class="wk">已經會</span><span class="ax"></span><div class="bd"><b>第一階段：把 AI 用好</b><p>問的六樣你都會了，不用再補。</p></div></li>`)
+      + rows.map(([t, sub, c, sum], k) => `<li style="--c:${TC[k % TC.length]};--w:${Math.min(c.length * HRS, 4).toFixed(2)}"><span class="wk">約 ${dur(c.length)}</span><span class="ax"></span><div class="bd"><b>${esc(t)}</b><p>${esc(sub)}</p><small>${c.length} 堂課，累計 ${dur(sum)}</small></div></li>`).join('')
+      + (rows.length ? `<li class="end" style="--c:#3A2E5C"><span class="wk">共 ${dur(acc)}</span><span class="ax"></span><div class="bd"><b>全部走完</b></div></li>` : '');
+    view.innerHTML = `<article class="nb" aria-labelledby="r">
+      <p class="nb-hd"><b>PARADIGM</b><span>AI 程度測驗　分析報告</span><span>${day}　共 ${n} 題${secs ? `　用時 ${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}` : ''}</span></p>
+      <div class="nb-book" data-s="1">
+        <div class="nb-sp" id="nb1">
+          <section class="nb-L">
+            <h2 class="nb-h" id="r" tabindex="-1"><i>一</i><b>你的程度</b></h2>
+            <div class="nb-who"><div class="nb-stamp"><div><small>${esc(LN.name)}</small><b>${esc(L.name)}</b><span>${total}</span><small> 分</small></div></div>
+              <p class="nb-nick"><small>${esc(LN.name)}・${esc(L.name)}　你的類型</small>${esc(RL.nick || L.name)}</p></div>
+            <p class="nb-why"><b>為什麼是這一級</b>${whyLv}</p>
+            <p class="nb-essay">${(RL.essay || []).map(esc).join('')}</p>
+            <ol class="nb-lad">${LEVELS.map((x, k) => `<li class="${k < level ? 'dn' : k === level ? 'on' : ''}"><i></i><b>${esc(x.name)}</b>${k === level ? `<em>${adj ? '你調到這裡' : '你在這裡'}</em>` : ''}</li>`).join('')}</ol>
+            ${adjRow ? `<p class="nb-adj">${adjRow}</p>` : ''}
+            <span class="nb-pno a" aria-hidden="true">— 1 —</span>
+          </section>
+          <section class="nb-R">
+            <h2 class="nb-h"><i>二</i><b>能力分析</b><small>現在怎樣、怎麼升一級</small></h2>
+            <div class="nb-rdrow"><div class="nb-rd">${radar}</div><div class="nb-two">${flat ? `<div><small>七項能力</small><b>差不多</b></div>` : `<div><small>你最強的</small><b>${esc(DIMS[hi].name)}</b></div><div><small>最值得補的</small><b>${esc(DIMS[lo].name)}</b></div>`}</div></div>
+            <div class="nb-zh" aria-hidden="true"><i></i><span>待加強</span><span>普通</span><span>熟練</span><i></i></div>
+            ${ab}
+            <span class="nb-pno b" aria-hidden="true">— 2 —</span>
+            <button type="button" class="nb-curl nx" data-go="2" aria-label="翻到下一頁：功課和課表"><span>翻頁：功課和課表</span></button>
+          </section>
+        </div>
+        <div class="nb-sp" id="nb2">
+          <section class="nb-L">
+            <h2 class="nb-h"><i>三</i><b>接下來的功課</b><small>照這個順序上</small></h2>
+            <ol class="nb-hw">${route.map((id, k) => `<li><i class="bx"></i><span class="id">${esc(id)}</span><span class="t">${esc(title[id] || '')}${why(id) ? `<small>${esc(why(id))}</small>` : ''}${REPORT.can[id] ? `<small class="can">上完你能：${esc(REPORT.can[id])}</small>` : ''}</span>${PAGES[id] ? `<a class="to" href="${esc(PAGES[id])}">${k ? '看這堂' : '從這堂開始'}</a>` : ''}</li>`).join('')}</ol>
+            ${known.length ? `<p class="nb-sum">已經會的 ${known.length} 堂（${known.map(esc).join('、')}）會在地圖上幫你打勾。</p>` : ''}
+            <div class="nb-nx">${nx}</div>
+            <div class="nb-acts">${PAGES[start] ? `<a class="nb-btn" href="${esc(PAGES[start])}">直接開始 ${esc(start)}</a>` : ''}<a class="nb-btn alt" href="${home}#map">在地圖上看</a><button type="button" class="again">重測一次</button></div>
+            <span class="nb-pno c" aria-hidden="true">— 3 —</span>
+            <button type="button" class="nb-curl bk" data-go="1" aria-label="翻回上一頁：程度和能力分析"><span>翻回去</span></button>
+          </section>
+          <section class="nb-R last">
+            <h2 class="nb-h"><i>四</i><b>你的課表</b><small>${esc(lineWhy)}</small></h2>
+            <ol class="nb-tl">${map}</ol>
+            <p class="nb-say">功課我幫你排好了，先上 ${esc(start)} 就好。</p>
+            <div class="nb-crab" role="img" aria-label="小蝦揮手"></div>
+            <span class="nb-pno d" aria-hidden="true">— 4 —</span>
+          </section>
+        </div>
+      </div>
+    </article>`;
+    $('#r').focus({ preventScroll: true }); live.textContent = `你的 AI 程度：${L.name}，${total} 分。課表共 ${plan.length} 堂，建議從 ${start} 開始。`;
+    requestAnimationFrame(() => requestAnimationFrame(() => { view.querySelectorAll('.nb-rul i').forEach((m) => { m.style.left = m.dataset.x + '%'; }); view.querySelectorAll('.nb-rul u').forEach((m) => { m.style.width = m.dataset.w + '%'; }); }));
+    fit(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    setTimeout(fit, 700);
+    const ch = view.querySelector('.nb-crab'); import('./quiz-crab.js').then((m) => m.mount(ch)).catch(() => { ch.hidden = true; });
+    if (a == null) scrollTo({ top: 0 });
+  }
+  show(0);
+})();
+</script>
+<footer style="margin:0;padding:20px 16px 28px;text-align:center;opacity:.72;font:12.5px/1.6 PingFang TC,Microsoft JhengHei,Noto Sans TC,sans-serif">Paradigm 獨立製作，與 Anthropic 無關。</footer>
+</body>
+</html>

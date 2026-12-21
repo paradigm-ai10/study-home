@@ -68,7 +68,7 @@
     try { carried = sessionStorage.getItem(CARRY); if (carried) sessionStorage.removeItem(CARRY); } catch (e) { carried = null; }
     try { if (carried) { s = JSON.parse(carried) || {}; s.visits = Math.max(0, (s.visits || 1) - 1); switched = true; } else if (!Q.has('fresh')) s = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { s = {}; }
     const self = Array.isArray(s.self) ? s.self : Array.isArray(s.known) ? s.known : [];   // older saves had only 'known': keep it as what you ticked
-    return { self: [...new Set(self.map(newId).filter(Boolean))], known: [], done: s.done || {}, log: Array.isArray(s.log) ? s.log : [], start: newId(s.start), goal: s.goal || null, level: s.level == null ? null : s.level, visits: (s.visits || 0) + 1, last: s.last || null };
+    return { self: [...new Set(self.map(newId).filter(Boolean))], known: [], done: s.done || {}, log: Array.isArray(s.log) ? s.log : [], start: newId(s.start), goal: s.goal || null, level: s.level == null ? null : s.level, visits: (s.visits || 0) + 1, last: s.last || null, quiz: s.quiz || null };   // quiz＝程度測驗頁（quiz.html）存的結果：線、等級、每句的回答，留著不要洗掉
   }
   const state = load();
   // lessons finished on the lesson pages (lessons/lesson-page.js keeps them in localStorage 'pd-done'): count them as learned here too.
@@ -91,7 +91,7 @@
   function nextStep() {
     if (LESSONS.length && LESSONS.every((x) => state.known.includes(x.id))) return { kind: 'done', label: `已開放 ${TOTAL} 課全部完成`, short: `已開放 ${TOTAL} 課全部完成`, min: null };
     if (!state.start && state.known.length) state.start = (LESSONS.find((x) => !state.known.includes(x.id)) || LESSONS[0]).id;   // lessons done on the lesson pages: carry on from there
-    if (!state.start && !state.done.t1) return { kind: 'task', label: '60 秒體驗', min: 1 };   // a level check already done (even without the 60-second task) decides the next step
+    // 2026-12-21 Thomas：60 秒體驗併進程度評估，沒有起點的人下一步一律是程度評估（原本這裡先回 kind 'task'）
     if (!state.start) return { kind: 'pick', label: '程度評估', min: 1 };
     let l = byId[state.start];
     if (state.known.includes(l.id)) {          // the start is done already (a lesson page said so): point at the next one not done
@@ -105,11 +105,11 @@
   function greeting() {
     const n = nextStep(); const w = weekCount();
     const week = w >= 2 ? `本週完成 ${w} 項。` : '';
-    if (state.visits <= 1 && !state.done.t1 && !state.start) return '第一次來嗎？先試一個小的，60 秒就好。';
+    if (state.visits <= 1 && !state.start) return '第一次來嗎？先測程度，或直接看地圖都可以。';
     if (switched) return n.kind === 'task' ? '要不要先試那個 60 秒的？' : n.kind === 'pick' ? '進度已同步。下一步：程度評估（3 題）。' : `進度帶過來了。下一步是${n.short}${n.min ? `，大約 ${n.min} 分鐘` : ''}。`;
     if (n.kind === 'done') return `已開放的 ${TOTAL} 課都完成了。其他課陸續推出，地圖上看得到。`;
     if (n.kind === 'task') return '你回來了。要不要先試那個 60 秒的？';
-    if (n.kind === 'pick') return `歡迎回來。60 秒體驗已完成。${week}下一步：程度評估（3 題）。`;
+    if (n.kind === 'pick') return `歡迎回來。${week}60 秒測個程度，幫你排路線。`;
     return `你回來了！${state.known.length ? `已完成 ${state.known.length} 課。` : ''}${week}下一步是${n.short}${n.min ? `，大約 ${n.min} 分鐘` : ''}。`;
   }
 
@@ -154,10 +154,10 @@
     const n = nextStep(); const w = weekCount(); const k = state.known.length;
     const parts = []; if (k) parts.push(`已完成 ${k} / ${TOTAL} 課`); if (w) parts.push(`本週完成 ${w} 項`);
     progressEl.textContent = parts.join('・');
-    btnTask.textContent = n.kind === 'done' ? '查看學習地圖' : n.kind === 'task' ? '開始 60 秒體驗' : n.kind === 'pick' ? '下一步：程度評估（3 題）' : `下一步：${n.short}${n.min ? `（約 ${n.min} 分鐘）` : ''}`;
+    btnTask.textContent = n.kind === 'done' ? '查看學習地圖' : n.kind === 'task' ? '開始 60 秒體驗' : n.kind === 'pick' ? '60 秒測程度（3 題）' : `下一步：${n.short}${n.min ? `（約 ${n.min} 分鐘）` : ''}`;
     btnTask.dataset.next = n.kind === 'done' ? 'map' : n.kind;
-    btnPick.textContent = state.start ? '重新評估' : state.done.t1 ? '再次進行 60 秒體驗' : '已有基礎？進行程度評估';
-    btnPick.dataset.next = state.start ? 'pick' : state.done.t1 ? 'task' : 'pick';
+    btnPick.textContent = state.start ? '重新評估' : '直接看學習地圖';   // 2026-12-21：沒有起點時，第二個選擇是直接看地圖
+    btnPick.dataset.next = state.start ? 'pick' : 'map';
     emit('state', state);
   }
 
@@ -184,7 +184,7 @@
     const n = nextStep();
     if (n.kind === 'task') return `<button type="button" class="${cls}" data-act="task">先進行 60 秒體驗</button>`;
     if (n.kind === 'done') return `<button type="button" class="${cls}" data-act="map">查看學習地圖</button>`;
-    if (n.kind === 'pick') return `<button type="button" class="${cls}" data-act="pick">進行程度評估</button>`;
+    if (n.kind === 'pick') return `<button type="button" class="${cls}" data-act="pick">60 秒測程度</button>`;
     const href = lessonHref(n.lesson);
     return href ? `<a class="${cls}" href="${esc(href)}">開始 ${esc(n.short)}</a>` : `<a class="${cls}" href="https://claude.ai" target="_blank" rel="noopener">前往 Claude 實測</a>`;
   };
@@ -262,6 +262,8 @@
     return { known, start: byId[start] ? start : (LESSONS[0] || {}).id, all: all.length };
   }
   function openPick(step) {
+    // 2026-12-21 Thomas：程度測驗搬到獨立一頁 quiz.html（一題一畫面）。網址帶 ?oldpick 才用下面這張舊卡片。
+    if (step == null && !Q.has('oldpick')) { location.href = 'quiz.html' + (Q.has('fresh') ? '?fresh' + (Q.has('keep') ? '&keep' : '') : ''); return; }
     if (step == null) { P.step = 0; P.level = null; P.goal = null; P.checks = {}; } else P.step = step;
     const many = P.level === 2;                     // only people who use it a lot get the 'what do you want to learn' question
     const head = `<p class="kicker">程度評估</p><p class="steps">${P.step === 2 ? '最後一題' : `第 ${P.step + 1} 題`}</p>`;   // the total depends on the first answer, so no 'n / total'
@@ -279,6 +281,7 @@
   function pickResult() {
     const r = recommend(P.level || 0, P.goal, P.checks);
     const first = !state.start;
+    state.done.t1 = state.done.t1 || Date.now();   // 2026-12-21：60 秒體驗併進來了，評估做完就算完成那一項（代幣照發）
     state.self = r.known; mergeDone(); state.start = r.start; state.goal = P.goal; state.level = P.level || 0;   // mergeDone: keep the lessons finished on the lesson pages
     if (first) did('pick'); save();
     const l = byId[r.start]; const n = r.all; const href = lessonHref(l);
@@ -290,8 +293,8 @@
       ${P.goal && P.level === 2 && GOAL_START[P.goal] === r.start ? `<p class="small">依優先目標「${esc(P.goal)}」安排。${l.n > 2 ? '先修課程可於學習地圖查閱。' : ''}</p>` : ''}
       ${href ? '' : `<p class="small">課程頁製作中，上線後將於學習地圖開放。</p>`}
       <div class="row">
-        ${href ? `<a class="go" href="${esc(href)}">開始 ${esc(l.id)}</a>` : (state.done.t1 ? `<a class="go" href="https://claude.ai" target="_blank" rel="noopener">前往 Claude 實測</a>` : `<button type="button" class="go" data-act="task">先進行 60 秒體驗</button>`)}
-        <button type="button" class="go alt" data-act="map">查看學習地圖</button>
+        <button type="button" class="go" data-act="route">在地圖上看我的路線</button>
+        ${href ? `<a class="go alt" href="${esc(href)}">直接開始 ${esc(l.id)}</a>` : ''}
       </div>`);
     announce(line);
     refresh(); emit('pick:done', { first, known: r.known, start: r.start });
@@ -333,6 +336,8 @@
   }
 
   const showMap = () => (window.F4 && window.F4.onMap ? window.F4.onMap() : openMap());
+  // 2026-12-21 Thomas：評估完「在地圖上看我的路線」：打開地圖，等它攤開後按一下地圖下方那顆「在地圖上顯示」，把起點的主題亮出來
+  const showRoute = () => { showMap(); let n = 0; const t = setInterval(() => { const c = document.querySelector('.mc-prog'); if (c && !c.hidden && c.offsetParent !== null && document.documentElement.classList.contains('has-map')) { clearInterval(t); setTimeout(() => c.click(), 900); } else if (++n > 40) clearInterval(t); }, 150); };
 
   /* ---- going into one of the seven (from the index, or from the thing on the desk) */
   let left = false;   // gone to one of the pages: Back may bring this page out of the browser's back cache still faded out and busy
@@ -352,6 +357,7 @@
     else if (a === 'task') openTask();
     else if (a === 'pick') openPick();
     else if (a === 'map') showMap();
+    else if (a === 'route') showRoute();
     else if (a === 'level') { P.level = +v; if (P.level !== 2) P.goal = null; openPick(P.level === 2 ? 1 : 2); }
     else if (a === 'goal') { P.goal = v; openPick(2); }
     else if (a === 'check') { P.checks[v] = !P.checks[v]; b.setAttribute('aria-pressed', P.checks[v] ? 'true' : 'false'); }
@@ -368,6 +374,8 @@
     }
   });
   btnTask.addEventListener('click', () => act(btnTask.dataset.next || 'task'));
+  // 2026-12-21：從測驗頁按「在地圖上看我的路線」回來（quiz.html 留了記號）：地圖攤開後把起點亮出來
+  try { if (sessionStorage.getItem('paradigm.f4.route')) { sessionStorage.removeItem('paradigm.f4.route'); if (location.hash === '#map') setTimeout(() => showRoute(), SIMPLE ? 400 : 1600); } } catch (e) { /* no storage */ }
   const fromHash = (wait) => { const h = location.hash.slice(1); if (ENTRY[h] && h !== 'map') setTimeout(() => enter(h), wait); };   // index.html#words etc. (#map: map-view.js)
   fromHash(SIMPLE ? 150 : 900);
   addEventListener('hashchange', () => fromHash(0));
@@ -420,7 +428,7 @@
     const noDecorBtn = () => narrow.matches || (view && view.clientWidth && view.clientHeight ? view.clientWidth / view.clientHeight < 1.05 : false) || (html.classList.contains('is-poster') && roomy.matches);   // 帳號（2026-11-28）：加上海報版（夠高才加）
     function acctLineM() {
       const A = window.PD_ACCOUNT, UI = window.PD_ACCOUNT_UI, st = A && A.status, coins = st === 'in' && A.coins;
-      const k = !noDecorBtn() ? '' : coins ? 'in' : st === 'guest' && UI ? 'guest' : '';
+      const k = !noDecorBtn() ? '' : coins && A.me && A.me.team ? 'in' : '';   // 2026-12-21 Thomas：佈置書桌先只給團隊帳號，訪客和一般帳號不出現這一行（原本：coins ? 'in' : st === 'guest' && UI ? 'guest' : ''）
       let p = $('#acct-line-m');
       if (!k) { if (p) p.remove(); return; }
       if (!p) { p = document.createElement('p'); p.id = 'acct-line-m'; p.className = 'acct-line-m'; progressEl.after(p); }
