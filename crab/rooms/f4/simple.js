@@ -14,9 +14,9 @@
     const nextId = n.kind === 'lesson' ? n.lesson.id : null;
 
     /* the note */
-    $('#note-next').textContent = n.kind === 'done' ? `已開放 ${F4.TOTAL} 課全部完成` : n.kind === 'task' ? '起點：60 秒測程度' : n.kind === 'pick' ? '起點：60 秒測程度（3 題）' : `下一步：${n.short}`;
+    $('#note-next').textContent = n.kind === 'done' ? `已開放 ${F4.TOTAL} 課全部完成` : n.kind === 'task' ? '起點：60 秒測程度' : n.kind === 'pick' ? '起點：60 秒測程度（約 9 題）' : `下一步：${n.short}`;
     const what = $('#note-what'); what.hidden = n.kind !== 'lesson'; what.textContent = n.kind === 'lesson' ? n.lesson.title : '';
-    $('#note-min').textContent = n.kind === 'done' ? '其他課陸續推出' : n.kind === 'pick' ? '3 題・約 1 分鐘' : (n.min ? `約 ${n.min} 分鐘` : n.lesson && F4.STAGES[n.lesson.stage] ? `主題 ${F4.STAGES[n.lesson.stage].name}` : '');
+    $('#note-min').textContent = n.kind === 'done' ? '其他課陸續推出' : n.kind === 'pick' ? '約 9 題・1 分鐘' : (n.min ? `約 ${n.min} 分鐘` : n.lesson && F4.STAGES[n.lesson.stage] ? `主題 ${F4.STAGES[n.lesson.stage].name}` : '');
     $('#note-count').textContent = `已完成 ${k} / ${F4.TOTAL} 課` + (st.start ? '・已測過程度' : '') + (w >= 2 ? `・本週 ${w} 項` : '');
     strip.innerHTML = F4.STAGES.map((s, i) => '<span>' + F4.LESSONS.filter((l) => l.stage === i).map((l) => `<i class="${known.has(l.id) ? 'is-known' : l.id === nextId ? 'is-next' : ''}"></i>`).join('') + '</span>').join('');
 

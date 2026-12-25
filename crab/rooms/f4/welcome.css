@@ -4,17 +4,18 @@
   font-family: "Huninn", "Outfit", system-ui, sans-serif; color: #FFF4E0; opacity: 0; transition: opacity 420ms ease;
   background: radial-gradient(70% 60% at 50% 38%, rgba(255, 196, 120, .16), rgba(255, 196, 120, 0) 70%),
     radial-gradient(120% 100% at 50% 40%, rgba(20, 12, 34, .5), rgba(10, 6, 22, .9) 78%);
-  backdrop-filter: blur(3px) saturate(.85); -webkit-backdrop-filter: blur(3px) saturate(.85); }
+  backdrop-filter: blur(9px) saturate(.85); -webkit-backdrop-filter: blur(9px) saturate(.85); }
 .wel.is-on { opacity: 1; }
-.wel-in { width: min(820px, 100%); text-align: center; }
+.wel-in { width: min(980px, 100%); text-align: center; }
 .wel-k { margin: 0 0 14px; font-family: "Outfit", sans-serif; font-weight: 600; font-size: 12px; letter-spacing: .34em; color: #FFC857; opacity: 0; translate: 0 8px; transition: opacity 500ms ease 120ms, translate 600ms cubic-bezier(.2, .8, .2, 1) 120ms; }
-.wel h2 { margin: 0 0 40px; font-weight: 400; font-size: clamp(26px, 4.4vw, 40px); letter-spacing: .08em; line-height: 1.35; text-shadow: 0 2px 24px rgba(10, 6, 22, .7); opacity: 0; translate: 0 10px; transition: opacity 500ms ease 200ms, translate 600ms cubic-bezier(.2, .8, .2, 1) 200ms; }
-.wel-sub { margin: 0 0 38px; font-size: clamp(14px, 1.9vw, 16px); letter-spacing: .06em; color: rgba(255, 244, 224, .78); opacity: 0; transition: opacity 500ms ease 300ms; }
+.wel h2 { margin: 0 0 12px; text-wrap: balance; font-weight: 400; font-size: clamp(26px, 4.4vw, 40px); letter-spacing: .08em; line-height: 1.35; text-shadow: 0 2px 24px rgba(10, 6, 22, .7); opacity: 0; translate: 0 10px; transition: opacity 500ms ease 200ms, translate 600ms cubic-bezier(.2, .8, .2, 1) 200ms; }
+.wel :is(h2, .wel-sub) span { display: inline-block; }   /* 一句一段，窄螢幕斷在逗號 */
+.wel-sub { margin: 0 0 40px; text-wrap: balance; line-height: 1.6; font-size: clamp(16px, 1.9vw, 18px); letter-spacing: .06em; color: rgba(255, 244, 224, .78); opacity: 0; transition: opacity 500ms ease 300ms; }
 .wel.is-on .wel-k, .wel.is-on h2 { opacity: 1; translate: 0 0; }
 .wel.is-on .wel-sub { opacity: 1; }
 
-.wel-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: stretch; padding: 0 10px; }
-.wel-opt { --tilt: 0deg; position: relative; display: flex; flex-direction: column; align-items: stretch; padding: 0; border: 0; text-align: left; cursor: pointer; font: inherit; color: #3A2E5C;
+.wel-opts { display: grid; grid-template-columns: 1.02fr 1fr; gap: 34px 44px; align-items: stretch; padding: 0 10px; }
+.wel-opt { --tilt: 0deg; text-decoration: none; position: relative; display: flex; flex-direction: column; align-items: stretch; padding: 0; border: 0; text-align: left; cursor: pointer; font: inherit; color: #3A2E5C;
   rotate: var(--tilt); opacity: 0; translate: 0 46px; scale: .96;
   transition: opacity 420ms ease, translate 700ms cubic-bezier(.2, 1.15, .3, 1), rotate 420ms cubic-bezier(.2, .8, .2, 1), scale 420ms cubic-bezier(.2, .8, .2, 1), filter 300ms ease;
   filter: drop-shadow(0 2px 3px rgba(14, 10, 30, .4)) drop-shadow(0 22px 28px rgba(8, 4, 20, .55)); background: none; }
@@ -57,6 +58,21 @@
   box-shadow: inset 0 9px 0 -2px rgba(255, 220, 170, .18), inset 0 -9px 0 -2px rgba(20, 8, 4, .3); }
 .wel-map::before { left: -12px; } .wel-map::after { right: -12px; }
 
+/* 第一堂（2026-12-25）：最大的一張，佔左邊整欄；右邊兩張小的，圖在左、字在右 */
+.wel-first { grid-row: 1 / 3; }   /* 不歪：像素圖轉了角度會出現細縫 */
+.wel-opts.is-two .wel-note { grid-column: 1; } .wel-opts.is-two .wel-map { grid-column: 2; }
+.wel.is-on .wel-first { transition-delay: 300ms, 300ms, 0ms, 0ms, 0ms; }
+.wel-pic { display: block; width: 100%; height: auto; aspect-ratio: 30 / 17; object-fit: cover; image-rendering: pixelated; }
+.wel-first .wel-txt { padding: 20px 28px 26px; }
+.wel-first b { font-size: clamp(25px, 3.2vw, 33px); }
+.wel-first .wel-go { padding: 15px 24px; font-size: 18px; background: #FFC857; box-shadow: 0 3px 0 #c9942a, 0 10px 18px -8px rgba(10, 6, 24, .6); }
+.wel-opts:not(.is-two) :is(.wel-note, .wel-map) .wel-body { flex-direction: row; align-items: center; }
+.wel-opts:not(.is-two) :is(.wel-note, .wel-map) .wel-art { flex: none; width: 42%; margin-left: 10px; }
+.wel-opts:not(.is-two) :is(.wel-note, .wel-map) .wel-txt { gap: 5px; padding: 20px 20px 18px 14px; }
+.wel-opts:not(.is-two) :is(.wel-note, .wel-map) b { font-size: clamp(19px, 2.2vw, 23px); }
+.wel-opts:not(.is-two) :is(.wel-note, .wel-map) .d { font-size: 16px; line-height: 1.55; }
+.wel-opts:not(.is-two) .wel-note .wel-go { background: none; box-shadow: inset 0 0 0 1.5px rgba(58, 46, 92, .55); }
+
 /* 插圖：筆畫自己畫出來 */
 .wel-art [pathLength] { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 700ms cubic-bezier(.6, 0, .3, 1); }
 .wel.is-on .wel-art [pathLength] { stroke-dashoffset: 0; }
@@ -70,11 +86,21 @@
 .wel-skip:hover, .wel-skip:focus-visible { color: #FFF4E0; text-decoration-color: #FFC857; }
 
 @media (max-width: 680px) {
-  .wel { place-items: start center; padding-top: 34px; }
-  .wel h2 { margin-bottom: 28px; }
-  .wel-opts { grid-template-columns: 1fr; gap: 30px; padding: 0 14px; }
+  .wel { place-items: start center; padding: 22px 14px; }
+  .wel-k { margin-bottom: 8px; }
+  .wel h2 { margin-bottom: 6px; letter-spacing: .04em; font-size: clamp(22px, 6.4vw, 28px); }
+  .wel-sub { margin-bottom: 20px; }
+  .wel-opts { grid-template-columns: 1fr; gap: 22px; padding: 0 10px; } .wel-opts.is-two .wel-opt { grid-column: 1; }
+  .wel-skip { margin-top: 16px; }
+  .wel-first { grid-row: auto; }
+  .wel-first .wel-body { flex-direction: row; align-items: stretch; }
+  .wel-pic { flex: none; width: 36%; aspect-ratio: auto; object-position: 14% 50%; }
+  .wel-first .wel-txt { padding: 16px 14px 18px 16px; gap: 4px; }
+  .wel-first .wel-go { margin-top: 10px; padding: 13px 20px; font-size: 17px; }
+  .wel-opts:not(.is-two) :is(.wel-note, .wel-map) .wel-art { width: 34%; max-height: none; margin-left: 8px; }
+  .wel-opts:not(.is-two) :is(.wel-note, .wel-map) .wel-txt { padding: 13px 14px 13px 10px; gap: 3px; }
+  .wel-opts:not(.is-two) :is(.wel-note, .wel-map) .wel-go { margin-top: 6px; padding: 9px 14px; }
   .wel-art { max-height: 96px; }
   .wel-txt { padding: 2px 22px 20px; }
-  .wel-skip { margin-top: 22px; }
 }
 @media (prefers-reduced-motion: reduce) { .wel, .wel *, .wel *::after { transition: none !important; } }

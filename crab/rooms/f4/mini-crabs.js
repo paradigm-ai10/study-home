@@ -16,7 +16,7 @@ const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const MINI = 0.27;                         // of the desk crab's size
 
 function waitFor(test, ms = 25000) {
-  return new Promise((ok, no) => { const t0 = performance.now(); (function poll() { const v = test(); if (v) ok(v); else if (performance.now() - t0 > ms) no(new Error('timeout')); else setTimeout(poll, 250); })(); });
+  return new Promise((ok, no) => { let t0 = performance.now(); (function poll() { const v = test(); if (window.F4 && window.F4.deskWaiting) t0 = performance.now(); if (v) ok(v); else if (performance.now() - t0 > ms) no(new Error('timeout')); else setTimeout(poll, 250); })(); });
 }
 
 function badgeTexture(s) {          // the name printed on its chest: a cream patch with the account name

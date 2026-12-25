@@ -70,13 +70,13 @@
     const m = e.data;
     if (m.t === 'map:play') play();
     else if (m.t === 'map:still') still();
-    else if (m.t === 'map:progress') { prog = { done: m.done || [], next: m.next || null, pages: m.pages || {}, topic: m.topic || null }; if (window.R8) R8.setLive(Object.keys(prog.pages)); decorate(); markHere(); }
+    else if (m.t === 'map:progress') { prog = { done: m.done || [], next: m.next || null, pages: m.pages || {}, topic: m.topic || null }; if (window.R8) R8.setLive(prog.pages); decorate(); markHere(); }
     else if (m.t === 'map:focus' && window.R8 && R8.byT[m.topic]) R8.openPanel('t', m.topic);
     else if (m.t === 'map:live' && window.R8) R8.openPanel('p', 'live');
     else if (m.t === 'map:shut' && window.R8) R8.closePanel();
   });
-  // Esc: the map closes its own panel first; with nothing open, tell the frame
-  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !document.body.classList.contains('panel-open')) up({ t: 'map:close' }); }, true);
+  // Esc: the map closes its own panel or hover card first; with nothing open, tell the frame
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !document.body.classList.contains('panel-open') && !document.querySelector('#card.show')) up({ t: 'map:close' }); }, true);
   const ready = () => up({ t: 'map:ready' });
   if (window.TREE && TREE.ready) TREE.ready(ready); else addEventListener('load', ready);
 })();

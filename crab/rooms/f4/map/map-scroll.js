@@ -26,7 +26,7 @@
     // hand: how far shut it still is when the page's paper takes over (set so the unroll starts at the speed the flight ended with)
     s1: { wind: 'x', both: true, aspect: 1.731, hand: 0.71, openMs: 1000, bounce: 0.006, name: '橫卷・雙軸' },
     s2: { wind: 'z', both: false, aspect: 1.604, hand: 0.72, openMs: 1150, bounce: 0.012, name: '掛圖・下拉' },
-    s3: { wind: 'x', both: false, aspect: 1.731, hand: 0.73, openMs: 1250, bounce: 0.006, name: '橫卷・單軸' },
+    s3: { wind: 'x', both: false, aspect: 1.731, hand: 0.73, openMs: 800, bounce: 0.006, name: '橫卷・單軸' },
   };
   // The scroll is how the home page opens its map (Thomas, 2026-11-14: s3, the hand scroll with one moving rod).
   // ?mapmode=s1 | s2 tries the other two; ?mapmode=off brings back the old big map (map-view.js); a | b | c are map-int.js's.
@@ -45,6 +45,7 @@
   const markSeen = () => { try { sessionStorage.setItem(SEEN, '1'); } catch (e) { /* fine */ } };
 
   const deep = location.hash === '#map';                                // lesson pages link to index.html#map
+  if (deep) html.dataset.mapdeep = '1';                                 // welcome.js：帶 #map 進來的人是來看地圖的，不蓋歡迎畫面
   if (deep) history.replaceState(history.state, '', location.pathname + location.search);
 
   /* ---------- small helpers ---------- */
@@ -431,11 +432,14 @@ vec3 woodBump(vec3 n, vec3 vp, float h) {
 
     const root = document.createElement('div');
     root.className = 'ms'; root.dataset.scroll = mode; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'AI 學習地圖');
-    root.innerHTML = '<div class="ms-shade"></div><div class="ms-scroll"><div class="ms-cast"></div><div class="ms-paper"><div class="ms-tint"></div></div></div>';
+    root.innerHTML = '<div class="ms-shade"></div><div class="ms-scroll"><div class="ms-cast"></div><div class="ms-paper"><div class="ms-tint"></div></div><i class="ms-rod lo"></i><i class="ms-rod hi"></i></div>';
     document.body.appendChild(root);
-    const scroll = root.querySelector('.ms-scroll'), paper = root.querySelector('.ms-paper'), cast = root.querySelector('.ms-cast');
+    const scroll = root.querySelector('.ms-scroll'), paper = root.querySelector('.ms-paper'), cast = root.querySelector('.ms-cast'), rodLo = root.querySelector('.ms-rod.lo'), rodHi = root.querySelector('.ms-rod.hi');
     let frame = null, chrome = null, ready = false, isOpen = false, busy = false, pending = 0, back = null, pushed = false, played = false, from = null;
     let W = 0, H = 0, ov = null;                                        // the paper's size when fully open; the overlay
+    /* 快的開法（2026-12-25）：3D 捲軸要先抓 three.js、烤布紋、建第二個 WebGL，第一次點地圖得等兩三秒。
+       還沒建好就不等：紙直接攤開、地圖馬上看得到，兩端的木軸用 CSS 畫（.ms-rod）。建好的人照舊看 3D 捲軸。 */
+    let flat = false, held3 = null;                                     // this opening is the quick one; the desk scroll this opening used (null: none)
 
     function size() {
       // room all round for the rods' ends: they stick out past the paper along their own length
@@ -453,7 +457,9 @@ vec3 woodBump(vec3 n, vec3 vp, float h) {
       const f = ((b - a) * along) / (WX ? W : H), mid = ((a + b) / 2) * along;
       cast.style.transform = WX ? `translateX(${mid.toFixed(1)}px) scaleX(${f.toFixed(4)})` : `translateY(${mid.toFixed(1)}px) scaleY(${f.toFixed(4)})`;
       scroll.style.transform = T ? `translate(${T.x.toFixed(1)}px, ${T.y.toFixed(1)}px) rotate(${T.rot.toFixed(4)}rad) scale(${T.s.toFixed(4)})` : '';
-      if (ov) ov.draw(a, b, W, H, T);
+      if (flat) for (const [el, L, x] of [[rodLo, a + UH, c0], [rodHi, UH - b, W - c1]]) {
+        const d = 2 * rollR(L) * H / (2 * HZ); el.style.width = d.toFixed(1) + 'px'; el.style.transform = `translateX(${(x - d / 2).toFixed(1)}px)`;
+      } else if (ov) ov.draw(a, b, W, H, T);
     }
     // The map sits on the paper clear of the silk at both ends, with a little more room on its right, where its own
     // column of text runs to the edge. It needs about 1300 × 724 to show whole: on a smaller paper the frame keeps that
@@ -478,10 +484,13 @@ vec3 woodBump(vec3 n, vec3 vp, float h) {
     });
     // everything is fetched and built ahead of the first click, once the page is idle (not on phones or data saver)
     const lite = (navigator.connection && navigator.connection.saveData) || matchMedia('(max-width: 767px)').matches;
-    const prebuild = async () => { size(); ensureFrame(); ov = await buildOverlay(root); if (ov) { size(); show(1); } };
-    if (!lite) setTimeout(() => (window.requestIdleCallback || setTimeout)(prebuild), 2200);
+    // 2026-12-25：先只準備地圖本身（便宜）；3D 捲軸等書桌好了才建，不跟書桌搶。開著地圖的時候不建，免得地圖卡住。
+    const idle = window.requestIdleCallback || setTimeout;
+    const adopt = () => { if (over && !ov && !isOpen && !busy) { ov = over; size(); show(1); } };
+    const prebuildOver = () => { if (isOpen || busy) { setTimeout(prebuildOver, 1500); return; } buildOverlay(root).then(adopt); };
+    if (!lite) setTimeout(() => idle(() => { if (!isOpen) size(); ensureFrame(); if (SIMPLE) prebuildOver(); }), SIMPLE ? 2200 : 900);
     // the rods lie on the desk from the start
-    if (!SIMPLE) { const t0 = performance.now(); (function poll() { if (window.__f2 && window.__f2.props && window.__f2.props.map) build3d(); else if (performance.now() - t0 < 30000) setTimeout(poll, 300); })(); }
+    if (!SIMPLE) { let t0 = performance.now(); (function poll() { if (F4.deskWaiting) t0 = performance.now(); if (window.__f2 && window.__f2.props && window.__f2.props.map) build3d().then(() => { if (!lite) idle(prebuildOver, { timeout: 4000 }); }); else if (performance.now() - t0 < 30000) setTimeout(poll, 300); })(); }
 
     // the paper carries the finished map from the start (the map's own "重播" still replays its drawing-in for whoever wants it)
     let revealed = false;
@@ -515,22 +524,31 @@ vec3 woodBump(vec3 n, vec3 vp, float h) {
       back = document.activeElement; from = fromEl || back;
       busy = true; isOpen = true; revealed = false; queued = false;
       const again = seen();                                             // not the first time this session: the same moves, shorter
+      if (!ov && over) ov = over;
+      flat = WX && (!ov || (is3d() && !three)); held3 = null; root.classList.toggle('is-flat', flat);
+      if (F4.holdDesk) F4.holdDesk('map');                              // 看地圖的時候不載書桌，收起來再載
       size(); ensureFrame();
-      if (!ov) { ov = await buildOverlay(root); size(); }
+      if (!ov && !WX) { ov = await buildOverlay(root); size(); }
       if (location.hash !== '#map') { history.pushState({ map: 1 }, '', '#map'); pushed = true; }
       const cx = innerWidth / 2, cy = innerHeight / 2;
       const finish = () => { busy = false; root.classList.add('is-lit', 'is-open'); reveal(); chrome.x.focus({ preventScroll: true }); if (queued) { queued = false; shut(); } };
       if (REDUCED) { root.classList.add('is-on', 'is-go', 'is-held', 'is-gl'); html.classList.add('has-map'); show(0); finish(); return; }
+      if (flat) {
+        html.classList.add('has-map'); show(1); reveal();
+        root.classList.add('is-on', 'is-held', 'is-lit'); requestAnimationFrame(() => root.classList.add('is-go'));
+        await tween(again ? 420 : 620, (t) => show(1 - out(t)));
+        show(0); finish(); return;
+      }
 
       let t3 = null, w0 = 1;
       if (is3d()) {
         if (F4.card) F4.close();
         F4.emit('card:open', { kind: 'map', id: 'map' });               // the chair and the crab lean in over the paper
-        t3 = await build3d();
+        t3 = held3 = await build3d();
       }
       html.classList.add('has-map');
       if (t3) {
-        if (!again) await wait(300);
+        if (!again) await wait(120);
         if (queued) {                                                   // asked to close while still leaning in: nothing has left the desk yet
           queued = false; isOpen = false; busy = false; html.classList.remove('has-map'); F4.emit('card:close', { kind: 'map', id: 'map' });
           if (pushed) { pushed = false; history.back(); } return;
@@ -540,7 +558,7 @@ vec3 woodBump(vec3 n, vec3 vp, float h) {
         // 0–0.28 the compass hops off and the pin goes with it · 0.04–0.5 the sheet winds shut where it lies · 0.3–0.93 it
         // comes up to your eyes, already opening again over the last stretch · 0.94–1 the overlay's scroll fades in over the same pose
         const windEnd = M.both ? 0.46 : 0.52;
-        await tween(again ? 950 : (M.both ? 1500 : 1650), (t) => {
+        await tween(again ? 750 : 1100, (t) => {
           t3.hopCompass(seg(t, 0, 0.28), true); t3.pinTo(1 - seg(t, 0, 0.16));
           const re = seg(t, 0.76, 1), w = io(seg(t, 0.04, windEnd)) - (1 - M.hand) * re * re;
           t3.place(seg(t, 0.3, 0.93), w, out(seg(t, 0.05, 0.4)) * 0.16, cx, cy, W, H);
@@ -553,7 +571,7 @@ vec3 woodBump(vec3 n, vec3 vp, float h) {
         // no desk (plain page, poster): the wound scroll rises from what you pressed
         root.classList.add('is-on', 'is-held', 'is-gl', 'is-lit');
         requestAnimationFrame(() => root.classList.add('is-go'));
-        await tween(again ? 480 : 680, (t) => show(1, riseT(t)));
+        await tween(again ? 360 : 440, (t) => show(1, riseT(t)));
         show(1);
       }
       // it unrolls; the drawing comes onto the paper while it is still opening
@@ -562,7 +580,7 @@ vec3 woodBump(vec3 n, vec3 vp, float h) {
       const ease = !WX ? (t) => (t < 0.62 ? 0.8 * Math.pow(t / 0.62, 1.7) : 0.8 + 0.2 * (1 - Math.pow(1 - (t - 0.62) / 0.38, 2))) : t3 ? (t) => 1 - Math.pow(1 - t, 2.3) : (t) => 1 - Math.pow(1 - t, 3);
       root.classList.add('is-lit');
       await tween(again ? M.openMs * 0.62 : M.openMs, (t) => { show(lerp(w0, 0, ease(t))); if (!told && t > 0.3) { told = true; reveal(); } });
-      await tween(220, (t) => show(M.bounce * Math.sin(Math.PI * t) * (1 - t * 0.4)));   // the rod reaches the end of the paper and settles back
+      await tween(160, (t) => show(M.bounce * Math.sin(Math.PI * t) * (1 - t * 0.4)));   // the rod reaches the end of the paper and settles back
       show(0);
       finish();
     }
@@ -575,12 +593,17 @@ vec3 woodBump(vec3 n, vec3 vp, float h) {
       chrome.post({ t: 'map:shut' });
       const cx = innerWidth / 2, cy = innerHeight / 2;
       const done = () => {
-        root.classList.remove('is-on', 'is-go', 'is-held', 'is-lit', 'is-gl'); html.classList.remove('has-map'); scroll.style.transform = ''; scroll.style.opacity = ''; isOpen = false; busy = false;
+        root.classList.remove('is-on', 'is-go', 'is-held', 'is-lit', 'is-gl', 'is-flat'); flat = false; html.classList.remove('has-map'); scroll.style.transform = ''; scroll.style.opacity = ''; isOpen = false; busy = false;
         if (ov) ov.canvas.style.opacity = '';
         if (back && back.focus && document.contains(back)) back.focus({ preventScroll: true });
+        adopt(); if (F4.freeDesk) F4.freeDesk('map');
       };
       if (REDUCED) { if (is3d()) F4.emit('card:close', { kind: 'map', id: 'map' }); done(); return; }
-      const t3 = is3d() ? three : null, w1 = t3 ? M.hand : 1, ms = M.openMs * 0.42;
+      if (flat) {
+        await tween(360, (t) => { show(io(t)); scroll.style.opacity = String(1 - seg(t, 0.72, 1)); });
+        done(); return;
+      }
+      const t3 = is3d() ? held3 : null, w1 = t3 ? M.hand : 1, ms = M.openMs * 0.42;
       await tween(ms, (t) => show(lerp(0, w1, 1 - (1 - t) * (1 - t))));
       if (t3) {
         t3.G.visible = true; t3.place(1, M.hand, 0.16, cx, cy, W, H);
@@ -616,7 +639,8 @@ vec3 woodBump(vec3 n, vec3 vp, float h) {
     if (SIMPLE && old) { const b = old.cloneNode(true); b.textContent = '展開學習地圖'; b.addEventListener('click', () => open(b)); old.replaceWith(b); }
     window.F4mapScroll = { mode, open, shut, get isOpen() { return isOpen; }, get busy() { return busy; }, build3d };
 
-    if (deep) {
+    if (deep && !SIMPLE && F4.holdDesk && !F4.deskAt) { F4.holdDesk('map'); setTimeout(() => open(null), 60); }   // 從課程頁點「回地圖」來的：要看的是地圖，書桌等收起來再載
+    else if (deep) {
       const t0 = performance.now();
       (function wait() {
         const up = SIMPLE || html.classList.contains('is-3d') || html.classList.contains('is-poster');

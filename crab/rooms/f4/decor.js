@@ -28,7 +28,7 @@ const backOut = (u) => 1 + 2.4 * Math.pow(u - 1, 3) + 1.4 * Math.pow(u - 1, 2);
 const linear = (u) => u;
 
 function waitFor(test, ms = 25000) {
-  return new Promise((ok, no) => { const t0 = performance.now(); (function poll() { const v = test(); if (v) ok(v); else if (performance.now() - t0 > ms) no(new Error('timeout')); else setTimeout(poll, 250); })(); });
+  return new Promise((ok, no) => { let t0 = performance.now(); (function poll() { const v = test(); if (window.F4 && window.F4.deskWaiting) t0 = performance.now(); if (v) ok(v); else if (performance.now() - t0 > ms) no(new Error('timeout')); else setTimeout(poll, 250); })(); });
 }
 
 /* ------------------------------------------------------------------ what you own

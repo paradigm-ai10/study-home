@@ -45,7 +45,7 @@
 
   // the seven things on the desk: what they are called here, and one plain line each
   const ENTRY = {
-    pick: { name: '程度評估', line: '3 題評估，推薦起始課程。' },
+    pick: { name: '程度評估', line: '約 9 題，幫你排好學習路線。' },
     map: { name: '學習地圖', line: MAP8 ? `${MAP8.counts.stages} 階段・${MAP8.counts.topics} 主題・必修 ${MAP8.counts.required} 課、選修 ${MAP8.counts.electives} 課，首版 ${FIRST_N} 課（已開放 ${TOTAL} 課）。` : '學習地圖。' },
     free: { name: '資源下載', line: 'Skill 檔案、PDF 講義與提示詞範本。' },
     solve: { name: '實作案例', line: '以實際任務示範 AI 工作流程：文件整理、郵件處理等。' },
@@ -106,7 +106,7 @@
     const n = nextStep(); const w = weekCount();
     const week = w >= 2 ? `本週完成 ${w} 項。` : '';
     if (state.visits <= 1 && !state.start) return '第一次來嗎？先測程度，或直接看地圖都可以。';
-    if (switched) return n.kind === 'task' ? '要不要先試那個 60 秒的？' : n.kind === 'pick' ? '進度已同步。下一步：程度評估（3 題）。' : `進度帶過來了。下一步是${n.short}${n.min ? `，大約 ${n.min} 分鐘` : ''}。`;
+    if (switched) return n.kind === 'task' ? '要不要先試那個 60 秒的？' : n.kind === 'pick' ? '進度已同步。下一步：程度評估（約 9 題）。' : `進度帶過來了。下一步是${n.short}${n.min ? `，大約 ${n.min} 分鐘` : ''}。`;
     if (n.kind === 'done') return `已開放的 ${TOTAL} 課都完成了。其他課陸續推出，地圖上看得到。`;
     if (n.kind === 'task') return '你回來了。要不要先試那個 60 秒的？';
     if (n.kind === 'pick') return `歡迎回來。${week}60 秒測個程度，幫你排路線。`;
@@ -154,7 +154,7 @@
     const n = nextStep(); const w = weekCount(); const k = state.known.length;
     const parts = []; if (k) parts.push(`已完成 ${k} / ${TOTAL} 課`); if (w) parts.push(`本週完成 ${w} 項`);
     progressEl.textContent = parts.join('・');
-    btnTask.textContent = n.kind === 'done' ? '查看學習地圖' : n.kind === 'task' ? '開始 60 秒體驗' : n.kind === 'pick' ? '60 秒測程度（3 題）' : `下一步：${n.short}${n.min ? `（約 ${n.min} 分鐘）` : ''}`;
+    btnTask.textContent = n.kind === 'done' ? '查看學習地圖' : n.kind === 'task' ? '開始 60 秒體驗' : n.kind === 'pick' ? '60 秒測程度（約 9 題）' : `下一步：${n.short}${n.min ? `（約 ${n.min} 分鐘）` : ''}`;
     btnTask.dataset.next = n.kind === 'done' ? 'map' : n.kind;
     btnPick.textContent = state.start ? '重新評估' : '直接看學習地圖';   // 2026-12-21：沒有起點時，第二個選擇是直接看地圖
     btnPick.dataset.next = state.start ? 'pick' : 'map';
@@ -383,7 +383,15 @@
   ways.addEventListener('click', (e) => { const a = e.target.closest('a[data-id]'); if (!a) return; e.preventDefault(); enter(a.dataset.id); });
   { const mi = ways.querySelector('a[data-id="map"] i'); if (mi && MAP8) mi.textContent = ENTRY.map.line.replace(/。$/, ''); }   // the count of open lessons follows LESSON_PAGES, not the words typed in the page
 
-  window.F4 = { state, on, emit, enter, openTask, openPick, openMap, openSoon, close, nextStep, greeting, weekCount, ENTRY, ROUTES, LESSONS, FIRST, FIRST_N, STAGES, byId, TOTAL, lessonHref, onMap: null, simple: SIMPLE, t0: performance.now(), get card() { return cur; } };
+  /* 書桌 3D 先不載（2026-12-25）：歡迎畫面蓋著、或正在看地圖的時候，書桌根本看不到，卻要瀏覽器算好幾秒。
+     誰要擋就 holdDesk('名字')，用完 freeDesk('名字')；都放開了才真的去載。已經開始載就擋不住，也不會重載。
+     deskWaiting：書桌還沒開始載、之後會載。decor.js、mini-crabs.js、map-scroll.js 等書桌時，這段時間不算在等待上限裡。
+     deskAt：真的開始載的時間，study.js 的「太久就放棄」從這裡算。 */
+  const deskHolds = new Set(); let deskAsked = false, deskAt = 0;
+  const holdDesk = (who) => { if (!deskAt) deskHolds.add(who); };
+  const freeDesk = (who) => { if (deskHolds.delete(who) && !deskHolds.size && deskAsked) load3D(); };
+
+  window.F4 = { holdDesk, freeDesk, get deskWaiting() { return !SIMPLE && !deskAt && deskHolds.size > 0 && !html.classList.contains('is-poster'); }, get deskAt() { return deskAt; }, state, on, emit, enter, openTask, openPick, openMap, openSoon, close, nextStep, greeting, weekCount, ENTRY, ROUTES, LESSONS, FIRST, FIRST_N, STAGES, byId, TOTAL, lessonHref, onMap: null, simple: SIMPLE, t0: performance.now(), get card() { return cur; } };
   refresh();
   html.classList.add('is-ready');
   performance.mark('f4-first-screen-ready');
@@ -457,6 +465,9 @@
   const stayOnPoster = Q.has('poster') || isPhone || conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '')  /* not 3g: Chrome's estimate often says 3g on fine desktop connections */ || /Instagram|FBAN|FBAV|Line\//i.test(navigator.userAgent || '');
   function load3D() {
     if (stayOnPoster) { html.classList.add('is-poster'); return; }
+    if (deskAt) return;
+    if (deskHolds.size) { deskAsked = true; return; }
+    deskAt = performance.now();
     import('./study.js').catch((e) => { console.info('[f4] staying on the poster:', e && e.message); html.classList.add('is-poster'); });
   }
   const idle = (fn) => (window.requestIdleCallback ? requestIdleCallback(fn, { timeout: 1500 }) : setTimeout(fn, 250));

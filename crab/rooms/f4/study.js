@@ -89,7 +89,7 @@ function setHot(id, source = 'canvas') {
 }
 
 /* ------------------------------------------------------------------ if the desk cannot come up, the poster stays: everything on it already works */
-const failTimer = setTimeout(() => { if (!ready) fallback('slow load'); }, Math.max(3000, 25000 - (performance.now() - F4.t0)));
+const failTimer = setTimeout(() => { if (!ready) fallback('slow load'); }, Math.max(3000, 25000 - (performance.now() - (F4.deskAt || F4.t0))));
 let renderer;
 function fallback(why) {
   if (ready || dead) return;

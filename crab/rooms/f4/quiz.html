@@ -205,6 +205,11 @@
   .nb h2, .nb p, .nb ol, .nb ul { margin: 0; font-weight: 400; } .nb ol, .nb ul { padding: 0; list-style: none; }
   .nb-hd { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 15px; letter-spacing: .12em; opacity: .8; padding-bottom: 10px; border-bottom: 3px double var(--grape); }
   .nb-hd b { font-family: var(--en); font-weight: 600; letter-spacing: .3em; }
+  /* 2026-12-25：最上面先講「先上哪一堂」，不用翻頁、不用捲到底 */
+  .nb-first { display: flex; align-items: center; gap: 8px 18px; margin: 14px 0; padding: 12px 18px; border: 2px solid var(--grape); border-radius: 6px; background: #FFF1CF; }
+  .nb-first .id { font-family: var(--en); font-weight: 600; font-size: 32px; line-height: 1; color: var(--coral-ink); } .nb-first p { flex: 1; min-width: 0; }
+  .nb-first small { display: block; font-size: 15px; letter-spacing: .08em; opacity: .8; } .nb-first b { font-weight: 400; font-size: 21px; line-height: 1.4; } .nb-first .nb-btn { white-space: nowrap; }
+  @media (max-width: 820px) { .nb-first { flex-wrap: wrap; } .nb-first .nb-btn { flex: 1 0 100%; text-align: center; } }
   .nb-book { position: relative; display: grid; perspective: 2800px; perspective-origin: 50% 35%; }
   .nb-sp { grid-area: 1 / 1; display: grid; grid-template-columns: 1fr 1fr; min-height: 760px; }
   .nb-book[data-s="1"] #nb2, .nb-book[data-s="2"] #nb1, .nb-book[data-s="flip"] #nb1 > .nb-R, .nb-book[data-s="flip"] #nb2 > .nb-L { visibility: hidden; }
@@ -650,6 +655,7 @@
       + (rows.length ? `<li class="end" style="--c:#3A2E5C"><span class="wk">共 ${dur(acc)}</span><span class="ax"></span><div class="bd"><b>全部走完</b></div></li>` : '');
     view.innerHTML = `<article class="nb" aria-labelledby="r">
       <p class="nb-hd"><b>PARADIGM</b><span>AI 程度測驗　分析報告</span><span>${day}　共 ${n} 題${secs ? `　用時 ${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}` : ''}</span></p>
+      ${PAGES[start] ? `<div class="nb-first"><span class="id">${esc(start)}</span><p><small>測完了，先上這一堂</small><b>${esc(title[start] || '')}</b></p><a class="nb-btn" href="${esc(PAGES[start])}">直接開始 ${esc(start)}</a></div>` : ''}
       <div class="nb-book" data-s="1">
         <div class="nb-sp" id="nb1">
           <section class="nb-L">

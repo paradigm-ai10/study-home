@@ -216,7 +216,9 @@ window.R8 = (() => {
   panel.innerHTML = '<button class="x" aria-label="關閉">×</button><div class="body"></div>';
   const pbody = panel.querySelector('.body');
 
-  const frHtml = (t) => { const f = t.req.concat(t.ele).filter((l) => l.first); return f.length ? `<div class="lab">首版開放</div>${f.map((l) => `<div class="fr">${esc(l.title)}</div>`).join('')}` : ''; };
+  // one lesson on a hover card: a link when it has a page (setLive), otherwise 即將上線. Links stay out of the Tab order: the keyboard uses the side panel, which has the same links
+  const frRow = (l) => (live.has(l.id) ? `<div class="fr"><a href="${esc(live.get(l.id))}" target="_top" tabindex="-1">${esc(l.title)}</a></div>` : `<div class="fr off">${esc(l.title)}${live.size ? '<span class="soon">即將上線</span>' : ''}</div>`);
+  const frHtml = (t) => { const f = t.req.concat(t.ele).filter((l) => l.first || live.has(l.id)); return f.length ? `<div class="lab">課程</div>${f.map(frRow).join('')}` : ''; };
   const stageTopics = (s) => topicsOf(+s);
   const span = (ts) => `${ts[0].no}–${ts[ts.length - 1].no}`;
   // a topic with sub-topics (v8.5: 網站設計 has 6): listed on the hover card; the panel groups its lessons under them
@@ -234,7 +236,7 @@ window.R8 = (() => {
     }
     if (kind === 'f') {
       return `<div class="kick">首版開放 · ${D.first.length} 課</div><div class="nm">首版開放課程</div>
-        <div class="frs">${D.first.map((l) => `<div class="fr">${esc(l.title)}</div>`).join('')}</div><div class="more">點一下看清單</div>`;
+        <div class="frs">${D.first.map(frRow).join('')}</div><div class="more">點一下看清單</div>`;
     }
     if (kind === 't') {
       const t = byT[id], st = byS[t.stage];
@@ -276,13 +278,17 @@ window.R8 = (() => {
   // try right, left, below, above the hovered thing; keep inside the window and off whatever lights up with it
   function placeCard(n) {
     const r = (n.box ? boxRect(n.box) : n.getBoundingClientRect()), cw = card.offsetWidth || 300, ch = card.offsetHeight || 200;
-    const B = 44, others = [...svg.querySelectorAll('.on')].filter((o) => o !== n && !n.contains(o)).map((o) => (o.box ? boxRect(o.box) : o.getBoundingClientRect()));
+    const B = 44, rectOf = (o) => (o.box ? boxRect(o.box) : o.getBoundingClientRect()), far = (o) => o !== n && !n.contains(o) && !o.contains(n);
+    const others = [...svg.querySelectorAll('.on')].filter(far).map(rectOf);
+    // the card takes the pointer: keep it off the other topics on the tree, or they cannot be reached
+    const hots = [...svg.querySelectorAll('.hot:not(.on)')].filter(far).map(rectOf);
+    const leaves = [...svg.querySelectorAll('.leaf')].filter(far).map(rectOf);
     const clampY = (y) => Math.max(12, Math.min(innerHeight - ch - B, y)), clampX = (x) => Math.max(12, Math.min(innerWidth - cw - 12, x));
     const tries = [[r.right + 14, clampY(r.top - 6)], [r.left - cw - 14, clampY(r.top - 6)], [clampX(r.left + (r.right - r.left) / 2 - cw / 2), r.bottom + 12], [clampX(r.left + (r.right - r.left) / 2 - cw / 2), r.top - ch - 12]];
     const cost = ([x, y]) => {
       if (x < 8 || x + cw > innerWidth - 8 || y < 8 || y + ch > innerHeight - B + 4) return 1e9;
       const hit = (q) => Math.max(0, Math.min(x + cw, q.right) - Math.max(x, q.left)) * Math.max(0, Math.min(y + ch, q.bottom) - Math.max(y, q.top));
-      return hit(r) * 10 + others.reduce((a, q) => a + hit(q), 0);
+      return hit(r) * 10 + others.concat(hots).reduce((a, q) => a + hit(q), 0) + leaves.reduce((a, q) => a + hit(q) * 5, 0);
     };
     let best = tries[0], bc = cost(best);
     tries.slice(1).forEach((t) => { const c = cost(t); if (c < bc) { best = t; bc = c; } });
@@ -290,7 +296,7 @@ window.R8 = (() => {
     card.style.left = Math.round(best[0]) + 'px'; card.style.top = Math.round(best[1]) + 'px';
   }
   function boxRect(b) { const [l, t] = SPEC.toScreen(b.x, b.y), [r, bt] = SPEC.toScreen(b.x + b.w, b.y + b.h); return { left: l, top: t, right: r, bottom: bt }; }
-  // the card cannot be scrolled (it never takes the pointer): when its list is taller than the window, cut the list and say how many are left
+  // the card does not scroll: when its list is taller than the window, cut the list and say how many are left
   function fitCard() {
     const frs = [...card.querySelectorAll('.fr')], max = innerHeight - 56;
     if (card.offsetHeight <= max || frs.length < 2) return;
@@ -298,9 +304,20 @@ window.R8 = (() => {
     let n = 0;
     while (card.offsetHeight > max && frs.length > 1) { frs.pop().remove(); n++; rest.textContent = `還有 ${n} 課`; }
   }
-  let hoverN = null, leaveT = 0;
+  let hoverN = null, waitT = 0;
+  // the mouse on its way to an open card: leaving the topic, or crossing another one, must neither close nor swap the card.
+  // So wait until the pointer has stopped getting closer to the card (two looks, 80 ms apart); once on the card, do nothing.
+  let px = 0, py = 0;
+  addEventListener('mousemove', (e) => { px = e.clientX; py = e.clientY; }, { passive: true });
+  const toCard = () => { const q = card.getBoundingClientRect(); return Math.hypot(Math.max(q.left - px, 0, px - q.right), Math.max(q.top - py, 0, py - q.bottom)); };
+  function settle(then) {
+    clearTimeout(waitT); let best = Infinity, idle = 0;
+    const look = () => { const d = card.classList.contains('show') ? toCard() : Infinity; if (!d) return; if (d < best - 2) { best = d; idle = 0; } else idle++; if (idle > 1) then(); else waitT = setTimeout(look, 80); };
+    look();
+  }
+  const over = (n) => (hoverN && hoverN !== n && card.classList.contains('show') ? settle(() => enter(n)) : enter(n));
   function enter(n) {
-    clearTimeout(leaveT); hoverN = n;
+    clearTimeout(waitT); hoverN = n;
     const [k, id] = kindOf(n);
     // the panel already shows this one: just light it, no card on top of the map
     if (panelKey === k + ':' + id || (panelKey === 's:' + id && (k === 'o' || k === 'g'))) { light(related(k, id)); card.classList.remove('show'); return; }
@@ -308,16 +325,20 @@ window.R8 = (() => {
     light(related(k, id));
     placeCard(n); card.classList.add('show');
   }
-  function leave() { leaveT = setTimeout(() => { hoverN = null; card.classList.remove('show'); light(panelSet); }, 90); }
+  function hideCard() { clearTimeout(waitT); hoverN = null; card.classList.remove('show'); light(panelSet); }
+  const leave = () => settle(hideCard);
+  card.addEventListener('mouseenter', () => clearTimeout(waitT));
+  card.addEventListener('mouseleave', leave);
+  card.addEventListener('click', (e) => { if (e.target.closest('a') || !hoverN) return; const n = hoverN, [k, id] = kindOf(n); openPanel(k, id, n); });   // anywhere but a lesson link: the whole list
 
   // ---------- side panel ----------
   let panelSet = null;
   let opener = null, panelKey = null, panelSide = 'auto';
   const tellPanel = () => dispatchEvent(new CustomEvent('r8:panel', { detail: panelKey }));   // embed.js: the page's 已發布課程 button follows the panel
   // 已發布課程: the lessons that have a page (ids from the framing page, setLive), by topic in map order
-  let live = new Set();
+  let live = new Map();   // lesson id → address of its page
   const livePages = () => TOPICS.map((t) => ({ t, ls: t.req.concat(t.ele.map((l) => Object.assign({ ele: true }, l))).filter((l) => live.has(l.id)) })).filter((x) => x.ls.length);
-  function setLive(ids) { live = new Set(ids); if (panelKey === 'p:live') openPanel('p', 'live'); }
+  function setLive(pages) { live = new Map(Object.entries(pages)); if (panelKey === 'p:live') openPanel('p', 'live'); }
   function openPanel(kind, id, from, viaKey) {
     if (kind === 'o' || kind === 'g') kind = 's';
     panelKey = kind + ':' + id;
@@ -392,12 +413,12 @@ window.R8 = (() => {
     else if (b.dataset.open) openPanel('t', b.dataset.open);
     else if (b.dataset.role) openPanel('r', b.dataset.role);
   });
-  addEventListener('keydown', (e) => { if (e.key === 'Escape') closePanel(); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') { hideCard(); closePanel(); } });
   svg.addEventListener('click', (e) => { if (!e.target.closest('.hot')) closePanel(); });
 
   function bind() {
     svg.querySelectorAll('.hot').forEach((n) => {
-      n.addEventListener('mouseenter', () => enter(n));
+      n.addEventListener('mouseenter', () => over(n));
       n.addEventListener('mouseleave', leave);
       n.addEventListener('focus', () => enter(n));
       n.addEventListener('blur', leave);

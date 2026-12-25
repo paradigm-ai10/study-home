@@ -38,6 +38,15 @@ html[data-mapmode="s"] .mv { display: none !important; }
 .ms-gl { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; display: none; }
 .ms.is-gl .ms-gl { display: block; }
 
+/* 快的開法（2026-12-25，map-scroll.js 的 flat）：3D 捲軸還沒建好時，兩端的絹布捲和木軸用 CSS 畫，顏色跟 3D 那版同一組（茶金絹、深色木） */
+.ms-rod { position: absolute; z-index: 5; left: 0; top: 0; bottom: 0; width: 36px; display: none; pointer-events: none; will-change: transform; border-radius: 3px;
+  background: linear-gradient(90deg, #54421f, #a88b57 24%, #d9c48f 42%, #b99c63 58%, #7d6334 82%, #45351a);
+  box-shadow: 0 12px 26px -6px rgba(6, 3, 14, .6), 8px 0 18px -8px rgba(46, 30, 12, .5); }
+.ms.is-flat .ms-rod { display: block; }
+.ms-rod::before, .ms-rod::after { content: ""; position: absolute; left: 20%; right: 20%; height: clamp(22px, 5vh, 40px); background: linear-gradient(90deg, #3e2212, #9a6238 34%, #c08a55 50%, #7a4a2a 72%, #351c0e); }
+.ms-rod::before { bottom: 100%; border-radius: 7px 7px 0 0; box-shadow: inset 0 -5px 0 -1px rgba(214, 178, 96, .75), inset 0 3px 0 rgba(255, 220, 170, .2); }
+.ms-rod::after { top: 100%; border-radius: 0 0 7px 7px; box-shadow: inset 0 5px 0 -1px rgba(214, 178, 96, .75), inset 0 -3px 0 rgba(20, 8, 4, .3); }
+
 /* the two controls (map-chrome.js) come once the paper is open; they sit clear of the roll beside them */
 .ms .mc { left: 48px; opacity: 0; transition: opacity 200ms ease-out; }
 @media (max-width: 700px) { .ms .mc { left: 42px; max-width: calc(100% - 92px); } }
