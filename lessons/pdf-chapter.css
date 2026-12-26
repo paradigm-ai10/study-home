@@ -26,6 +26,122 @@ body[data-flip="chapter"] .pdfdoc .cover .learn3 b { color: var(--grape); }
 .pl-chips a { display: inline-flex; gap: 2mm; align-items: center; padding: 1.8mm 3.2mm; border-radius: 99px; background: #f3e6cb; color: var(--grape); text-decoration: none; font-size: 10pt; font-weight: 700; }
 .pl-chips a span { font-size: 8pt; color: var(--coral-ink); }
 .pl-chips a:hover { background: var(--sun-soft); }
+/* 頁首的「回地圖」：樣子同「回首頁」，只在手機出現，電腦版已經有「學習地圖」（2026-12-26） */
+.pl-top nav a.tomap { display: none; }
+@media (max-width: 900px) { .pl-top nav { gap: 8px; } .pl-top nav a.tomap { display: block; } }
+@media (max-width: 374px) { .pl-top nav a.home { padding: 6px 9px; } }
+@media (max-width: 340px) { .pl-logo { font-size: 0; gap: 0; } }   /* 放不下就只留螃蟹 */
+/* 不支援 :has() 的瀏覽器，登入入口排在頁首連結的左邊（account/account.css）：多了一顆，再往左讓 */
+@supports not selector(:has(a)) {
+  @media (max-width: 900px) { body .pl-top ~ .pd-acct--float { right: 168px; } }
+  @media (max-width: 374px) { body .pl-top ~ .pd-acct--float { right: 156px; } }
+}
+/* ── 頁首：哪塊地、哪個主題、第幾課，跟學習地圖同一種講法（2026-12-26） ── */
+.pl-place { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; margin: 2px 0 0; padding: 0 0 16px; border-bottom: 1px solid var(--line); }
+.pl-place > p { display: flex; align-items: center; margin: 0; min-height: 34px; opacity: 0; }
+.pl-place.on > p { opacity: 1; transition: opacity .2s; }   /* 地名後載：高度先留好，到了才一起出現 */
+.pl-at { gap: 12px; font-size: 17px; }
+.pl-land { flex: none; padding: 4px 12px 5px; border: 2px solid #6B4423; border-radius: 9px; background: linear-gradient(#F6CF87, #E9B25C); box-shadow: 0 2px 0 #8C6A3D; color: #3A210C; font-size: 15px; line-height: 1.4; text-decoration: none; white-space: nowrap; transition: transform .12s; }
+.pl-land:active { transform: translateY(2px); box-shadow: none; }
+@media (hover: hover) { .pl-land:hover { background: #FFDB98; } }
+.pl-nth { gap: 18px; font-size: 15px; color: var(--grape-2); }
+/* 這個主題能上的課，一課一塊石台：過關的插紅旗，螃蟹站在這一課 */
+.pl-place .pl-dots { gap: 14px; height: 10px; margin: 12px 0 0; }
+.pl-place .pl-dots::before { left: 4px; right: 4px; height: 3px; margin-top: -1px; border-radius: 3px; background: #DCC9A0; }
+.pl-dots i { position: relative; flex: none; width: 15px; height: 10px; border-radius: 50%; background: #E3AE62; box-shadow: 0 0 0 1.5px #6B4423, 0 2.5px 0 1px #6B4423; }
+.pl-dots i.now { background: var(--sun); }
+.pl-dots i:is(.won, .know)::before { content: ''; position: absolute; left: 50%; bottom: 45%; width: 2px; height: 15px; margin-left: -1px; background: #6B4423; }
+.pl-dots i.won::after { content: ''; position: absolute; left: calc(50% + 1px); bottom: calc(45% + 7px); width: 9px; height: 8px; background: #D8402F; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.pl-dots i.know::after { content: ''; position: absolute; left: calc(50% + 1px); bottom: calc(45% + 6px); width: 11px; height: 10px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 10'%3E%3Cpath d='M.6 1 9.5 5 .6 9Z' fill='%23fff' stroke='%236B4423' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }   /* 白旗：程度評估自己勾了「會」，還沒真的過關 */
+.pl-dots:has(i.now:is(.won, .know):first-child) { margin-left: 10px; } .pl-dots i.now:is(.won, .know) .who { left: -40%; } .pl-dots i.now:is(.won, .know)::before { left: 85%; } .pl-dots i.now:is(.won, .know)::after { left: calc(85% + 1px); }
+.pl-dots i .who { bottom: calc(100% - 3px); }
+/* 終點的旗子：過關就換成地圖上的紅旗 */
+.pl-goal.pass i { background: #6B4423; }
+.pl-goal.pass i::after { width: 13px; height: 11px; background: #D8402F; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.pl-goal.pass b { font-size: 12px; white-space: nowrap; color: var(--coral-ink); }
+
+/* ── 測驗的選項：一個一個框起來，看得出能按；只管螢幕，列印照 PDF 的樣子（2026-12-26） ── */
+@media screen {
+  .pdfdoc .quiz ol { display: grid; gap: 2.2mm; margin: 2.5mm 0 3.2mm; padding: 0; list-style: none; counter-reset: pl-opt; }
+  .pdfdoc .quiz ol > li { position: relative; box-sizing: border-box; min-height: 40px; margin: 0; padding: 8.5px 9px 8.5px 34px; border: 1.5px solid #D9C598; border-radius: 10px; background: #FFF8E9; box-shadow: 0 2.5px 0 #D9C598; counter-increment: pl-opt; text-wrap: pretty; transition: background .12s, border-color .12s, transform .08s, box-shadow .08s; -webkit-tap-highlight-color: transparent; }
+  .pdfdoc .quiz ol > li::before { content: counter(pl-opt, upper-alpha); position: absolute; left: 12px; top: 8.5px; font-weight: 700; color: var(--coral-ink); }
+  @media (hover: hover) { .pdfdoc .quiz ol > li:hover { background: #FFEEC6; border-color: var(--grape-2); box-shadow: 0 2.5px 0 var(--grape-2); } }
+  .pdfdoc .quiz ol > li:active { background: #FFE3A3; transform: translateY(2.5px); box-shadow: none; }
+  .pdfdoc .quiz ol > li:focus-visible { outline: 2.5px solid var(--coral); outline-offset: 2px; border-radius: 10px; }
+  /* 答完：平的、不能再按，對錯的顏色照舊 */
+  .pdfdoc .quiz.pl-answered ol > li, .pdfdoc .quiz ol.pl-qdone > li { background: none; border-color: var(--line); box-shadow: none; transform: none; }
+  .pdfdoc .quiz ol > li.pl-right { background: #e3f1e8; border-color: var(--ok); } .pdfdoc .quiz ol > li.pl-right::before { color: var(--ok); }
+  .pdfdoc .quiz ol > li.pl-wrong { background: #ffe6e0; border-color: var(--coral-ink); }
+}
+
+/* ── 打怪（2026-12-26，程式在 pdf-chapter.js「打怪」）：每一題右上角一格石台，小怪在格子之間跳 ── */
+/* --c 石台圖一格多大。石台的檯面對齊卡片上緣，小怪站在卡片外面，所以每張卡上面要空出牠的高度；圖還沒到也先空著，版面才不會動 */
+.pl-spot { display: none; }
+@media screen {
+  .pl-foes { --c: 100px; }
+  .pl-foes .pl-spot { display: block; float: right; position: relative; z-index: 3; width: var(--c); height: calc(.94 * var(--c)); margin: calc(-.5 * var(--c) - 3.5mm) -1mm 0 3mm; pointer-events: none; }
+  .pdfdoc.pl-foes .pdfpage .quiz { margin-top: calc(.68 * var(--c)) !important; }
+  .pl-foes .quiz ol { clear: right; }
+  .pl-foes .quiz .pl-gap { margin-bottom: calc(.72 * var(--c)); } .pl-foes .pl-spot.mid { margin-top: calc(-.55 * var(--c)); }
+  .pl-sp { position: absolute; display: block; background: 0 0 / calc(var(--n, 1) * 100%) 100% no-repeat; }
+  .pl-spot > .st { left: 0; top: 0; width: var(--c); height: var(--c); background-image: var(--p-st, none); opacity: 0; transition: opacity .25s; }
+  .pl-foes-on .pl-spot > .st { opacity: 1; }
+  .pl-spot.done > .st { --n: var(--p-fln); background-image: var(--p-fl); animation: pl-strip calc(var(--n) * 130ms) steps(var(--n), jump-none) infinite; }
+  @keyframes pl-strip { from { background-position: 0 0; } to { background-position: 100% 0; } }
+  .pl-foe { position: absolute; inset: 0; z-index: 2; }
+  .pl-foe .bd { --m: calc(.88 * var(--c)); position: absolute; left: calc(50% - var(--m) / 2); top: calc(.51 * var(--c) - .8 * var(--m)); width: var(--m); height: var(--m); transform-origin: 50% 80%; filter: drop-shadow(0 3px 2px rgba(40,20,10,.35)); }
+  .pl-foe .pl-sp { inset: 0; }
+  .pl-foe .idle { --n: var(--p-min); background-image: var(--p-mi); animation: pl-strip calc(var(--n) * 150ms) steps(var(--n), jump-none) infinite; }
+  .pl-foe .down { --n: var(--p-mdn); background-image: var(--p-md); visibility: hidden; }
+  .pl-foe.hurt .idle { visibility: hidden; } .pl-foe.hurt .down { visibility: visible; }
+  .pl-foe .hp { position: absolute; right: calc(100% - 2px); top: calc(.5 * var(--c) - 27px); display: flex; gap: 3px; }
+  .pl-foe .hp svg { display: block; width: 21px; height: 20px; overflow: visible; }
+  .hp .a { fill: #DB3F2E; stroke: #4A1A12; stroke-width: 1.7; stroke-linejoin: round; } .hp .b { fill: none; stroke: #FFCDBD; stroke-width: 1.9; stroke-linecap: round; }
+  .hp .off .a { fill: #F3E6CB; stroke: #BBA880; } .hp .off .b { stroke: none; }
+  .pl-star, .pl-boom { position: absolute; left: 50%; top: calc(.24 * var(--c)); z-index: 3; width: calc(.34 * var(--c)); height: calc(.34 * var(--c)); margin: calc(-.17 * var(--c)); }
+  .pl-star path { fill: var(--sun); stroke: #4A2A12; stroke-width: 1.6; stroke-linejoin: round; }
+  .pl-boom { z-index: 1; width: calc(1.15 * var(--c)); height: calc(1.15 * var(--c)); margin: calc(-.575 * var(--c)); } .pl-boom path { fill: #FFE28A; stroke: #C9741F; stroke-width: 2.5; stroke-linejoin: round; }
+  :is(.pl-star, .pl-boom) svg { display: block; width: 100%; height: 100%; }
+  /* 答過的那題：石台上蓋一個小印章 */
+  .pl-seal { position: absolute; left: 50%; top: 46%; z-index: 1; transform: translate(-50%, -50%) rotate(-9deg); padding: 3px 8px 4px; border: 2px solid; border-radius: 7px; background: var(--paper); box-shadow: 0 0 0 2.5px var(--paper); color: var(--ok); font: 700 13px/1.25 var(--ui); letter-spacing: .06em; white-space: nowrap; }
+  .pl-seal:not([data-g="ok"]) { color: var(--grape-2); }
+  @media (max-width: 900px) { .pl-foes { --c: 84px; } }
+  @media (prefers-reduced-motion: reduce) { .pl-foe .idle, .pl-spot.done > .st { animation: none; } }
+}
+/* 測驗下面那一列：左邊石台（插旗，或還沒打倒的小怪），右邊寫差在哪、再試一次、回地圖；或過關了、回地圖看看（2026-12-26） */
+.pl-quizend { display: flex; flex-wrap: wrap; gap: 3mm 4mm; align-items: center; margin: 4mm 0 7mm; font-size: 10.5pt; font-weight: 700; color: var(--grape); }
+.pl-quizend[data-s="pass"] { color: var(--ok); }
+.pl-quizend.hold { visibility: hidden; }
+.pl-quizend .tx { flex: 1 1 0; display: flex; flex-wrap: wrap; gap: 2.5mm 3mm; align-items: center; min-width: 0; }
+.pl-quizend .tx > div { display: flex; gap: 3mm; }   /* 兩顆按鈕一起換行 */
+@media screen {
+  .pl-foes .pl-quizend .pl-spot { float: none; flex: none; margin: calc(.2 * var(--c)) 0 0; }
+  .pl-foes .pl-quizend[data-s="pass"] .pl-spot { margin-top: 0; }
+  .pl-quizend .pl-foe .hp { right: auto; left: calc(100% + 4mm); top: calc(-.14 * var(--c)); }
+  .pl-foes .pl-quizend[data-s="miss"] .pl-spot + .tx { padding-top: 26px; }   /* 上面那行放牠的心 */
+}
+/* 下一課卡：.pl-nxw 是 pdf-chapter.js 照全站資料換上的課名和連結，只在螢幕上出現；列印還是 PDF 原本的字（2026-12-26） */
+@media print { .pl-nxw { display: none !important; } }
+@media screen {
+  .pl-nx > .k, .pl-nx > .t { display: none; }
+  .pdfdoc .pl-nx { margin-top: 5mm; }   /* 不要貼著上面的測驗框 */
+  .pdfdoc .pl-nxgo { margin-top: 3mm; font-size: 10.5pt; }
+  .pdfdoc .pl-nxgo:empty { display: none; }
+  .pdfdoc .pl-nxgo a { display: inline-block; padding: 1.5mm 3.5mm; border-radius: 2mm; background: var(--sun); color: var(--grape); font-weight: 800; line-height: 1.5; text-decoration: none; }
+  /* 已上線：整張都能點（連結鋪滿整張卡） */
+  .pdfdoc .pl-nxlive { position: relative; border-style: solid; background: var(--paper); }
+  .pdfdoc .pl-nxlive:hover { background: #f5e6c8; }
+  .pl-nxlive .pl-nxgo a::after { content: ''; position: absolute; inset: 0; border-radius: 4mm; }
+  .pl-nxlive .gl { position: relative; z-index: 1; }   /* 說明裡的名詞小卡照樣點得到 */
+  /* 「另一堂課」卡也一樣：上線了就多一行課名，PDF 的「即將推出」收起來 */
+  .pdfdoc .pl-nxlive > .ol-icon { grid-row: span 4; }
+  .pdfdoc .pl-nxlive > .ol-go { display: none; }
+  .pdfdoc .ol-name { font-size: 12pt; line-height: 1.5; }
+  .pdfdoc .otherlesson .pl-nxgo { grid-column: 2; margin-top: 1mm; }
+}
+.pl-quizend:empty { display: none; }
+#quiz:focus { outline: none; }
+@media print { .pl-quizend { display: none; } }
 /* 章裡的節：分隔清楚一點 */
 .pl-screen.s-chap > .pdfpage { margin-bottom: 16mm; }
 .pl-screen.s-chap > .pdfpage + .pdfpage { padding-top: 16mm; border-top: 1px dashed var(--line); }
@@ -51,3 +167,33 @@ body[data-flip="chapter"] .pdfdoc .cover .learn4 li::marker { color: var(--coral
 body[data-flip="chapter"] .pdfdoc .cover .make { color: var(--grape-2); border-left-color: var(--coral-ink); }
 body[data-flip="chapter"] .pdfdoc .cover .make b, body[data-flip="chapter"] .pdfdoc .cover .result .t { color: var(--coral-ink); }
 body[data-flip="chapter"] .pdfdoc .cover .result { display: none; } /* 網頁封面下已有「做完的樣子」卡，PDF 封面右下那張不重複放 */
+
+/* ── 上線前總驗後補的（2026-12-26） ── */
+/* 左邊目錄：反白那格比字往左凸 10px，外面的捲動框會把它連數字切掉，框也往左讓 */
+.pl-side { margin-left: -12px; padding-left: 12px; }
+/* 代幣提示。測驗全對的那張排在過關那一列裡，不浮在上面；其他的電腦放右下角，會蓋到測驗結果、下一課就改放上面（.up，pdf-chapter.js 的 coinHits） */
+.pl-quizend .coin { flex: 1 0 100%; } .pl-quizend .coin:not(:has(.on)) { display: none; }
+.pl-quizend .pl-coin.in { position: static; translate: none; transform: none; box-sizing: border-box; width: fit-content; max-width: 100%; padding: 8px 8px 8px 14px; box-shadow: none; transition: none; font-weight: 400; }
+.pl-quizend .pl-coin.in:not(.on) { display: none; }
+@media (min-width: 901px) { .pl-coin:not(.in) { left: auto; right: 22px; translate: none; } }
+.pl-coin.up:not(.in) { bottom: auto; top: 112px; transform: translateY(-24px); } .pl-coin.up.on:not(.in) { transform: none; }
+@media (min-width: 901px) { .pl-coin.up:not(.in) { top: 76px; } }
+/* 手機：頁面不能比螢幕寬 */
+@media screen and (max-width: 900px) {
+  .pdfdoc .pl-swipe { position: relative; margin: 2mm 0 4mm; } .pdfdoc .pl-swipe .pz-table { margin: 0; }
+  .pl-swipe > .in { overflow-x: auto; overscroll-behavior-x: contain; }
+  .pl-swipe.can::before { content: '左右滑，看整張表'; display: block; margin: 0 0 1mm; font-size: 9pt; font-weight: 700; text-align: right; color: var(--coral-ink); }
+  .pl-swipe.can:not(.end)::after { content: ''; position: absolute; right: 0; top: 6mm; bottom: 0; width: 10mm; background: linear-gradient(90deg, rgba(255,243,223,0), var(--cream)); pointer-events: none; }
+  .pdfdoc .pz-table tbody th, .pdfdoc .pz-table .pz-say { white-space: normal; }   /* 字可以換行，大部分的表就不用滑 */
+  .pdfdoc .links li, .pdfdoc .links a { overflow-wrap: anywhere; }   /* 列出來的長網址（4-E4 第 6 章）可以斷行 */
+}
+/* 圖示流程圖（6-1、6-E4）：手機改直排，一格一列，箭頭朝下 */
+@media screen and (max-width: 600px) {
+  .pdfdoc .logoflow { flex-direction: column; }
+  .pdfdoc .logoflow .node + .node { margin-top: 2mm; }
+  .pdfdoc .logoflow .node { display: grid; grid-template-columns: 22mm 1fr; column-gap: 3mm; row-gap: .5mm; align-items: center; padding: 3mm 4mm 3mm 2mm; text-align: left; }
+  .pdfdoc .logoflow .node img { grid-row: 1 / span 2; justify-self: center; margin: 0; } .pdfdoc .logoflow .node img.wide { width: 21mm; }
+  .pdfdoc .logoflow .node b { align-self: end; } .pdfdoc .logoflow .node span { align-self: start; font-size: 9.5pt; }
+  .pdfdoc .logoflow .arr { width: auto; flex-direction: row; gap: 2.5mm; padding: 1.2mm 0; font-size: 0; } .pdfdoc .logoflow .arr::before { content: '↓'; font-size: 14pt; line-height: 1.2; } .pdfdoc .logoflow .arr small { font-size: 9pt; }
+  .pdfdoc .logoflow .arr.cut { margin: 1mm 0; border: solid var(--coral); border-width: 1.5px 0; border-style: dashed; }
+}

@@ -19,38 +19,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI 學習地圖</title>
-<!-- Wrapper around the approved map (mindmap/r15-side.html): the same css/js by relative path, without the review kit.
-     Nothing in mindmap/ is copied or changed. embed.js adds the bridge to the page that frames it. -->
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Iansui&text=%E4%BD%A0%E5%9C%A8%E5%BE%9E%E9%80%99%E8%A3%A1%E9%96%8B%E5%A7%8B%E2%86%92%E2%86%93%E9%80%9A%E9%81%8E%E9%A9%97%E6%94%B6%E2%9C%93%E2%86%BB%E9%87%8D%E6%92%AD%20&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../../mindmap/spec/spec.css">
-<link rel="stylesheet" href="../../../../mindmap/r8.css">
-<link rel="stylesheet" href="../../../../mindmap/r11.css">
-<link rel="stylesheet" href="../../../../mindmap/r15.css">
-<style>
-  /* held back until the frame says "play" (?wait): the paper is there, the drawing is not yet */
-  #stage { transition: opacity 180ms ease-out; }
-  html.wait #stage { opacity: 0; }
-  /* progress notes inside the map's own side panel (same type and colours as the panel) */
-  #panel li .pg { font-size: 14px; white-space: nowrap; margin-left: 8px; color: var(--muted); }
-  #panel li .pg.next { color: var(--terra); }
-  #panel li a.go { color: inherit; text-decoration: underline; text-decoration-color: #CFC7B6; text-underline-offset: 3px; }
-  #panel li a.go:hover { text-decoration-color: var(--terra); }
-</style>
+<!-- 遊戲式學習地圖的本體，放在外框的 iframe 裡（首頁捲軸 map-scroll.js、獨立頁 ../map.html）。
+     課程資料 mindmap/map-data.js 由試算表產生，圖和路 game/art.js 由 src/map3d/pack.py 產生，都不要手改。
+     跟外框的訊息寫在 game/map.js 最上面。舊的樹枝圖（mindmap/r15-side、embed.js）先留著，這裡不再載入。 -->
+<link rel="stylesheet" href="game/map.css">
 </head>
-<body data-theme="pencil" class="r15">
-<svg id="map" viewBox="0 0 1420 790" aria-label="AI 學習地圖"></svg>
-<div id="card"></div>
-<aside id="panel"></aside>
-<script>if (/[?&]wait/.test(location.search)) document.documentElement.classList.add('wait');</script>
-<script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
-<script src="../../../../mindmap/data8.js"></script>
-<script src="../../../../mindmap/spec/spec.js"></script>
-<script src="../../../../mindmap/r8.js"></script>
-<script src="../../../../mindmap/tree.js"></script>
-<script src="../../../../mindmap/r11.js"></script>
-<script src="../../../../mindmap/r15-side.js"></script>
-<script src="embed.js"></script>
+<body class="noplank">
+<main id="world" aria-label="AI 學習地圖">
+  <header class="top"><h1>AI 學習地圖</h1><p>想做什麼就去哪塊地，不用照順序。</p></header>
+  <svg id="routes" aria-hidden="true"></svg>
+  <div id="islands"></div>
+</main>
+<section id="region" aria-label="小地圖" hidden>
+  <div class="bar"><button id="back" class="wood" type="button">回大地圖</button><h2 id="rname"></h2><button id="others" class="wood" type="button" hidden>其他主題</button><button id="listbtn" class="wood" type="button">課程清單</button></div>
+  <div id="clip"><div id="stage"><img id="scene" alt=""><svg id="roads" aria-hidden="true"></svg><canvas id="pave" aria-hidden="true"></canvas><div id="names" aria-hidden="true"></div><div id="marks"></div><div id="nodes"></div><div id="say" role="status" hidden></div></div></div>
+</section>
+<div id="wipe" aria-hidden="true"><i class="puff"></i><i class="puff"></i><i class="puff"></i><i class="puff"></i><b>走過去…</b></div>
+<div id="card" role="dialog" aria-modal="false" aria-label="這一關" hidden></div>
+<aside id="list" role="dialog" aria-modal="false" tabindex="-1" hidden></aside>
+<div id="toast" role="status"></div>
+<noscript><p>學習地圖需要啟用 JavaScript。</p></noscript>
+<script src="../../../../mindmap/map-data.js"></script>
+<script src="game/art.js"></script>
+<script src="game/map.js"></script>
 </body>
 </html>

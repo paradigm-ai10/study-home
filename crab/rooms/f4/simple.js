@@ -6,39 +6,40 @@
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const stagesEl = $('#stages'), strip = $('#note-strip');
-  const open = new Set();          // the stages that are unfolded
+  const open = new Set();          // 攤開的是哪幾塊地
   let chosen = false;              // once you fold or unfold one yourself, the page stops deciding for you
 
   function render() {
-    const st = F4.state, n = F4.nextStep(), known = new Set(st.known), k = st.known.length, w = F4.weekCount();
-    const nextId = n.kind === 'lesson' ? n.lesson.id : null;
+    const st = F4.state, n = F4.nextStep(), known = new Set(st.known), beat = new Set(F4.beat), k = st.known.length, w = F4.weekCount();
+    const nextId = n.kind === 'lesson' ? n.lesson.id : null, here = nextId ? F4.landOf(nextId) : -1, land = F4.LANDS[here];
 
     /* the note */
-    $('#note-next').textContent = n.kind === 'done' ? `已開放 ${F4.TOTAL} 課全部完成` : n.kind === 'task' ? '起點：60 秒測程度' : n.kind === 'pick' ? '起點：60 秒測程度（約 9 題）' : `下一步：${n.short}`;
+    if (n.kind !== 'lesson') $('#note-next').textContent = n.kind === 'done' ? `已開放 ${F4.TOTAL} 課都會了` : '起點：60 秒測程度';   // 「下一步：帳號註冊」由 app.js 的 fitNext 寫
     const what = $('#note-what'); what.hidden = n.kind !== 'lesson'; what.textContent = n.kind === 'lesson' ? n.lesson.title : '';
-    $('#note-min').textContent = n.kind === 'done' ? '其他課陸續推出' : n.kind === 'pick' ? '約 9 題・1 分鐘' : (n.min ? `約 ${n.min} 分鐘` : n.lesson && F4.STAGES[n.lesson.stage] ? `主題 ${F4.STAGES[n.lesson.stage].name}` : '');
-    $('#note-count').textContent = `已完成 ${k} / ${F4.TOTAL} 課` + (st.start ? '・已測過程度' : '') + (w >= 2 ? `・本週 ${w} 項` : '');
-    strip.innerHTML = F4.STAGES.map((s, i) => '<span>' + F4.LESSONS.filter((l) => l.stage === i).map((l) => `<i class="${known.has(l.id) ? 'is-known' : l.id === nextId ? 'is-next' : ''}"></i>`).join('') + '</span>').join('');
+    $('#note-min').textContent = n.kind === 'done' ? '其他課陸續推出' : n.kind === 'pick' ? '約 9 題・1 分鐘' : (n.min ? `約 ${n.min} 分鐘` : land ? `在「${land.name}」` : '');
+    $('#note-count').textContent = `會了 ${k} / ${F4.TOTAL} 課` + (F4.tested ? '・已測過程度' : '') + (w >= 2 ? `・本週 ${w} 項` : '');
+    strip.innerHTML = F4.LANDS.map((r) => r.lessons.filter((l) => F4.byId[l.id])).filter((a) => a.length).map((a) => '<span>' + a.map((l) => `<i class="${known.has(l.id) ? 'is-known' : l.id === nextId ? 'is-next' : ''}"></i>`).join('') + '</span>').join('');
 
-    /* the map (version 7): stage 1's five modules with the lessons open now, then what comes later */
-    const R8 = window.ROADMAP8, s1 = R8 && R8.roles[0];   // map v8: the first role's topics, then the later roles
-    if (!chosen) { open.clear(); if (n.kind === 'lesson') open.add(n.lesson.stage); }
-    stagesEl.innerHTML = (s1 ? `<li class="stage-group">第一階段　${esc(s1.name)}<span>${esc(s1.line)}</span></li>` : '') + F4.STAGES.map((s, i) => {
-      const ls = F4.FIRST.filter((l) => l.stage === i); const op = ls.filter((l) => F4.lessonHref(l)); const d = op.filter((l) => known.has(l.id)).length; const on = open.has(i);   // first-release lessons; the ones without a page yet say 即將上線
+    /* 地圖：照新地圖的七塊地列（F4.LANDS）。能上的課在前，首版裡還沒有頁的寫「即將上線」，其他只寫還有幾課。跟地圖一樣不寫課號 */
+    if (!chosen) { open.clear(); if (here >= 0) open.add(here); }
+    stagesEl.innerHTML = F4.LANDS.map((r, i) => {
+      const find = (list) => r.lessons.map((l) => list.find((x) => x.id === l.id)).filter(Boolean);
+      const live = find(F4.LESSONS), soon = find(F4.FIRST).filter((l) => !F4.byId[l.id]), more = r.lessons.length - live.length - soon.length;
+      const d = live.filter((l) => known.has(l.id)).length, on = open.has(i);
       return `<li class="stage${on ? ' is-open' : ''}">
         <button type="button" class="stage-h" data-i="${i}" aria-expanded="${on}" aria-controls="stage-${i}">
-          <span class="name">${esc(s.name)}</span><span class="for">${esc(s.for)}</span>
-          <span class="num${d ? ' has' : ''}">${op.length ? `${d} / ${op.length}` : ls.length ? '即將上線' : '即將推出'}${s.count > ls.length ? `<small>共 ${s.count} 課</small>` : ''}</span><span class="tog">${on ? '收起' : '展開'}</span>
+          <span class="name">${esc(r.name)}</span><span class="for">${r.topics.map((t) => esc(t.name)).join('、')}</span>
+          <span class="num${d ? ' has' : ''}">${live.length ? `${d} / ${live.length}` : '課程準備中'}${more || soon.length ? `<small>共 ${r.lessons.length} 課</small>` : ''}</span><span class="tog">${on ? '收起' : '展開'}</span>
         </button>
-        <ol class="lessons" id="stage-${i}"${on ? '' : ' hidden'}>${ls.map((l) => {
+        <ol class="lessons" id="stage-${i}"${on ? '' : ' hidden'}>${live.concat(soon).map((l) => {
           const href = F4.lessonHref(l); const isK = known.has(l.id), isN = l.id === nextId;
           const title = href ? `<a href="${esc(href)}">${esc(l.title)}</a>` : esc(l.title);
-          return `<li class="${isK ? 'is-known' : isN ? 'is-next' : ''}"><span class="n">${esc(l.id)}</span><span class="t">${title}</span><span class="m">${l.min ? `${l.min} 分鐘` : esc(l.type || '')}</span><span class="s">${isK ? '✓ 已完成' : isN ? '<b>下一步</b>' : href ? '已上線' : '即將上線'}</span></li>`;
-        }).join('')}${s.count > ls.length ? `<li class="soon"><span class="n"></span><span class="t">其餘 ${s.count - ls.length} 課即將推出</span></li>` : ''}</ol>
+          return `<li class="${isK ? 'is-known' : isN ? 'is-next' : ''}"><span class="t">${title}</span><span class="m">${l.min ? `${l.min} 分鐘` : esc(l.type || '')}</span><span class="s">${beat.has(l.id) ? '✓ 過關' : isK ? '✓ 會了' : isN ? '<b>下一步</b>' : href ? '已上線' : '即將上線'}</span></li>`;
+        }).join('')}${more ? `<li class="soon"><span class="t">${live.length || soon.length ? '其餘 ' : ''}${more} 課即將推出</span></li>` : ''}</ol>
       </li>`;
-    }).join('') + (R8 ? R8.roles.slice(1).map((g) => `<li class="stage-group is-later">${['', '第一階段', '第二階段', '第三階段'][g.stage] || ''}　${esc(g.name)}<span>${esc(g.line)}｜${g.topics.map((tid) => { const t = R8.topics.find((x) => x.id === tid); return t ? esc(t.no + ' ' + t.name) + (t.lessons.length ? `（首版 ${t.lessons.length} 課即將上線）` : '') : ''; }).join('、')}｜即將推出</span></li>`).join('') : '');
+    }).join('');
 
-    $('#map-sub').textContent = R8 ? `${R8.counts.stages} 階段・${R8.counts.topics} 主題・必修 ${R8.counts.required} 課、選修 ${R8.counts.electives} 課；首版 ${F4.FIRST_N} 課（已開放 ${F4.TOTAL} 課），可依程度跳過。` : '';
+    $('#map-sub').textContent = F4.ENTRY.map.line;
 
     /* the other things: say up front which ones are not built yet */
     document.querySelectorAll('#ways a[data-id]').forEach((a) => {
@@ -59,7 +60,7 @@
   // "show me the map" from a card or the main button: the map is on this page, so go to it and unfold where you are
   F4.onMap = () => {
     F4.close();
-    const n = F4.nextStep(); if (n.kind === 'lesson') { open.add(n.lesson.stage); render(); }
+    const n = F4.nextStep(); if (n.kind === 'lesson') { open.add(F4.landOf(n.lesson.id)); render(); }
     const h = $('#map-h'); h.scrollIntoView({ block: 'start', behavior: 'auto' }); h.focus({ preventScroll: true });
   };
   $('#shade').addEventListener('click', () => F4.close());

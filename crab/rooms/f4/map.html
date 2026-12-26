@@ -7,7 +7,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Paradigm AI 學習站">
 <meta property="og:title" content="AI 學習地圖｜Paradigm">
-<meta property="og:description" content="AI 學習地圖：照階段與主題排好的課程，從以 AI 提升個人產出到把工具上線。">
+<meta property="og:description" content="AI 學習地圖：七塊地，想做什麼就走去哪一塊。每一課是一關，過了課後測驗就插旗。">
 <meta property="og:url" content="https://paradigmai10.com/crab/rooms/f4/map.html">
 <meta property="og:image" content="https://paradigmai10.com/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -18,10 +18,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI 學習地圖｜Paradigm</title>
-<meta name="description" content="AI 學習地圖：照階段與主題排好的課程，從以 AI 提升個人產出到把工具上線。">
-<!-- Learning-map integration, option B (and option C's stand-alone page): the approved map as its own page.
-     The map itself is map/embed.html (a wrapper around mindmap/r15-side); this page adds the way back and the progress chip. -->
+<meta name="description" content="AI 學習地圖：七塊地，想做什麼就走去哪一塊。每一課是一關，過了課後測驗就插旗。">
+<!-- The learning map as its own page (phones, upright tablets, and links from outside). The map itself is map/embed.html; this page adds
+     the way back, the 下一步 chip (map/map-chrome.js) and the account button.
+     ?from=simple | 3d：從哪裡來，回去就回那裡。?go=next：一開就走到下一課（程度評估做完）。?deep=1：課程頁的「回地圖」轉過來的，返回要去首頁。 -->
 <link rel="stylesheet" href="map/map-int.css">
+<link rel="stylesheet" href="map/map-scroll.css">
 <link rel="stylesheet" href="../../../account/account.css">
 <style>
   @view-transition { navigation: auto; }
@@ -29,11 +31,23 @@
   ::view-transition-new(root) { animation: 240ms ease-out both mp-in; }
   @keyframes mp-out { to { opacity: 0; } }
   @keyframes mp-in { from { opacity: 0; } }
-  html, body { margin: 0; height: 100%; background: #FBF8F1; overflow: hidden; }
+  html, body { margin: 0; height: 100%; background: #2F6A6B; overflow: hidden; }
   #host { position: fixed; inset: 0; }
   #host iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
-  .map-panel .pd-acct--float { visibility: hidden; }   /* the map's panel opens in the same corner: its × must stay reachable */
-  noscript p { font: 16px/1.7 "Noto Sans TC", "PingFang TC", sans-serif; padding: 24px; color: #2E2D2B; }
+  /* 清單開在同一個角落：關閉鈕要按得到。手機走進某塊地時，那個角落是「課程清單」鈕；電腦版由地圖把那顆鈕往左讓（hud.acct） */
+  .map-list .pd-acct--float { visibility: hidden; }
+  @media (max-width: 767px) { .map-in .pd-acct--float { visibility: hidden; } }
+  /* 登入鈕（登入後是頭像和名字）：跟旁邊的「課程清單」同一塊木牌，圖由地圖裁好送來 */
+  .pd-acct--float { top: max(calc(20 * var(--px)), env(safe-area-inset-top)); gap: 10px; }
+  .pd-acct--float .pd-acct-btn { margin: 0; }
+  .pd-acct--float .pd-acct-btn .pd-acct-chip, .pd-acct--float .pd-acct-btn:hover .pd-acct-chip { box-sizing: border-box; height: calc(46 * var(--px)); padding: 0 calc(24 * var(--px)) calc(2 * var(--px)); font-size: calc(17 * var(--px)); letter-spacing: 0; color: #FFEFC9; text-shadow: 0 1px 2px rgba(25, 10, 0, .9); background: linear-gradient(#8A5A38, #6B4022); border: 2px solid #4A2A14; border-radius: 10px; box-shadow: none; }
+  .pd-acct--float .pd-acct-btn .pd-acct-chip.is-in { padding: 0 calc(20 * var(--px)) calc(2 * var(--px)) calc(18 * var(--px)); } .pd-acct--float .pd-acct-chip .pd-acct-ico { color: inherit; }
+  .pd-acct--float .pd-acct-team { --plank: var(--plank-on); --pc: #FFCE26; } .pd-acct--float .pd-acct-btn.pd-acct-team .pd-acct-chip { color: #3A210C; text-shadow: 0 1px 0 rgba(255, 228, 165, .6); }   /* 團隊帳號多一顆「內版」：金色木牌 */
+  .map-wood .pd-acct--float .pd-acct-btn .pd-acct-chip { border: 2px solid transparent; border-image: var(--plank, var(--plank-ui, var(--plank-off))) 30% 15% fill / calc(15 * var(--px)) calc(26 * var(--px)) stretch; background: linear-gradient(var(--pc, #854314), var(--pc, #854314)) center/calc(100% - 24px) calc(100% - 10px) no-repeat border-box; filter: drop-shadow(0 4px 2px rgba(40, 20, 8, .42)); }
+  .map-wood .pd-acct--float .pd-acct-btn:hover .pd-acct-chip { filter: drop-shadow(0 4px 2px rgba(40, 20, 8, .42)) brightness(1.08); }
+  .pd-acct--float .pd-acct-btn:focus-visible .pd-acct-chip { outline: 3px solid #FFD45C; outline-offset: 3px; box-shadow: 0 0 0 3px rgba(43, 25, 5, .85); border-radius: 8px; }
+  @media (max-width: 767px) { .pd-acct--float { top: max(8px, env(safe-area-inset-top)); right: 10px; } .pd-acct--float .pd-acct-btn .pd-acct-chip, .pd-acct--float .pd-acct-btn:hover .pd-acct-chip { height: 44px; padding: 0 16px 2px; font-size: 16px; } .map-wood .pd-acct--float .pd-acct-btn .pd-acct-chip { border-image-width: 13px 20px; } }
+  noscript p { font: 16px/1.7 "Noto Sans TC", "PingFang TC", sans-serif; padding: 24px; color: #FFF6E0; } noscript a { color: inherit; }
 </style>
 </head>
 <body>
@@ -41,36 +55,40 @@
 <noscript><p>學習地圖需要啟用 JavaScript。<a href="simple.html">返回首頁</a></p></noscript>
 <script src="../../routes.js"></script>
 <script src="../../../roadmap8.js"></script>
+<script src="../../../mindmap/map-data.js"></script>
+<script src="../../../mindmap/progress.js"></script>
 <script src="map/map-chrome.js"></script>
 <script src="../../../account/endpoint.js" defer></script>
 <script src="../../../account/account.js" defer></script>
 <script src="../../../account/account-ui.js" defer></script>
 <script>
 (() => {
-  const Q = new URLSearchParams(location.search), SEEN = 'paradigm.f4.mapSeen';
-  const mode = Q.get('mapmode'), from = Q.get('from');
-  const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let seen = false; try { seen = !!sessionStorage.getItem(SEEN) && !Q.has('mapgrow'); } catch (e) { seen = false; }
-  // the map draws itself the first time this session; after that (and in option C) it is simply there
-  const grow = mode !== 'c' && !seen && !REDUCED;
+  // 換頁的淡入淡出只有回首頁才播。課程頁、評估頁沒開換頁動畫，照播的話瀏覽器會在那一頁丟 InvalidStateError（跟首頁的 switch-fx.js 同一條規則）
+  addEventListener('pageswap', (e) => {
+    const vt = e.viewTransition; if (!vt) return;
+    let to = ''; try { to = new URL(e.activation.entry.url).pathname; } catch (x) { to = ''; }
+    if (to.replace(/[^/]*$/, '') === location.pathname.replace(/[^/]*$/, '') && !/\/quiz(\.html)?$/.test(to)) return;
+    [vt.ready, vt.finished, vt.updateCallbackDone].forEach((p) => p && p.catch(() => {})); vt.skipTransition();
+  });
+  const Q = new URLSearchParams(location.search), from = Q.get('from'), root = document.documentElement;
   const host = document.getElementById('host');
-  const frame = document.createElement('iframe'); frame.title = 'AI 學習地圖'; frame.src = 'map/embed.html' + (grow ? '' : '?still');
+  const frame = document.createElement('iframe'); frame.title = 'AI 學習地圖'; frame.src = 'map/embed.html';
   host.appendChild(frame);
-  try { sessionStorage.setItem(SEEN, '1'); } catch (e) { /* fine */ }
   // the way back: to the page you came from if it was the home page (keeps its state), else to the home page
-  const home = (from === 'simple' ? 'simple.html' : from === '3d' ? 'index.html?view=3d' : 'index.html') + (mode ? (from === '3d' ? '&' : '?') + 'mapmode=' + mode : '');
+  const home = from === 'simple' ? 'simple.html' : from === '3d' ? 'index.html?view=3d' : 'index.html';
   let ref = ''; try { ref = new URL(document.referrer).pathname.replace(/[^/]*$/, ''); } catch (e) { ref = ''; }
-  const sameFolder = ref === location.pathname.replace(/[^/]*$/, '') && history.length > 1;
-  const leave = () => { if (sameFolder) history.back(); else location.href = home; };
-  const chrome = MapChrome.mount(host, frame, { closeLabel: '← 返回首頁', onClose: leave });
+  const sameFolder = ref === location.pathname.replace(/[^/]*$/, '') && history.length > 1 && !Q.has('deep');
+  const leave = () => { if (sameFolder) history.go(-1 - chrome.deep); else location.href = home; };   // 在地圖裡進了幾層就多退幾格，按一次就回到首頁
+  const chrome = MapChrome.mount(host, frame, { closeLabel: '← 返回首頁', onClose: leave, acct: true });
+  let first = !(history.state && history.state.mapAt);   // 重新整理、從課程頁按返回：留在原來那條路，不再走去下一課
   addEventListener('message', (e) => {
     if (e.origin !== location.origin || e.source !== frame.contentWindow || !e.data) return;
-    if (e.data.t === 'map:ready') chrome.sync(); else if (e.data.t === 'map:close') leave();
-    else if (e.data.t === 'map:panel') document.documentElement.classList.toggle('map-panel', !!e.data.key);
+    if (e.data.t === 'map:ready') { chrome.sync(); if (first && Q.get('go') === 'next') chrome.next(); first = false; }
+    else if (e.data.t === 'map:wood') { root.classList.add('map-wood'); for (const k of ['off', 'on', 'ui']) root.style.setProperty('--plank-' + k, `url(${e.data[k]})`); chrome.moved(); }   // 登入鈕變大了，地圖裡的鈕要重新讓位
+    else if (e.data.t === 'map:close') leave();
+    else if (e.data.t === 'map:panel') { const k = String(e.data.key || ''); root.classList.toggle('map-list', k.startsWith('p:')); root.classList.toggle('map-in', k.startsWith('t:')); }
   });
-  addEventListener('keydown', (e) => { if (e.key === 'Escape') leave(); });
-  addEventListener('storage', (e) => { if (e.key === 'pd-done' || e.key === 'paradigm.f4') chrome.sync(); });
-  addEventListener('pageshow', (e) => { if (e.persisted) chrome.sync(); });
+  addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (chrome.key) chrome.post({ t: 'map:esc' }); else leave(); });
 })();
 </script>
 </body>

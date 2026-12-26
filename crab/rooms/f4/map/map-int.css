@@ -1,4 +1,5 @@
-/* Learning-map integration options (map-int.js). Only active when <html data-mapmode="a|b|c">. */
+/* 浮在地圖上的三顆鈕：基本排法（map-chrome.js；首頁捲軸和 ../map.html 共用）。木牌的長相在 map-scroll.css 最後面，蓋過這裡的顏色和大小。
+   data-mapmode="a|b|c" 那幾段是更早的三種擺法，現在沒有頁面在用。 */
 
 /* ---- the floating controls over the framed map (also used by ../map.html) ---- */
 .mc { position: absolute; left: 18px; bottom: 12px; z-index: 3; display: flex; gap: 8px; align-items: center; max-width: calc(100% - 36px);

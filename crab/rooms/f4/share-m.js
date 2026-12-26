@@ -1,6 +1,6 @@
 /* 手機直式的「分享圖片」入口（2026-11-23，Thomas：手機直式也要能分享）。
    手機直式沒有佈置模式，多半也沒有 3D（只有海報），所以這裡不拍書桌：用預先拍好的三張圖（img/share-*.webp，
-   由 src/share-pics.cjs 產生，鏡頭跟電腦版的分享卡一樣）加上你的進度，排成同樣的學員證／雜誌封面。
+   由 src/poster-shot.mjs 產生，鏡頭跟電腦版的分享卡一樣）加上你的進度，排成同樣的學員證／雜誌封面。
    右下角一顆小按鈕 → 從下面升起兩張預覽 → 點哪張就打開系統的分享選單（不能分享的瀏覽器改成下載）。
    只在窄畫面（≤767px，跟 index.html 藏起書桌開關的寬度一樣）出現；寬畫面走 decor.js 的佈置模式。 */
 import { STYLES, stats, compose, fileOf, CAN_SHARE, download } from './share-card.js';

@@ -1,5 +1,5 @@
 /* 帳號（網頁端的邏輯，不含畫面）：window.PD_ACCOUNT
-   各頁照舊直接寫 localStorage（pd-done、pd-quiz、pd-chapters、pd-awards、pd-visits、pd-time、paradigm.f4 的 done.t1、paradigm.decor 的 paid），
+   各頁照舊直接寫 localStorage（pd-done、pd-quiz、pd-chapters、pd-awards、pd-visits、pd-time、pd-won、paradigm.f4 的 done.t1、paradigm.decor 的 paid），
    這支像照鏡子：定時把那幾份跟帳號伺服器取聯集、兩邊補齊（設計文件第 13 節）。
    最重要的一條：絕不能把頁面弄壞、絕不能把一個帳號的進度搬進另一個帳號、伺服器一時出錯也不能把畫面上的東西清掉。
    一般的 <script defer> 載入；之後才動態插進來也可以；不小心載兩次，第二次什麼都不做。 */
@@ -15,12 +15,13 @@
   var LIM = { earned: 150, paid: 150, days: 200, streak: 20, chars: 12000, memo: 300 };
   var K = { on: 'paradigm.account.on', acct: 'paradigm.account', owner: 'paradigm.account.owner', pending: 'paradigm.account.pending',
     state: 'paradigm.account.state', base: 'paradigm.account.base' };
-  var M = { done: 'pd-done', quiz: 'pd-quiz', ch: 'pd-chapters', aw: 'pd-awards', vis: 'pd-visits', time: 'pd-time', f4: 'paradigm.f4', decor: 'paradigm.decor' };
-  var MIRROR = [M.done, M.quiz, M.ch, M.aw, M.vis, M.time, M.f4, M.decor];
+  var M = { done: 'pd-done', quiz: 'pd-quiz', ch: 'pd-chapters', aw: 'pd-awards', vis: 'pd-visits', time: 'pd-time', f4: 'paradigm.f4', decor: 'paradigm.decor',
+    won: 'pd-won' };   // 主題成果的旗子 {課的代號: 插旗的時間}，地圖頁寫的。記那個主題裡一堂課的代號（mindmap/progress.js 的 codes），主題換編號也不會跑掉
+  var MIRROR = [M.done, M.quiz, M.ch, M.aw, M.vis, M.time, M.f4, M.decor, M.won];
   // 認得的錯誤代碼；其他的（server、5xx、不是 JSON）一律當作連不上
   var KNOWN = ['auth', 'closed', 'origin', 'team', 'key', 'bad', 'nolesson', 'noitem', 'owned', 'poor', 'slot', 'big', 'busy'];
   var NET = { ok: false, error: 'net' };
-  var DAY = /^\d{4}-\d\d-\d\d$/, ID = /^[^:@\s]+$/;
+  var DAY = /^\d{4}-\d\d-\d\d$/, ID = /^[^:@\s]+$/, CODE = /^L\d{3,4}$/;   // CODE 跟伺服器 上線/api/src/earn.js 的 WON 同一個格式
   var noop = function () {};
   var now = function () { return Date.now(); };
   var pad = function (n) { return (n < 10 ? '0' : '') + n; };
@@ -54,7 +55,15 @@
   function doneList() { var d = get(M.done, []); return Array.isArray(d) ? d.filter(function (x) { return typeof x === 'string'; }) : []; }
   function t1() { var f = obj(M.f4); return f && isObj(f.done) && f.done.t1 > 0 ? f.done.t1 : 0; }
 
-  // 這台的紀錄：{earned:{名字:1}, paid:{名字:1}, days:{日期:秒}}
+  // 旗子只認格式對的 {L001: 插旗的時間}，其他的略過；沒有（舊的伺服器沒有這一欄）就是空的
+  function flags(w) {
+    var out = {};
+    if (isObj(w)) Object.keys(w).forEach(function (t) { if (CODE.test(t) && w[t] > 0) out[t] = Math.floor(w[t]); });
+    return out;
+  }
+  var isWon = function (n) { return n.indexOf('won:') === 0; };
+
+  // 這台的紀錄：{earned:{名字:1}, paid:{名字:1}, days:{日期:秒}, won:{課的代號:時間}}；旗子在 earned 裡也有一筆 won:L001
   function snapshot() {
     var earned = {}, paid = {}, days = {};
     var add = function (n) { if (n.length <= 60) earned[n] = 1; };
@@ -66,13 +75,15 @@
       if (ID.test(id) && Array.isArray(c[id])) c[id].forEach(function (i) { if (i === Math.floor(i) && i >= 0 && i < 100) add('chapter:' + id + ':' + i); });
     });
     if (t1()) add('task:t1');
+    var won = flags(obj(M.won));
+    Object.keys(won).forEach(function (t) { add('won:' + t); });
     Object.keys(obj(M.aw) || {}).forEach(function (k) { if (k.indexOf('streak:') === 0) add(k); });
     var d = obj(M.decor);
     (d && Array.isArray(d.paid) ? d.paid : []).forEach(function (n) { if (typeof n === 'string' && n.length <= 60) paid[n] = 1; });
     Object.keys(obj(M.vis) || {}).forEach(function (k) { if (DAY.test(k)) days[k] = 0; });
     var t = obj(M.time), td = t && isObj(t.days) ? t.days : {};
     Object.keys(td).forEach(function (k) { if (DAY.test(k)) days[k] = Math.max(days[k] || 0, Math.floor(Math.min(86400, Math.max(0, +td[k] || 0)))); });
-    return { earned: earned, paid: paid, days: days };
+    return { earned: earned, paid: paid, days: days, won: won };
   }
 
   // 每個 merge 只「加」；真的有加才寫
@@ -118,6 +129,12 @@
     t.days = td; t.total = total;
     save(M.time, t);
   }
+  // 旗子兩邊都有就留早的；這台剛拿掉、還沒送到的不補
+  function mergeWon(won, skip) {
+    var w = obj(M.won) || {}, n = 0;
+    Object.keys(won).forEach(function (t) { if (skip.indexOf('won:' + t) < 0 && !(w[t] > 0 && w[t] <= won[t])) { w[t] = won[t]; n++; } });
+    if (n) save(M.won, w);
+  }
   function mergePaid(names) {
     var d = obj(M.decor), cur = d && Array.isArray(d.paid) ? d.paid : [];
     var add = names.filter(function (n) { return cur.indexOf(n) < 0; });
@@ -126,24 +143,35 @@
     save(M.decor, d);
   }
 
-  // 登出、刪除帳號、換人：上面那幾份全清（pd-time 的 lessons 留著），清完才通知
+  // 每一課的答題紀錄（課程頁寫的 pd-quiz-…，不送伺服器）：不清的話，下一個人開同一課會接著上一個人的答案，還會被算成過關
+  function answers() {
+    var out = [], i, k;
+    try { for (i = 0; i < window.localStorage.length; i++) { k = window.localStorage.key(i); if (k && k.indexOf('pd-quiz-') === 0) out.push(k); } } catch (e) { /* 拿不到就算了 */ }
+    return out;
+  }
+  // 首頁那份（paradigm.f4）裡跟人有關的：程度評估的結果、勾過的課、60 秒體驗。剩下的 visits 是這台瀏覽器來過幾次，留著
+  var MINE = ['self', 'known', 'start', 'level', 'goal', 'quiz', 'done', 'log', 'last'];
+  // 登出、刪除帳號、換人：上面那幾份全清（pd-time 的 lessons 留著），清完才通知。pd-map-seen：地圖記的「過關動畫播過了」
   function wipe() {
-    [M.done, M.quiz, M.ch, M.aw, M.vis, M.decor].forEach(function (k) { if (raw(k) != null) save(k, null); });
+    [M.done, M.quiz, M.ch, M.aw, M.vis, M.decor, M.won, 'pd-map-seen'].concat(answers()).forEach(function (k) { if (raw(k) != null) save(k, null); });
     var t = obj(M.time);
     if (t && (has.call(t, 'days') || has.call(t, 'total'))) {
       delete t.days; delete t.total;
       var rest = Object.keys(t), empty = rest.length === 0 || (rest.length === 1 && isObj(t.lessons) && !Object.keys(t.lessons).length);
       save(M.time, empty ? null : t);
     } else if (raw(M.time) != null && !t) save(M.time, null);
-    var f = obj(M.f4);
-    if (f && isObj(f.done) && has.call(f.done, 't1')) { delete f.done.t1; save(M.f4, f); }
+    // 只剩空的 {} 也寫回去、不拿掉整份：開著的首頁讀到它，才知道手上的要歸零
+    var f = obj(M.f4), mine = f ? MINE.filter(function (k) { return has.call(f, k); }) : [];
+    if (mine.length) { mine.forEach(function (k) { delete f[k]; }); save(M.f4, f); }
+    // 這個分頁暫存的：地圖走到哪條路、首頁兩個版本交接的進度、測驗完要帶去哪
+    ['pd-map-at', M.f4 + '.carry', M.f4 + '.route'].forEach(function (k) { try { window.sessionStorage.removeItem(k); } catch (e) { /* 不給存就沒有東西要清 */ } });
     [K.base, K.pending, K.owner, K.state].forEach(del);
     notify();
   }
 
-  /* ---------------------------------------------------------------- 上次對完時的樣子、待送的取消完成 */
+  /* ---------------------------------------------------------------- 上次對完時的樣子、待送的取消完成（課號）和拿掉的旗子（won:L001） */
   function base() {
-    var b = obj(K.base) || {}, out = { earned: {}, paid: {}, days: isObj(b.days) ? b.days : {} };
+    var b = obj(K.base) || {}, out = { earned: {}, paid: {}, days: isObj(b.days) ? b.days : {}, won: isObj(b.won) ? b.won : {} };
     (Array.isArray(b.earned) ? b.earned : []).forEach(function (n) { out.earned[n] = 1; });
     (Array.isArray(b.paid) ? b.paid : []).forEach(function (n) { out.paid[n] = 1; });
     // 伺服器不收的：{名字或日期: 上次送的時間}，一小時內不再送
@@ -166,15 +194,16 @@
   }
   var fresh = function (m, k) { return has.call(m, k) && now() - m[k] < HOUR; };
   function pending() { var p = get(K.pending, []); return Array.isArray(p) ? p.filter(function (x) { return typeof x === 'string'; }) : []; }
-  // 取消完成送到了（或送不了）：清單和 base 都拿掉那一課
+  var nameOf = function (id) { return isWon(id) ? id : 'lesson:' + id; };
+  // 取消完成、拿掉旗子送到了（或送不了）：清單和 base 都拿掉那一筆
   function forget(id) {
     put(K.pending, pending().filter(function (x) { return x !== id; }));
     var b = obj(K.base);
-    if (b && Array.isArray(b.earned)) { b.earned = b.earned.filter(function (n) { return n !== 'lesson:' + id; }); put(K.base, b); }
+    if (b && Array.isArray(b.earned)) { b.earned = b.earned.filter(function (n) { return n !== nameOf(id); }); put(K.base, b); }
   }
   // 伺服器回來的 state（一定是這個人、這個 token 成功的回應）：只往瀏覽器補。
-  // 「少了什麼」絕不拿來推論要刪。唯一會減的是伺服器明講的 state.undone（別台按了取消完成），
-  // 而且只在這台已經對過那一課（base 有）時；這台剛完成、還沒送的照留照送。
+  // 「少了什麼」絕不拿來推論要刪。唯一會減的是伺服器明講的 state.undone（別台按了取消完成、拿掉旗子），
+  // 而且只在這台已經對過那一筆（base 有）時；這台剛完成、還沒送的照留照送。
   function apply(st) {
     var prev = base();
     var list = Array.isArray(st.earned) ? st.earned.filter(function (e) { return e && typeof e.key === 'string'; }) : [];
@@ -189,16 +218,19 @@
     var days = {};
     if (isObj(st.days)) Object.keys(st.days).forEach(function (k) { if (DAY.test(k) && typeof st.days[k] === 'number') days[k] = st.days[k]; });
     var paidNames = list.filter(function (e) { return e.paid; }).map(function (e) { return e.key; });
-    var keys = list.map(function (e) { return e.key; }), had = doneList();
-    var undone = (Array.isArray(st.undone) ? st.undone : []).filter(function (n) { return typeof n === 'string' && n.indexOf('lesson:') === 0; });
+    var won = flags(st.won);   // 旗子不值代幣，伺服器另外放一欄；舊的伺服器沒有
+    var keys = list.map(function (e) { return e.key; }).concat(Object.keys(won).map(function (t) { return 'won:' + t; })), had = doneList();
+    var undone = (Array.isArray(st.undone) ? st.undone : []).filter(function (n) { return typeof n === 'string' && (n.indexOf('lesson:') === 0 || isWon(n)); });
     var away = had.filter(function (id) { return undone.indexOf('lesson:' + id) >= 0 && prev.earned['lesson:' + id]; });
     if (away.length) save(M.done, had.filter(function (id) { return away.indexOf(id) < 0; }));
-    mergeDone(lessons, pending()); mergeQuiz(quiz); mergeChapters(ch); mergeT1(task, st.t1); mergeAwards(aw); mergeDays(days); mergePaid(paidNames);
+    var flagged = obj(M.won) || {}, down = Object.keys(flagged).filter(function (t) { return undone.indexOf('won:' + t) >= 0 && prev.earned['won:' + t]; });
+    if (down.length) { down.forEach(function (t) { delete flagged[t]; }); save(M.won, flagged); }
+    mergeDone(lessons, pending()); mergeWon(won, pending()); mergeQuiz(quiz); mergeChapters(ch); mergeT1(task, st.t1); mergeAwards(aw); mergeDays(days); mergePaid(paidNames);
     // base 就是伺服器這次回的（伺服器沒有的下次照送）；伺服器後來收下的，從不收清單拿掉
     var skip = {}, skipDays = {};
     Object.keys(prev.skip).forEach(function (k) { if (keys.indexOf(k) < 0) skip[k] = prev.skip[k]; });
     Object.keys(prev.skipDays).forEach(function (k) { if (!has.call(days, k)) skipDays[k] = prev.skipDays[k]; });
-    put(K.base, { earned: keys, paid: paidNames, days: days, skip: skip, skipDays: skipDays });
+    put(K.base, { earned: keys, paid: paidNames, days: days, won: won, skip: skip, skipDays: skipDays });
     lastPull = now();
     meta(st);
     notify();
@@ -294,11 +326,13 @@
 
   /* ---------------------------------------------------------------- 對一次：先送取消完成，再分包送多出來的，最後以回來的 state 補齊 */
   function diff(snap, b) {
-    var earned = Object.keys(snap.earned).filter(function (n) { return !b.earned[n] && !fresh(b.skip, n); });
+    // 旗子：伺服器有了，但這台插得更早，也要送（伺服器留早的）
+    var early = function (n) { return isWon(n) && snap.won[n.slice(4)] < b.won[n.slice(4)]; };
+    var earned = Object.keys(snap.earned).filter(function (n) { return (!b.earned[n] || early(n)) && !fresh(b.skip, n); });
     // 伺服器沒有那一筆就標不了 paid，不送
     var paid = Object.keys(snap.paid).filter(function (n) { return !b.paid[n] && (b.earned[n] || earned.indexOf(n) >= 0); });
     var days = Object.keys(snap.days).filter(function (d) { return (!has.call(b.days, d) || snap.days[d] > b.days[d]) && !fresh(b.skipDays, d); });
-    return { earned: earned, paid: paid, days: days, secs: snap.days };
+    return { earned: earned, paid: paid, days: days, secs: snap.days, won: snap.won };
   }
   function pack(d) {
     var out = [], cur = null, empty = JSON.stringify({ earned: [], paid: [], days: {} }).length;
@@ -309,7 +343,10 @@
       put1(cur.body); cur.n[kind]++; cur.len += cost; if (streak) cur.n.streak++;
     }
     d.days.forEach(function (k) { add('days', k, JSON.stringify(k).length + String(d.secs[k]).length + 2, function (b) { b.days[k] = d.secs[k]; }); });
-    d.earned.forEach(function (n) { add('earned', n, JSON.stringify(n).length + 1, function (b) { b.earned.push(n); }, n.indexOf('streak:') === 0); });
+    d.earned.forEach(function (n) {
+      var t = isWon(n) ? n.slice(4) : '';   // 旗子多帶插旗的時間（有旗子才有 won 這一欄）
+      add('earned', n, JSON.stringify(n).length + (t ? 32 : 1), function (b) { b.earned.push(n); if (t) (b.won = b.won || {})[t] = d.won[t]; }, n.indexOf('streak:') === 0);
+    });
     d.paid.forEach(function (n) { add('paid', n, JSON.stringify(n).length + 1, function (b) { b.paid.push(n); }); });
     return out.map(function (c) { return c.body; });
   }
@@ -318,6 +355,7 @@
   function remember(body, st) {
     var keys = {}, sd = isObj(st.days) ? st.days : {}, t = now();
     (Array.isArray(st.earned) ? st.earned : []).forEach(function (e) { if (e && typeof e.key === 'string') keys[e.key] = 1; });
+    Object.keys(flags(st.won)).forEach(function (t2) { keys['won:' + t2] = 1; });
     memo(function (s, d) {
       body.earned.forEach(function (n) { if (!keys[n]) s[n] = t; });
       Object.keys(body.days).forEach(function (k) { if (!has.call(sd, k)) d[k] = t; });
@@ -328,7 +366,7 @@
   function run(tok, o) {
     if (!alive(tok)) { if (token === tok && A.status === 'in') drop(); return Promise.resolve({ ok: false, error: 'auth' }); }
     var snap = snapshot(), p = pending(), keep = o.keep, b = base(), day = today();
-    var dels = p.filter(function (id) { return !snap.earned['lesson:' + id]; });   // 又完成了的就不刪
+    var dels = p.filter(function (id) { return !snap.earned[nameOf(id)]; });   // 又完成了、又插回去的就不刪
     if (dels.length !== p.length) put(K.pending, dels);
     // 這台已經沒有的就不用記著不收
     if (Object.keys(b.skip).some(function (k) { return !snap.earned[k]; }) || Object.keys(b.skipDays).some(function (k) { return !has.call(snap.days, k); })) {
@@ -345,7 +383,7 @@
     // 沒東西要送：還沒拿過伺服器的 state（開頁面），或離上次拿到超過 5 分鐘，才問一次；收起、關頁面時不問
     if (!dels.length && !packs.length && (keep || (lastPull && now() - lastPull < PULL_EVERY))) return Promise.resolve({ ok: true });
     var steps = dels.map(function (id) {
-      return function () { return call('DELETE', '/earned/' + encodeURIComponent('lesson:' + id), null, tok, keep).then(function (r) { return Object.assign({ id: id }, r); }); };
+      return function () { return call('DELETE', '/earned/' + encodeURIComponent(nameOf(id)), null, tok, keep).then(function (r) { return Object.assign({ id: id }, r); }); };
     }).concat(packs.map(function (body) { return function () { return call('POST', '/sync', body, tok, keep).then(function (r) { return Object.assign({ body: body }, r); }); }; }));
     if (!steps.length) steps.push(function () { return call('GET', '/me', null, tok, keep); });
     var i = 0, bad = null;
@@ -447,10 +485,11 @@
   }
   function leave() { wipe(); setGuest(); emit(); }
   // 這台還有幾筆伺服器沒收到：完成、代幣交過了沒、哪天有來、待送的取消完成。
-  // 伺服器明講不收的（不收清單裡的）不算；只差某天多學了幾秒也不算
+  // 伺服器明講不收的（不收清單裡的）不算；只差某天多學了幾秒也不算。
+  // 旗子例外：會不收只有一種可能，伺服器還沒更新到認得旗子，登出就真的不見了，所以照算
   function unsent() {
     var snap = snapshot(), b = base(), n = pending().length;
-    Object.keys(snap.earned).forEach(function (k) { if (!b.earned[k] && !has.call(b.skip, k)) n++; });
+    Object.keys(snap.earned).forEach(function (k) { if (!b.earned[k] && (isWon(k) || !has.call(b.skip, k))) n++; });
     Object.keys(snap.paid).forEach(function (k) { if (!b.paid[k] && b.earned[k]) n++; });
     Object.keys(snap.days).forEach(function (k) { if (!has.call(b.days, k) && !has.call(b.skipDays, k)) n++; });
     return n;
@@ -493,19 +532,28 @@
     });
   });
   A.syncNow = safe(function () { return syncNow(); });
-  // 取消完成只能從這裡：從 pd-done 拿掉、記進待送清單、送 DELETE（送到才拿掉）。完成：反悔就從清單拿掉，再對一次
-  A.lessonDone = safe(function (id, on) {
+  // 取消只能從這裡：從這台的紀錄拿掉（take）、記進待送清單、送 DELETE（送到才拿掉）。又有了：反悔就從清單拿掉，再對一次
+  function mark(id, on, take) {
     if (A.status === 'off') return Promise.resolve({ ok: false, error: 'off' });
-    id = String(id);
     var p = pending();
     if (on) { if (p.indexOf(id) >= 0) put(K.pending, p.filter(function (x) { return x !== id; })); }
     else {
-      var d = doneList();
-      if (d.indexOf(id) >= 0) { save(M.done, d.filter(function (x) { return x !== id; })); notify(); }
+      take(); notify();
       // 沒登入、這台也不屬於誰：伺服器上沒有東西要刪
       if (p.indexOf(id) < 0 && (A.status === 'in' || get(K.owner, null) != null)) put(K.pending, p.concat([id]));
     }
     return syncNow();
+  }
+  // 完成本課／取消完成
+  A.lessonDone = safe(function (id, on) {
+    id = String(id);
+    return mark(id, on, function () { var d = doneList(); if (d.indexOf(id) >= 0) save(M.done, d.filter(function (x) { return x !== id; })); });
+  });
+  // 主題成果插旗／拿掉旗子，t 是課的代號 'L001'。拿掉一定要叫 topicWon(t, false)：只刪 pd-won 裡的 key，下次對帳會被補回來。
+  // 插旗由頁面自己寫 pd-won，叫 topicWon(t, true) 只是馬上送（不叫也會在 2 秒後送）
+  A.topicWon = safe(function (t, on) {
+    if (!CODE.test(t)) return Promise.resolve({ ok: false, error: 'bad' });
+    return mark('won:' + t, on, function () { var w = obj(M.won); if (w && has.call(w, t)) { delete w[t]; save(M.won, w); } });
   });
   // 頁面已經自己寫好紀錄了，這裡只是馬上對一次
   A.firstTaskDone = A.syncNow;

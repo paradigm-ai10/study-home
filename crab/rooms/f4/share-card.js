@@ -7,19 +7,16 @@ const DEV = /^(localhost|127\.|\[::1\]|.*\.localhost$)/.test(location.hostname);
 /* what the card says about you: which role you are working toward and how far (first-release lessons in that role's topics),
    the lesson you finished last, and the time spent on lesson pages (pd-time, written by the lesson pages). `over` is for testing. */
 export function stats(over) {
-  const M8 = window.ROADMAP8 || {}, first = new Set(M8.first || []), title = {}, topicOf = {};
-  (M8.topics || []).forEach((t) => (t.all || []).forEach(([id, ti]) => { title[id] = ti; topicOf[id] = t.id; }));
-  let done = []; try { done = JSON.parse(localStorage.getItem('pd-done') || '[]'); } catch (e) { done = []; }
+  const M8 = window.ROADMAP8 || {}, first = M8.first || [], P = window.PD_PROGRESS;
+  const { pass: done, beat, last } = P.now(over && over.done && { done: over.done });   // done＝會了的課（含程度評估勾的）、beat＝真的過關的，跟學習地圖同一個算法（mindmap/progress.js）
   let secs = 0; try { secs = +(JSON.parse(localStorage.getItem('pd-time') || '{}') || {}).total || 0; } catch (e) { secs = 0; }
-  if (over) { if (over.done) done = over.done; if (over.secs != null) secs = over.secs; }
-  done = done.filter((id) => title[id]);
-  const roles = (M8.roles || []).map((r) => { const ids = [...first].filter((id) => r.topics.includes(topicOf[id])); return { name: r.name, total: ids.length, n: ids.filter((id) => done.includes(id)).length }; }).filter((r) => r.total);
+  if (over && over.secs != null) secs = over.secs;
+  const roles = (M8.roles || []).map((r) => { const ids = first.filter((id) => r.topics.includes((P.lesson(id) || {}).topic)); return { name: r.name, total: ids.length, n: ids.filter((id) => done.includes(id)).length }; }).filter((r) => r.total);
   const role = roles.find((r) => r.n < r.total) || roles[roles.length - 1] || { name: 'AI Power User', total: 0, n: 0 };
   const m = Math.floor(secs / 60), time = m < 1 ? '' : m < 60 ? `${m} 分鐘` : `${Math.floor(m / 60)} 小時${m % 60 ? ` ${m % 60} 分` : ''}`;
-  const last = done[done.length - 1];
   let per = {}; try { per = (JSON.parse(localStorage.getItem('pd-time') || '{}') || {}).lessons || {}; } catch (e) { per = {}; }
   if (over && over.per) per = over.per;
-  return { role, lessons: done.length, time, last: last ? title[last] : '', list: done.map((id) => ({ id, title: title[id], min: Math.round((+per[id] || 0) / 60) })) };
+  return { role, lessons: done.length, beat: beat.length, time, last: last ? P.lesson(last).title : '', list: done.map((id) => ({ id, title: P.lesson(id).title, min: Math.round((+per[id] || 0) / 60) })) };
 }
 /* one card, 1080×1920. pic ＝ the desk picture for this style (magazine 1080×1920, pass 720×600); back ＝ the desk behind the pass (any size, it is blurred) */
 export function compose(style, st, pic, back) {
@@ -45,12 +42,12 @@ export function compose(style, st, pic, back) {
     g.save(); g.shadowColor = 'rgba(30,18,40,.35)'; g.shadowBlur = 24; g.shadowOffsetY = 4;
     text('PARADIGM', X - 6, 352, `600 ${fs}px ${EN}`, CREAM, { sp: -2 }); g.restore();
     g.fillStyle = CREAM; g.fillRect(X, 380, XR - X, 2);
-    text('AI 學習誌', X, 420, `400 26px ${ZH}`, CREAM, { sp: 7 }); text(`${date}　第 ${st.role.n} 課`, XR, 420, `400 26px ${ZH}`, CREAM, { align: 'right', sp: 1 });
+    text('AI 學習誌', X, 420, `400 26px ${ZH}`, CREAM, { sp: 7 }); text(st.beat ? `${date}　第 ${st.beat} 課` : date, XR, 420, `400 26px ${ZH}`, CREAM, { align: 'right', sp: 1 });
     const low = g.createLinearGradient(0, 1250, 0, 1760); low.addColorStop(0, 'rgba(46,28,44,0)'); low.addColorStop(0.5, 'rgba(46,28,44,.36)'); low.addColorStop(1, 'rgba(46,28,44,.5)'); g.fillStyle = low; g.fillRect(0, 1250, W, H - 1250);
     text(lead, X, 1420, `400 30px ${ZH}`, CREAM, { alpha: 0.9, sp: 4 });
     g.font = `500 104px ${EN}`; text(fit(st.role.name, XR - X), X - 5, 1524, `500 104px ${EN}`, CREAM, { sp: -2.5 });
     ticks(X, 1562, XR - X, 10, SUN, 'rgba(255,244,224,.28)');
-    text(`已完成 ${st.role.n}／${st.role.total} 課`, X, 1628, `400 34px ${ZH}`, CREAM, { sp: 1 }); if (st.time) text(`學習 ${st.time}`, XR, 1628, `400 34px ${ZH}`, CREAM, { align: 'right', sp: 1 });
+    text(`會了 ${st.role.n}／${st.role.total} 課`, X, 1628, `400 34px ${ZH}`, CREAM, { sp: 1 }); if (st.time) text(`學習 ${st.time}`, XR, 1628, `400 34px ${ZH}`, CREAM, { align: 'right', sp: 1 });
     text(SHARE.handle, X, 1690, `600 28px ${EN}`, SUN); text(SHARE.url, XR, 1690, `500 24px ${EN}`, CREAM, { align: 'right', alpha: 0.8 });
   } else if (style === 'pass') {
     /* 學員證：掛繩識別證，大頭照是你的螃蟹，後面是自己的書桌（模糊） */
@@ -69,14 +66,16 @@ export function compose(style, st, pic, back) {
     text(lead, L, cy0 + 826, `400 28px ${ZH}`, GRAPE, { alpha: 0.66, sp: 3 });
     g.font = `500 88px ${EN}`; text(fit(st.role.name, 720), L - 4, cy0 + 918, `500 88px ${EN}`, GRAPE, { sp: -2.2 });
     ticks(L, cy0 + 950, 720, 12, CORAL, 'rgba(58,46,92,.16)');
-    [['已完成', `${st.role.n}／${st.role.total} 課`], ['學習時間', st.time || '剛開始'], ['日期', date]].forEach(([a, b], i) => { const x = L + i * 248; text(a, x, cy0 + 1024, `400 24px ${ZH}`, GRAPE, { alpha: 0.6 }); text(b, x, cy0 + 1070, `400 32px ${ZH}`, GRAPE, { sp: 0.5 }); });
+    [['會了', `${st.role.n}／${st.role.total} 課`], ['學習時間', st.time || '剛開始'], ['日期', date]].forEach(([a, b], i) => { const x = L + i * 248; text(a, x, cy0 + 1024, `400 24px ${ZH}`, GRAPE, { alpha: 0.6 }); text(b, x, cy0 + 1070, `400 32px ${ZH}`, GRAPE, { sp: 0.5 }); });
     barcode(L, cy0 + 1118, 330, 70, GRAPE); text(SHARE.handle, Rr, cy0 + 1170, `600 28px ${EN}`, GRAPE, { align: 'right' });
     text(SHARE.url, W / 2, 1668, `500 26px ${EN}`, CREAM, { align: 'center', alpha: 0.8 });
   }
   return out;
 }
 export const shareText = (st = stats()) => {
-  const a = st.role.n ? `我在 Paradigm AI 學習站完成了 ${st.role.n} 課，${st.role.name} 的進度 ${st.role.n}／${st.role.total}${st.time ? `，學習 ${st.time}` : ''}。` : '我開始在 Paradigm AI 學習站學 AI 了。';
+  // 只測過程度、一課都還沒過的人，不寫過了幾課
+  const how = `${st.role.name} 的進度 ${st.role.n}／${st.role.total}${st.time ? `，學習 ${st.time}` : ''}。`;
+  const a = st.beat ? `我在 Paradigm AI 學習站過了 ${st.beat} 課，${how}` : st.role.n ? `我在 Paradigm AI 學習站測了程度，${how}` : '我開始在 Paradigm AI 學習站學 AI 了。';
   return a + (st.last ? `\n剛學完：${st.last}` : '') + `\n一起來學：https://${SHARE.url}/\n${SHARE.handle}`;
 };
 /* 手機分享選單：觸控裝置而且瀏覽器能分享檔案時，點預覽＝打開系統的分享選單（存到相簿、IG、LINE…）；其他情況下載。 */

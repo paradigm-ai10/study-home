@@ -22,8 +22,8 @@
   window.addEventListener('pageswap', function (e) {
     var vt = e.viewTransition; if (!vt) return;
     var to = ''; try { to = e.activation && e.activation.entry ? e.activation.entry.url : ''; } catch (x) { to = ''; }
-    var here = location.pathname.replace(/[^/]*$/, ''), there = ''; try { there = new URL(to, location.href).pathname.replace(/[^/]*$/, ''); } catch (x) { there = ''; }
-    if (there !== here) { [vt.finished, vt.ready, vt.updateCallbackDone].forEach(function (p) { if (p && p.catch) p.catch(function () {}); }); vt.skipTransition(); }   // only the two versions of this page play the move
+    var here = location.pathname.replace(/[^/]*$/, ''), page = '', there = ''; try { page = new URL(to, location.href).pathname; there = page.replace(/[^/]*$/, ''); } catch (x) { there = ''; }
+    if (there !== here || /\/quiz(\.html)?$/.test(page)) { [vt.finished, vt.ready, vt.updateCallbackDone].forEach(function (p) { if (p && p.catch) p.catch(function () {}); }); vt.skipTransition(); }   // only the two versions of this page (and the map) play the move; quiz.html is in this folder but has no view transition of its own
   });
   window.addEventListener('pagereveal', function (e) {
     var vt = e.viewTransition; if (!vt) { document.documentElement.dataset.fx = 'none'; try { sessionStorage.removeItem(NOTE); } catch (x) {} return; }

@@ -48,6 +48,8 @@
   .wordmark { font: 600 13px/1 var(--en); letter-spacing: .26em; text-decoration: none; padding: 8px 0; }
   .home { text-decoration: none; font-size: 14px; padding: 7px 13px 8px; border-radius: 8px; box-shadow: inset 0 0 0 1.5px var(--grape-3); line-height: 1.2; white-space: nowrap; }
   .home:hover { box-shadow: inset 0 0 0 1.5px var(--grape); background: var(--sheet); }
+  .top nav { display: flex; gap: 8px; }
+  @media (max-width: 340px) { .top { gap: 8px; } .home { padding-left: 9px; padding-right: 9px; } }
 
   .head { padding: clamp(28px, 6vh, 56px) 0 clamp(20px, 4vh, 28px); }
   .head h1 { font-size: clamp(30px, 2.7vw, 38px); line-height: 1.36; letter-spacing: .03em; }
@@ -64,6 +66,15 @@
   .key span { display: inline-flex; align-items: center; gap: 7px; }
   .key i { width: 13px; height: 13px; border-radius: 3px; box-shadow: inset 0 0 0 1.5px rgba(58, 46, 92, .45); }
   .key i.on { background: var(--grape); box-shadow: none; } .key i.ele { border-radius: 50%; }
+  .key [hidden] { display: none; }
+
+  /* 過關的課插一面小紅旗，形狀跟學習地圖上的一樣：左邊細細一條是旗杆（字的顏色），其餘是旗子 */
+  .flag { display: none; align-items: baseline; gap: 6px; font-size: 13.5px; line-height: 1.5; white-space: nowrap; }   /* 旗杆的腳跟字站在同一條線上 */
+  .won .flag { display: inline-flex; }
+  .flag::before, i.won::after { content: ""; --pole: 2px; width: 15px; height: 20px; background: linear-gradient(90deg, currentColor var(--pole), var(--coral) 0);
+    clip-path: polygon(0 0, var(--pole) 0, 100% 28%, var(--pole) 56%, var(--pole) 100%, 0 100%); }
+  .strip i.won, .key i.won { position: relative; background: var(--sun); box-shadow: none; color: var(--grape); }
+  i.won::after { --pole: 1.5px; position: absolute; left: 4px; bottom: 2px; width: 12px; height: 14px; }
 
   .live-tag { display: inline-block; font-size: 12.5px; line-height: 1.5; padding: 1px 9px 2px; border-radius: 99px; background: var(--grape); color: var(--cream); white-space: nowrap; }
   .soon { font-size: 13px; color: var(--grape-3); white-space: nowrap; }
@@ -81,6 +92,8 @@
     box-shadow: 0 3px 0 rgba(58, 46, 92, .16); transition: translate 90ms ease-out, box-shadow 90ms ease-out; }
   .now a.card:hover { translate: 0 -2px; box-shadow: 0 5px 0 rgba(58, 46, 92, .2); }
   .now .num { font-size: 22px; line-height: 1.2; }
+  .now a.card { position: relative; } .now .flag { position: absolute; top: 20px; right: 18px; }
+  .topic .flag { margin-right: 12px; }
   .now h3 { font-size: 17.5px; line-height: 1.5; }
   .now .of { font-size: 13.5px; color: var(--grape-2); display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
   .now .go { justify-self: start; margin-top: 6px; background: var(--sun); padding: 6px 14px 7px; border-radius: 8px; font-size: 14.5px; line-height: 1.3; box-shadow: 0 2px 0 #c9942a; }
@@ -125,14 +138,14 @@
 <div class="wrap">
   <header class="top">
     <a class="wordmark" href="../crab/rooms/f4/index.html">PARADIGM</a>
-    <a class="home" href="../crab/rooms/f4/index.html">← 回首頁</a>
+    <nav><a class="home" href="../crab/rooms/f4/index.html#map">回地圖</a><a class="home" href="../crab/rooms/f4/index.html">← 回首頁</a></nav>
   </header>
   <main>
     <section class="head" style="margin-top:0">
       <h1>課程總覽</h1>
       <p id="lead">全部課程都列在這一頁，已經上線的排在最前面，可以直接點進去上課。</p>
       <div class="strip" id="strip" aria-hidden="true"></div>
-      <p class="key" id="key" hidden><span><i class="on"></i>已上線</span><span><i></i>即將推出</span><span><i></i>方的是必修</span><span><i class="ele"></i>圓的是選修</span></p>
+      <p class="key" id="key" hidden><span id="key-won" hidden><i class="won"></i>已過關</span><span><i class="on"></i>已上線</span><span><i></i>即將推出</span><span><i></i>方的是必修</span><span><i class="ele"></i>圓的是選修</span></p>
     </section>
 
     <section id="now-box" style="margin-top:8px" hidden>
@@ -147,10 +160,12 @@
       <div id="all"></div>
     </section>
     <noscript><p style="margin-top:24px">這一頁需要開啟 JavaScript 才看得到課程清單。</p></noscript>
-    <p class="foot">想照順序學，可以看<a href="../crab/rooms/f4/map.html">學習地圖</a>；有想學但這裡沒有的主題，<a href="../ask/index.html">寫信告訴我們</a>。</p>
+    <p class="foot">想照順序學，可以看<a href="../crab/rooms/f4/index.html#map">學習地圖</a>；有想學但這裡沒有的主題，<a href="../ask/index.html">寫信告訴我們</a>。</p>
   </main>
 </div>
 <script src="../roadmap8.js"></script>
+<script src="../mindmap/map-data.js"></script>
+<script src="../mindmap/progress.js"></script>
 <script>
 const $ = s => document.querySelector(s)
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
@@ -162,12 +177,12 @@ function draw(S) {
   const L = S.lessons, live = L.filter(l => l.live), topics = [...S.topics].sort((a, b) => a.no - b.no)
   const of = no => L.filter(l => l.topic === no), tname = {}; topics.forEach(t => { tname[t.no] = t.name })
   $('#lead').textContent = `共 ${L.length} 課，已經上線 ${live.length} 課，其餘陸續推出。已上線的排在最前面，可以直接點進去上課。`
-  $('#strip').innerHTML = topics.map(t => of(t.no).map(l => `<i class="${l.live ? 'on' : ''}${l.type === '選修' ? ' ele' : ''}"></i>`).join('')).join('<i class="gap"></i>')
+  $('#strip').innerHTML = topics.map(t => of(t.no).map(l => `<i data-id="${esc(l.id)}" class="${l.live ? 'on' : ''}${l.type === '選修' ? ' ele' : ''}"></i>`).join('')).join('<i class="gap"></i>')
   $('#key').hidden = false
 
   if (live.length) {
     $('#now-box').hidden = false
-    $('#now').innerHTML = live.map(l => `<li><a class="card" href="${esc(l.id)}.html"><span class="num">${esc(l.id)}</span><h3>${esc(l.title)}</h3>
+    $('#now').innerHTML = live.map(l => `<li data-id="${esc(l.id)}"><a class="card" href="${esc(l.id)}.html"><span class="num">${esc(l.id)}</span><span class="flag">已過關</span><h3>${esc(l.title)}</h3>
       <span class="of"><span>${esc(tname[l.topic] || '')}</span>${l.type === '選修' ? '<span class="opt">選修</span>' : ''}</span><span class="go">去上課</span></a>
       ${okUrl(l.video) ? `<a class="vid" href="${esc(l.video)}" target="_blank" rel="noopener">看這一課的影片</a>` : ''}</li>`).join('')
   }
@@ -180,11 +195,19 @@ function draw(S) {
       const ls = of(t.no), n = ls.filter(l => l.live).length
       return `<details class="topic"${si === 0 && n ? ' open' : ''}><summary><b>${t.no}</b><h4>${esc(t.name)}</h4><span class="cnt">${n ? `已上線 ${n}／${ls.length} 課` : `${ls.length} 課，即將推出`}</span></summary>
         ${t.outcome ? `<p class="aim">學完做得出：${esc(t.outcome)}</p>` : ''}
-        <ul>${ls.map(l => `<li><span class="num">${esc(l.id)}</span><span class="t">${l.live ? `<a href="${esc(l.id)}.html">${esc(l.title)}</a>` : esc(l.title)}${l.type === '選修' ? '<span class="opt">選修</span>' : ''}</span>
-          <span class="s">${l.live ? '<span class="live-tag">已上線</span>' : '<span class="soon">即將推出</span>'}</span></li>`).join('')}</ul></details>`
+        <ul>${ls.map(l => `<li data-id="${esc(l.id)}"><span class="num">${esc(l.id)}</span><span class="t">${l.live ? `<a href="${esc(l.id)}.html">${esc(l.title)}</a>` : esc(l.title)}${l.type === '選修' ? '<span class="opt">選修</span>' : ''}</span>
+          <span class="s"><span class="flag">已過關</span>${l.live ? '<span class="live-tag">已上線</span>' : '<span class="soon">即將推出</span>'}</span></li>`).join('')}</ul></details>`
     }).join('')}</div>`).join('')
-  $('#all-box').hidden = false
+  $('#all-box').hidden = false; plant()
 }
+
+// 過關的課插旗，哪些算過關看 mindmap/progress.js。從課程頁按上一頁回來、別的分頁過了一課，也重看一次
+function plant() {
+  const ok = new Set(window.PD_PROGRESS ? PD_PROGRESS.now().pass : [])
+  document.querySelectorAll('[data-id]').forEach(e => e.classList.toggle('won', ok.has(e.dataset.id)))
+  $('#key-won').hidden = !document.querySelector('.strip .won')
+}
+addEventListener('pageshow', e => { if (e.persisted) plant() }); addEventListener('storage', plant)
 </script>
 <footer style="margin:0;padding:20px 16px 28px;text-align:center;opacity:.72;font:12.5px/1.6 PingFang TC,Microsoft JhengHei,Noto Sans TC,sans-serif">Paradigm 獨立製作，與 Anthropic 無關。</footer>
 </body>

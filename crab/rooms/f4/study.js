@@ -48,14 +48,11 @@ const tags = {};
 ways.querySelectorAll('a[data-id]').forEach((a) => { tags[a.dataset.id] = a; });
 const nameOf = (id) => F4.ENTRY[id].name;
 const hintOf = (id) => F4.ENTRY[id].line;
-// what the map on the desk shows: which islands you have started, where you are, how many lessons you know
+// 桌上那張地圖要知道的：哪幾塊地有課真的過關了（插旗；只有評估勾「會了」的不插，跟學習地圖一樣）、下一課在第幾塊地（圖釘）。七塊地的順序照 F4.LANDS
 const mapState = () => {
-  const st = F4.state; const n = F4.nextStep();
-  const counts = F4.STAGES.slice(0, 5).map((g) => g.lessons.filter((l) => st.known.includes(l.id)).length);   // the paper map has five islands (map v8: topics 1–5, the ones with lessons open)
-  const lit = counts.map((c, i) => c > 0 || (i === 0 && !!st.done.t1));
-  return { lit, counts, here: n.kind === 'lesson' ? n.lesson.stage : 0, known: st.known.length, total: F4.TOTAL, done: Object.keys(st.done).length };
+  const beat = F4.beat, n = F4.nextStep();
+  return { lit: F4.LANDS.map((r) => r.lessons.some((l) => beat.includes(l.id))), here: n.kind === 'lesson' ? Math.max(0, F4.landOf(n.lesson.id)) : 0 };
 };
-const ISLANDS = [[0.2, 0.66, 0.11, '#cfdcae'], [0.4, 0.34, 0.1, '#f6d6a8'], [0.57, 0.7, 0.085, '#d8cdea'], [0.75, 0.4, 0.105, '#f8dd94'], [0.9, 0.72, 0.07, '#f5bfae']];
 
 /* ------------------------------------------------------------------ small tools */
 class Spring {
@@ -265,60 +262,14 @@ function speckle(ctx, w, h, n, col) {
   ctx.fillStyle = col;
   for (let i = 0; i < n; i++) ctx.fillRect(r() * w, r() * h, 1 + r() * 1.5, 1 + r() * 1.5);
 }
-function drawMap(ctx, w, h, st) {
-  st = st || { lit: [], counts: [], here: 0, known: 0, total: 33, done: 0 };
-  ctx.fillStyle = '#f3e7cb'; ctx.fillRect(0, 0, w, h);
-  speckle(ctx, w, h, 900, 'rgba(120,90,50,0.07)');
-  // the sea is the paper; five islands, one for each stretch of the course. The ones you have started are lit.
-  const isl = ISLANDS;
-  ctx.lineJoin = 'round';
-  isl.forEach(([x, y, r, col], k) => {
-    const on = !!st.lit[k];
-    if (on) {
-      const g = ctx.createRadialGradient(x * w, y * h, 0, x * w, y * h, r * w * 1.5);
-      g.addColorStop(0, 'rgba(255,200,87,0.85)'); g.addColorStop(0.55, 'rgba(255,200,87,0.4)'); g.addColorStop(1, 'rgba(255,200,87,0)');
-      ctx.fillStyle = g; ctx.fillRect((x - r * 1.6) * w, y * h - r * w * 1.6, r * w * 3.2, r * w * 3.2);
-    }
-    ctx.beginPath();
-    for (let i = 0; i <= 40; i++) {
-      const a = (i / 40) * Math.PI * 2;
-      const rr = r * w * (0.5 + 0.09 * Math.sin(a * 3 + k * 1.7) + 0.06 * Math.sin(a * 5 + k));
-      const px = x * w + Math.cos(a) * rr * 1.25, py = y * h + Math.sin(a) * rr * 0.9;
-      if (i) ctx.lineTo(px, py); else ctx.moveTo(px, py);
-    }
-    ctx.closePath();
-    ctx.globalAlpha = on ? 1 : 0.55; ctx.fillStyle = col; ctx.fill(); ctx.globalAlpha = 1;
-    ctx.strokeStyle = on ? '#ff6b57' : 'rgba(58,46,92,0.32)'; ctx.lineWidth = on ? 5 : 2.5; ctx.stroke();
-    ctx.strokeStyle = on ? 'rgba(255,107,87,0.2)' : 'rgba(58,46,92,0.12)'; ctx.lineWidth = on ? 14 : 9; ctx.stroke();
-  });
-  // the route
-  ctx.setLineDash([10, 13]); ctx.lineCap = 'round'; ctx.strokeStyle = '#ff6b57'; ctx.lineWidth = 6;
-  ctx.beginPath();
-  isl.forEach(([x, y], k) => {
-    if (!k) ctx.moveTo(x * w, y * h);
-    else { const [px, py] = isl[k - 1]; ctx.bezierCurveTo((px + 0.07) * w, (py + (k % 2 ? -0.22 : 0.2)) * h, (x - 0.08) * w, (y + (k % 2 ? -0.06 : 0.12)) * h, x * w, y * h); }
-  });
-  ctx.stroke(); ctx.setLineDash([]);
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  isl.forEach(([x, y], k) => {
-    ctx.fillStyle = st.lit[k] ? '#ff6b57' : '#3a2e5c'; ctx.beginPath(); ctx.arc(x * w, y * h, 19, 0, 7); ctx.fill();
-    ctx.fillStyle = '#fff4e0'; ctx.font = `600 24px ${FONT_EN}`; ctx.fillText(String(k + 1), x * w, y * h + 1.5);
-  });
-  // title, top right, and how far you are
-  ctx.textAlign = 'right'; ctx.fillStyle = '#3a2e5c';
-  ctx.font = `66px ${FONT_ZH}`; ctx.fillText('學習地圖', 0.955 * w, 0.14 * h);
-  const line = st.known ? `已完成 ${st.known} / ${st.total} 課` : st.done ? '第 1 站：已完成' : `${st.total} 課`;
-  ctx.font = `34px ${FONT_ZH}`; ctx.fillStyle = st.known || st.done ? '#c83a26' : 'rgba(58,46,92,0.62)'; ctx.fillText(line, 0.95 * w, 0.255 * h);
-  // compass, top left
-  ctx.save(); ctx.translate(0.075 * w, 0.17 * h); ctx.strokeStyle = 'rgba(58,46,92,0.5)'; ctx.fillStyle = 'rgba(58,46,92,0.6)'; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.arc(0, 0, 34, 0, 7); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(0, -44); ctx.lineTo(8, 0); ctx.lineTo(0, 44); ctx.lineTo(-8, 0); ctx.closePath(); ctx.fill();
-  ctx.restore();
+// 桌上那張地圖：印上拍好的紙圖（map/face-x.webp，src/face-shot.mjs 從新的學習地圖拍的）。圖還沒到的那一下，先是舊紙上一片海
+function drawMap(ctx, w, h, face) {
+  ctx.fillStyle = '#e6cf9f'; ctx.fillRect(0, 0, w, h);
+  if (face) ctx.drawImage(face, 0, 0, w, h); else { ctx.fillStyle = '#43897b'; ctx.fillRect(0.055 * w, 0.05 * h, 0.89 * w, 0.9 * h); }
   // folds
-  ctx.strokeStyle = 'rgba(120,90,50,0.16)'; ctx.lineWidth = 3;
+  ctx.strokeStyle = 'rgba(90,60,25,0.2)'; ctx.lineWidth = 3;
   [0.25, 0.5, 0.75].forEach((x) => { ctx.beginPath(); ctx.moveTo(x * w, 0); ctx.lineTo(x * w, h); ctx.stroke(); });
   ctx.beginPath(); ctx.moveTo(0, h / 2); ctx.lineTo(w, h / 2); ctx.stroke();
-  ctx.strokeStyle = 'rgba(58,46,92,0.25)'; ctx.lineWidth = 6; ctx.strokeRect(14, 14, w - 28, h - 28);
 }
 function drawSticky(ctx, w, h, p = 0) {
   ctx.fillStyle = '#ffd273'; ctx.fillRect(0, 0, w, h);
@@ -574,12 +525,13 @@ async function boot() {
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   const tl = new THREE.TextureLoader();
   const baked = (url) => tl.loadAsync(url).then((t) => { t.flipY = false; t.colorSpace = THREE.NoColorSpace; t.anisotropy = 4; return t; });
-  const [setG, propsG, crabG, gains, tDetD, tDetL, tWallD, tWallL, tDeskD, tWood, tClay] = await Promise.all([
+  const [setG, propsG, crabG, gains, tDetD, tDetL, tWallD, tWallL, tDeskD, tWood, tClay, face] = await Promise.all([
     loader.loadAsync('set.glb'), loader.loadAsync('props.glb'), loader.loadAsync('crab-f4.glb'),
     fetch('tex/gains.json').then((r) => r.json()),
     baked('tex/detail_dusk.webp'), baked('tex/detail_lamp.webp'), baked('tex/wall_dusk.webp'), baked('tex/wall_lamp.webp'),
     tl.loadAsync('tex/desk_dusk.webp'), tl.loadAsync('tex/wood.webp'),
     LIGHT ? Promise.resolve(null) : tl.loadAsync('../../c5/clay_height.webp'),
+    fetch('map/face-x.json').then((r) => r.json()).catch(() => ({})),   // 紙圖上每塊地的旗子、圖釘插在哪，拍紙圖的時候量的
   ]);
   if (dead) return;
   clearTimeout(failTimer);                 // everything has arrived: from here it is only building, which a slow phone may take a while over
@@ -1013,7 +965,7 @@ async function boot() {
   const N = {};                                                   // every node by the name it had in Blender
   propsRoot.traverse((o) => { N[o.userData.name || o.name] = o; });
   const std = (color, roughness = 0.75, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness, metalness: 0, envMapIntensity: 0.6, ...extra });
-  const tMap = paper(1280, 853, drawMap, { args: [mapState()] }); const tSticky = paper(384, 384, drawSticky, { args: [0] }); const tCard = paper(640, 408, drawCard);
+  const tMap = paper(1280, 853, drawMap); { const im = new Image(); im.onload = () => tMap.userData.paint(im); im.src = 'map/face-x.webp'; } const tSticky = paper(384, 384, drawSticky, { args: [0] }); const tCard = paper(640, 408, drawCard);
   const PM = {
     paper_map: std(0xffffff, 0.92, { map: tMap, side: THREE.DoubleSide }),
     steel: std(0xd0d0d0, 0.3, { metalness: 1 }), coral: std(0xff6b57, 0.45),
@@ -1175,8 +1127,8 @@ async function boot() {
     c.textAlign = 'left'; c.textBaseline = 'middle';
     const done = n.kind === 'done';
     c.fillStyle = 'rgba(58,46,92,0.7)'; c.font = `31px ${FONT_ZH}`; c.fillText(done ? '首版課程' : '下一步', 24, 50);
-    const big = done ? `${F4.TOTAL} 課完成` : n.short || n.label;
-    c.fillStyle = '#3a2e5c'; c.font = `${big.length > 5 ? 40 : 54}px ${FONT_ZH}`; c.fillText(big, 22, 122);
+    const big = done ? `${F4.TOTAL} 課都會了` : n.short || n.label;
+    c.fillStyle = '#3a2e5c'; c.font = `54px ${FONT_ZH}`; c.font = `${Math.min(big.length > 5 ? 40 : 54, Math.floor(54 * 218 / c.measureText(big).width))}px ${FONT_ZH}`; c.fillText(big, 22, 122);   // 課名有長有短，縮到便條放得下
     c.strokeStyle = '#ff6b57'; c.lineWidth = 6; c.lineCap = 'round'; c.beginPath(); c.moveTo(24, 166); c.lineTo(160, 162); c.stroke();
     c.fillStyle = 'rgba(58,46,92,0.78)'; c.font = `30px ${FONT_ZH}`; if (done) c.fillText('其他課陸續推出', 24, 210); else if (n.min) c.fillText(`約 ${n.min} 分鐘`, 24, 210);
   }, { args: [F4.nextStep()] });
@@ -1361,23 +1313,23 @@ async function boot() {
       out.y = y; return out;
     };
   })();
-  const mapFlags = ISLANDS.map(([u, v]) => {
-    const g = makeFlag(0.44); onSheet(u, v, g.position); g.position.x += 0.13; g.position.z -= 0.07; g.rotation.y = -0.3; sheet.add(g);
-    g.visible = false; g.scale.setScalar(0.001);
+  const landSpot = (kind, i) => { const k = F4.LANDS[i] ? (face.lands || []).indexOf(F4.LANDS[i].id) : -1; return k < 0 ? null : face[kind][k]; };   // 第 i 塊地在紙上的位置；紙圖上沒有那塊地（忘了重拍）就不插
+  const mapFlags = F4.LANDS.map((r, i) => {
+    const g = makeFlag(0.44), p = landSpot('pts', i); if (p) { onSheet(p[0], p[1], g.position); sheet.add(g); }
+    g.rotation.y = -0.3; g.visible = false; g.scale.setScalar(0.001);
     return { g, k: new Spring(0, 0.5, 0.42) };
   });
   const pin = N['map:pin'];
-  const placePin = (stage) => {
-    const [u, v] = ISLANDS[clamp(stage, 0, ISLANDS.length - 1)];
-    onSheet(u, v, tmpP); sheet.localToWorld(tmpP); pin.parent.worldToLocal(tmpP);
-    pin.position.x = tmpP.x - 0.13; pin.position.z = tmpP.z + 0.07;
+  const placePin = (i) => {
+    const p = landSpot('pins', i); if (!p) return;
+    onSheet(p[0], p[1], tmpP); sheet.localToWorld(tmpP); pin.parent.worldToLocal(tmpP);
+    pin.position.x = tmpP.x; pin.position.z = tmpP.z;
   };
   const tmpP = new THREE.Vector3();
   const crabFlag = makeFlag(0.5); scene.add(crabFlag);
   const flagK = new Spring(0, 0.4, 0.5);
   function syncMap(pop) {
     const st = mapState();
-    tMap.userData.paint(st);
     st.lit.forEach((on, i) => { const f = mapFlags[i]; f.k.target = on ? 1 : 0; if (!pop) f.k.snap(on ? 1 : 0); });
     propsRoot.updateMatrixWorld(true); placePin(st.here);
     tNote.userData.paint(F4.nextStep());
@@ -1704,7 +1656,7 @@ async function boot() {
   // something got done: the flag comes up in its claw, it carries it to the map and plants it
   function celebrate(kind, info) {
     S.celebrating = true; S.lastInteract = S.t;
-    const line = kind === 'pick' ? (info.known.length ? '會的那幾課，旗子都幫你插好了。' : '起點幫你標在地圖上了。') : info.first ? '第 1 面旗，插到地圖上了。' : '再做一次也算。多做幾次就順了。';
+    const line = kind === 'pick' ? (info.known.length ? '會的那幾課，地圖上幫你標好了。' : '起點幫你標在地圖上了。') : info.first ? '第 1 面旗，插到地圖上了。' : '再做一次也算。多做幾次就順了。';
     if (REDUCED || STILL) { focusOn('map', STILL); syncMap(false); say(line, { hold: 4.6 }); S.celebrating = false; return; }
     crabFlag.visible = true; flagK.target = 1; S.boing.v += 3.0;
     play('wave_L', { force: true });
@@ -1740,7 +1692,7 @@ async function boot() {
     skipIntro();
     if (LIFE.mode) endLife(LIFE.mode === 'doze');
     S.boing.v += 3.2; S.lastInteract = S.t; pokes++;
-    if (!F4.state.start && !F4.card) { F4.openPick(); return; }       // first things first: it hands you the level check (2026-12-21: was the 60-second task)
+    if (!F4.started && !F4.card) { F4.openPick(); return; }       // first things first: it hands you the level check (2026-12-21: was the 60-second task)
     if (pokes % 3 === 0) {                       // every third poke: headphones on, or off again
       LIFE.phones = !LIFE.phones; LIFE.phK.target = LIFE.phones ? 1 : 0; phones.visible = true;
       if (!REDUCED) play('shell_puff', { force: true });
@@ -1749,7 +1701,7 @@ async function boot() {
     }
     if (!REDUCED) play(pokes % 2 ? 'wiggle' : 'hop', { force: true });
     const n = F4.nextStep();
-    say([`下一步是${n.short || n.label}，便條紙上有寫。`, '想學什麼？到 IG @paradigmai_tw 留言跟我們說。', '不知道從哪課開始？筆筒裡抽一支籤。', '再戳一下試試看。'][pokes % 4], { hold: 3.0 });
+    say([`下一步是${n.short ? `「${n.short}」` : n.label}，便條紙上有寫。`, '想學什麼？到 IG @paradigmai_tw 留言跟我們說。', '不知道從哪課開始？筆筒裡抽一支籤。', '再戳一下試試看。'][pokes % 4], { hold: 3.0 });
   }
 
   /* ---------------- a life of its own: reads, sips, stretches; left alone long enough, it nods off */
@@ -2002,7 +1954,7 @@ async function boot() {
     mapFlags.forEach((f) => { const fk = f.k.step(dt); f.g.visible = fk > 0.02; f.g.scale.setScalar(Math.max(0.001, fk)); f.g.rotation.z = (f.k.target - fk) * 0.5; });
     { const fk = flagK.step(dt); crabFlag.visible = fk > 0.02; crabFlag.scale.copy(crabFlag.userData.s0).multiplyScalar(Math.max(0.0001, fk)); }
     /* nobody has pressed anything for a while: say where to start, once */
-    if (!S.hinted && !STILL && t > 9.5 && t - S.lastInteract > 9 && !F4.card && !F4.state.start && !sayKind && !hot) {
+    if (!S.hinted && !STILL && t > 9.5 && t - S.lastInteract > 9 && !F4.card && !F4.started && !sayKind && !hot) {
       S.hinted = true; LIFE.lastActive = t;
       if (!REDUCED) play('wave_L', { force: true });
       say('不知道點哪個？按左上的「60 秒測程度」就好。', { hold: 5.5 });

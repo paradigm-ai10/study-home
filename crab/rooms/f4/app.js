@@ -8,7 +8,8 @@
   const Q = new URLSearchParams(location.search);
   const $ = (s, r = document) => r.querySelector(s);
   const card = $('#card'), live = $('#live'), hero = $('#hero'), progressEl = $('#progress');
-  const btnTask = $('#btn-task'), btnPick = $('#btn-pick'), ways = $('#ways');
+  const btnTask = $('#btn-task'), btnPick = $('#btn-pick'), btnLast = $('#btn-last'), ways = $('#ways');
+  const QUIZ = 'quiz.html' + (Q.has('fresh') ? '?fresh' + (Q.has('keep') ? '&keep' : '') : '');   // 程度評估那一頁
   const KEY = 'paradigm.f4';
   const VIEW_KEY = 'paradigm.f4.view';       // which of the two versions you picked: '3d' (index.html) or 'simple' (simple.html)
   const SIMPLE = html.dataset.view === 'simple';
@@ -37,8 +38,9 @@
     })); }
   const byId = {}; LESSONS.forEach((l) => { byId[l.id] = l; });
   const TOTAL = LESSONS.length || 8;
-  const MAP8 = window.ROADMAP8 || null;
-  const FIRST_N = MAP8 ? MAP8.first.length : FIRST.length;   // the whole first release (some lessons are in later roles' topics)   // the whole map (topics, roles, counts), for showing what comes later
+  // 學習地圖的七塊地（mindmap/map-data.js，從 上線/地圖設定.json 的 regions 產生）。landOf(課號)＝那一課在第幾塊地（從 0 起），地圖上沒有就是 -1
+  const LANDS = ((window.MAP && window.MAP.regions) || []).map((r) => ({ id: r.id, name: r.name, topics: r.topics, lessons: r.topics.flatMap((t) => t.lessons) }));
+  const landOf = (id) => LANDS.findIndex((r) => r.lessons.some((l) => l.id === id));
   const minTxt = (m) => (m ? `約 ${m} 分鐘` : '');   // v8 lessons carry no minutes yet: then no time is shown
   const ROUTES = {}; (Array.isArray(window.CRAB_ROUTES) ? window.CRAB_ROUTES : []).forEach((r) => { ROUTES[r.id] = r; });
   const lessonHref = (l) => (l && window.LESSON_PAGES && window.LESSON_PAGES[l.id]) || null;   // ../../routes.js: filled in once each lesson page exists
@@ -46,7 +48,7 @@
   // the seven things on the desk: what they are called here, and one plain line each
   const ENTRY = {
     pick: { name: '程度評估', line: '約 9 題，幫你排好學習路線。' },
-    map: { name: '學習地圖', line: MAP8 ? `${MAP8.counts.stages} 階段・${MAP8.counts.topics} 主題・必修 ${MAP8.counts.required} 課、選修 ${MAP8.counts.electives} 課，首版 ${FIRST_N} 課（已開放 ${TOTAL} 課）。` : '學習地圖。' },
+    map: { name: '學習地圖', line: `想做什麼就去哪塊地，已開放 ${TOTAL} 課。` },
     free: { name: '資源下載', line: 'Skill 檔案、PDF 講義與提示詞範本。' },
     solve: { name: '實作案例', line: '以實際任務示範 AI 工作流程：文件整理、郵件處理等。' },
     words: { name: 'AI 名詞辭典', line: 'Skill、MCP、Agent 等術語的定義與範例。' },
@@ -56,61 +58,58 @@
 
   /* ---------------------------------------------------------------- what this browser remembers: things done and learned, not things clicked */
   const CARRY = KEY + '.carry';
+  const FRESH = Q.has('fresh') && !Q.has('keep');   // ?fresh: as if this were the first visit
   let switched = false;                    // you came here from the other version a moment ago
-  // progress saved before 2026-11-12 used the old 33-lesson ids: carry over what still means something, drop the rest
-  // only v8 lesson ids (1-1 … 15-x) count: anything saved under the older maps (33-lesson ids, L0-01 …) is dropped
-  // an older id (v8.1, or v8.0's 5-5) is read through roadmap8.js's idmap once, by lookup: a current id is never translated again, so nothing chains
-  const IDMAP = (window.ROADMAP8 && window.ROADMAP8.idmap) || {};
-  const newId = (id) => (byId[id] ? id : IDMAP[id] && byId[IDMAP[id]] ? IDMAP[id] : null);
+  // 哪些課過關了、下一課是哪一課、測過程度了沒：規則都在 mindmap/progress.js，學習地圖、課程頁、分享卡用的是同一份
+  const PROG = window.PD_PROGRESS;
+  const newId = (id) => { const l = PROG.lesson(id); return l && byId[l.id] ? l.id : null; };   // an older id is read as the lesson it became; not open yet: null
+  const tidy = (s) => ({
+    self: [...new Set((Array.isArray(s.self) ? s.self : Array.isArray(s.known) ? s.known : []).map(newId).filter(Boolean))],   // older saves had only 'known': keep it as what you ticked
+    known: [], done: s.done || {}, log: Array.isArray(s.log) ? s.log : [],
+    start: PROG.tested(s) ? newId(s.start) : null,   // 程度評估給的起點。沒測過卻有的，是 2026-12-26 以前過了關自動填的，丟掉
+    goal: s.goal || null, level: s.level == null ? null : s.level, last: s.last || null, quiz: s.quiz || null });   // quiz＝程度測驗頁（quiz.html）存的結果：線、等級、每句的回答，留著不要洗掉
   function load() {
     let s = {}; let carried = null;
     // the other version of this page may have just handed its progress over (the switch does that): take it, it is the newest
     try { carried = sessionStorage.getItem(CARRY); if (carried) sessionStorage.removeItem(CARRY); } catch (e) { carried = null; }
     try { if (carried) { s = JSON.parse(carried) || {}; s.visits = Math.max(0, (s.visits || 1) - 1); switched = true; } else if (!Q.has('fresh')) s = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { s = {}; }
-    const self = Array.isArray(s.self) ? s.self : Array.isArray(s.known) ? s.known : [];   // older saves had only 'known': keep it as what you ticked
-    return { self: [...new Set(self.map(newId).filter(Boolean))], known: [], done: s.done || {}, log: Array.isArray(s.log) ? s.log : [], start: newId(s.start), goal: s.goal || null, level: s.level == null ? null : s.level, visits: (s.visits || 0) + 1, last: s.last || null, quiz: s.quiz || null };   // quiz＝程度測驗頁（quiz.html）存的結果：線、等級、每句的回答，留著不要洗掉
+    return { ...tidy(s), visits: (s.visits || 0) + 1 };
   }
   const state = load();
-  // lessons finished on the lesson pages (lessons/lesson-page.js keeps them in localStorage 'pd-done'): count them as learned here too.
+  PROG.use((r) => (FRESH ? { f4: state } : { ...r, f4: state }));
+  if (!FRESH) try { const d = JSON.parse(localStorage.getItem('pd-done') || '[]'), keep = d.filter((id) => !/^L\d+-\d+$/.test(id)); if (keep.length !== d.length) localStorage.setItem('pd-done', JSON.stringify(keep)); } catch (e) { /* private mode */ }   // lessons from map v7 (L0-01 …) are gone: clear them out of the shared record too
+  // state.known＝會了的課：程度評估勾的、按過「完成本課」的、課後測驗全對的。真的過關的是 F4.beat（不含評估勾的），「過關」和旗子看那個。代幣另外算，不看這裡。
   // One way only: what you tick in 程度評估 stays in this page's own record and is not written into pd-done.
-  function mergeDone() {
-    if (Q.has('fresh') && !Q.has('keep')) return false;   // ?fresh: as if this were the first visit
-    let d = []; try { d = JSON.parse(localStorage.getItem('pd-done') || '[]'); } catch (e) { d = []; }
-    if (!Array.isArray(d)) return false;
-    const keep = d.filter((id) => !/^L\d+-\d+$/.test(id));            // lessons from map v7 (L0-01 …) are gone: clear them out of the shared record too
-    if (keep.length !== d.length) { d = keep; try { localStorage.setItem('pd-done', JSON.stringify(d)); } catch (e) { /* private mode */ } }
-    const before = state.known.join();
-    state.known = [...new Set(state.self.concat(d.map(newId).filter(Boolean)))];   // pd-done is read through newId (old ids by the v8.1→v8.5 table), never rewritten here   // known = ticked in 程度評估 + finished on a lesson page, both now
-    return state.known.join() !== before;
+  let seen = '';
+  function mergeDone() { const p = PROG.now(), was = seen; seen = JSON.stringify(p); state.known = p.pass; return seen !== was; }
+  mergeDone();
+  let kept = null; try { kept = localStorage.getItem(KEY); } catch (e) { /* private mode */ }   // 這一頁最後讀到或寫出去的那一份
+  const save = () => { if (FRESH) return; try { const t = JSON.stringify(state); localStorage.setItem(KEY, t); kept = t; } catch (e) { /* private mode */ } };
+  // 程度測驗頁、別的分頁、登入登出都會改存著的那一份：跟這一頁手上的不同就整份讀回來，免得下次一存又把舊的蓋回去。visits 是這一頁自己數的，不動
+  function pull() {
+    let t = null, s = null; try { t = FRESH ? null : localStorage.getItem(KEY); s = t !== null && t !== kept && JSON.parse(t); } catch (e) { /* private mode */ }
+    if (!s || typeof s !== 'object') return false;
+    kept = t; const was = JSON.stringify({ ...state, known: [] }); Object.assign(state, tidy(s)); return JSON.stringify(state) !== was;
   }
-  if (!mergeDone()) state.known = state.self.slice();
-  const save = () => { try { if (!Q.has('fresh') || Q.has('keep')) localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* private mode */ } };
   save();
   const weekCount = () => state.log.filter((t) => Date.now() - t < WEEK).length;
   const did = (what) => { state.log.push(Date.now()); state.last = what; if (state.log.length > 200) state.log = state.log.slice(-200); };
   function nextStep() {
-    if (LESSONS.length && LESSONS.every((x) => state.known.includes(x.id))) return { kind: 'done', label: `已開放 ${TOTAL} 課全部完成`, short: `已開放 ${TOTAL} 課全部完成`, min: null };
-    if (!state.start && state.known.length) state.start = (LESSONS.find((x) => !state.known.includes(x.id)) || LESSONS[0]).id;   // lessons done on the lesson pages: carry on from there
-    // 2026-12-21 Thomas：60 秒體驗併進程度評估，沒有起點的人下一步一律是程度評估（原本這裡先回 kind 'task'）
-    if (!state.start) return { kind: 'pick', label: '程度評估', min: 1 };
-    let l = byId[state.start];
-    if (state.known.includes(l.id)) {          // the start is done already (a lesson page said so): point at the next one not done
-      const i = LESSONS.findIndex((x) => x.id === l.id);
-      const after = LESSONS.slice(i + 1).concat(LESSONS.slice(0, i)).find((x) => !state.known.includes(x.id));
-      if (after) l = after;
-      else return { kind: 'done', label: `已開放 ${TOTAL} 課全部完成`, short: `已開放 ${TOTAL} 課全部完成`, min: null };   // nothing left in the first release
-    }
-    return { kind: 'lesson', label: `${l.id}「${l.title}」`, short: l.id, min: l.min, lesson: l };
+    const p = PROG.now(), all = `已開放 ${TOTAL} 課都會了`;
+    if (p.kind === 'done') return { kind: 'done', label: all, short: all, min: null };
+    // 2026-12-21 Thomas：60 秒體驗併進程度評估，還沒開始的人下一步一律是程度評估（原本這裡先回 kind 'task'）
+    if (p.kind === 'pick') return { kind: 'pick', label: '程度評估', min: 1 };
+    const l = byId[p.next]; return { kind: 'lesson', label: `「${l.title}」`, short: PROG.lesson(l.id).name, min: l.min, lesson: l };   // short＝短課名。地圖上沒有課號，這裡也不寫（2026-12-26）
   }
   function greeting() {
     const n = nextStep(); const w = weekCount();
     const week = w >= 2 ? `本週完成 ${w} 項。` : '';
-    if (state.visits <= 1 && !state.start) return '第一次來嗎？先測程度，或直接看地圖都可以。';
-    if (switched) return n.kind === 'task' ? '要不要先試那個 60 秒的？' : n.kind === 'pick' ? '進度已同步。下一步：程度評估（約 9 題）。' : `進度帶過來了。下一步是${n.short}${n.min ? `，大約 ${n.min} 分鐘` : ''}。`;
-    if (n.kind === 'done') return `已開放的 ${TOTAL} 課都完成了。其他課陸續推出，地圖上看得到。`;
+    if (state.visits <= 1 && n.kind === 'pick') return '第一次來嗎？先測程度，或直接看地圖都可以。';
+    if (switched) return n.kind === 'task' ? '要不要先試那個 60 秒的？' : n.kind === 'pick' ? '進度已同步。下一步：程度評估（約 9 題）。' : `進度帶過來了。下一步是「${n.short}」${n.min ? `，大約 ${n.min} 分鐘` : ''}。`;
+    if (n.kind === 'done') return `已開放的 ${TOTAL} 課你都會了。其他課陸續推出，地圖上看得到。`;
     if (n.kind === 'task') return '你回來了。要不要先試那個 60 秒的？';
     if (n.kind === 'pick') return `歡迎回來。${week}60 秒測個程度，幫你排路線。`;
-    return `你回來了！${state.known.length ? `已完成 ${state.known.length} 課。` : ''}${week}下一步是${n.short}${n.min ? `，大約 ${n.min} 分鐘` : ''}。`;
+    return `你回來了！${state.known.length ? `會了 ${state.known.length} 課。` : ''}${week}下一步是「${n.short}」${n.min ? `，大約 ${n.min} 分鐘` : ''}。`;
   }
 
   /* ---------------------------------------------------------------- a tiny bus the live desk listens to */
@@ -121,43 +120,27 @@
 
   /* ---------------------------------------------------------------- the first screen keeps itself up to date */
   // back from a lesson page (also from the back/forward cache), or a lesson finished in another tab: pick up what changed
-  const recheck = () => { if (mergeDone()) { save(); refresh(); } };
+  const recheck = () => { const a = pull(), b = mergeDone(); if (a || b) refresh(); };   // 不用再存：存著的就是最新的（存了會讓兩個分頁互相叫醒，停不下來）
   addEventListener('pageshow', (e) => { if (e.persisted) recheck(); });
-  addEventListener('storage', (e) => { if (acctOn() && (e.key === 'pd-done' || e.key === KEY)) acctRefresh(); else if (e.key === 'pd-done') recheck(); });   // 帳號（2026-11-28）：登入功能開著時，pd-done 或 paradigm.f4 變了先讀回 done.t1 再重畫；關著照舊。
-  /* 帳號（2026-11-28）：登入、登出時 account.js 會改 localStorage 裡的 pd-done 和 paradigm.f4 的 done.t1。這頁的狀態放在記憶體、save() 會整份寫回去，
-     所以每次帳號有變（pd-account 事件、上面的 storage 通知），先把 done.t1 讀回記憶體，再照原本的 mergeDone、save、refresh 重畫。功能關著（status 'off'）時這段什麼都不做。 */
-  const acctOn = () => !!(window.PD_ACCOUNT && window.PD_ACCOUNT.status && window.PD_ACCOUNT.status !== 'off');
+  addEventListener('storage', (e) => { if (['pd-done', 'pd-quiz', KEY].includes(e.key)) recheck(); });
+  addEventListener('pd-account', recheck);   // 帳號（2026-11-28）：登入會補進別台的進度，登出會把這台清乾淨，都是改同樣那幾份紀錄
   const acctSync = () => { try { if (window.PD_ACCOUNT && window.PD_ACCOUNT.syncNow) window.PD_ACCOUNT.syncNow(); } catch (e) { /* 帳號出錯不影響這頁 */ } };
-  function pullT1() {
-    if (!acctOn() || (Q.has('fresh') && !Q.has('keep'))) return false;
-    let f = null; try { f = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return false; }
-    if (!f || typeof f !== 'object') return false;      // 讀不到就不動記憶體裡的
-    const t = f.done && f.done.t1 > 0 ? f.done.t1 : 0;
-    if ((state.done.t1 || 0) === t) return false;
-    if (t) state.done.t1 = t; else delete state.done.t1;
-    return true;
-  }
-  let acctWas = null;   // 這一頁上次看到的登入狀態：開頁後第一次收到的不算「剛登出」
-  function acctRefresh() {
-    if (!acctOn()) return;
-    const now = window.PD_ACCOUNT.status, out = acctWas === 'in' && now === 'guest'; acctWas = now;
-    const t = pullT1(); const d = mergeDone();
-    // 在這一頁剛登出（in → guest）、課都不在了、又沒做過程度評估：下一步的起點是 nextStep() 從那些課推出來的，一起拿掉，回到第一次來的樣子
-    const s = out && state.start && state.level == null && !state.known.length;
-    if (s) state.start = null;
-    if (t || d || s) { save(); refresh(); }
-  }
-  addEventListener('pd-account', acctRefresh);
-  /* 帳號（2026-11-28）這段到這裡 */
   document.addEventListener('visibilitychange', () => { if (!document.hidden) recheck(); });
+  // 「下一步：三種用法」要一行放得下（按鈕、簡潔版的便條），寬度變了、字型換好了重切一次
+  const nextEls = [btnTask, $('#note-next')].filter(Boolean);
+  function fitNext() { const n = nextStep(); if (n.kind === 'lesson') nextEls.forEach((e) => MapChrome.fit(e, '下一步', n.short, '：')); }
+  if (window.ResizeObserver) { const ro = new ResizeObserver(fitNext); nextEls.forEach((e) => ro.observe(e.parentNode)); }
+  if (document.fonts) document.fonts.ready.then(fitNext);
   function refresh() {
     const n = nextStep(); const w = weekCount(); const k = state.known.length;
-    const parts = []; if (k) parts.push(`已完成 ${k} / ${TOTAL} 課`); if (w) parts.push(`本週完成 ${w} 項`);
+    const parts = []; if (k) parts.push(`會了 ${k} / ${TOTAL} 課`); if (w >= 2) parts.push(`本週完成 ${w} 項`);
     progressEl.textContent = parts.join('・');
-    btnTask.textContent = n.kind === 'done' ? '查看學習地圖' : n.kind === 'task' ? '開始 60 秒體驗' : n.kind === 'pick' ? '60 秒測程度（約 9 題）' : `下一步：${n.short}${n.min ? `（約 ${n.min} 分鐘）` : ''}`;
-    btnTask.dataset.next = n.kind === 'done' ? 'map' : n.kind;
-    btnPick.textContent = state.start ? '重新評估' : '直接看學習地圖';   // 2026-12-21：沒有起點時，第二個選擇是直接看地圖
-    btnPick.dataset.next = state.start ? 'pick' : 'map';
+    btnTask.textContent = n.kind === 'done' ? '查看學習地圖' : n.kind === 'task' ? '開始 60 秒體驗' : n.kind === 'pick' ? '60 秒測程度（約 9 題）' : '';
+    fitNext(); btnTask.dataset.next = n.kind === 'done' ? 'map' : n.kind;
+    const tested = PROG.tested(state);
+    btnPick.textContent = tested ? '重新評估' : '直接看學習地圖';   // 2026-12-21：沒測過程度時，第二個選擇是直接看地圖
+    btnPick.dataset.next = tested ? 'pick' : 'map';
+    if (btnLast) { btnLast.hidden = !(tested && state.quiz && state.quiz.v === 9 && state.quiz.ans); btnLast.href = QUIZ + '#last'; }   // 新版評估做過的才有報告可以看
     emit('state', state);
   }
 
@@ -186,7 +169,7 @@
     if (n.kind === 'done') return `<button type="button" class="${cls}" data-act="map">查看學習地圖</button>`;
     if (n.kind === 'pick') return `<button type="button" class="${cls}" data-act="pick">60 秒測程度</button>`;
     const href = lessonHref(n.lesson);
-    return href ? `<a class="${cls}" href="${esc(href)}">開始 ${esc(n.short)}</a>` : `<a class="${cls}" href="https://claude.ai" target="_blank" rel="noopener">前往 Claude 實測</a>`;
+    return href ? `<a class="${cls}" href="${esc(href)}">開始：${esc(n.short)}</a>` : `<a class="${cls}" href="https://claude.ai" target="_blank" rel="noopener">前往 Claude 實測</a>`;
   };
 
   /* ---- the 60-second task: one question, answered right here, no login */
@@ -263,7 +246,7 @@
   }
   function openPick(step) {
     // 2026-12-21 Thomas：程度測驗搬到獨立一頁 quiz.html（一題一畫面）。網址帶 ?oldpick 才用下面這張舊卡片。
-    if (step == null && !Q.has('oldpick')) { location.href = 'quiz.html' + (Q.has('fresh') ? '?fresh' + (Q.has('keep') ? '&keep' : '') : ''); return; }
+    if (step == null && !Q.has('oldpick')) { location.href = QUIZ; return; }
     if (step == null) { P.step = 0; P.level = null; P.goal = null; P.checks = {}; } else P.step = step;
     const many = P.level === 2;                     // only people who use it a lot get the 'what do you want to learn' question
     const head = `<p class="kicker">程度評估</p><p class="steps">${P.step === 2 ? '最後一題' : `第 ${P.step + 1} 題`}</p>`;   // the total depends on the first answer, so no 'n / total'
@@ -280,12 +263,12 @@
   }
   function pickResult() {
     const r = recommend(P.level || 0, P.goal, P.checks);
-    const first = !state.start;
+    const first = !PROG.tested(state);
     state.done.t1 = state.done.t1 || Date.now();   // 2026-12-21：60 秒體驗併進來了，評估做完就算完成那一項（代幣照發）
     state.self = r.known; mergeDone(); state.start = r.start; state.goal = P.goal; state.level = P.level || 0;   // mergeDone: keep the lessons finished on the lesson pages
     if (first) did('pick'); save();
     const l = byId[r.start]; const n = r.all; const href = lessonHref(l);
-    const line = `建議起點：${l.id}「${l.title}」${l.min ? `（約 ${l.min} 分鐘）` : ''}。${n ? `已標記完成 ${n} 課。` : ''}`;
+    const line = `建議起點：${l.id}「${l.title}」${l.min ? `（約 ${l.min} 分鐘）` : ''}。${n ? `會了 ${n} 課。` : ''}`;
     show('pick', 'pick', `
       <p class="kicker">程度評估</p>
       <h2>${esc(line)}</h2>
@@ -294,33 +277,26 @@
       ${href ? '' : `<p class="small">課程頁製作中，上線後將於學習地圖開放。</p>`}
       <div class="row">
         <button type="button" class="go" data-act="route">在地圖上看我的路線</button>
-        ${href ? `<a class="go alt" href="${esc(href)}">直接開始 ${esc(l.id)}</a>` : ''}
+        ${href ? `<a class="go alt" href="${esc(href)}">直接開始：${esc(PROG.lesson(l.id).name)}</a>` : ''}
       </div>`);
     announce(line);
     refresh(); emit('pick:done', { first, known: r.known, start: r.start });
   }
 
-  /* ---- the map card (only when map-view.js is missing): the AI Power User topics with their open lessons; the later roles come later */
+  /* ---- the map card (only when map-view.js is missing): 七塊地，各有哪些課能上、過了沒有 */
   function openMap() {
-    const k = state.known.length; const w = weekCount(); const n = nextStep();
-    const here = n.kind === 'lesson' ? n.lesson.stage : (state.done.t1 ? 0 : -1);
-    const all = MAP8 ? MAP8.counts.required + MAP8.counts.electives : 137;
-    const s1 = MAP8 && MAP8.roles[0], later = MAP8 ? MAP8.roles.slice(1) : [];
+    const k = state.known.length, w = weekCount(), n = nextStep(), nextId = n.kind === 'lesson' ? n.lesson.id : null, here = nextId ? landOf(nextId) : -1;
     show('map', 'map', `
       <p class="kicker">學習地圖</p>
-      <h2>${k ? `已完成 ${k} / ${TOTAL} 課。` : `首波開放 ${TOTAL} 課／共 ${all} 課`}</h2>
-      <p class="small">${w ? `本週完成 ${w} 項。` : ''}可依程度跳過；順序為建議路徑。</p>
-      ${s1 ? `<p class="small map-stage">第一階段　${esc(s1.name)}：${esc(s1.line)}</p>` : ''}
-      <ol class="stages">${STAGES.map((s, i) => {
-        const d = s.lessons.filter((l) => state.known.includes(l.id)).length;
-        const soon = (s.count || s.lessons.length) - s.lessons.length;
-        const nextId = n.kind === 'lesson' ? n.lesson.id : null;
-        const ls = s.lessons.map((l) => `${state.known.includes(l.id) ? '✓ ' : ''}${esc(l.id)} ${esc(l.title)}${l.id === nextId ? `<b class="map-next">下一步${l.min ? `・約 ${l.min} 分鐘` : ''}</b>` : ''}`).join('<br>');
-        return `<li class="${i === here ? 'is-here' : ''}">${esc(s.name)}<span>${d} / ${s.lessons.length}</span><small>${ls}${soon ? `<br>其餘 ${soon} 課即將推出` : ''}</small></li>`;
+      <h2>${k ? `會了 ${k} / ${TOTAL} 課。` : `${TOTAL} 課可以上`}</h2>
+      <p class="small">${w ? `本週完成 ${w} 項。` : ''}想做什麼就去哪塊地，不用照順序。</p>
+      <ol class="stages">${LANDS.map((r, i) => {
+        const live = r.lessons.filter((l) => byId[l.id]), d = live.filter((l) => state.known.includes(l.id)).length;
+        const ls = live.map((l) => `${state.known.includes(l.id) ? '✓ ' : ''}${esc(l.id)} ${esc(l.title)}${l.id === nextId ? `<b class="map-next">下一步${n.min ? `・約 ${n.min} 分鐘` : ''}</b>` : ''}`).join('<br>');
+        return `<li class="${i === here ? 'is-here' : ''}">${esc(r.name)}<span>${live.length ? `${d} / ${live.length}` : '課程準備中'}</span>${ls ? `<small>${ls}</small>` : ''}</li>`;
       }).join('')}</ol>
-      ${later.length ? `<p class="small map-later">${later.map((g) => `${esc(g.name)}（主題 ${g.topics.map((t) => esc(t.replace('T', ''))).join('、')}）即將推出`).join('<br>')}</p>` : ''}
       <div class="row">${nextButton()}${n.kind === 'lesson' && !lessonHref(n.lesson) ? '<span class="small" style="font-size:13px;color:var(--grape-2)">課程頁製作中。</span>' : ''}</div>`);
-    announce(k ? `學習地圖：已完成 ${k} / ${TOTAL} 課。` : `學習地圖：首波開放 ${TOTAL} 課，共 ${all} 課。`);
+    announce(k ? `學習地圖：會了 ${k} / ${TOTAL} 課。` : `學習地圖：${TOTAL} 課可以上。`);
   }
 
   /* ---- a thing that is not built yet: say so, and give the next step instead of a dead end */
@@ -336,7 +312,7 @@
   }
 
   const showMap = () => (window.F4 && window.F4.onMap ? window.F4.onMap() : openMap());
-  // 2026-12-21 Thomas：評估完「在地圖上看我的路線」：打開地圖，等它攤開後按一下地圖下方那顆「在地圖上顯示」，把起點的主題亮出來
+  // 2026-12-21 Thomas：評估完「在地圖上看我的路線」：打開地圖，等它攤開後按一下外框那顆「下一步」，走進起點那塊地
   const showRoute = () => { showMap(); let n = 0; const t = setInterval(() => { const c = document.querySelector('.mc-prog'); if (c && !c.hidden && c.offsetParent !== null && document.documentElement.classList.contains('has-map')) { clearInterval(t); setTimeout(() => c.click(), 900); } else if (++n > 40) clearInterval(t); }, 150); };
 
   /* ---- going into one of the seven (from the index, or from the thing on the desk) */
@@ -381,7 +357,7 @@
   addEventListener('hashchange', () => fromHash(0));
   btnPick.addEventListener('click', () => act(btnPick.dataset.next || 'pick'));
   ways.addEventListener('click', (e) => { const a = e.target.closest('a[data-id]'); if (!a) return; e.preventDefault(); enter(a.dataset.id); });
-  { const mi = ways.querySelector('a[data-id="map"] i'); if (mi && MAP8) mi.textContent = ENTRY.map.line.replace(/。$/, ''); }   // the count of open lessons follows LESSON_PAGES, not the words typed in the page
+  { const mi = ways.querySelector('a[data-id="map"] i'); if (mi) mi.textContent = ENTRY.map.line.replace(/。$/, ''); }   // the count of open lessons follows LESSON_PAGES, not the words typed in the page
 
   /* 書桌 3D 先不載（2026-12-25）：歡迎畫面蓋著、或正在看地圖的時候，書桌根本看不到，卻要瀏覽器算好幾秒。
      誰要擋就 holdDesk('名字')，用完 freeDesk('名字')；都放開了才真的去載。已經開始載就擋不住，也不會重載。
@@ -391,7 +367,7 @@
   const holdDesk = (who) => { if (!deskAt) deskHolds.add(who); };
   const freeDesk = (who) => { if (deskHolds.delete(who) && !deskHolds.size && deskAsked) load3D(); };
 
-  window.F4 = { holdDesk, freeDesk, get deskWaiting() { return !SIMPLE && !deskAt && deskHolds.size > 0 && !html.classList.contains('is-poster'); }, get deskAt() { return deskAt; }, state, on, emit, enter, openTask, openPick, openMap, openSoon, close, nextStep, greeting, weekCount, ENTRY, ROUTES, LESSONS, FIRST, FIRST_N, STAGES, byId, TOTAL, lessonHref, onMap: null, simple: SIMPLE, t0: performance.now(), get card() { return cur; } };
+  window.F4 = { holdDesk, freeDesk, get deskWaiting() { return !SIMPLE && !deskAt && deskHolds.size > 0 && !html.classList.contains('is-poster'); }, get deskAt() { return deskAt; }, state, get tested() { return PROG.tested(state); }, get beat() { return PROG.now().beat; }, get started() { return PROG.tested(state) || state.known.length > 0; }, on, emit, enter, openTask, openPick, openMap, openSoon, close, nextStep, greeting, weekCount, ENTRY, ROUTES, LESSONS, FIRST, STAGES, LANDS, landOf, byId, TOTAL, lessonHref, onMap: null, simple: SIMPLE, t0: performance.now(), get card() { return cur; } };
   refresh();
   html.classList.add('is-ready');
   performance.mark('f4-first-screen-ready');

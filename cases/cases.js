@@ -1,4 +1,4 @@
-// 實作案例的目錄：由 上線/sync.py 從試算表「課程」分頁的「案例標題」欄產生，不要手改。內文在 cases/index.html（<article data-code="代號">）。
+// 實作案例的目錄：由 上線/sync.py 從試算表「課程」分頁的「案例標題」欄產生，不要手改。內文在 案例/index.html（<article data-code="代號">）。
 window.CASES = [
  {
   "code": "L141",

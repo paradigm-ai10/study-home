@@ -1,6 +1,6 @@
 /* The learning map as a scroll picked up off the desk (map-scroll.js). Only active when <html data-mapmode="s">.
-   The paper is the map's own paper colour (#FBF8F1). The rods and paper rolls are drawn by a WebGL canvas (.ms-gl)
-   laid over the paper; the lamp tint and the shadow behind the paper belong to the desk. */
+   The rods and paper rolls are drawn by a WebGL canvas (.ms-gl) laid over the paper; between them the map fills the sheet (2026-12-26 地圖改成
+   遊戲式，不再染燈光的黃). The last part styles the controls over the map (map-chrome.js) and is also used by ../map.html. */
 html[data-mapmode="s"] .mv { display: none !important; }
 
 .ms { position: fixed; inset: 0; z-index: 40; display: none; }
@@ -18,21 +18,9 @@ html[data-mapmode="s"] .mv { display: none !important; }
 .ms-cast { position: absolute; inset: 0; border-radius: 2px; will-change: transform;
   box-shadow: 0 34px 70px -18px rgba(6, 3, 14, .85), 0 6px 18px rgba(6, 3, 14, .4); }
 
-.ms-paper { position: absolute; inset: 0; background: #FBF8F1; overflow: hidden; will-change: clip-path; }
-/* the map keeps clear of the rolls at the ends of the paper */
-.ms-paper iframe { position: absolute; top: 0; bottom: 0; left: 36px; width: calc(100% - 72px); height: 100%; border: 0; display: block; background: #FBF8F1;
-  opacity: 0; }
-.ms[data-scroll="s2"] .ms-paper iframe { left: 0; width: 100%; top: 36px; bottom: 36px; height: calc(100% - 72px); }
+.ms-paper { position: absolute; inset: 0; background: #B39A63; overflow: hidden; will-change: clip-path; }   /* 兩端露出來的是絹布 */
+.ms-paper iframe { position: absolute; border: 0; display: block; background: #2F6A6B; opacity: 0; }   /* 位置和大小由 fitFrame() 定：兩端絹布中間整片都是地圖 */
 .ms.is-lit .ms-paper iframe { opacity: 1; }
-/* (the silk bands at the two ends of the paper are drawn by the canvas, in the same silk as the rolls) */
-/* lamp light across the paper (it sits to the upper left of the desk), a cooler far corner, and the sheet's own edges;
-   never over the controls */
-.ms-tint { position: absolute; inset: 0; z-index: 2; pointer-events: none; mix-blend-mode: multiply;
-  /* the last layer is the lamp's warm wash over the whole sheet (LAMP in map-scroll.js: the mesh hands over in this colour) */
-  background: radial-gradient(85% 75% at 6% 0%, rgba(255, 214, 160, .2), rgba(255, 214, 160, 0) 62%),
-    radial-gradient(70% 60% at 100% 100%, rgba(92, 78, 128, .16), rgba(92, 78, 128, 0) 70%),
-    radial-gradient(120% 120% at 50% 50%, rgba(70, 52, 40, 0) 62%, rgba(70, 52, 40, .1)), #F4E3CB;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), inset 0 -1px 0 rgba(120, 92, 60, .28), inset 0 0 0 1px rgba(96, 72, 40, .12); }
 
 /* rods and rolls: a transparent canvas the size of the window, over the paper; it never takes the pointer */
 .ms-gl { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; display: none; }
@@ -47,10 +35,9 @@ html[data-mapmode="s"] .mv { display: none !important; }
 .ms-rod::before { bottom: 100%; border-radius: 7px 7px 0 0; box-shadow: inset 0 -5px 0 -1px rgba(214, 178, 96, .75), inset 0 3px 0 rgba(255, 220, 170, .2); }
 .ms-rod::after { top: 100%; border-radius: 0 0 7px 7px; box-shadow: inset 0 5px 0 -1px rgba(214, 178, 96, .75), inset 0 -3px 0 rgba(20, 8, 4, .3); }
 
-/* the two controls (map-chrome.js) come once the paper is open; they sit clear of the roll beside them */
-.ms .mc { left: 48px; opacity: 0; transition: opacity 200ms ease-out; }
-@media (max-width: 700px) { .ms .mc { left: 42px; max-width: calc(100% - 92px); } }
-.ms[data-scroll="s2"] .mc { left: 18px; bottom: 44px; }
+/* the controls (map-chrome.js) come once the paper is open; they sit clear of the silk beside them */
+.ms .mc { left: calc(var(--silk, 38px) + 14px); right: calc(var(--silk, 38px) + 14px); opacity: 0; transition: opacity 200ms ease-out; }
+.ms[data-scroll="s2"] .mc { bottom: 48px; }
 .ms.is-open .mc { opacity: 1; transition-delay: 160ms; }
 
 /* the page's own words step back while the paper is in your hands (3D desk) */
@@ -65,4 +52,24 @@ html[data-mapmode="s"].is-3d.has-map .view::after { opacity: 0; }
 @media (prefers-reduced-motion: reduce) {
   .ms-shade { transition: none !important; }
   .ms.is-held .ms-scroll, .ms.is-gl .ms-gl { animation: ms-fade 200ms ease-out; }   /* no travel, but not a hard cut either */
+}
+
+/* ---------- 浮在地圖上的三顆鈕（map-chrome.js；首頁捲軸和 ../map.html 共用）：跟地圖裡的「課程清單」同一塊深色木牌（game/map.css 的 .bar > button），圖由地圖裁好送來 ---------- */
+.mc, .pd-acct--float { --px: clamp(1px, min(100vw / 1440, 100vh / 810), 1.8px); }   /* 大螢幕等比放大，跟 game/map.css 的 --px 同一條公式 */
+.mc { left: 14px; right: 14px; bottom: 12px; max-width: none; pointer-events: none; font-family: Huninn, "Noto Sans TC", "PingFang TC", system-ui, sans-serif; }
+.mc button { pointer-events: auto; height: calc(46 * var(--px)); padding: 0 calc(24 * var(--px)) calc(2 * var(--px)); font-size: calc(17 * var(--px)); color: #FFEFC9; text-shadow: 0 1px 2px rgba(25, 10, 0, .9); background: linear-gradient(#8A5A38, #6B4022); border: 2px solid #4A2A14; border-radius: 10px; }
+.mc.wood button { --plank: var(--plank-ui, var(--plank-off)); --pc: #854314; border: 2px solid transparent; border-image: var(--plank) 30% 15% fill / calc(15 * var(--px)) calc(26 * var(--px)) stretch; background: linear-gradient(var(--pc), var(--pc)) center/calc(100% - 24px) calc(100% - 10px) no-repeat border-box; filter: drop-shadow(0 4px 2px rgba(40, 20, 8, .42)); }
+.mc button:hover { background: linear-gradient(#9C6A46, #7A4C2A); } .mc.wood button:hover { background: linear-gradient(var(--pc), var(--pc)) center/calc(100% - 24px) calc(100% - 10px) no-repeat border-box; filter: drop-shadow(0 4px 2px rgba(40, 20, 8, .42)) brightness(1.08); }
+.mc button:focus-visible { outline: 3px solid #FFD45C; outline-offset: 3px; border-radius: 8px; box-shadow: 0 0 0 3px rgba(43, 25, 5, .85); }
+.mc .mc-live b { color: #FFC861; margin-left: 8px; }
+.mc .mc-live[aria-pressed="true"] { color: #3A210C; text-shadow: 0 1px 0 rgba(255, 228, 165, .6); background: linear-gradient(#FFD45C, #EFB02C); } .mc .mc-live[aria-pressed="true"] b { color: #8E2413; } .mc.wood .mc-live[aria-pressed="true"] { --plank: var(--plank-on); --pc: #FFCE26; }
+.mc button.under, .mc.in-land button { visibility: hidden; }   /* 清單或卡片壓在上面、或走進一塊地（裡面有「回大地圖」和「課程清單」）：先收起來 */
+.mc .mc-prog { position: absolute; right: 0; bottom: 0; height: calc(56 * var(--px)); max-width: min(24vw, calc(360 * var(--px))); flex-direction: column; justify-content: center; gap: 4px; }
+.mc .mc-prog[hidden] { display: none; }
+.mc .mc-prog span { display: block; font-size: calc(14 * var(--px)); color: #F0D49A; } .mc .mc-prog b { max-width: 100%; line-height: 1.15; text-overflow: clip; }
+.mc.has-panel .mc-prog { visibility: hidden; }   /* 走進某塊地、開著清單時不擋路；用 visibility，首頁 app.js 的「看建議路線」還按得到 */
+@media (max-width: 1100px) { .mc .mc-prog { position: static; flex: 0 1 auto; max-width: 380px; } }   /* 平板：接在兩顆鈕後面 */
+@media (max-width: 767px) {
+  .mc { left: 10px; right: 10px; bottom: 10px; flex-wrap: wrap; } .mc button { padding: 0 18px 2px; } .mc.wood button { border-image-width: 13px 20px; }
+  .mc .mc-prog { position: static; order: -1; flex: 0 0 100%; max-width: 100%; } .mc .mc-prog span { display: block; } .mc.has-panel .mc-prog { display: flex; }
 }

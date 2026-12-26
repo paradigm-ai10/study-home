@@ -98,11 +98,14 @@ window.PLCHAPTER = {
       if (opt.focus) nw.el.focus({ preventScroll: true })
       after(); setTimeout(gate, 60)
     }
+    // 上面黏著的小螃蟹進度條蓋到哪裡（手機上面還有一條章名，低 41px），再留 20px。2026-12-26 以前寫死 96，手機會蓋住標題
+    const run = $('.pl-run')
+    const under = () => run ? (parseFloat(getComputedStyle(run).top) || 0) + run.offsetHeight + 20 : 96
     const idxOf = el => Math.max(0, screens.findIndex(s => s.el === el || s.el.contains(el)))
     const showEl = (el, opt = {}) => {
       const i = idxOf(el); show(i, { ...opt, noScroll: true })
       const s = screens[i]
-      setTimeout(() => { if (el === s.el || el.matches('.pl-chhead') || (s.kind === 'cover' && el.matches('.pdfpage'))) toTop(); else scrollTo({ top: el.getBoundingClientRect().top + scrollY - 96, behavior: 'instant' }) }, 0)   // 96：讓開上面黏著的小螃蟹進度條
+      setTimeout(() => { if (el === s.el || el.matches('.pl-chhead') || (s.kind === 'cover' && el.matches('.pdfpage'))) toTop(); else scrollTo({ top: el.getBoundingClientRect().top + scrollY - under(), behavior: 'instant' }) }, 0)
     }
     const visible = p => screens[cur].el.contains(p)
 

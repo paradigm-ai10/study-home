@@ -19,7 +19,8 @@
    stock, wound layers for thickness); the rods follow 3d-wood-material (grain along the member's own axis feeding
    colour and relief together, oil-wax clearcoat, rounded turned ends, no sharp arris).
    Loaded in <head>, not deferred: it takes #map out of the address before map-view.js looks for it.
-   Styles: map-scroll.css. Needs map-chrome.js. */
+   Styles: map-scroll.css. Needs map-chrome.js.
+   2026-12-26 地圖改成遊戲式（map/embed.html）：紙上的地圖不再縮放、不染燈光的黃；手機和直的平板不開捲軸，直接去 map.html。 */
 (() => {
   const Q = new URLSearchParams(location.search), SK = 'paradigm.f4.mapmode', SEEN = 'paradigm.f4.mapSeen';
   const MODES = {
@@ -29,7 +30,7 @@
     s3: { wind: 'x', both: false, aspect: 1.731, hand: 0.73, openMs: 800, bounce: 0.006, name: '橫卷・單軸' },
   };
   // The scroll is how the home page opens its map (Thomas, 2026-11-14: s3, the hand scroll with one moving rod).
-  // ?mapmode=s1 | s2 tries the other two; ?mapmode=off brings back the old big map (map-view.js); a | b | c are map-int.js's.
+  // ?mapmode=s1 | s2 tries the other two; ?mapmode=off brings back the old big map (map-view.js).
   const DEFAULT = 's3';
   let mode = Q.get('mapmode');
   try { if (mode && /^(s[123]?|off)$/.test(mode)) sessionStorage.setItem(SK, mode); else if (!mode) mode = sessionStorage.getItem(SK); } catch (e) { /* no storage: the address decides */ }
@@ -41,12 +42,18 @@
   const SLOW = Math.max(0.2, parseFloat(Q.get('mapslow')) || 1);       // ?mapslow=3: everything three times slower, to look at it
   html.dataset.mapmode = 's'; html.dataset.mapscroll = mode;
   const EMBED = 'map/embed.html';
+  // 手機和直的平板：捲軸裡太窄，改開整頁的地圖
+  const small = () => matchMedia('(max-width: 767px), (orientation: portrait) and (max-width: 1100px)').matches;
+  const fullPage = (more) => `map.html?from=${SIMPLE ? 'simple' : html.classList.contains('is-3d') || Q.get('view') === '3d' ? '3d' : 'index'}${more}`;
   const seen = () => { try { return !!sessionStorage.getItem(SEEN) && !Q.has('mapgrow'); } catch (e) { return false; } };
   const markSeen = () => { try { sessionStorage.setItem(SEEN, '1'); } catch (e) { /* fine */ } };
 
   const deep = location.hash === '#map';                                // lesson pages link to index.html#map
+  // 程度測驗頁（quiz.html）做完會記這一筆再來 #map：地圖開好就走到建議的那一課
+  let route = false; try { if (deep && sessionStorage.getItem('paradigm.f4.route')) { route = true; sessionStorage.removeItem('paradigm.f4.route'); } } catch (e) { /* no storage */ }
+  if (deep && small()) { location.replace(fullPage('&deep=1' + (route ? '&go=next' : ''))); return; }
   if (deep) html.dataset.mapdeep = '1';                                 // welcome.js：帶 #map 進來的人是來看地圖的，不蓋歡迎畫面
-  if (deep) history.replaceState(history.state, '', location.pathname + location.search);
+  if (deep && !(history.state && history.state.map)) history.replaceState(history.state, '', location.pathname + location.search);   // 地圖開著時重新整理、從課程頁按返回：那一格本來就是地圖，留著
 
   /* ---------- small helpers ---------- */
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -75,8 +82,8 @@
   let silkId = Q.get('silk');
   try { if (silkId && SILKS[silkId]) sessionStorage.setItem('paradigm.f4.silk', silkId); else silkId = sessionStorage.getItem('paradigm.f4.silk'); } catch (e) { /* the address decides */ }
   const SILK = SILKS[silkId] || SILKS.tea;
-  const FACE = 'map/face-' + (WX ? 'x' : 'z');       // the open paper itself, photographed (src/map-face.cjs): .webp and .json
-  const LAMP = 0xF4E3CB;                             // the desk lamp on the paper (the same warm wash lies over the open paper, map-scroll.css)
+  const FACE = 'map/face-' + (WX ? 'x' : 'z');       // the open paper itself, photographed (src/face-shot.mjs): .webp and .json
+  const LAMP = 0xFFFFFF;                             // the paper's own colour in front of you: no lamp wash (地圖要跟定稿的顏色一樣，不染黃)
   const A = 0.06;                                    // half the strip left flat when it is wound shut
   const ROD_R = 0.028, RC = 0.04;                    // the wooden rod, and the first turn of paper on it
   const TH = 0.00276;                                // paper thickness: a roll holding 1.45 of paper is about 0.054 across its radius
@@ -281,13 +288,13 @@ vec3 woodBump(vec3 n, vec3 vp, float h) {
       // to carry the flags), and it is this same object that winds up and comes to you.
       sheet.material.visible = false;
       const rest = () => { root.add(G); G.position.copy(sheet.position); G.quaternion.copy(sheet.quaternion); G.scale.copy(sheet.scale); G.visible = true; G.traverse((o) => { if (o.isMesh) o.renderOrder = 0; }); };
-      // the flags stand by topics 1 to 5 of the real map, the pin by the one you are on
-      const at = (i) => { const p = meta.pts && meta.pts[i]; return p ? [(p[0] - 0.5) * 2 * HX, (p[1] - 0.5) * 2 * HZ] : null; };
+      // one flag per land (meta.pts), the pin stands by the land your next lesson is in (meta.pins); both come with the photograph
+      const at = (i, a = meta.pts) => { const p = a && a[i]; return p ? [(p[0] - 0.5) * 2 * HX, (p[1] - 0.5) * 2 * HZ] : null; };
       (f2.mapFlags || []).forEach((f, i) => { const p = at(i); if (p) f.g.position.set(p[0] - 0.05, Y0 + 0.004, p[1] - 0.02); });
       const vp = new THREE.Vector3();
       function placePin() {
-        if (!pin || !window.F4) return; const nx = F4.nextStep(), p = at(nx.kind === 'lesson' ? clamp(nx.lesson.stage, 0, 4) : 0); if (!p) return;
-        vp.set(p[0] - 0.05, 0, p[1] + 0.03); sheet.localToWorld(vp); pin.parent.worldToLocal(vp); pin.position.x = vp.x; pin.position.z = vp.z;
+        if (!pin || !window.F4) return; const nx = F4.nextStep(), p = at(nx.kind === 'lesson' ? Math.max(0, F4.landOf(nx.lesson.id)) : 0, meta.pins); if (!p) return;
+        vp.set(p[0], 0, p[1]); sheet.localToWorld(vp); pin.parent.worldToLocal(vp); pin.position.x = vp.x; pin.position.z = vp.z;
       }
 
       function setState(lo, hi) {                                        // the flat part is [lo, hi]; the rest is wound on the two rods
@@ -432,7 +439,7 @@ vec3 woodBump(vec3 n, vec3 vp, float h) {
 
     const root = document.createElement('div');
     root.className = 'ms'; root.dataset.scroll = mode; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'AI 學習地圖');
-    root.innerHTML = '<div class="ms-shade"></div><div class="ms-scroll"><div class="ms-cast"></div><div class="ms-paper"><div class="ms-tint"></div></div><i class="ms-rod lo"></i><i class="ms-rod hi"></i></div>';
+    root.innerHTML = '<div class="ms-shade"></div><div class="ms-scroll"><div class="ms-cast"></div><div class="ms-paper"></div><i class="ms-rod lo"></i><i class="ms-rod hi"></i></div>';
     document.body.appendChild(root);
     const scroll = root.querySelector('.ms-scroll'), paper = root.querySelector('.ms-paper'), cast = root.querySelector('.ms-cast'), rodLo = root.querySelector('.ms-rod.lo'), rodHi = root.querySelector('.ms-rod.hi');
     let frame = null, chrome = null, ready = false, isOpen = false, busy = false, pending = 0, back = null, pushed = false, played = false, from = null;
@@ -461,25 +468,23 @@ vec3 woodBump(vec3 n, vec3 vp, float h) {
         const d = 2 * rollR(L) * H / (2 * HZ); el.style.width = d.toFixed(1) + 'px'; el.style.transform = `translateX(${(x - d / 2).toFixed(1)}px)`;
       } else if (ov) ov.draw(a, b, W, H, T);
     }
-    // The map sits on the paper clear of the silk at both ends, with a little more room on its right, where its own
-    // column of text runs to the edge. It needs about 1300 × 724 to show whole: on a smaller paper the frame keeps that
-    // size inside and is scaled down to fit, so nothing is cut off. On a phone that would be a fifth of its size, too small
-    // to read: there the map keeps its own size and is moved by finger, the same as on map.html.
+    // The map fills the paper between the silk bands at the two ends (0.085 of the sheet each, see draw()). It lays itself out for whatever size it gets.
     function fitFrame() {
       if (!frame) return;
-      const l = WX ? 34 : 18, r = WX ? 54 : 18, t = WX ? 0 : 36, b = WX ? 0 : 36, aw = W - l - r, ah = H - t - b, k = innerWidth <= 700 ? 1 : Math.min(1, aw / 1300, ah / 724);
-      Object.assign(frame.style, { left: l + 'px', top: t + 'px', right: 'auto', bottom: 'auto', width: (aw / k).toFixed(1) + 'px', height: (ah / k).toFixed(1) + 'px', transformOrigin: '0 0', transform: k < 1 ? `scale(${k.toFixed(4)})` : '' });
+      const l = WX ? Math.round(0.085 * W / (2 * HX)) : 18, t = WX ? 0 : 36;
+      Object.assign(frame.style, { left: l + 'px', top: t + 'px', width: (W - 2 * l) + 'px', height: (H - 2 * t) + 'px' }); root.style.setProperty('--silk', l + 'px');
+      if (chrome) chrome.moved();
     }
     function ensureFrame() {
       if (frame) return;
-      frame = document.createElement('iframe'); frame.title = 'AI 學習地圖'; frame.src = EMBED + '?still';   // the map is already on this paper: it does not draw itself in
+      frame = document.createElement('iframe'); frame.title = 'AI 學習地圖'; frame.src = EMBED;
       paper.insertBefore(frame, paper.firstChild);
-      chrome = MapChrome.mount(paper, frame, { closeLabel: SIMPLE ? '× 收起地圖' : '× 放回書桌', onClose: () => shut() });
+      chrome = MapChrome.mount(paper, frame, { closeLabel: SIMPLE ? '× 收起地圖' : '× 放回書桌', onClose: () => shut(), on: () => location.hash === '#map' });
       fitFrame();
     }
     addEventListener('message', (e) => {
       if (e.origin !== location.origin || !e.data || !frame || e.source !== frame.contentWindow) return;
-      if (e.data.t === 'map:ready') { ready = true; chrome.sync(); if (isOpen && !busy) reveal(); }
+      if (e.data.t === 'map:ready') { ready = true; chrome.sync(); if (isOpen && !busy) { reveal(); if (document.activeElement === frame) chrome.post({ t: 'map:here' }); } }   // 網路慢、攤開了才載好：剛才那句 map:here 沒人聽到，補一次
       else if (e.data.t === 'map:close') shut();
     });
     // everything is fetched and built ahead of the first click, once the page is idle (not on phones or data saver)
@@ -519,19 +524,23 @@ vec3 woodBump(vec3 n, vec3 vp, float h) {
     let queued = false, leanDone = null;
     const wait = (ms) => new Promise((ok) => { leanDone = () => { clearTimeout(pending); pending = 0; leanDone = null; ok(); }; pending = setTimeout(leanDone, ms * SLOW); });
 
+    // 地圖開著時，底下的書桌整層按不到、Tab 也走不進去
+    let held = []; const hold = (on) => { if (on) held = [...document.body.children].filter((e) => e !== root && !e.inert); held.forEach((e) => { e.inert = on; }); };
+
     async function open(fromEl) {
       if (isOpen || busy) return;
+      if (small()) { location.href = fullPage(F4.card || route ? '&go=next' : ''); route = false; return; }   // 評估結果卡片開著：是來看「建議從哪一課開始」的
       back = document.activeElement; from = fromEl || back;
-      busy = true; isOpen = true; revealed = false; queued = false;
+      busy = true; isOpen = true; revealed = false; queued = false; hold(true);
       const again = seen();                                             // not the first time this session: the same moves, shorter
       if (!ov && over) ov = over;
       flat = WX && (!ov || (is3d() && !three)); held3 = null; root.classList.toggle('is-flat', flat);
       if (F4.holdDesk) F4.holdDesk('map');                              // 看地圖的時候不載書桌，收起來再載
       size(); ensureFrame();
       if (!ov && !WX) { ov = await buildOverlay(root); size(); }
-      if (location.hash !== '#map') { history.pushState({ map: 1 }, '', '#map'); pushed = true; }
+      if (location.hash !== '#map') history.pushState({ map: 1 }, '', '#map'); pushed = true;
       const cx = innerWidth / 2, cy = innerHeight / 2;
-      const finish = () => { busy = false; root.classList.add('is-lit', 'is-open'); reveal(); chrome.x.focus({ preventScroll: true }); if (queued) { queued = false; shut(); } };
+      const finish = () => { busy = false; root.classList.add('is-lit', 'is-open'); reveal(); chrome.sync(); frame.focus({ preventScroll: true }); chrome.post({ t: 'map:here' }); if (queued) { queued = false; shut(); } else if (route) { route = false; chrome.next(); } };
       if (REDUCED) { root.classList.add('is-on', 'is-go', 'is-held', 'is-gl'); html.classList.add('has-map'); show(0); finish(); return; }
       if (flat) {
         html.classList.add('has-map'); show(1); reveal();
@@ -551,7 +560,7 @@ vec3 woodBump(vec3 n, vec3 vp, float h) {
         if (!again) await wait(120);
         if (queued) {                                                   // asked to close while still leaning in: nothing has left the desk yet
           queued = false; isOpen = false; busy = false; html.classList.remove('has-map'); F4.emit('card:close', { kind: 'map', id: 'map' });
-          if (pushed) { pushed = false; history.back(); } return;
+          hold(false); if (pushed) { pushed = false; history.go(-1 - chrome.deep); } return;
         }
         t3.take(true); t3.place(0, 0, 0, cx, cy, W, H);
         root.classList.add('is-on'); show(1); if (ov) ov.canvas.style.opacity = '0';
@@ -588,14 +597,14 @@ vec3 woodBump(vec3 n, vec3 vp, float h) {
     async function shut(fromHistory) {
       if (!isOpen) return;
       if (busy) { queued = true; if (fromHistory) pushed = false; if (leanDone) leanDone(); return; }   // still opening: close as soon as that is done
-      if (pushed && !fromHistory) { history.back(); return; }           // the address goes back first; popstate then closes
+      if (pushed && !fromHistory) { history.go(-1 - chrome.deep); return; }           // the address goes back first; popstate then closes
       pushed = false; busy = true; root.classList.remove('is-open', 'is-go');   // the desk comes back up as the paper winds
       chrome.post({ t: 'map:shut' });
       const cx = innerWidth / 2, cy = innerHeight / 2;
       const done = () => {
         root.classList.remove('is-on', 'is-go', 'is-held', 'is-lit', 'is-gl', 'is-flat'); flat = false; html.classList.remove('has-map'); scroll.style.transform = ''; scroll.style.opacity = ''; isOpen = false; busy = false;
         if (ov) ov.canvas.style.opacity = '';
-        if (back && back.focus && document.contains(back)) back.focus({ preventScroll: true });
+        hold(false); if (back && back.focus && document.contains(back)) back.focus({ preventScroll: true });
         adopt(); if (F4.freeDesk) F4.freeDesk('map');
       };
       if (REDUCED) { if (is3d()) F4.emit('card:close', { kind: 'map', id: 'map' }); done(); return; }
@@ -629,9 +638,8 @@ vec3 woodBump(vec3 n, vec3 vp, float h) {
 
     addEventListener('resize', () => { if (isOpen && !busy) { size(); show(0); } });
     F4.on('state', () => { if (chrome && ready) chrome.sync(); });
-    addEventListener('storage', (e) => { if (e.key === 'pd-done' && chrome && ready) setTimeout(() => chrome.sync(), 50); });
     addEventListener('popstate', () => { if (isOpen && location.hash !== '#map') shut(true); else if (!isOpen && !busy && location.hash === '#map') { pushed = true; open(null); } });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen) { e.stopPropagation(); shut(); } }, true);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen) { e.stopPropagation(); if (!busy && chrome && chrome.key) chrome.post({ t: 'map:esc' }); else shut(); } }, true);
     root.querySelector('.ms-shade').addEventListener('click', () => shut());
 
     F4.onMap = () => open(document.activeElement);

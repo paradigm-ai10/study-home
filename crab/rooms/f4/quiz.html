@@ -207,9 +207,9 @@
   .nb-hd b { font-family: var(--en); font-weight: 600; letter-spacing: .3em; }
   /* 2026-12-25：最上面先講「先上哪一堂」，不用翻頁、不用捲到底 */
   .nb-first { display: flex; align-items: center; gap: 8px 18px; margin: 14px 0; padding: 12px 18px; border: 2px solid var(--grape); border-radius: 6px; background: #FFF1CF; }
-  .nb-first .id { font-family: var(--en); font-weight: 600; font-size: 32px; line-height: 1; color: var(--coral-ink); } .nb-first p { flex: 1; min-width: 0; }
-  .nb-first small { display: block; font-size: 15px; letter-spacing: .08em; opacity: .8; } .nb-first b { font-weight: 400; font-size: 21px; line-height: 1.4; } .nb-first .nb-btn { white-space: nowrap; }
-  @media (max-width: 820px) { .nb-first { flex-wrap: wrap; } .nb-first .nb-btn { flex: 1 0 100%; text-align: center; } }
+  .nb-first p { flex: 1; min-width: 0; }
+  .nb-first small { display: block; font-size: 15px; letter-spacing: .08em; opacity: .8; } .nb-first b { font-weight: 400; font-size: 21px; line-height: 1.4; } .nb-first .y { letter-spacing: .03em; opacity: 1; color: var(--coral-ink); } .nb-first .nb-btn { white-space: nowrap; }
+  @media (max-width: 820px) { .nb-first { flex-wrap: wrap; } .nb-first p { flex-basis: 100%; } .nb-first .nb-btn { flex: 1 0 auto; text-align: center; } }
   .nb-book { position: relative; display: grid; perspective: 2800px; perspective-origin: 50% 35%; }
   .nb-sp { grid-area: 1 / 1; display: grid; grid-template-columns: 1fr 1fr; min-height: 760px; }
   .nb-book[data-s="1"] #nb2, .nb-book[data-s="2"] #nb1, .nb-book[data-s="flip"] #nb1 > .nb-R, .nb-book[data-s="flip"] #nb2 > .nb-L { visibility: hidden; }
@@ -225,7 +225,7 @@
   .nb-stamp { width: 150px; height: 150px; border-radius: 50%; display: grid; place-content: center; text-align: center; color: var(--coral-ink); border: 5px solid var(--coral-ink); outline: 2px solid var(--coral-ink); outline-offset: 5px; rotate: -8deg; animation: nb-thump 520ms var(--spring) 600ms both; }
   .nb-stamp b { display: block; font-weight: 400; font-size: 31px; letter-spacing: .1em; line-height: 1.2; } .nb-stamp span { font-family: var(--en); font-weight: 600; font-size: 28px; } .nb-stamp small { font-size: 13px; letter-spacing: .2em; } .nb-stamp small:first-child { display: block; font-size: 15px; }
   @keyframes nb-thump { from { scale: 2.2; opacity: 0; } to { scale: 1; opacity: 1; } }
-  .nb-nick { font-size: 28px; letter-spacing: .08em; line-height: 1.3; } .nb-nick small { display: block; font-size: 15px; letter-spacing: .14em; opacity: .7; }
+  .nb-nick { font-size: 28px; letter-spacing: .08em; line-height: 1.3; } .nb-nick small span { white-space: nowrap; } .nb-nick, .nb-tl b, .nb-first b { text-wrap: balance; } .nb-nick small { display: block; font-size: 15px; letter-spacing: .14em; opacity: .7; }
   .nb-essay { margin-top: 12px !important; font-size: 17px; line-height: 1.75; color: var(--coral-ink); }
   .nb-lad { margin: 44px 0 0 !important; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; position: relative; }
   .nb-lad::before { content: ""; position: absolute; left: 12%; right: 12%; top: 10px; height: 3px; background: rgba(58, 46, 92, .25); }
@@ -337,6 +337,8 @@
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
 <script src="../../routes.js"></script>
 <script src="../../../roadmap8.js"></script>
+<script src="../../../mindmap/map-data.js"></script>
+<script src="../../../mindmap/progress.js"></script>
 <script>
 (() => {
   /* ---------------------------------------------------------------- 題目 v9（2026-12-22 Thomas 定的新做法，實驗中）。說明與原型：工作流/程度測驗實驗/新做法/plan.py。
@@ -344,8 +346,9 @@
      (1) Q0 你是誰：只拿來顯示，不決定課。
      (2) 七句 5 格自評（A1、A2、A4–A7、A9）。前六句＝學習地圖第一階段的六樣能力，第 4 格以上＝會；A9 Claude Code 熟悉度只算等級、不排課。
          2026-12-22 Thomas：查證（A3）、選工具（A8）兩句拿掉、不算分；那兩塊的課（主題 3、1-5、主題 7）沒問就不排。
-         沒會的那樣，它的必修課一律排進課表、排在最前面（Thomas：第一階段全會才進第二、三階段）。
-     (3) G 想做什麼（可複選）：選了的那一塊，必修課＋缺的先修排在後面。選了網站或產品的多問 W1（做出來沒），做過的跳過對應的課。
+         沒會的那樣，它的必修課一律排進課表、排在最前面（Thomas：第一階段全會才進第二、三階段。地圖改版後畫面上不講階段，寫「基本功」，2026-12-26）。
+     (3) G 想做什麼（可複選）：選了的那一塊，必修課＋會用到的別塊的課排在後面。選了網站或產品的多問 W1（做出來沒），做過的跳過對應的課。
+     先上哪一堂：課表（timetable）裡第一堂能上的。對照表：程度評估對應表.md
      等級：七句每句 0–4 分直接加總（滿分 28，權重一樣），只是標籤，不影響課表。 */
   const SCALE = ['完全不像我', '不太像我', '一半一半', '蠻像我', '完全就是我'];
   const ITEMS = {
@@ -375,7 +378,7 @@
     { key: 'X1', item: 'A9', name: 'Claude Code', lo: '只在聊天視窗裡用', hi: '常用 Claude Code 做事', lesson: '10-2', only: [], rank: true },   // rank＝只算等級，不排課、不進評語
   ];
   const LEVELS = [{ name: '新手' }, { name: '基礎' }, { name: '中階' }, { name: '中高階' }, { name: '進階' }];
-  // 想做什麼：topics＝那一塊的主題；only＝只上這幾堂；pre＝先修（第一階段沒會的本來就會排，這裡是另外要補的）；needs＝要先有哪一塊
+  // 想做什麼：topics＝那一塊的主題；only＝只上這幾堂；pre＝會用到的別的課（第一階段沒會的本來就會排，這裡是另外要補的）；needs＝要先有哪一塊
   const GOALS = {
     doc: { name: '報告、簡報、互動小工具', topics: [8], can: '交出一份可以直接用的報告或簡報，加一個互動小工具' },
     media: { name: '圖片、短片、社群內容', topics: [9], can: '做出一支短片或一組社群圖卡' },
@@ -386,12 +389,14 @@
   };
   const WEB_SKIP = { 1: [], 2: [10], 3: [10, 11] };   // W1：2＝做過沒上線 → 跳過 Claude Code；3＝已上線 → 連網站設計也跳過
   const HRS = 1 / 6;   // 一堂課算幾小時（看＋動手做）。Thomas 2026-12-22：課表寫小時、不寫週
-  const BACKUP = ['12-3', '6-E4', '4-E4', '7-1', '6-1', '4-5'];   // 課表裡沒有已上線的課時，先給這幾堂
+  const BACKUP = ['12-3', '7-1', '6-1', '4-5'];   // 課表裡沒有課能上時，先給這幾堂；都會了就給別的還不會的，選修排最後（跟 progress.js 的下一課一樣，2026-12-26）
 
   const Q = new URLSearchParams(location.search), KEY = 'paradigm.f4', store = !Q.has('fresh') || Q.has('keep');
   const PAGES = window.LESSON_PAGES || {}, M8 = window.ROADMAP8;
   const title = {}; if (M8) M8.topics.forEach((t) => (t.all || []).forEach(([id, ti]) => { title[id] = ti; }));
   const open = (id) => !!PAGES[id];
+  const PROG = window.PD_PROGRESS, nameOf = (id) => PROG.lesson(id).name;   // 短課名、哪些課過關了：跟地圖、首頁同一份（mindmap/progress.js）
+  const read = (k) => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const $ = (s) => document.querySelector(s);
   const view = $('#view'), bar = $('#bar'), count = $('#count'), live = $('#live');
@@ -401,6 +406,11 @@
   /* 四個畫面：(0) 你是誰，點了直接到下一個畫面；(1) 七句自評放同一頁，都點了才能下一步；(2) 想做什麼，可複選；(3) 選了網站或產品的再問一題。
      ans[題號]＝選的第幾個（從 1 起算）；量尺也是 1–5；ans.G＝選的目標代號陣列。上方進度條照已答題數算（10 題，有網站的 11 題）。 */
   const ans = {}; let scr = 0, t0 = 0;
+  /* 重新整理、按上一頁回來，還是同一份報告（第幾頁也留著），沒答完的接著答（2026-12-26）。
+     作答記在這個分頁（sessionStorage），瀏覽紀錄的這一格（history.state）記的是哪一份：重新整理和上一頁是同一格，從首頁再進來是新的一格，就從第 1 題開始。 */
+  const REP = 'paradigm.f4.report'; let rep = null;
+  const keep = (o) => { rep = Object.assign(rep || { id: Date.now() }, o); try { sessionStorage.setItem(REP, JSON.stringify(rep)); history.replaceState({ ...history.state, rep: rep.id }, ''); } catch (e) { /* 存不了就跟以前一樣，重新整理從頭開始 */ } };
+  const keepAns = () => { if (t0) keep({ ans: { ...ans }, scr, t0, done: false }); };
   const line = () => (ans.Q0 ? ITEMS.Q0.lines[ans.Q0 - 1] : null);
   const goals = () => (ans.G || []).filter((g) => g !== 'none');
   const needW = () => goals().some((g) => g === 'web' || g === 'product');
@@ -447,7 +457,7 @@
         </div></li>`; }).join('')}</ol>
       ${endRow()}
     </section>`; }
-    paintTop(); scrollTo({ top: 0 }); const h = $('#t'); if (h && t0) h.focus({ preventScroll: true });
+    keepAns(); paintTop(); scrollTo({ top: 0 }); const h = $('#t'); if (h && t0) h.focus({ preventScroll: true });
   }
   function choose(id, v) {
     const q = ITEMS[id]; if (!q || !q.opts || v < 1 || v > q.opts.length) return;
@@ -456,15 +466,15 @@
       g = g.includes(k) ? g.filter((x) => x !== k) : k === 'none' ? ['none'] : g.filter((x) => x !== 'none').concat(k);
       if (g.length) ans.G = g; else delete ans.G; if (!needW()) delete ans.W1;
       view.querySelectorAll('.opt[data-q="G"]').forEach((x) => { const on = g.includes(q.keys[+x.dataset.v - 1]); x.classList.toggle('is-on', on); x.setAttribute('aria-checked', String(on)); });
-      paintTop(); return;
+      keepAns(); paintTop(); return;
     }
-    ans[id] = v; t0 = t0 || Date.now();
+    ans[id] = v; t0 = t0 || Date.now(); keepAns();
     view.querySelectorAll(`.opt[data-q="${id}"]`).forEach((x) => { const on = +x.dataset.v === v; x.classList.toggle('is-on', on); x.setAttribute('aria-checked', String(on)); });
     paintTop(); if (id === 'Q0') setTimeout(() => { if (scr === 0) show(1); }, 240);
   }
   function pick(id, v) {
     if (v < 1 || v > 5) return;
-    const li = $('#q-' + id); if (!li) return; const was = ans[id] != null; ans[id] = v; t0 = t0 || Date.now();
+    const li = $('#q-' + id); if (!li) return; const was = ans[id] != null; ans[id] = v; t0 = t0 || Date.now(); keepAns();
     li.querySelectorAll('.dot').forEach((x) => { const on = +x.dataset.v === v; x.classList.toggle('is-on', on); x.setAttribute('aria-checked', String(on)); });
     li.classList.add('is-done'); paintTop();
     const r = rest(), at = SCR[1].indexOf(id), next = r.find((k) => SCR[1].indexOf(k) > at) ?? r[0];
@@ -478,7 +488,7 @@
     const q = e.target.closest('.q'); if (q) view.querySelectorAll('.q').forEach((x) => x.classList.toggle('is-cur', x === q));
     if (e.target.closest('#see') && !rest().length) { if (scr < lastScr()) show(scr + 1); else result(); }
     if (e.target.closest('.back')) show(scr - 1);
-    if (e.target.closest('.again')) { for (const k of Object.keys(ans)) delete ans[k]; t0 = 0; show(0); $('#t').focus({ preventScroll: true }); }
+    if (e.target.closest('.again')) { for (const k of Object.keys(ans)) delete ans[k]; t0 = 0; rep = null; keep({ ans: {}, scr: 0, done: false }); show(0); $('#t').focus({ preventScroll: true }); }
   });
   view.addEventListener('focusin', (e) => { const q = e.target.closest('.q'); if (q) view.querySelectorAll('.q').forEach((x) => x.classList.toggle('is-cur', x === q)); });
   document.addEventListener('keydown', (e) => {
@@ -490,8 +500,8 @@
      levels[i] 對 LEVELS[i]：稱號、三句評語、三個盲點、can＝到下一級能做到的三件事（最高級沒有）。網站線中階以上的意思不一樣（看做出網站了沒），用 wLevels。
      whyW＝網站線「為什麼是這一級」那句（其他線直接講總分）。dims[key] 對 DIMS：待加強／普通／熟練 各一句現況、兩句怎麼升一區。can[課號]＝上完能做到什麼。 */
   const REPORT = {
-    // 稱號看等級（等級＝八句加總，只是標籤）；評語和盲點不看等級，照他八句的答案組（say）
-    levels: [{ nick: '剛開始的人' }, { nick: '有在用、還在打底的人' }, { nick: '基本功過半的人' }, { nick: '第一階段快畢業的人' }, { nick: '第一階段畢業的人' }],
+    // 稱號看六樣基本功會了幾樣（n），不看等級：等級是七句加總，照它講會跟「先補哪一項」打架（2026-12-26）。評語和盲點照每一句的答案組（say）
+    nicks: [{ n: 6, lv: 0, nick: '基本功都會的人' }, { n: 5, lv: 0, nick: '基本功只差一樣的人' }, { n: 3, lv: 0, nick: '基本功會了一半的人' }, { n: 1, lv: 0, nick: '有在用、還在打底的人' }, { n: 0, lv: 1, nick: '有在用、還在打底的人' }, { n: 0, lv: 0, nick: '剛開始的人' }],
     // say[題號]：has＝點 4–5 格時「你已經…」；lo＝點 1–2 格、mid＝點 3 格時的缺口；next＝下一步；blind＝盲點 [標題, 說明]
     say: {
       A1: { has: '每天都拿 AI 做正事', lo: '你還沒有固定拿 AI 做正事，後面的技巧都要靠天天用才練得起來。', mid: '你有在用 AI，但還不是每天；後面的技巧都要靠天天用才練得起來。', next: '先挑一件每天都要做的事交給 AI，連續做一週。', blind: ['想到才用', '沒有固定拿它做的事，每次都像第一次用。'] },
@@ -503,7 +513,7 @@
       A7: { has: '讓 AI 直接讀信箱、日曆', lo: '資料還是靠你複製貼上搬給 AI。', mid: '你接過工具，但資料多半還是靠複製貼上。', next: '接上信箱或日曆，讓 AI 自己去讀。', blind: ['資料還是手動搬', '信件、行事曆、檔案都靠複製貼上給 AI。'] },
       A8: { has: '有自己的主力和輔助工具', lo: '你只用一個 AI 工具，沒比過別的適合做什麼。', mid: '你試過幾個 AI 工具，但還沒定下哪個做什麼。', next: '比一次 Claude、ChatGPT、Gemini，定下主力和輔助。', blind: ['什麼都丟同一個工具', '每個工具強項不同，沒比過就不知道哪件事該換一個。'] },
     },
-    sayNone: '你才剛要開始。', saySome: '你每樣都碰過一點，還沒有一樣變成習慣。', sayAll: ['第一階段問的六樣你都會了。', '接下來不用再補基本功，看你想做什麼。', '照後面的課表往下走。'],
+    sayNone: '你才剛要開始。', saySome: '你每樣都碰過一點，還沒有一樣變成習慣。', sayAll: ['問的六樣基本功你都會了。', '接下來看你想做什麼。', '照後面的課表往下走。'],
     blindMore: [['做了沒在用', '做過的 Skill、接過的工具放著，沒變成每天的習慣。'], ['做錯只改那一次', 'AI 做錯時只修那一次，沒把修正寫回 Skill 或 Project。'], ['只用在自己身上', '流程都跑順了，還沒做成別人也能用的東西。']],
     dims: {
       U: { now: ['還沒固定拿 AI 做正事。', '偶爾拿 AI 做正事，還不是每天。', '幾乎每天都拿 AI 做正事。'], up: ['這週挑一件真的要交的事，從頭到尾讓 AI 幫你做完。', '每天固定一件事交給 AI，做成習慣。'] },
@@ -537,7 +547,7 @@
   function flip(to) {
     const book = $('.nb-book'); if (!book || flipping || innerWidth <= 820) return;
     const from = book.dataset.s; if (from === to || from === 'flip') return;
-    const done = () => { book.dataset.s = to; flipping = false; const h = book.querySelector(to === '2' ? '.nb-curl.bk' : '.nb-curl.nx'); if (h) h.focus({ preventScroll: true }); live.textContent = to === '2' ? '第 2 頁：功課和課表' : '第 1 頁：程度和能力分析'; };
+    const done = () => { book.dataset.s = to; flipping = false; keep({ page: to }); const h = book.querySelector(to === '2' ? '.nb-curl.bk' : '.nb-curl.nx'); if (h) h.focus({ preventScroll: true }); live.textContent = to === '2' ? '第 2 頁：功課和課表' : '第 1 頁：程度和能力分析'; };
     if (matchMedia('(prefers-reduced-motion: reduce)').matches || !book.animate) { done(); return; }
     flipping = true;
     const leaf = document.createElement('div'); leaf.className = 'nb-leaf'; leaf.setAttribute('aria-hidden', 'true');
@@ -559,56 +569,84 @@
      調了以後整頁重畫：直接拿調過後的等級去取那一站的課表。localStorage 的 level／start／self 也一起改（quiz.tested＝測出來的那一級、quiz.adj＝調了多少）。
      功課＝那一站現在可上的課（AT）；已經會的＝這條線前面各站現在可上的課（routes.json：進某一站＝前面的站視為已會）。 */
   let tDone = 0;
-  // 課表：第一階段沒會的（第 3 格以下）＋想做的那幾塊和先修，照地圖順序排。回傳 [[課號, 為什麼排, 哪一組]]
+  /* 課表，照要上的順序：[[課號, 為什麼排, 哪一組]]。第一堂能上的＝「先上這一堂」：卡片、按鈕、評語、存檔都拿它，不另外算（2026-12-26，以前各講各的）。
+     哪一組：s1＝第一階段沒會的（第 3 格以下），GOALS 的代號＝想做的那塊，pre＝那塊會用到、可是在別塊地的課，now＝前面都沒有課能上時先墊的。
+     順序：s1 → 想做的 → pre，同一組照地圖順序；整組都還沒開課的排到後面。同一塊地的 pre 算那塊自己的（7-1 在地圖上就是「選工具、帶團隊」）。
+     had＝這台瀏覽器已經過關的，不再排。 */
   const REQ = M8 ? M8.topics.flatMap((t) => (t.all || []).filter((x) => x[2] === '必修').map((x) => x[0])) : [];
-  const ofTopic = (n) => REQ.filter((id) => id.split('-')[0] === String(n));
+  const ofTopic = (n) => REQ.filter((id) => id.split('-')[0] === String(n)), landOf = (id) => (PROG.lesson(id) || {}).land;
   const lessonsOf = (x) => (x.only || ofTopic(x.topic).concat(x.plus || [])).filter((id) => REQ.includes(id));
-  function timetable() {
-    const out = new Map(), owner = {}, knows = (x) => (ans[x.item] || 1) >= 4;
-    DIMS.forEach((x) => lessonsOf(x).forEach((id) => { owner[id] = owner[id] || x; }));
-    DIMS.forEach((x) => { if (!knows(x)) lessonsOf(x).forEach((id) => { if (!out.has(id)) out.set(id, [`補「${x.name}」`, 's1']); }); });
-    let gs = goals(); gs.slice().forEach((g) => { const nd = GOALS[g].needs; if (nd && !gs.includes(nd)) gs = [nd].concat(gs); });
+  const knows = (x) => (ans[x.item] || 1) >= 4;
+  function timetable(had) {
+    const out = new Map(), owner = {}, put = (id, why, g) => { if (REQ.includes(id) && !had.has(id) && !out.has(id)) out.set(id, [why, g]); };
+    DIMS.forEach((x) => [x.lesson].concat(lessonsOf(x)).forEach((id) => { owner[id] = owner[id] || x; }));   // 連 lesson 一起記：Claude Code 那項沒有 only，會的人也不用再排 10-2
+    const sure = (id) => !!owner[id] && knows(owner[id]);
+    DIMS.forEach((x) => { if (!knows(x)) lessonsOf(x).forEach((id) => put(id, `補「${x.name}」`, 's1')); });
+    const want = goals(), gs = Object.keys(GOALS).filter((g) => want.includes(g) || want.some((k) => GOALS[k].needs === g));
+    const pre = (g, here) => (GOALS[g].pre || []).filter((id) => !sure(id) && (landOf(id) === landOf(ofTopic(GOALS[g].topics[0])[0])) === here);
     gs.forEach((g) => { const G = GOALS[g], skip = g === 'web' ? (WEB_SKIP[ans.W1 || 1] || []).flatMap(ofTopic) : [];
-      (G.pre || []).forEach((id) => { if (!(owner[id] && knows(owner[id])) && !out.has(id) && REQ.includes(id)) out.set(id, [`「${G.name}」要先會`, 'pre']); });
-      G.topics.flatMap(ofTopic).concat(G.plus || []).forEach((id) => { if (!skip.includes(id) && !out.has(id)) out.set(id, [`想做：${G.name}`, g]); }); });
-    return [...out].map(([id, v]) => [id, v[0], v[1]]).sort((a, b) => REQ.indexOf(a[0]) - REQ.indexOf(b[0]));
+      pre(g, true).concat(G.topics.flatMap(ofTopic), G.plus || []).forEach((id) => { if (!skip.includes(id)) put(id, `想做：${G.name}`, g); }); });
+    gs.forEach((g) => pre(g, false).forEach((id) => put(id, `「${GOALS[g].name}」會用到`, 'pre')));
+    const groups = ['s1', ...gs, 'pre'], live = (g) => [...out].some(([id, v]) => v[1] === g && open(id));
+    if (!groups.some(live)) [...new Set(BACKUP.concat(PROG.open().map((l) => l.id)))].filter((id) => open(id) && !had.has(id) && !sure(id)).sort((a, b) => PROG.lesson(a).side - PROG.lesson(b).side).slice(0, 3).forEach((id) => out.set(id, ['現在就能上', 'now']));
+    const rank = ['now', ...groups.filter(live), ...groups.filter((g) => !live(g))];
+    return [...out].map(([id, v]) => [id, ...v]).sort((a, b) => rank.indexOf(a[2]) - rank.indexOf(b[2]) || (a[2] === 'now' ? 0 : REQ.indexOf(a[0]) - REQ.indexOf(b[0])));
   }
-  function result(a) {
-    if (a == null) tDone = Date.now();
+  // was＝之前那一份（重新整理、上一頁、首頁的「看上次結果」）：照那時候的答案和課表畫，不重存
+  function result(a, was) {
+    if (a == null && !was) tDone = Date.now();
+    const at = was ? was.at : Date.now(), secs = was ? was.secs || 0 : t0 ? Math.round(((tDone || at) - t0) / 1000) : 0;
     const ln = line() || 'G', LN = { name: WHO[ln] };
     const sum = DIMS.reduce((t, x) => t + (ans[x.item] || 1) - 1, 0), base = CUTS.filter((c) => sum >= c).length, level = base, adj = 0;
-    const plan = timetable(), planOpen = plan.filter(([id]) => open(id)), whyOf = Object.fromEntries(plan.map(([id, w]) => [id, w]));
-    let route = planOpen.slice(0, 3).map(([id]) => id);
-    if (!route.length) route = BACKUP.filter(open).slice(0, 3);
-    if (!route.length) route = Object.keys(PAGES).slice(0, 3);
-    const known = [...new Set(DIMS.filter((x) => (ans[x.item] || 1) >= 4).flatMap(lessonsOf))].filter((id) => open(id) && !route.includes(id));
-    const start = route[0];
+    // 以前程度評估勾的不算（這次會重勾），只看按過「完成本課」和測驗全對的
+    const beat = store ? PROG.now({ done: read('pd-done'), quiz: read('pd-quiz') }).beat : [];
+    const had = new Set(beat.filter((id) => !was || !was.plan.includes(id)));   // 那時候排進課表的，後來過關了也留著，才是同一份
+    const plan = timetable(had), planOpen = plan.filter(([id]) => open(id)), whyOf = Object.fromEntries(plan.map(([id, w]) => [id, w]));
+    const route = planOpen.slice(0, 3).map(([id]) => id), start = route[0] || null, from = start && planOpen[0][2];   // start 是 null＝能上的課都過了
+    const known = [...new Set(DIMS.filter(knows).flatMap(lessonsOf))].filter((id) => open(id) && !route.includes(id));
     const pc = DIMS.map((d) => Math.round(((ans[d.item] || 1) - 1) / 4 * 100)), total = sum;
-    if (store) try {
+    if (store && !was) try {
       const s = JSON.parse(localStorage.getItem(KEY) || '{}') || {};
       s.self = known; s.start = start; s.level = level; s.goal = null;
       s.done = s.done || {}; const first = !s.done.t1; s.done.t1 = s.done.t1 || Date.now();
       s.log = Array.isArray(s.log) ? s.log : []; if (first) s.log.push(Date.now()); s.last = 'pick';
-      s.quiz = { v: 9, at: Date.now(), ans: { ...ans }, line: ln, goals: goals(), dims: pc, route, plan: plan.map(([id]) => id), level, tested: base, adj };
+      s.quiz = { v: 9, at, secs, ans: { ...ans }, line: ln, goals: goals(), dims: pc, route, plan: plan.map(([id]) => id), level, tested: base, adj };
       localStorage.setItem(KEY, JSON.stringify(s)); localStorage.setItem('paradigm.f4.welcomed', String(Date.now()));
     } catch (e) { /* private mode */ }
-    try { sessionStorage.setItem('paradigm.f4.route', '1'); } catch (e) { /* then the map just opens */ }
+    if (start) try { sessionStorage.setItem('paradigm.f4.route', '1'); } catch (e) { /* then the map just opens */ }   // 「在地圖上看」：地圖打開後直接走到那一課的路
 
-    const L = LEVELS[level], RL0 = REPORT.levels[level] || {}, B = LEVELS[base];
-    // 評語與盲點：照八句的答案組。已經有的（4–5 格）講前三樣；缺口照 A1→A8 的順序取第一個；盲點取前三個缺口
-    const ids = DIMS.filter((x) => !x.rank).map((x) => x.item), got = ids.filter((id) => (ans[id] || 1) >= 4), gaps = ids.filter((id) => (ans[id] || 1) < 4), g0 = gaps[0];
-    const nameOf = Object.fromEntries(DIMS.map((x) => [x.item, x.name])), gN = goals().map((g) => GOALS[g].name);
-    const tail = gN.length ? `第一階段補完之後，就接到你想做的：${gN.join('、')}。` : '你還沒選想做的東西，先把第一階段補完，之後再回來挑。';
+    keep({ ans: { ...ans }, done: true, at, secs, plan: was ? was.plan : plan.map(([id]) => id), page: was && was.page === '2' ? '2' : '1' });
+
+    const L = LEVELS[level], B = LEVELS[base];
+    // 評語：照六句的答案組。已經有的（4–5 格）先講；缺口照 A1→A7 的順序講前三個
+    const dims = DIMS.filter((x) => !x.rank), got = dims.filter(knows).map((x) => x.item), miss = dims.filter((x) => !knows(x)), gaps = miss.map((x) => x.item);
+    const RL0 = REPORT.nicks.find((x) => got.length >= x.n && level >= x.lv);
+    const gN = goals().map((g) => GOALS[g].name), quote = (a) => a.map((x) => `「${x}」`).join('');
+    // 為什麼先上這一堂，卡片和評語用同一句。late＝輪到它補、可是還沒開課的能力
+    const nm = start && nameOf(start), fix = from === 's1' ? miss.find((x) => lessonsOf(x).includes(start)) : null;
+    const late = miss.slice(0, fix ? miss.indexOf(fix) : miss.length).filter((x) => !lessonsOf(x).some(open)), lateSay = late.length ? `${quote(late.map((x) => x.name))}的課還在準備` : '';
+    const over = goals().some((g) => GOALS[g].topics.flatMap(ofTopic).some(open));   // 想做的那塊有開課，只是都過了
+    const because = fix ? `先補「${fix.name}」`
+      : from === 'pre' || from === 'now' ? (!gN.length ? '你還沒選想做的' : over ? '你想做的那塊，能上的課都會了' : `${quote(gN)}的課還在準備`)
+      : !goals().includes(from) ? '做產品要先有網站，那塊現在就有課'
+      : gN.length > 1 ? `你想做的裡面，「${GOALS[from].name}」現在就有課` : `你想做「${GOALS[from].name}」，那塊現在就有課`;
+    const none = '新的課好了，地圖上會看到。';
+    const whyFirst = !start ? none : fix ? `${lateSay ? lateSay + '，' : ''}${because}${gN.length ? '，之後就接到你想做的' : ''}。`
+      : from !== 'pre' && from !== 'now' ? `${lateSay ? lateSay + '。' : ''}${because}。`
+      : `${!late.length ? because : gN.length && !over ? `${quote(late.map((x) => x.name).concat(gN))}的課還在準備` : `${lateSay}。${because}`}，這堂${from === 'pre' ? '之後會用到' : '現在就能上'}。`;
+    const goSay = start ? `${because}，先上「${nm}」。` : `現在能上的課你都會了，${none}`;
     const RL = Object.assign({}, RL0, {
-      essay: !g0 ? REPORT.sayAll.concat(gN.length ? `你想做的是${gN.join('、')}，可以直接從那一塊開始。` : [])
-        : [got.length ? `你已經${got.map((id) => REPORT.say[id].has).join('、')}。` : ids.some((id) => (ans[id] || 1) >= 3) ? REPORT.saySome : REPORT.sayNone]
-          .concat(gaps.slice(0, 3).map((id) => REPORT.say[id][(ans[id] || 1) === 3 ? 'mid' : 'lo']), `下一步：${REPORT.say[g0].next}`,
-            gaps.length > 3 ? `其他還沒會的（${gaps.slice(3).map((id) => nameOf[id]).join('、')}）照課表的順序補就好。` : [], tail) });
+      essay: !gaps.length ? REPORT.sayAll.slice(0, 2).concat(goSay, start ? REPORT.sayAll[2] : [])
+        : [got.length ? `你已經${got.map((id) => REPORT.say[id].has).join('、')}。` : dims.every((x) => (ans[x.item] || 1) >= 2) ? REPORT.saySome : REPORT.sayNone]
+          .concat(gaps.slice(0, 3).map((id) => REPORT.say[id][(ans[id] || 1) === 3 ? 'mid' : 'lo']),
+            fix ? [lateSay ? `${lateSay}，${because}。` : '', `下一步：${REPORT.say[fix.item].next}先上「${nm}」。`] : [`${lateSay ? lateSay + '，先自己練' : '下一步'}：${REPORT.say[(late[0] || miss[0]).item].next}`, goSay],
+            gaps.length > 3 ? `其他還沒會的（${miss.slice(3).map((x) => x.name).join('、')}）照課表的順序補就好。` : [],
+            !fix ? [] : gN.length ? `基本功補完，就接到你想做的：${gN.join('、')}。` : '你還沒選想做的東西，先把基本功補完，之後再回來挑。') });
     const n = asked().length, gNames = goals().map((g) => GOALS[g].name), lineWhy = gNames.length ? `你想做：${gNames.join('、')}` : '你說先把 AI 用好';
     bar.style.width = '100%'; count.textContent = ''; $('#quit').textContent = '回首頁'; document.body.classList.add('is-res');
     const hi = pc.indexOf(Math.max(...pc)), lo = pc.lastIndexOf(Math.min(...pc)), flat = Math.max(...pc) === Math.min(...pc);
     const zi = (v) => (v < 40 ? 0 : v < 70 ? 1 : 2), ZN = ['待加強', '普通', '熟練'];
-    const secs = t0 ? Math.round(((tDone || Date.now()) - t0) / 1000) : 0, d = new Date();
+    const d = new Date(at);
     const day = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     // 為什麼放這一級：八句加總。等級只是標籤，課表另外照每一句排
     const sLo = base ? CUTS[base - 1] : 0, sHi = base < CUTS.length ? CUTS[base] - 1 : FULL;
@@ -629,39 +667,45 @@
         g += `<text x="${px.toFixed(1)}" y="${py.toFixed(1)}" text-anchor="${an}" dominant-baseline="middle" font-size="21" fill="#3A2E5C">${esc(x.name)}</text>`; });
       return `<svg viewBox="${-side} 0 ${S + 2 * side} ${S}" role="img" aria-label="各項能力雷達圖">${g}</svg>`;
     })();
+    // 上面說先補哪一項，這裡就講哪一項。第 4 格就算會了、不排課；只有第 5 格（100）才叫到頂
+    const flat2 = flat ? ['七項能力', '差不多'] : ['你最強的', DIMS[hi].name], low = fix || late[0] || miss[0] || (flat ? null : DIMS[lo]);
+    const two = [flat2].concat(low ? [[fix ? '先補這一項' : late.length ? '先自己練' : '還能再熟的', low.name]] : []);
+    const fill = (x) => [x.lesson].concat(lessonsOf(x)).find((id) => open(id) && !had.has(id) && !known.includes(id));
     const ab = DIMS.map((x, k) => { const z = zi(pc[k]), R = REPORT.dims[x.key] || { now: [], up: [] }, up = z < 2 ? R.up[z] : '';
       return `<div class="nb-ab"><div class="nb-rul"><span${x.name.length > 5 ? ' class="lg"' : ''}>${esc(x.name)}</span><div class="l"><u data-w="${pc[k]}"></u><i data-x="${pc[k]}"></i></div><b>${pc[k]}</b></div>
         <p><u class="nb-z nb-z${z}">${ZN[z]}</u>${esc(R.now[z] || (z < 2 ? x.lo : x.hi))}</p>
-        <p class="up">${z === 2 ? '已經到頂，這一項不用補。' : `升到${ZN[z + 1]}：${esc(up || x.hi)}${open(x.lesson) && !known.includes(x.lesson) ? `<em>補這堂：${esc(x.lesson)}</em>` : ''}`}</p></div>`; }).join('');
+        <p class="up">${pc[k] === 100 ? '已經到頂，這一項不用補。' : z === 2 ? '會了，不用補課，多用幾次就到頂。' : `升到${ZN[z + 1]}：${esc(up || x.hi)}${fill(x) ? `<em>補這堂：${esc(nameOf(fill(x)))}</em>` : ''}`}</p></div>`; }).join('');
     // 課表摘要：一共幾堂、幾小時（一堂 HRS 小時）、幾堂已上線
     const hr = (n) => String(Math.round(n * HRS * 10) / 10);
-    const nx = plan.length
+    const nx = gaps.length || gN.length
       ? `<p class="k">你的課表一共</p><p class="n"><span><b>${plan.length}</b>堂課</span><span><b>${hr(plan.length)}</b>小時</span></p><p class="s">其中 ${planOpen.length} 堂已經上線，其他陸續推出；一堂連動手做算 ${Math.round(HRS * 60)} 分鐘。</p>`
-      : `<p class="k">你的課表是空的</p><ul><li>第一階段你都會了，也還沒選想做的事</li><li>重測一次、選一個想做的，我再幫你排</li></ul>`;
+      : `<p class="k">你還沒選想做的</p><ul><li>基本功你都會了${start ? '，先上上面排的' : ''}</li><li>想好要做什麼，重測一次，我再幫你排</li></ul>`;
     // 學習時間軸：第一階段要補的一格；每個想做的各一格。不列課號，只講上哪一塊、從哪到哪、大概幾小時
     const grp = (key) => plan.filter((x) => x[2] === key).map((x) => x[0]);
     const tn = (arr) => [...new Set(arr.map((id) => +id.split('-')[0]))].map((no) => `「${(M8.topics.find((t) => t.no === no) || {}).name || ''}」`).join('');
-    const s1 = grp('s1'), s1dims = DIMS.filter((x) => !x.rank && (ans[x.item] || 1) < 4).map((x) => x.name), pre = grp('pre');
+    const s1 = grp('s1');
     const dur = (n) => `${hr(n)} 小時`;   // Thomas：不到一小時也寫小時，不用換成分鐘
     let acc = 0; const TC = ['#B4482F', '#3A2E5C', '#C9942A', '#2F6B4F', '#7A4E8C', '#3A2E5C'], rows = [];
-    const add = (t, sub, c) => { acc += c.length; rows.push([t, sub, c, acc]); };
-    if (s1.length) add('第一階段：把 AI 用好', `補${s1dims.join('、')}。從「${L.name}」走到第一階段畢業，後面的東西才接得上。`, s1);
-    if (pre.length) add('銜接', `先上${tn(pre)}裡的幾堂，你想做的東西會用到。`, pre);
-    Object.keys(GOALS).forEach((g) => { const c = grp(g); if (!c.length) return; const G = GOALS[g];
-      add(G.name, `${goals().includes(g) ? '' : '做產品要先有網站，所以這一塊一起上。'}上${tn(c)}。學完你能${G.can}。`, c); });
+    const add = (t, sub, c) => { const on = c.filter(open).length; acc += c.length; rows.push([t, sub, c, acc, c.includes(start) ? `先上「${nm}」` : on ? `現在能上 ${on} 堂` : '課程準備中']); };
+    [...new Set(plan.map((x) => x[2]))].forEach((g) => { const c = grp(g), G = GOALS[g];
+      if (g === 's1') add('基本功：把 AI 用好', `補${miss.map((x) => x.name).join('、')}。${c.some(open) ? '基本功齊了，後面的東西才接得上。' : '課好了再回來補。'}`, c);
+      else if (g === 'now') add('現在就能上', `${quote(c.map(nameOf))}。${gN.length ? '想做的那塊開課了，再接過去。' : ''}`, c);
+      else if (g === 'pre') add('搭配著上', `${tn(c)}裡的幾堂，做${quote(goals().filter((k) => (GOALS[k].pre || []).some((id) => c.includes(id))).map((k) => GOALS[k].name))}會用到。`, c);
+      else add(G.name, `${goals().includes(g) ? '' : '做產品要先有網站，所以這一塊一起上。'}上${tn(c)}。學完你能${G.can}。`, c); });
     const map = `<li class="now" style="--c:${TC[0]}"><span class="wk">現在</span><span class="ax"></span><div class="bd"><b>你在「${esc(L.name)}」</b></div></li>`
-      + (s1.length ? '' : `<li class="dn" style="--c:${TC[0]}"><span class="wk">已經會</span><span class="ax"></span><div class="bd"><b>第一階段：把 AI 用好</b><p>問的六樣你都會了，不用再補。</p></div></li>`)
-      + rows.map(([t, sub, c, sum], k) => `<li style="--c:${TC[k % TC.length]};--w:${Math.min(c.length * HRS, 4).toFixed(2)}"><span class="wk">約 ${dur(c.length)}</span><span class="ax"></span><div class="bd"><b>${esc(t)}</b><p>${esc(sub)}</p><small>${c.length} 堂課，累計 ${dur(sum)}</small></div></li>`).join('')
+      + (s1.length ? '' : `<li class="dn" style="--c:${TC[0]}"><span class="wk">已經會</span><span class="ax"></span><div class="bd"><b>基本功：把 AI 用好</b><p>問的六樣你都會了，不用再補。</p></div></li>`)
+      + rows.map(([t, sub, c, sum, st], k) => `<li style="--c:${TC[k % TC.length]};--w:${Math.min(c.length * HRS, 4).toFixed(2)}"><span class="wk">約 ${dur(c.length)}</span><span class="ax"></span><div class="bd"><b>${esc(t)}</b><p>${esc(sub)}</p><small>${c.length} 堂課，累計 ${dur(sum)}・${esc(st)}</small></div></li>`).join('')
       + (rows.length ? `<li class="end" style="--c:#3A2E5C"><span class="wk">共 ${dur(acc)}</span><span class="ax"></span><div class="bd"><b>全部走完</b></div></li>` : '');
+    const go = start ? `<a class="nb-btn" href="${esc(PAGES[start])}">直接開始：${esc(nm)}</a>` : '', onMap = `<a class="nb-btn alt" href="${home}#map">在地圖上看</a>`;
     view.innerHTML = `<article class="nb" aria-labelledby="r">
       <p class="nb-hd"><b>PARADIGM</b><span>AI 程度測驗　分析報告</span><span>${day}　共 ${n} 題${secs ? `　用時 ${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}` : ''}</span></p>
-      ${PAGES[start] ? `<div class="nb-first"><span class="id">${esc(start)}</span><p><small>測完了，先上這一堂</small><b>${esc(title[start] || '')}</b></p><a class="nb-btn" href="${esc(PAGES[start])}">直接開始 ${esc(start)}</a></div>` : ''}
-      <div class="nb-book" data-s="1">
+      <div class="nb-first"><p><small>${!start ? '測完了' : was && beat.includes(start) ? '測完先上這一堂，你已經過關了' : '測完了，先上這一堂'}</small><b>${esc(start ? title[start] || nm : '現在能上的課你都會了')}</b><small class="y">${esc(whyFirst)}</small></p>${go}${onMap}</div>
+      <div class="nb-book" data-s="${rep.page}">
         <div class="nb-sp" id="nb1">
           <section class="nb-L">
             <h2 class="nb-h" id="r" tabindex="-1"><i>一</i><b>你的程度</b></h2>
             <div class="nb-who"><div class="nb-stamp"><div><small>${esc(LN.name)}</small><b>${esc(L.name)}</b><span>${total}</span><small> 分</small></div></div>
-              <p class="nb-nick"><small>${esc(LN.name)}・${esc(L.name)}　你的類型</small>${esc(RL.nick || L.name)}</p></div>
+              <p class="nb-nick"><small>${esc(LN.name)}・${esc(L.name)}　<span>你的類型</span></small>${esc(RL.nick || L.name)}</p></div>
             <p class="nb-why"><b>為什麼是這一級</b>${whyLv}</p>
             <p class="nb-essay">${(RL.essay || []).map(esc).join('')}</p>
             <ol class="nb-lad">${LEVELS.map((x, k) => `<li class="${k < level ? 'dn' : k === level ? 'on' : ''}"><i></i><b>${esc(x.name)}</b>${k === level ? `<em>${adj ? '你調到這裡' : '你在這裡'}</em>` : ''}</li>`).join('')}</ol>
@@ -670,7 +714,7 @@
           </section>
           <section class="nb-R">
             <h2 class="nb-h"><i>二</i><b>能力分析</b><small>現在怎樣、怎麼升一級</small></h2>
-            <div class="nb-rdrow"><div class="nb-rd">${radar}</div><div class="nb-two">${flat ? `<div><small>七項能力</small><b>差不多</b></div>` : `<div><small>你最強的</small><b>${esc(DIMS[hi].name)}</b></div><div><small>最值得補的</small><b>${esc(DIMS[lo].name)}</b></div>`}</div></div>
+            <div class="nb-rdrow"><div class="nb-rd">${radar}</div><div class="nb-two">${two.map(([s, b]) => `<div><small>${s}</small><b>${esc(b)}</b></div>`).join('')}</div></div>
             <div class="nb-zh" aria-hidden="true"><i></i><span>待加強</span><span>普通</span><span>熟練</span><i></i></div>
             ${ab}
             <span class="nb-pno b" aria-hidden="true">— 2 —</span>
@@ -681,30 +725,38 @@
           <section class="nb-L">
             <h2 class="nb-h"><i>三</i><b>接下來的功課</b><small>照這個順序上</small></h2>
             <ol class="nb-hw">${route.map((id, k) => `<li><i class="bx"></i><span class="id">${esc(id)}</span><span class="t">${esc(title[id] || '')}${why(id) ? `<small>${esc(why(id))}</small>` : ''}${REPORT.can[id] ? `<small class="can">上完你能：${esc(REPORT.can[id])}</small>` : ''}</span>${PAGES[id] ? `<a class="to" href="${esc(PAGES[id])}">${k ? '看這堂' : '從這堂開始'}</a>` : ''}</li>`).join('')}</ol>
-            ${known.length ? `<p class="nb-sum">已經會的 ${known.length} 堂（${known.map(esc).join('、')}）會在地圖上幫你打勾。</p>` : ''}
+            ${start ? '' : `<p>現在能上的課你都會了，${none}</p>`}
+            ${known.length ? `<p class="nb-sum">已經會的 ${known.length} 堂（${known.map((id) => esc(nameOf(id))).join('、')}），地圖上會標「會了」。</p>` : ''}
             <div class="nb-nx">${nx}</div>
-            <div class="nb-acts">${PAGES[start] ? `<a class="nb-btn" href="${esc(PAGES[start])}">直接開始 ${esc(start)}</a>` : ''}<a class="nb-btn alt" href="${home}#map">在地圖上看</a><button type="button" class="again">重測一次</button></div>
+            <div class="nb-acts">${go}${onMap}<button type="button" class="again">重測一次</button></div>
             <span class="nb-pno c" aria-hidden="true">— 3 —</span>
             <button type="button" class="nb-curl bk" data-go="1" aria-label="翻回上一頁：程度和能力分析"><span>翻回去</span></button>
           </section>
           <section class="nb-R last">
             <h2 class="nb-h"><i>四</i><b>你的課表</b><small>${esc(lineWhy)}</small></h2>
             <ol class="nb-tl">${map}</ol>
-            <p class="nb-say">功課我幫你排好了，先上 ${esc(start)} 就好。</p>
+            <p class="nb-say">${start ? `功課我幫你排好了，先上「${esc(nm)}」就好。` : '能上的課你都會了，等新的課吧。'}</p>
             <div class="nb-crab" role="img" aria-label="小蝦揮手"></div>
             <span class="nb-pno d" aria-hidden="true">— 4 —</span>
           </section>
         </div>
       </div>
     </article>`;
-    $('#r').focus({ preventScroll: true }); live.textContent = `你的 AI 程度：${L.name}，${total} 分。課表共 ${plan.length} 堂，建議從 ${start} 開始。`;
+    $('#r').focus({ preventScroll: true }); live.textContent = `你的 AI 程度：${L.name}，${total} 分。課表共 ${plan.length} 堂，${start ? `建議從「${nm}」開始` : '現在能上的都會了'}。`;
     requestAnimationFrame(() => requestAnimationFrame(() => { view.querySelectorAll('.nb-rul i').forEach((m) => { m.style.left = m.dataset.x + '%'; }); view.querySelectorAll('.nb-rul u').forEach((m) => { m.style.width = m.dataset.w + '%'; }); }));
     fit(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
     setTimeout(fit, 700);
     const ch = view.querySelector('.nb-crab'); import('./quiz-crab.js').then((m) => m.mount(ch)).catch(() => { ch.hidden = true; });
-    if (a == null) scrollTo({ top: 0 });
+    if (a == null && !was) scrollTo({ top: 0 });
   }
-  show(0);
+  const whole = (q) => !!q && !!q.ans && !!q.ans.Q0 && SCR[1].every((id) => q.ans[id] >= 1 && q.ans[id] <= 5) && Array.isArray(q.ans.G) && q.ans.G.length > 0 && q.ans.G.every((g) => g === 'none' || GOALS[g]) && Array.isArray(q.plan);
+  (() => {
+    let r = null; try { r = JSON.parse(sessionStorage.getItem(REP) || 'null'); if (!r || !r.ans || !history.state || history.state.rep !== r.id) r = null; } catch (e) { r = null; }
+    if (r && (!r.done || whole(r))) { rep = r; Object.assign(ans, r.ans); if (r.done) { result(null, r); return; } t0 = r.t0 || 0; show(r.scr || 0); return; }
+    const q = store && location.hash === '#last' && (read(KEY) || {}).quiz;   // 首頁的「看上次結果」
+    if (q && q.v === 9 && whole(q)) { Object.assign(ans, q.ans); result(null, q); return; }
+    show(0);
+  })();
 })();
 </script>
 <footer style="margin:0;padding:20px 16px 28px;text-align:center;opacity:.72;font:12.5px/1.6 PingFang TC,Microsoft JhengHei,Noto Sans TC,sans-serif">Paradigm 獨立製作，與 Anthropic 無關。</footer>
