@@ -222,11 +222,11 @@
 
     // 主題木牌：立在地標旁邊；上面那排按鈕底下不准放，往下推；互相擠到就讓開。直的螢幕要是還擠，只留現在這條的木牌，其他收進「其他主題」那顆鈕
     const plate = (n) => { pen.font = `${narrow() ? 16 : 18}px ${FONT}`; const f = up && pen.measureText(n).width > 118 && forms(n, 16).find((x) => x.lines.length === 2); return (f ? f.lines : [n]).map(esc).join('<br>'); };
-    $('#marks').innerHTML = r.topics.map((q, i) => `<button class="mark wood${i === topic ? ' on' : ''}" type="button" data-t="${i}" aria-pressed="${i === topic}">${plate(q.name)}<small>${tally(q, true)}</small></button>`).join('');
-    const foot = (up ? 13 : 20 * k1) + 2, signs = $$('.mark').map((m, i) => { const s = art.slots[r.topics[i].id], W = m.offsetWidth, H = m.offsetHeight; m.style.minWidth = W + 'px'; m.lastChild.textContent = tally(r.topics[i]); return { m, i, W, H, home: s && s.at ? px(s.at) : null }; });   // 用最長的字量，過了幾課都一樣大
+    $('#marks').innerHTML = r.topics.map((q, i) => `<button class="mark wood${i === topic ? ' on' : ''}" type="button" data-t="${i}" aria-pressed="${i === topic}">${plate(q.name)}<small>${tally(q, true)}</small></button>${q.plain ? `<button class="why" type="button" data-w="${i}" aria-label="「${esc(q.name)}」在教什麼">?</button>` : ''}`).join('');
+    const cap = 12 * k1, foot = (up ? 13 : 20 * k1) + 2, signs = $$('.mark').map((m, i) => { const s = art.slots[r.topics[i].id], W = m.offsetWidth, H = m.offsetHeight; m.style.minWidth = W + 'px'; m.lastChild.textContent = tally(r.topics[i]); return { m, i, W, H, home: s && s.at ? px(s.at) : null }; });   // 用最長的字量，過了幾課都一樣大
     const plan = (j, show) => {   // 第 j 條路、立哪幾塊木牌：算出木牌和拱門放哪，bad＝擠到了
       const id = r.topics[j].id, rd = track((art.slots[id] || slots[0] || blank(r, up).slots[id]).road.map(px)), dots = [], roof = VH < 480 ? view.t : view.t + clip - VH, all = rd.len; for (let d = 0; d <= all; d += 12) dots.push(rd.at(d));
-      const plank = show.map((i) => ({ ...signs[i], at: signs[i].home && [...signs[i].home] })), fixP = (p) => { p.at = [clamp(view.l + p.W / 2, p.at[0], view.r - p.W / 2), Math.max(roof + p.H, p.at[1])]; p.q = R(p.at[0] - p.W / 2, p.at[1] - p.H, p.at[0] + p.W / 2, p.at[1] + foot); };
+      const plank = show.map((i) => ({ ...signs[i], at: signs[i].home && [...signs[i].home] })), fixP = (p) => { p.at = [clamp(view.l + p.W / 2, p.at[0], view.r - p.W / 2 - cap), Math.max(roof + p.H + cap, p.at[1])]; p.q = R(p.at[0] - p.W / 2, p.at[1] - p.H - cap, p.at[0] + p.W / 2 + cap / 2, p.at[1] + foot); };   // cap＝「?」凸出牌子的地方
       plank.forEach((p, i) => { if (!p.at) p.at = spare(p, plank.filter((q) => q.at), art, w, h, base, dots) || [view.l + p.W / 2 + i * 40, roof + p.H]; }); plank.forEach(fixP);
       for (let k = 0; k < 20; k++) { let hit = false; plank.forEach((a, i) => plank.slice(i + 1).forEach((c) => { if (!lap(a.q, c.q, 5)) return; hit = true; const x = Math.min(a.q.r, c.q.r) - Math.max(a.q.l, c.q.l) + 6, y = Math.min(a.q.b, c.q.b) - Math.max(a.q.t, c.q.t) + 6, j = x < y ? 0 : 1, s = Math.sign(c.at[j] - a.at[j]) || 1, d = (j ? y : x) / 2; a.at[j] -= s * d; c.at[j] += s * d; fixP(a); fixP(c); })); if (!hit) break; }
       // 路的盡頭：拱門和石像。撞到木牌就沿著路往回縮（最多三分之一），石像換到另一邊
@@ -238,7 +238,7 @@
       const boss = gates.sort((a, c) => a.c - c.c)[0];
       for (const p of plank) {   // 還是碰到的木牌往旁邊讓：上下左右挑移動最少、又不碰到別的
         const hit = () => [...boss.solid, ...plank.filter((e) => e !== p).map((e) => e.q)].some((q) => lap(p.q, q, 3)), [x, y] = p.at; if (!hit()) continue;
-        const to = boss.solid.flatMap((q) => [[q.l - p.W / 2 - 5, y], [q.r + p.W / 2 + 5, y], [x, q.t - foot - 5], [x, q.b + p.H + 5]]).sort((e, f) => Math.hypot(e[0] - x, e[1] - y) - Math.hypot(f[0] - x, f[1] - y));
+        const to = boss.solid.flatMap((q) => [[q.l - p.W / 2 - cap / 2 - 5, y], [q.r + p.W / 2 + 5, y], [x, q.t - foot - 5], [x, q.b + p.H + cap + 5]]).sort((e, f) => Math.hypot(e[0] - x, e[1] - y) - Math.hypot(f[0] - x, f[1] - y));
         if (!to.some((e) => { p.at = e; fixP(p); return !hit(); })) { p.at = [x, y]; fixP(p); }
       }
       marks = plank.map((p) => p.q); const bad = (narrow() && boss.k < .76) || marks.some((q, i) => boss.solid.some((e) => lap(q, e, 2)) || lap(q, base, 2) || marks.slice(i + 1).some((c) => lap(q, c, 2)) || (narrow() && plank[i].home && Math.hypot(plank[i].at[0] - plank[i].home[0], plank[i].at[1] - plank[i].home[1]) > 150));
@@ -327,7 +327,7 @@
     };
     if (!kept.has(key)) { if (kept.size > 40) kept.clear(); kept.set(key, make()); }
     const { few, rd, plank, marks, boss, req, s, spots, names, rest, crab, trail, ms } = kept.get(key), won = P.won.has(t.id), L = boss.len; head(few); road = rd; patch = (q) => bare(art, q, w, h);
-    signs.forEach((p) => { const q = plank.find((e) => e.i === p.i); p.m.hidden = !q; if (q) { p.m.style.left = q.at[0] + 'px'; p.m.style.top = q.at[1] + 'px'; } });
+    signs.forEach((p) => { const q = plank.find((e) => e.i === p.i); p.m.hidden = !q; const y = $(`.why[data-w="${p.i}"]`); if (y) y.hidden = !q; if (q) { p.m.style.left = q.at[0] + 'px'; p.m.style.top = q.at[1] + 'px'; if (y) { y.style.left = q.at[0] + p.W / 2 - 6 * k1 + 'px'; y.style.top = q.at[1] - p.H + 'px'; } } });
     for (const o of spots) { o.st = o.more ? 'more' : state(o.l); o.stone = inkAt(o.st === 'done' ? 'node-done' : 'node-on', o.cell); o.mon = o.st === 'on' ? inkAt(o.kind + '-idle', o.mcell) : null; }   // 小怪還是旗子
 
     // 路：邊邊不要太整齊，過了終點就不畫
@@ -514,11 +514,16 @@
     const t = ALL.get(l.code).t, ok = isDone(l), own = ok && !P.beat.has(l.code), pre = (t.pre || []).filter((id) => !finished(id)).map((id) => `「${TOP.get(id).t.name}」`);
     card(`<div class="k">${l.side ? '選修' : '必修'}${!ok ? '' : own ? '・你說會了' : '・已過關'}</div><h3>${soft(l.title)}</h3><p>${says(!l.live ? ['這一課還在準備。'] : own ? ['你說這課會了，先插白旗。', '打贏小怪就換成紅旗。'] : ok ? ['這一關過了，旗子插在這裡。'] : ['守在這裡的是課後測驗。', '會了就直接挑戰，全對就過關。'])}</p>${pre.length ? `<p class="pre">${says(((s) => { pen.font = `16px ${FONT}`; return pen.measureText(s).width < 286 ? [s] : ['建議先走完：', ...pre]; })(`建議先走完${pre.join('、')}。`))}</p>` : ''}${l.live ? `<div class="row">${link(l, 'go main', ok && !own ? '再看一次' : '去上課')}${link(l, 'go', ok && !own ? '再挑戰' : '直接挑戰', true)}</div>` : ''}`, el);
   }
+  // 白話：主題名或成果裡的術語，一個一句（上線/地圖設定.json 的 plain）
+  const terms = (t, text) => { const has = Object.entries((t.plain || {}).terms || {}).filter(([w]) => text.toLowerCase().includes(w.replace(/s$/, '').toLowerCase())); return has.length ? `<dl class="terms">${has.map(([w, s]) => `<dt>${esc(w)}</dt><dd><span class="ln">${soft(s)}</span></dd>`).join('')}</dl>` : ''; };
+  function whyCard(i, el) {
+    const t = byId(cur).topics[i]; card(`<div class="k">${esc(t.name)}</div><h3>${says(t.plain.say.match(/[^，]+，?/g))}</h3>${terms(t, t.name)}${i === topic ? '' : `<div class="row"><button class="go main" type="button" data-t="${i}">走這條路</button></div>`}`, el);
+  }
   function bossCard(el) {
-    const t = topicNow(), ok = P.won.has(t.id); card(`<div class="k">主題成果</div><h3>${soft(t.goal)}</h3><p>${says(ok ? ['你已經做出來了。'] : ['做出來了，就在這裡插旗。', '課沒有全上也可以。'])}</p><div class="row">${ok ? '<button class="go" type="button" data-win="0">還沒，收回旗子</button>' : '<button class="go main" type="button" data-win="1">我做出來了</button>'}</div>`, el);
+    const t = topicNow(), ok = P.won.has(t.id); card(`<div class="k">主題成果</div><h3>${soft(t.goal)}</h3>${terms(t, t.goal)}<p>${says(ok ? ['你已經做出來了。'] : ['做出來了，就在這裡插旗。', '課沒有全上也可以。'])}</p><div class="row">${ok ? '<button class="go" type="button" data-win="0">還沒，收回旗子</button>' : '<button class="go main" type="button" data-win="1">我做出來了</button>'}</div>`, el);
   }
   function others(el) {
-    const r = byId(cur); card(`<div class="k">${esc(r.name)}</div><h3>其他主題</h3><div class="pick">${r.topics.map((t, i) => (i === topic ? '' : `<button class="go" type="button" data-t="${i}">${soft(t.name)}<small>${tally(t)}</small></button>`)).join('')}</div>`, el);
+    const r = byId(cur); card(`<div class="k">${esc(r.name)}</div><h3>其他主題</h3><div class="pick">${r.topics.map((t, i) => (i === topic ? '' : `<button class="go" type="button" data-t="${i}">${soft(t.name)}${t.plain ? `<small>${soft(t.plain.say)}</small>` : ''}<small>${tally(t)}</small></button>`)).join('')}</div>`, el);
   }
   function win(on) {
     const t = topicNow(); if (on) P.won.add(t.id); else P.won.delete(t.id); post({ t: 'map:won', topic: t.id, on }); shut(); region(true); const el = $('.node.boss'); el.classList.add('fresh'); aim(el); toast(on ? '插旗成功' : '旗子收起來了');
@@ -577,7 +582,7 @@
   function back() { if (drop() || unlist()) return; if (cur) leave(); else if (!busy) post({ t: 'map:close' }); }
 
   function redraw() {   // 重畫時卡片和焦點都留著，螃蟹說到一半的話接著說完
-    if (!started || innerWidth < 50 || busy) return; const a = document.activeElement, was = ['r', 'l', 't', 'more', 'boss'].map((q) => a && a.dataset && a.dataset[q] != null && `[data-${q}="${a.dataset[q]}"]`).find(Boolean), left = $('#say').hidden ? 0 : say.end - Date.now(), d = opener && !$('#card').hidden ? opener.dataset : {}, k = d.l ? `[data-l="${d.l}"]` : d.boss ? '.node.boss' : ''; if (cur) region(true); else world(); if (was && !a.isConnected) aim($(was)); if (cur && left > 300) say(speech(), left); report(); lift(); if (!$('#card').hidden) { const e = k && $(k); if (e) { opener = e; e.classList.add('sel'); } else { opener = null; shut(); } }
+    if (!started || innerWidth < 50 || busy) return; const a = document.activeElement, was = ['r', 'l', 't', 'w', 'more', 'boss'].map((q) => a && a.dataset && a.dataset[q] != null && `[data-${q}="${a.dataset[q]}"]`).find(Boolean), left = $('#say').hidden ? 0 : say.end - Date.now(), d = opener && !$('#card').hidden ? opener.dataset : {}, k = d.l ? `[data-l="${d.l}"]` : d.w ? `[data-w="${d.w}"]` : d.boss ? '.node.boss' : ''; if (cur) region(true); else world(); if (was && !a.isConnected) aim($(was)); if (cur && left > 300) say(speech(), left); report(); lift(); if (!$('#card').hidden) { const e = k && $(k); if (e) { opener = e; e.classList.add('sel'); } else { opener = null; shut(); } }
   }
   function progress(m) {
     const list = (a) => (Array.isArray(a) ? a : []).map(codeOf).filter(Boolean), was = JSON.stringify([[...P.pass], [...P.beat], [...P.won], P.next, P.hud]); const pass = new Set(list(m.done)), beat = new Set(m.beat ? list(m.beat) : pass);
@@ -594,7 +599,7 @@
     if (d.go) { store('sessionStorage', 'pd-map-at', ALL.get(d.go).t.id); return; }   // 去上課：記住從哪條路走的
     if (d.n) { const n = $(d.n === 'boss' ? '.node.boss' : d.n === 'more' ? '[data-more]' : `.node[data-l="${d.n}"]`); if (n) n.click(); return; } const spoke = !$('#say').hidden; hush(); if (b.id === 'say' && say.hint) return wave(); if (d.hero || b.id === 'say') { shut(); if (cur && !playing) { const q = lead(); if (q.away && !spoke) { say(speech()); if (!$('#say').hidden) return; } q.go(); } return; }   // 會離開這條路的：先說要去哪，再點一下才走
     if (d.r) enter(d.r); else if (d.t) { store('localStorage', 'pd-map-signs', 1); shut(); topic = +d.t; region(); aim($(`.mark[data-t="${d.t}"]`)); follow(); report(); play(); hello(); }
-    else if (d.l) lessonCard(ALL.get(d.l).l, b); else if (d.more) list('list'); else if (d.boss) bossCard(b); else if (d.win) win(d.win === '1');
+    else if (d.w) whyCard(+d.w, b); else if (d.l) lessonCard(ALL.get(d.l).l, b); else if (d.more) list('list'); else if (d.boss) bossCard(b); else if (d.win) win(d.win === '1');
     else if (b.classList.contains('x')) { if (b.closest('#list')) unlist(); else drop(); } else if (b.id === 'back') leave(); else if (b.id === 'listbtn') list('list'); else if (b.id === 'others') others(b);
   });
   addEventListener('keydown', (e) => { if (e.key === 'Escape') back(); });
