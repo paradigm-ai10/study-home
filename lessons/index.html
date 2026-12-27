@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <script>(function(){var o={"paradigm-ai10.github.io": "/study-home", "paradigm-study.pages.dev": ""},h=location.hostname;if(!Object.prototype.hasOwnProperty.call(o,h))return;var p=location.pathname,x=o[h];if(x&&p.indexOf(x)===0)p=p.slice(x.length)||"/";location.replace("https://paradigmai10.com"+p+location.search+location.hash)})()</script>
-<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.svg?v=c95ff5df" type="image/svg+xml">
 <link rel="canonical" href="https://paradigmai10.com/lessons/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Paradigm AI 學習站">
@@ -13,7 +13,7 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:locale" content="zh_TW">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=6996cacf">
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -163,15 +163,15 @@
     <p class="foot">想照順序學，可以看<a href="../crab/rooms/f4/index.html#map">學習地圖</a>；有想學但這裡沒有的主題，<a href="../ask/index.html">寫信告訴我們</a>。</p>
   </main>
 </div>
-<script src="../roadmap8.js"></script>
-<script src="../mindmap/map-data.js"></script>
-<script src="../mindmap/progress.js"></script>
+<script src="../roadmap8.js?v=feeb4647"></script>
+<script src="../mindmap/map-data.js?v=4a8d2771"></script>
+<script src="../mindmap/progress.js?v=ea1cddfb"></script>
 <script>
 const $ = s => document.querySelector(s)
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
 const R = window.ROADMAP8 || { stages: [], roles: [] }
 const okUrl = u => /^https?:\/\//.test(u || '')
-fetch('../site.json').then(r => r.json()).then(draw).catch(() => { $('#lead').textContent = '課程清單暫時讀不到，重新整理再試一次。' })
+fetch('../site.json?v=5aeaa745').then(r => r.json()).then(draw).catch(() => { $('#lead').textContent = '課程清單暫時讀不到，重新整理再試一次。' })
 
 function draw(S) {
   const L = S.lessons, live = L.filter(l => l.live), topics = [...S.topics].sort((a, b) => a.no - b.no)

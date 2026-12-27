@@ -14,8 +14,8 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';   // crab-f4.glb is meshopt-compressed (src/squeeze_crab.mjs)
-import { makeBundle } from './pack-bundle.js';
-import { suck, quadMatrix, suckFade } from './pack-genie.js';
+import { makeBundle } from './pack-bundle.js?v=cc73595e';
+import { suck, quadMatrix, suckFade } from './pack-genie.js?v=9e1e4929';
 
 const html = document.documentElement;
 const $ = (s) => document.querySelector(s);
@@ -179,8 +179,8 @@ export function prepare() {
     floor.receiveShadow = true; scene.add(floor);
 
     const [gltf] = await Promise.all([
-      new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('crab-f4.glb'),
-      ...['crab-small-empty.webp', 'img/desk-empty.webp'].map((src) => { const i = new Image(); i.src = src; return i.decode().catch(() => {}); }),
+      new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('crab-f4.glb?v=8214f71a'),
+      ...['crab-small-empty.webp?v=a759312d', 'img/desk-empty.webp?v=97021dc3'].map((src) => { const i = new Image(); i.src = src; return i.decode().catch(() => {}); }),
     ]);
     const crabRoot = new THREE.Group(), squash = new THREE.Group(); scene.add(crabRoot); crabRoot.add(squash);
     const model = gltf.scene; model.scale.setScalar(1.45); squash.add(model);
@@ -329,7 +329,7 @@ export function frame(t) {
     if (x < 0) { s = 1 - 0.08 * outCubic(seg(t, 0, T.dip)); rot = 0; }
     else { s = 1 - 0.08 * ring(x, 9, 3.2); rot = 3.5 * (1 - Math.exp(-10 * x)) + 3 * Math.exp(-8 * x) * Math.sin(Math.PI * 2 * 3.2 * x); }
     m.photo.style.transform = t <= 0 ? '' : `rotate(${rot.toFixed(2)}deg) scale(${s.toFixed(4)})`;
-    const empty = x >= 0; if (empty !== m.empty) { m.empty = empty; m.photo.src = empty ? 'crab-small-empty.webp' : m.photoSrc; }
+    const empty = x >= 0; if (empty !== m.empty) { m.empty = empty; m.photo.src = empty ? 'crab-small-empty.webp?v=a759312d' : m.photoSrc; }
   }
 
   /* ---- what has landed on the pile so far: the cloth and the crab both feel each one */
@@ -463,7 +463,7 @@ export async function play(href, opts = {}) {
   playing = true; mode = 'go';
   await prepare(); if (mode !== 'go') return; arm(opts);
   // while this plays, fetch what the 3D page will ask for the moment it opens, so the crab is not left hanging in the air
-  ['study.js', 'pack-land.js', 'set.glb', 'props.glb', 'tex/gains.json', 'tex/detail_dusk.webp', 'tex/detail_lamp.webp', 'tex/wall_dusk.webp', 'tex/wall_lamp.webp', 'tex/desk_dusk.webp', 'tex/wood.webp', '../../c5/clay_height.webp']
+  ['study.js?v=c6a17009', 'pack-land.js?v=1f2112dd', 'set.glb?v=76e1e19c', 'props.glb?v=9c136f14', 'tex/gains.json?v=9c8706f9', 'tex/detail_dusk.webp?v=8e468d87', 'tex/detail_lamp.webp?v=fff10ee3', 'tex/wall_dusk.webp?v=7f639901', 'tex/wall_lamp.webp?v=e7886850', 'tex/desk_dusk.webp?v=3afeaec1', 'tex/wood.webp?v=e889f186', '../../c5/clay_height.webp?v=1ec591e4']
     .forEach((u) => { fetch(u).catch(() => {}); });
   const done = (skipped) => { cancelAnimationFrame(raf); if (skipOff) skipOff(); window.__packBoot.go(href, skipped === true, !!opts.short); };
   const skip = (e) => { if (e.type === 'keydown' && e.key !== 'Escape') return; e.preventDefault(); done(true); };
@@ -549,7 +549,7 @@ export function frameBack(t) {
 
   R.floor.material.opacity = 0.2;
   /* the photo gets its crab back, with a little pop */
-  { const x = t - (B.home[0] + (B.home[1] - B.home[0]) * 0.9); const empty = x < 0; if (empty !== m.empty) { m.empty = empty; m.photo.src = empty ? 'crab-small-empty.webp' : m.photoSrc; }
+  { const x = t - (B.home[0] + (B.home[1] - B.home[0]) * 0.9); const empty = x < 0; if (empty !== m.empty) { m.empty = empty; m.photo.src = empty ? 'crab-small-empty.webp?v=a759312d' : m.photoSrc; }
     m.photo.style.transform = x < 0 ? '' : `scale(${(1 + 0.1 * ring(x, 9, 3.4)).toFixed(4)})`; }
   renderer.render(scene, camera);
 }
@@ -558,7 +558,7 @@ function armBack() {
   { const last = BACK0.burst0 + Math.max(0, M.items.length - 1) * BACK0.step + BACK0.fly; BACK = { ...BACK0, shrink: [BACK0.burst0, +(last + 0.03).toFixed(3)], home: [+(last + 0.16).toFixed(3), +(last + 0.56).toFixed(3)], end: +(last + 0.72).toFixed(3) }; }
   M.items.forEach((it) => { if (!it.skip) { it.el.style.visibility = 'hidden'; it.state = 'gone'; } });
   if (M.rule) M.rule.style.opacity = '0';
-  M.empty = true; M.photo.src = 'crab-small-empty.webp'; M.back = true;
+  M.empty = true; M.photo.src = 'crab-small-empty.webp?v=a759312d'; M.back = true;
   delete html.dataset.arrive;                                       // from here the inline styles hold the page
 }
 export async function playBack() {

@@ -8,8 +8,8 @@
               thing it belongs to (the headline and the button first, so the page can be used at once), and each thing
               lights up as its slip arrives; the cloth folds itself back into the little parcel; a wave
    A click or a key at any moment ends it there with everything in place. */
-import { makeBundle, makeCloth } from './pack-bundle.js';
-import { suck, quadMatrix, suckFade } from './pack-genie.js';
+import { makeBundle, makeCloth } from './pack-bundle.js?v=cc73595e';
+import { suck, quadMatrix, suckFade } from './pack-genie.js?v=9e1e4929';
 
 /* ?tempo= (kept for the tab by pack-fx.js): the same speed as the plain page's half */
 const SPEED = 1.25;   // how fast all of it plays, against the timetables as written (Thomas, 2026-11-12: "a bit faster"). Keep the two files alike.

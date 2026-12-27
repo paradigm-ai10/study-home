@@ -7,12 +7,11 @@
 /* 帳號（2026-11-28）：照順序載入登入用的 endpoint.js、account.js、account-ui.js 和 account.css，各一次；載不到就停，課程頁照常。功能沒開時它們自己什麼都不做。
    路徑寫成 '../account/'：上線時 build.py 會把它換成 '../account/'。pdf-lesson.js、pdf-flip.js、lesson-page.js 各有一份一樣的，要一起改。 */
 ;(() => {
-  const dir = '../account/'
   try {
     if (document.querySelector('[data-pd-acct-load]')) return
-    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = dir + 'account.css'; l.dataset.pdAcctLoad = ''; document.head.append(l)
-    const next = names => { if (!names.length) return; const s = document.createElement('script'); s.src = dir + names[0]; s.dataset.pdAcctLoad = ''; s.onload = () => next(names.slice(1)); document.head.append(s) }
-    next(['endpoint.js', 'account.js', 'account-ui.js'])
+    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '../account/account.css?v=462cbd24'; l.dataset.pdAcctLoad = ''; document.head.append(l)
+    const next = names => { if (!names.length) return; const s = document.createElement('script'); s.src = names[0]; s.dataset.pdAcctLoad = ''; s.onload = () => next(names.slice(1)); document.head.append(s) }
+    next(['../account/endpoint.js?v=4968c56f', '../account/account.js?v=d3671d1d', '../account/account-ui.js?v=008dd40c'])   // 路徑要整串寫，build.py 才加得上版本號
   } catch (e) { /* 載不到登入也沒關係 */ }
 })();
 (() => {
@@ -745,7 +744,7 @@
     const start = () => {
       if (asked || !window.PD_PROGRESS || !FL || !FL.visible(quizzes[0])) return
       asked = true; const kind = PD_PROGRESS.foe(ID); if (!kind) return quit()
-      const s = document.createElement('script'); s.src = DIR + 'game/art.js'; s.onerror = quit
+      const s = document.createElement('script'); s.src = '../crab/rooms/f4/map/game/art.js?v=ab08df6c'; s.onerror = quit
       s.onload = () => {
         const A = window.ART, vars = { '--p-st': 'node-on', '--p-fl': 'node-done', '--p-mi': kind + '-idle', '--p-md': kind + '-down' }
         Promise.all(Object.entries(vars).map(([k, n]) => new Promise((yes, no) => {
@@ -844,8 +843,8 @@
     tag.insertAdjacentHTML('afterend', `<b class="pl-nxw ol-name">${esc(l.title)}</b>`); box.insertAdjacentHTML('beforeend', `<div class="pl-nxw pl-nxgo">${goLink(l)}</div>`)
   })
   const withMap = () => { placeAt(window.PD_PROGRESS); paintNext(); paintOther(); paintQuizEnd(); if (foe) { foe.start(); foe.paint() } }
-  const need = (f, then) => { const s = document.createElement('script'); s.src = '../mindmap/' + f; s.onload = then; s.onerror = () => { placeAt(null); foe && foe.quit() }; document.head.append(s) }   // 載不到：頁首寫「學習地圖」，小怪不出現
-  need('map-data.js', () => need('progress.js', withMap))
+  const need = (f, then) => { const s = document.createElement('script'); s.src = f; s.onload = then; s.onerror = () => { placeAt(null); foe && foe.quit() }; document.head.append(s) }   // 載不到：頁首寫「學習地圖」，小怪不出現
+  need('../mindmap/map-data.js?v=4a8d2771', () => need('../mindmap/progress.js?v=ea1cddfb', withMap))
   addEventListener('pageshow', e => { if (e.persisted) withMap() }); addEventListener('storage', withMap)   // 從下一課按上一頁回來、別的分頁過了一課：重算一次
 
   // 最後一頁：完成、下載

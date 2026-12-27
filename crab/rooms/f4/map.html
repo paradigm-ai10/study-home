@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <script>(function(){var o={"paradigm-ai10.github.io": "/study-home", "paradigm-study.pages.dev": ""},h=location.hostname;if(!Object.prototype.hasOwnProperty.call(o,h))return;var p=location.pathname,x=o[h];if(x&&p.indexOf(x)===0)p=p.slice(x.length)||"/";location.replace("https://paradigmai10.com"+p+location.search+location.hash)})()</script>
-<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../favicon.svg?v=c95ff5df" type="image/svg+xml">
 <link rel="canonical" href="https://paradigmai10.com/crab/rooms/f4/map.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Paradigm AI 學習站">
@@ -13,7 +13,7 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:locale" content="zh_TW">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png?v=6996cacf">
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -22,9 +22,9 @@
 <!-- The learning map as its own page (phones, upright tablets, and links from outside). The map itself is map/embed.html; this page adds
      the way back, the 下一步 chip (map/map-chrome.js) and the account button.
      ?from=simple | 3d：從哪裡來，回去就回那裡。?go=next：一開就走到下一課（程度評估做完）。?deep=1：課程頁的「回地圖」轉過來的，返回要去首頁。 -->
-<link rel="stylesheet" href="map/map-int.css">
-<link rel="stylesheet" href="map/map-scroll.css">
-<link rel="stylesheet" href="../../../account/account.css">
+<link rel="stylesheet" href="map/map-int.css?v=02d29faa">
+<link rel="stylesheet" href="map/map-scroll.css?v=4ef35511">
+<link rel="stylesheet" href="../../../account/account.css?v=462cbd24">
 <style>
   @view-transition { navigation: auto; }
   ::view-transition-old(root) { animation: 200ms ease-out both mp-out; }
@@ -53,14 +53,14 @@
 <body>
 <div id="host"></div>
 <noscript><p>學習地圖需要啟用 JavaScript。<a href="simple.html">返回首頁</a></p></noscript>
-<script src="../../routes.js"></script>
-<script src="../../../roadmap8.js"></script>
-<script src="../../../mindmap/map-data.js"></script>
-<script src="../../../mindmap/progress.js"></script>
-<script src="map/map-chrome.js"></script>
-<script src="../../../account/endpoint.js" defer></script>
-<script src="../../../account/account.js" defer></script>
-<script src="../../../account/account-ui.js" defer></script>
+<script src="../../routes.js?v=659fb769"></script>
+<script src="../../../roadmap8.js?v=feeb4647"></script>
+<script src="../../../mindmap/map-data.js?v=4a8d2771"></script>
+<script src="../../../mindmap/progress.js?v=ea1cddfb"></script>
+<script src="map/map-chrome.js?v=ee4704f1"></script>
+<script src="../../../account/endpoint.js?v=4968c56f" defer></script>
+<script src="../../../account/account.js?v=d3671d1d" defer></script>
+<script src="../../../account/account-ui.js?v=008dd40c" defer></script>
 <script>
 (() => {
   // 換頁的淡入淡出只有回首頁才播。課程頁、評估頁沒開換頁動畫，照播的話瀏覽器會在那一頁丟 InvalidStateError（跟首頁的 switch-fx.js 同一條規則）

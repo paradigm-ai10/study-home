@@ -32,7 +32,7 @@
     },
   };
 
-  const warm = () => mod || (mod = import('./pack-fx.js').then((m) => m.prepare().then(() => m)).catch((e) => { console.info('[pack] no crab, short version:', e && e.message); return null; }));
+  const warm = () => mod || (mod = import('./pack-fx.js?v=888c35ef').then((m) => m.prepare().then(() => m)).catch((e) => { console.info('[pack] no crab, short version:', e && e.message); return null; }));
   const reach = () => { if (kind() !== 'plain') warm(); };           // (someone who only gets the cross-fade never needs the crab)
   links.forEach((a) => { ['pointerenter', 'focus', 'touchstart'].forEach((ev) => a.addEventListener(ev, reach, { passive: true })); });
   /* and, on a computer with a decent connection, a few quiet seconds after the page is up: so a first visit gets the whole story

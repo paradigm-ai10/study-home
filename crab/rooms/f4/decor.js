@@ -10,9 +10,9 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone as cloneSkinned } from 'three/addons/utils/SkeletonUtils.js';
-import { sources, markVisit } from './coins.js';
-import { mountJournal } from './journal.js';
-import { SHARE, STYLES, stats, compose, shareText as shareTextOf, fileOf, CAN_SHARE, download } from './share-card.js';
+import { sources, markVisit } from './coins.js?v=35974e47';
+import { mountJournal } from './journal.js?v=cbd3fe5d';
+import { SHARE, STYLES, stats, compose, shareText as shareTextOf, fileOf, CAN_SHARE, download } from './share-card.js?v=54b0ac9d';
 
 const html = document.documentElement;
 const Q = new URLSearchParams(location.search);
@@ -64,7 +64,7 @@ function acctSave() {                                  // 代替 save()：擺放
 async function main() {
   const [f2, cat] = await Promise.all([
     waitFor(() => window.__f2 && window.__f2.acts && window.__f2.crabRoot && html.classList.contains('is-3d') && window.__f2),
-    fetch('decor/catalog.json').then((r) => r.json()),
+    fetch('decor/catalog.json?v=f599db38').then((r) => r.json()),
   ]);
   const F4 = window.F4; const { scene, camera, S, L, acts, crabRoot } = f2;
   const canvas = f2.canvas || document.querySelector('#view canvas');
@@ -643,7 +643,7 @@ async function main() {
     });
   }
   async function pictures() {                            // the cards' small turning pictures
-    if (!studio) { const m = await import('./decor-view.js'); studio = m.makeStudio({ px: 368 }); }
+    if (!studio) { const m = await import('./decor-view.js?v=dae7ea9d'); studio = m.makeStudio({ px: 368 }); }
     for (const it of items) { if (!it.ready) continue; const c = shelf.querySelector(`li[data-id="${it.id}"] canvas`); if (c && !c.dataset.done) { await studio.shoot(it, c, 0.55); c.dataset.done = '1'; } }
   }
   let turning = 0;
@@ -842,7 +842,7 @@ async function main() {
     });
   }
   async function keepPictures() {
-    if (!studio) { const m = await import('./decor-view.js'); studio = m.makeStudio({ px: 368 }); }
+    if (!studio) { const m = await import('./decor-view.js?v=dae7ea9d'); studio = m.makeStudio({ px: 368 }); }
     for (const k of keeps) { if (!k.ready) continue; const c = keepShelf.querySelector(`li[data-id="${k.id}"] canvas`); if (c && !c.dataset.done) { await studio.shoot(keepItem(k), c, 0.55); c.dataset.done = '1'; } }
   }
   tabs.addEventListener('click', (e) => {

@@ -1,7 +1,7 @@
 /* 遊戲式學習地圖（map/embed.html）。長相照 12-25 核准的樣張。
    圖的網址由 map.js 填進變數（--sea-img、--puff、--plank-off …），這裡不寫圖檔名；還沒有圖的東西用色塊頂著（.none、.noplank）。
    一直在動的東西只動 transform、opacity、background-position。 */
-@font-face { font-family: Huninn; src: url(fonts/huninn.woff) format('woff'); font-display: swap; }
+@font-face { font-family: Huninn; src: url(fonts/huninn.woff?v=7721cb14) format('woff'); font-display: swap; }
 :root { --ink: #3B2A1E; --soft: #6B5644; --paper: #FBF1DA; --line: #E3CFA4; --red: #B5452C; --cream: #FFF6E0; --sea: #2F6A6B; --hud: 0px; --barr: 24px; --pn: 1; --px: clamp(1px, min(100vw / 1440, 100vh / 810), 1.8px); }   /* --px＝一格的大小：1440×810 以下是 1px，螢幕更大就等比放大，字和木牌都用它算 */
 * { box-sizing: border-box; margin: 0; } [hidden] { display: none !important; }
 html, body { height: 100%; }

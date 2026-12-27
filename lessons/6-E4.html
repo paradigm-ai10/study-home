@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <script>(function(){var o={"paradigm-ai10.github.io": "/study-home", "paradigm-study.pages.dev": ""},h=location.hostname;if(!Object.prototype.hasOwnProperty.call(o,h))return;var p=location.pathname,x=o[h];if(x&&p.indexOf(x)===0)p=p.slice(x.length)||"/";location.replace("https://paradigmai10.com"+p+location.search+location.hash)})()</script>
-<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.svg?v=c95ff5df" type="image/svg+xml">
 <meta name="description" content="Threads 找好店完整教學。Paradigm AI 學習站的免費中文課程，附完整教學 PDF 與動手練習，不會寫程式也學得會。">
 <link rel="canonical" href="https://paradigmai10.com/lessons/6-E4.html">
 <meta property="og:type" content="website">
@@ -14,16 +14,16 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:locale" content="zh_TW">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=6996cacf">
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Threads 找好店完整教學｜Paradigm 學 AI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap">
-<link rel="stylesheet" href="media/6-E4/pdf.css">
-<link rel="stylesheet" href="pdf-lesson.css">
-<link rel="stylesheet" href="pdf-flip.css">
-<link rel="stylesheet" href="pdf-chapter.css">
+<link rel="stylesheet" href="media/6-E4/pdf.css?v=3ed4ca47">
+<link rel="stylesheet" href="pdf-lesson.css?v=6b9b8cae">
+<link rel="stylesheet" href="pdf-flip.css?v=8ba61765">
+<link rel="stylesheet" href="pdf-chapter.css?v=55378d43">
 </head>
 <body data-flip="chapter">
 <!-- 網頁課（6-E4）：內容是定稿 PDF 的原文（lessons/05_Threads找餐廳/PDF/index.html），由 tools/from_pdf.py 產生，不要手改；
@@ -63,13 +63,13 @@
 
   <div class="plan-band"><span class="fr">Free 也能用</span><span class="pd">加碼：付費方案（Pro 以上）</span></div>
   <div class="logoflow">
-    <div class="node"><img src="media/6-E4/img/logo/threads.svg" alt="Threads"><b>Threads</b><span>大家發的公開貼文</span></div>
+    <div class="node"><img src="media/6-E4/img/logo/threads.svg?v=53d72bde" alt="Threads"><b>Threads</b><span>大家發的公開貼文</span></div>
     <div class="arr">→<small>爬蟲抓貼文</small></div>
-    <div class="node"><img class="wide" src="media/6-E4/img/logo/i_apify.svg" alt="Apify"><b>Apify</b><span>爬蟲平台，經由 Connector 接到 Claude</span></div>
+    <div class="node"><img class="wide" src="media/6-E4/img/logo/i_apify.svg?v=ba5a81df" alt="Apify"><b>Apify</b><span>爬蟲平台，經由 Connector 接到 Claude</span></div>
     <div class="arr">→<small>貼文交給 Claude</small></div>
-    <div class="node"><img src="media/6-E4/img/logo/i_claude-icon.svg" alt="Claude"><b>Claude</b><span>抽店名、合併，整理成店家清單</span></div>
+    <div class="node"><img src="media/6-E4/img/logo/i_claude-icon.svg?v=39d77f4b" alt="Claude"><b>Claude</b><span>抽店名、合併，整理成店家清單</span></div>
     <div class="arr cut">→<small>Claude in Chrome</small></div>
-    <div class="node paid"><img src="media/6-E4/img/logo/i_google-maps.svg" alt="Google Maps"><b>Google Maps</b><span>把挑好的店存成清單</span></div>
+    <div class="node paid"><img src="media/6-E4/img/logo/i_google-maps.svg?v=4849eb34" alt="Google Maps"><b>Google Maps</b><span>把挑好的店存成清單</span></div>
   </div>
   <p class="small muted">Free 方案：最後一步改成 Claude 給你每家的 Google Maps 連結，自己點開按「儲存」。</p>
 
@@ -95,7 +95,7 @@
     <li>回到 Claude，左側點 <span class="path">自訂</span> → <span class="path">連接器</span>，右上 <span class="path">＋新增</span> → <span class="path">新增自訂連接器</span>。</li>
     <li>名稱填 <span class="path">apify</span>，網址填 <span class="path">https://mcp.apify.com</span>，按「繼續」。下一個視窗的驗證設定照預設，按「新增」。</li>
   </ol>
-  <figure style="width:47%"><img src="media/6-E4/img/s1_connector.jpg" alt="新增自訂連接器視窗，名稱 apify、網址 https://mcp.apify.com"></figure>
+  <figure style="width:47%"><img src="media/6-E4/img/s1_connector.jpg?v=b3cdc501" alt="新增自訂連接器視窗，名稱 apify、網址 https://mcp.apify.com"></figure>
   <div class="row">
     <div style="flex:1.1">
       <ol class="steps" start="4" style="counter-reset: s 3">
@@ -104,7 +104,7 @@
       </ol>
       <div class="note"><b>不要從目錄加。</b>連接器目錄搜「Apify」看得到一個，但標著「無法從這裡新增」，所以要用「新增自訂連接器」自己填網址。也只用 Apify 官方網址，第三方包裝的網址不同、要另外註冊。</div>
     </div>
-    <figure style="flex:.9"><img src="media/6-E4/img/s2_apify_perm.jpg" alt="Apify 授權頁 Claude asks for permission"><figcaption>Apify 的授權頁（英文），帳號名已糊掉。</figcaption></figure>
+    <figure style="flex:.9"><img src="media/6-E4/img/s2_apify_perm.jpg?v=cb323992" alt="Apify 授權頁 Claude asks for permission"><figcaption>Apify 的授權頁（英文），帳號名已糊掉。</figcaption></figure>
   </div>
   <h2>接好先試一句</h2>
   <div class="prompt"><span class="tag">可以直接複製</span><p>確認你能使用 Apify 的工具，列出來給我看，先不要搜尋。</p></div>
@@ -118,7 +118,7 @@
     <p>用 Apify 幫我找 Threads 上的台北拉麵，抓最熱門的 20 則。</p>
   </div>
   <div class="row">
-    <figure style="flex:1"><img src="media/6-E4/img/s3_tool_perm.jpg" alt="Claude 想要使用來自 apify 的 Call Actor，允許一次"></figure>
+    <figure style="flex:1"><img src="media/6-E4/img/s3_tool_perm.jpg?v=a7b957af" alt="Claude 想要使用來自 apify 的 Call Actor，允許一次"></figure>
     <div style="flex:1"><p class="pz-p">第一次叫 Apify 的工具，Claude 會停下來問你，每種工具問一次。按「允許一次」，或確定以後都要用就按「永遠允許」。</p></div>
   </div>
 
@@ -177,7 +177,7 @@
   <ol class="steps">
     <li>到 <span class="path">設定 → 自訂 → Skills</span>，右上「＋新增」→「上傳 Skill」→ 選 find-good-eats.zip。桌面 app 也可以從左側 <span class="path">外掛程式</span> →「新增」→「上傳外掛程式」，畫面如下，按「上傳」。</li>
   </ol>
-  <figure style="width:46%"><img src="media/6-E4/img/s7_upload.jpg" alt="上傳外掛程式，選好 find-good-eats.zip"></figure>
+  <figure style="width:46%"><img src="media/6-E4/img/s7_upload.jpg?v=5902d4fb" alt="上傳外掛程式，選好 find-good-eats.zip"></figure>
   <ol class="steps" start="2" style="counter-reset: s 1">
     <li>看到「已新增 find-good-eats」，或清單出現 find-good-eats、旁邊沒有標「已停用」，就裝好了。開新對話打「/」，清單裡找得到 find-good-eats 就確定能用。</li>
   </ol>
@@ -201,7 +201,7 @@
   </ol>
 
 
-  <figure style="width:74%"><img style="height:44mm;object-fit:cover;object-position:left bottom" src="media/6-E4/img/s5_ask_save.jpg" alt="貼回結果後，Claude 問要不要用 Claude in Chrome 自動存"><figcaption>貼回「複製結果」後，Claude 會先問要不要幫你自動存。</figcaption></figure>
+  <figure style="width:74%"><img style="height:44mm;object-fit:cover;object-position:left bottom" src="media/6-E4/img/s5_ask_save.jpg?v=00eee0c6" alt="貼回結果後，Claude 問要不要用 Claude in Chrome 自動存"><figcaption>貼回「複製結果」後，Claude 會先問要不要幫你自動存。</figcaption></figure>
   <p class="pl-key"><span>這段重點</span>一句話開始，審完貼回去</p>
 </section>
 <section class="pdfpage" id="p8" data-n="8" data-ch="plus" data-tl="審閱表">
@@ -209,7 +209,7 @@
   <h1>審閱表：打星、勾選、寫筆記</h1>
   <p class="lead">Claude 幫你縮小範圍，<span class="em">決定去哪家的是你</span>。</p>
   <div class="row">
-    <figure style="flex:.95"><img src="media/6-E4/img/s4_table.jpg" alt="找好店 Skill 做出的審閱表"></figure>
+    <figure style="flex:.95"><img src="media/6-E4/img/s4_table.jpg?v=d26598e2" alt="找好店 Skill 做出的審閱表"></figure>
     <div style="flex:1.05">
       <h2 style="margin-top:0">審閱表怎麼用</h2>
       <ul class="pz-ul">
@@ -243,11 +243,11 @@
   <ol class="steps">
     <li>用 Chrome 搜尋「claude in chrome」，點第一個結果 <span class="path">claude.com/claude-in-chrome</span>。</li>
   </ol>
-  <figure style="width:64%"><img src="media/6-E4/img/s9_chrome_search.jpg" alt="Google 搜尋 claude in chrome，第一個結果是 claude.com 的 Claude in Chrome"></figure>
+  <figure style="width:64%"><img src="media/6-E4/img/s9_chrome_search.jpg?v=5823f9e9" alt="Google 搜尋 claude in chrome，第一個結果是 claude.com 的 Claude in Chrome"></figure>
   <ol class="steps" start="2" style="counter-reset: s 1">
     <li>按「Add to Chrome」，會開 Chrome 線上應用程式商店的 Claude 擴充功能，加到 Chrome 後用你的 Claude 帳號登入。按鈕以商店頁面為準。Free 帳號登入會看到「需要付費方案」。</li>
   </ol>
-  <figure style="width:50%"><img src="media/6-E4/img/s9_chrome_page.jpg" alt="claude.com 的 Claude in Chrome 頁面，Add to Chrome 按鈕"><figcaption>頁面下方寫著只開放付費方案（Available on all paid plans）。</figcaption></figure>
+  <figure style="width:50%"><img src="media/6-E4/img/s9_chrome_page.jpg?v=97beb804" alt="claude.com 的 Claude in Chrome 頁面，Add to Chrome 按鈕"><figcaption>頁面下方寫著只開放付費方案（Available on all paid plans）。</figcaption></figure>
   <ol class="steps" start="3" style="counter-reset: s 2">
     <li>在同一個 Chrome 登入你的 Google 帳號。</li>
   </ol>
@@ -273,8 +273,8 @@
     <li>最後打開清單，數一下家數、有沒有存到同名的別家分店。我們實測存了 3 家，都成功。</li>
   </ol>
   <div class="row">
-    <figure style="flex:1.2"><img src="media/6-E4/img/s6_chrome_run.jpg" alt="Claude 載入 Claude in Chrome，正在用電腦上的 Chrome 開 Google Maps"><figcaption>對話裡會顯示「已載入 Claude in Chrome」和正在操作的 Chrome 畫面。</figcaption></figure>
-    <figure style="flex:.6"><img src="media/6-E4/img/s8_maps_list.jpg" alt="Google Maps 清單存了 3 家"><figcaption>存好的清單（英文介面、測試時的清單名）。</figcaption></figure>
+    <figure style="flex:1.2"><img src="media/6-E4/img/s6_chrome_run.jpg?v=9e2243d0" alt="Claude 載入 Claude in Chrome，正在用電腦上的 Chrome 開 Google Maps"><figcaption>對話裡會顯示「已載入 Claude in Chrome」和正在操作的 Chrome 畫面。</figcaption></figure>
+    <figure style="flex:.6"><img src="media/6-E4/img/s8_maps_list.jpg?v=512a0b86" alt="Google Maps 清單存了 3 家"><figcaption>存好的清單（英文介面、測試時的清單名）。</figcaption></figure>
   </div>
   <p class="pl-key"><span>這段重點</span>存完打開清單核對一次</p>
 </section>
@@ -396,11 +396,11 @@
   </div>
 </div>
 <script>window.PDFLESSON = {"id": "6-E4", "title": "Threads 找好店完整教學", "pdf": "media/6-E4/threads-good-eats-guide.pdf", "pdfName": "Threads找好店完整教學.pdf", "chapters": [{"k": "learn", "t": "核心概念", "d": "這套流程怎麼運作"}, {"k": "setup", "t": "接上 Apify", "d": "讓 Claude 接上 Threads"}, {"k": "do", "t": "實作流程", "d": "搜尋 → 整理成店家清單"}, {"k": "plus", "t": "加碼：找好店 Skill", "d": "一句話找店、審閱表"}, {"k": "bonus", "t": "加碼：存地圖", "d": "存進 Google Maps 清單"}, {"k": "end", "t": "費用與延伸", "d": "費用、用量、常見問題、下一課"}], "source": "lessons/05_Threads找餐廳/PDF", "built": "2026-11-19", "draft": false, "gift": "media/6-E4/find-good-eats.zip", "giftName": "find-good-eats.zip"}</script>
-<script src="../pixel.js"></script>
-<script src="roadmap8.js"></script>
-<script src="glossary.js"></script>
-<script src="pdf-chapter-core.js"></script>
-<script src="pdf-chapter.js"></script>
+<script src="../pixel.js?v=6810b486"></script>
+<script src="roadmap8.js?v=e6a84ef0"></script>
+<script src="glossary.js?v=329a95bc"></script>
+<script src="pdf-chapter-core.js?v=87d9bc82"></script>
+<script src="pdf-chapter.js?v=5a2fd022"></script>
 <footer style="margin:0;padding:20px 16px 28px;text-align:center;opacity:.72;font:12.5px/1.6 PingFang TC,Microsoft JhengHei,Noto Sans TC,sans-serif">Paradigm 獨立製作，與 Anthropic 無關。</footer>
 </body>
 </html>

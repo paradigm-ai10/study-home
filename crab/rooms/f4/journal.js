@@ -1,6 +1,6 @@
 /* 上線日誌（2026-11-23）：右下角「日誌」鈕，打開一張月曆，看哪幾天有來、那天在課程頁多久，和連續幾天。
    資料全在 coins.js（pd-visits、pd-time）。decor.js 叫 mountJournal()；只在 3D 書桌的寬版出現。樣式在 decor.css 最後。 */
-import { days, streak, nextStreak, dayKey } from './coins.js';
+import { days, streak, nextStreak, dayKey } from './coins.js?v=35974e47';
 
 const WK = ['日', '一', '二', '三', '四', '五', '六'];
 const mins = (s) => { const m = Math.round(s / 60); return m >= 60 ? `${Math.floor(m / 60)} 小時${m % 60 ? ` ${m % 60} 分` : ''}` : `${m} 分`; };

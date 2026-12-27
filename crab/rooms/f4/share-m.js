@@ -3,7 +3,7 @@
    由 src/poster-shot.mjs 產生，鏡頭跟電腦版的分享卡一樣）加上你的進度，排成同樣的學員證／雜誌封面。
    右下角一顆小按鈕 → 從下面升起兩張預覽 → 點哪張就打開系統的分享選單（不能分享的瀏覽器改成下載）。
    只在窄畫面（≤767px，跟 index.html 藏起書桌開關的寬度一樣）出現；寬畫面走 decor.js 的佈置模式。 */
-import { STYLES, stats, compose, fileOf, CAN_SHARE, download } from './share-card.js';
+import { STYLES, stats, compose, fileOf, CAN_SHARE, download } from './share-card.js?v=54b0ac9d';
 
 const narrow = matchMedia('(max-width: 767px)');
 const LABEL = CAN_SHARE ? '分享圖片' : '存成圖片';
@@ -24,7 +24,7 @@ const close = (focus) => { if (sheet.hidden) return; sheet.hidden = true; btn.se
 async function open() {
   sheet.hidden = false; btn.setAttribute('aria-expanded', 'true'); document.documentElement.classList.add('has-share');
   try {
-    pics = pics || await Promise.all(['magazine', 'pass', 'back'].map((n) => img(`img/share-${n}.webp`)));
+    pics = pics || await Promise.all(['img/share-magazine.webp?v=83ef907a', 'img/share-pass.webp?v=1e5bb322', 'img/share-back.webp?v=c67c1ccd'].map((s) => img(s)));
     try { await document.fonts.load('40px Huninn'); await document.fonts.load('600 46px Outfit'); await document.fonts.load('500 32px Outfit'); } catch (e) { /* the fallback font will do */ }
     const st = stats(), [mag, pass, back] = pics;
     for (const [id] of STYLES) {

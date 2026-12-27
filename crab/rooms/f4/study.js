@@ -526,12 +526,12 @@ async function boot() {
   const tl = new THREE.TextureLoader();
   const baked = (url) => tl.loadAsync(url).then((t) => { t.flipY = false; t.colorSpace = THREE.NoColorSpace; t.anisotropy = 4; return t; });
   const [setG, propsG, crabG, gains, tDetD, tDetL, tWallD, tWallL, tDeskD, tWood, tClay, face] = await Promise.all([
-    loader.loadAsync('set.glb'), loader.loadAsync('props.glb'), loader.loadAsync('crab-f4.glb'),
-    fetch('tex/gains.json').then((r) => r.json()),
-    baked('tex/detail_dusk.webp'), baked('tex/detail_lamp.webp'), baked('tex/wall_dusk.webp'), baked('tex/wall_lamp.webp'),
-    tl.loadAsync('tex/desk_dusk.webp'), tl.loadAsync('tex/wood.webp'),
-    LIGHT ? Promise.resolve(null) : tl.loadAsync('../../c5/clay_height.webp'),
-    fetch('map/face-x.json').then((r) => r.json()).catch(() => ({})),   // 紙圖上每塊地的旗子、圖釘插在哪，拍紙圖的時候量的
+    loader.loadAsync('set.glb?v=76e1e19c'), loader.loadAsync('props.glb?v=9c136f14'), loader.loadAsync('crab-f4.glb?v=8214f71a'),
+    fetch('tex/gains.json?v=9c8706f9').then((r) => r.json()),
+    baked('tex/detail_dusk.webp?v=8e468d87'), baked('tex/detail_lamp.webp?v=fff10ee3'), baked('tex/wall_dusk.webp?v=7f639901'), baked('tex/wall_lamp.webp?v=e7886850'),
+    tl.loadAsync('tex/desk_dusk.webp?v=3afeaec1'), tl.loadAsync('tex/wood.webp?v=e889f186'),
+    LIGHT ? Promise.resolve(null) : tl.loadAsync('../../c5/clay_height.webp?v=1ec591e4'),
+    fetch('map/face-x.json?v=22111d41').then((r) => r.json()).catch(() => ({})),   // 紙圖上每塊地的旗子、圖釘插在哪，拍紙圖的時候量的
   ]);
   if (dead) return;
   clearTimeout(failTimer);                 // everything has arrived: from here it is only building, which a slow phone may take a while over
@@ -965,7 +965,7 @@ async function boot() {
   const N = {};                                                   // every node by the name it had in Blender
   propsRoot.traverse((o) => { N[o.userData.name || o.name] = o; });
   const std = (color, roughness = 0.75, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness, metalness: 0, envMapIntensity: 0.6, ...extra });
-  const tMap = paper(1280, 853, drawMap); { const im = new Image(); im.onload = () => tMap.userData.paint(im); im.src = 'map/face-x.webp'; } const tSticky = paper(384, 384, drawSticky, { args: [0] }); const tCard = paper(640, 408, drawCard);
+  const tMap = paper(1280, 853, drawMap); { const im = new Image(); im.onload = () => tMap.userData.paint(im); im.src = 'map/face-x.webp?v=26a3e31c'; } const tSticky = paper(384, 384, drawSticky, { args: [0] }); const tCard = paper(640, 408, drawCard);
   const PM = {
     paper_map: std(0xffffff, 0.92, { map: tMap, side: THREE.DoubleSide }),
     steel: std(0xd0d0d0, 0.3, { metalness: 1 }), coral: std(0xff6b57, 0.45),
@@ -2018,7 +2018,7 @@ async function boot() {
   else if (ARRIVE && !crabRoot.visible) {
     window.__f4Landing = true;
     const greet = () => { if (F4.card || sayKind) return; say(F4.greeting(), { hold: 5.6 }); };
-    import('./pack-land.js').then((m) => { packHook = m.land({ ...packCtx, short: !!ARRIVE.short, greet }); window.__f4Land = packHook; })
+    import('./pack-land.js?v=1f2112dd').then((m) => { packHook = m.land({ ...packCtx, short: !!ARRIVE.short, greet }); window.__f4Land = packHook; })
       .catch((e) => { console.info('[f4] no landing:', e && e.message); crabRoot.visible = true; delete html.dataset.arrive; greet(); });
   }
   else if (!STILL && S.introDone) later(0.9, () => { if (F4.card || sayKind) return; if (!REDUCED) play('wave_R', { force: true }); say(F4.greeting(), { hold: 5.6 }); });
@@ -2035,7 +2035,7 @@ async function boot() {
     let plain = e.detail === 0; try { const q = new URLSearchParams(location.search); if (!q.has('long') && !(q.has('fresh') && !q.has('keep')) && +localStorage.getItem('paradigm.f4.packSeen') >= 2) plain = true; } catch (x) { /* private mode: the story */ }
     if (plain) { go(true); return; }
     unfocus();
-    import('./pack-land.js').then((m) => { packHook = m.leave(packCtx, () => go(false)); window.__f4Leave = packHook; }).catch(() => go(true));
+    import('./pack-land.js?v=1f2112dd').then((m) => { packHook = m.leave(packCtx, () => go(false)); window.__f4Leave = packHook; }).catch(() => go(true));
   }));
   window.addEventListener('pageshow', (e) => { if (e.persisted && html.classList.contains('pk-leaving')) location.reload(); });   // Back to a desk the crab has left: start it again
 

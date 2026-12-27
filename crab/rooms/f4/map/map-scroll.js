@@ -82,7 +82,7 @@
   let silkId = Q.get('silk');
   try { if (silkId && SILKS[silkId]) sessionStorage.setItem('paradigm.f4.silk', silkId); else silkId = sessionStorage.getItem('paradigm.f4.silk'); } catch (e) { /* the address decides */ }
   const SILK = SILKS[silkId] || SILKS.tea;
-  const FACE = 'map/face-' + (WX ? 'x' : 'z');       // the open paper itself, photographed (src/face-shot.mjs): .webp and .json
+  const FACE = WX ? ['map/face-x.webp?v=26a3e31c', 'map/face-x.json?v=22111d41'] : ['map/face-z.webp?v=f28e44eb', 'map/face-z.json?v=60b1a73a'];       // the open paper itself, photographed (src/face-shot.mjs): .webp and .json
   const LAMP = 0xFFFFFF;                             // the paper's own colour in front of you: no lamp wash (地圖要跟定稿的顏色一樣，不染黃)
   const A = 0.06;                                    // half the strip left flat when it is wound shut
   const ROD_R = 0.028, RC = 0.04;                    // the wooden rod, and the first turn of paper on it
@@ -252,8 +252,8 @@ vec3 woodBump(vec3 n, vec3 vp, float h) {
       const blob = root.children.find((o) => o.isMesh && o.material && o.material.isMeshBasicMaterial && o.material.map) || null;
 
       // the face of the sheet is the open paper itself: the same picture the page shows when it is unrolled
-      const tFace = await new THREE.TextureLoader().loadAsync(FACE + '.webp'); tFace.colorSpace = THREE.SRGBColorSpace; tFace.anisotropy = f2.renderer.capabilities.getMaxAnisotropy();
-      const meta = await fetch(FACE + '.json').then((r) => r.json()).catch(() => ({ pts: [] }));
+      const tFace = await new THREE.TextureLoader().loadAsync(FACE[0]); tFace.colorSpace = THREE.SRGBColorSpace; tFace.anisotropy = f2.renderer.capabilities.getMaxAnisotropy();
+      const meta = await fetch(FACE[1]).then((r) => r.json()).catch(() => ({ pts: [] }));
       const uvAt = (x, z) => [(x + HX) / (2 * HX), 1 - (z + HZ) / (2 * HZ)];
       const NU = 260, n = (NU + 1) * 2;
       const pos = new Float32Array(n * 3), uv = new Float32Array(n * 2), uv2 = new Float32Array(n * 2), idx = [];

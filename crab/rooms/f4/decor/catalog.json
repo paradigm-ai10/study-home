@@ -72,7 +72,7 @@
       "blurb": "愛迪生燈泡，點一下換閃法。",
       "price": 20,
       "slot": "hang",
-      "file": "garland.glb",
+      "file": "garland.glb?v=8b636ad9",
       "behave": "twinkle",
       "ready": true,
       "line": "掛好了。關掉檯燈看看。"
@@ -83,7 +83,7 @@
       "blurb": "上過亮光漆的紙地球儀，可以撥著轉。",
       "price": 10,
       "slot": "sill-r",
-      "file": "globe.glb",
+      "file": "globe.glb?v=20094867",
       "scale": 1.2,
       "behave": "spin",
       "ready": true,
@@ -97,7 +97,7 @@
       "line": "小心，有刺。",
       "price": 10,
       "slot": "sill-l",
-      "file": "cactus.glb",
+      "file": "cactus.glb?v=1e1d9368",
       "behave": "wobble",
       "ready": true,
       "scale": 1.4
@@ -109,7 +109,7 @@
       "line": "雨天點蠟燭，剛剛好。",
       "price": 10,
       "slot": "sill-l",
-      "file": "candle.glb",
+      "file": "candle.glb?v=3cb0537f",
       "behave": "flame",
       "ready": true,
       "scale": 1.5
@@ -121,7 +121,7 @@
       "line": "牠說會幫你招來好成績。",
       "price": 15,
       "slot": "sill-l",
-      "file": "luckycat.glb",
+      "file": "luckycat.glb?v=9f9604e4",
       "behave": "beckon",
       "ready": true,
       "scale": 1.2
@@ -133,7 +133,7 @@
       "line": "欸，裡面那隻是我嗎？",
       "price": 15,
       "slot": "sill-r",
-      "file": "snowglobe.glb",
+      "file": "snowglobe.glb?v=235802cf",
       "behave": "snow",
       "ready": true,
       "scale": 1.35
@@ -145,7 +145,7 @@
       "line": "叮鈴。有風的感覺。",
       "price": 15,
       "slot": "hang-l",
-      "file": "furin.glb",
+      "file": "furin.glb?v=eb8cf8e3",
       "behave": "chime",
       "ready": true,
       "scale": 1.2
@@ -157,7 +157,7 @@
       "line": "一顆一顆摺的喔。",
       "price": 15,
       "slot": "hang",
-      "file": "stars.glb",
+      "file": "stars.glb?v=74fb1a4a",
       "behave": "dangle",
       "ready": true
     },
@@ -168,7 +168,7 @@
       "line": "有伴了，以後不無聊。",
       "price": 25,
       "slot": "desk-back",
-      "file": "fishbowl.glb",
+      "file": "fishbowl.glb?v=ffaa6000",
       "behave": "swim",
       "ready": true,
       "scale": 1.25
@@ -180,7 +180,7 @@
       "line": "喀噠喀噠，這聲音真好。",
       "price": 30,
       "slot": "desk-back",
-      "file": "typewriter.glb",
+      "file": "typewriter.glb?v=8487d35c",
       "behave": "type",
       "ready": true
     },
@@ -191,7 +191,7 @@
       "line": "這樣淋到雨也不怕了。",
       "price": 25,
       "slot": "crab",
-      "file": "wear_raincoat.glb",
+      "file": "wear_raincoat.glb?v=3f0b48dc",
       "ready": true,
       "whole": true
     },
@@ -202,7 +202,7 @@
       "line": "好暖。讀書不怕冷了。",
       "price": 25,
       "slot": "crab",
-      "file": "wear_sweater.glb",
+      "file": "wear_sweater.glb?v=c978b6f5",
       "ready": true,
       "whole": true
     },
@@ -213,13 +213,13 @@
       "line": "圍巾一圍，就有冬天的感覺。",
       "price": 15,
       "slot": "crab",
-      "file": "wear_scarf.glb",
+      "file": "wear_scarf.glb?v=e7a6a7fd",
       "ready": true,
       "whole": true
     }
   ],
   "keepshelf": {
-    "file": "keepshelf.glb",
+    "file": "keepshelf.glb?v=ec4e83ed",
     "label": "紀念品台",
     "pos": [
       3.38,
@@ -235,7 +235,7 @@
       "name": "四色便利貼",
       "seat": 2,
       "ready": true,
-      "file": "keep_notes.glb",
+      "file": "keep_notes.glb?v=7b3ea421",
       "scale": 1.5,
       "blurb": "目的、任務、限制、格式",
       "line": "四張都寫了，才算把話說清楚。",
@@ -247,7 +247,7 @@
       "name": "迷你食譜書",
       "seat": 3,
       "ready": true,
-      "file": "keep_cookbook.glb",
+      "file": "keep_cookbook.glb?v=a5aa3d64",
       "scale": 1.5,
       "blurb": "照著做，每次都一樣好",
       "line": "這本只有一道菜：你自己的 Skill。",
@@ -259,7 +259,7 @@
       "name": "小插頭",
       "seat": 0,
       "ready": true,
-      "file": "keep_plug.glb",
+      "file": "keep_plug.glb?v=b0721e00",
       "scale": 1.5,
       "blurb": "插上去，資料就通了",
       "line": "插上去就通了。拔掉也不會怎樣。",
@@ -270,7 +270,7 @@
       "lesson": "6-E4",
       "name": "迷你拉麵",
       "seat": 1,
-      "file": "keep_ramen.glb",
+      "file": "keep_ramen.glb?v=52581d5f",
       "scale": 1.5,
       "behave": "steam",
       "ready": true,

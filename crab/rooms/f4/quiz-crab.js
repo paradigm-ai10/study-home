@@ -14,7 +14,7 @@ export function mount(host) { (async () => {
   Object.assign(key.shadow.camera, { left: -2, right: 2, top: 2, bottom: -2, near: .1, far: 10 }); scene.add(key);
   const rim = new THREE.DirectionalLight(0xa3aaff, 1.6); rim.position.set(2.2, 1.6, -2.4); scene.add(rim);
   scene.add(new THREE.HemisphereLight(0xfff0dc, 0x6b4a5c, 0.7));
-  const g = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('crab-f4.glb'); const model = g.scene;
+  const g = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('crab-f4.glb?v=8214f71a'); const model = g.scene;
   const clay = (hex, o = {}) => new THREE.MeshPhysicalMaterial(Object.assign({ color: hex, roughness: 0.78, sheen: 0.5, sheenColor: 0xffb9a0, sheenRoughness: 0.6 }, o));
   const body = clay(0xf5772e, { sheenColor: 0xffc08a }), paper = clay(0xf3c15a, { sheenColor: 0xfff1c9, sheen: 0.25 }), str = clay(0x3a2e5c, { sheenColor: 0x9b8ad0 });
   const eye = new THREE.MeshPhysicalMaterial({ color: 0x0c0a0a, roughness: 0.25, clearcoat: 0.6, clearcoatRoughness: 0.2 });
