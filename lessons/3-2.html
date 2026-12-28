@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<script>(function(){var o={"paradigm-ai10.github.io": "/study-home", "paradigm-study.pages.dev": ""},h=location.hostname;if(!Object.prototype.hasOwnProperty.call(o,h))return;var p=location.pathname,x=o[h];if(x&&p.indexOf(x)===0)p=p.slice(x.length)||"/";location.replace("https://paradigmai10.com"+p+location.search+location.hash)})()</script>
+<link rel="icon" href="../favicon.svg?v=c95ff5df" type="image/svg+xml">
+<meta name="description" content="AI 回答查證：三步驟抓出錯誤。Paradigm AI 學習站的免費中文課程，附完整教學 PDF 與動手練習，不會寫程式也學得會。">
+<link rel="canonical" href="https://paradigmai10.com/lessons/3-2.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Paradigm AI 學習站">
+<meta property="og:title" content="AI 回答查證：三步驟抓出錯誤｜Paradigm 學 AI">
+<meta property="og:description" content="AI 回答查證：三步驟抓出錯誤。Paradigm AI 學習站的免費中文課程，附完整教學 PDF 與動手練習，不會寫程式也學得會。">
+<meta property="og:url" content="https://paradigmai10.com/lessons/3-2.html">
+<meta property="og:image" content="https://paradigmai10.com/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=6996cacf">
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 回答查證：三步驟抓出錯誤｜Paradigm 學 AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap">
+<link rel="stylesheet" href="media/3-2/pdf.css?v=86bd7399">
+<link rel="stylesheet" href="pdf-lesson.css?v=6b9b8cae">
+<link rel="stylesheet" href="pdf-flip.css?v=8ba61765">
+<link rel="stylesheet" href="pdf-chapter.css?v=55378d43">
+</head>
+<body data-flip="chapter">
+<!-- 網頁課（3-2）：內容是定稿 PDF 的原文（lessons/20_回答查證/PDF/index.html），由 tools/from_pdf.py 產生，不要手改；
+     要改字請改 PDF 那邊，再重跑這支工具。外框與互動在 pdf-lesson.js、pdf-lesson.css。 -->
+<header class="pl-top" id="top"></header>
+<div class="pl-map" id="map"></div>
+<div class="pl-strip" id="strip" aria-hidden="true"></div>
+<button type="button" class="pl-opener" id="opener" aria-controls="side" aria-expanded="false" hidden>目錄</button>
+<div class="pl-wrap">
+  <nav class="pl-side" id="side" aria-label="這課的章節"></nav>
+  <div class="pl-main">
+  <div class="pl-run" id="run"></div>
+  <main class="pdfdoc" id="doc">
+<section class="pdfpage cover" id="p1" data-n="1">
+  <div class="brand">PARADIGM · 3-2</div>
+  <h1>AI 回答查證</h1>
+  <div class="tagline">三步驟抓出錯誤</div>
+  <p class="who">給會用 Claude 寫報告、做簡報、整理資料，但不知道怎麼檢查答案的大學生和上班族。不用會寫程式。</p>
+  <div class="learn-t">學完這課，你能</div>
+  <ol class="pz-ol">
+    <li><b>看得出</b>一段回答有沒有附上可以核對的來源。</li>
+    <li><b>指得出</b>一段話裡最容易錯的地方：名稱、時間、數字、比例。</li>
+    <li><b>圈出</b>最該查的 3 個說法，找到原始出處，對過再決定怎麼用。</li>
+    <li><b>一開始就請 AI 附參考資料</b>，並點進去核對。</li>
+  </ol>
+  <div class="make">
+    <p class="make-t">這課你會動手做</p>
+    <p>拿一段你真的要用的 AI 回答，圈 3 個說法、各找一個原始出處、對完寫下判定。做完手上有一張<b>填好的查證紀錄</b>。</p>
+  </div>
+  <div class="meta"><span>閱讀約 5–7 分鐘</span><span>動手約 10–15 分鐘</span><span>免費方案就能做</span><span>不用寫程式</span></div>
+  <div class="toc" id="toc"><div class="toc-t">目錄</div></div>
+</section>
+<section class="pdfpage" id="p2" data-n="2" data-ch="how" data-tl="直接回答，還是先上網查">
+  <p class="kicker">AI 怎麼決定答案</p>
+  <h1>AI 說得很有把握，它是查過的嗎？</h1>
+  <p class="lead">我們問 Claude：你怎麼決定要直接回答，還是先上網查？它這樣說：</p>
+  <div class="chat">
+    <p class="q">你怎麼決定要直接回答，還是先上網查？</p>
+    <p class="a"><mark>穩定、我很有把握的知識</mark>，像生理機轉或解剖，<mark>我直接回答</mark>；<mark>會變動的東西</mark>，像新聞、價格、誰擔任什麼職位、最新指引，或我不確定的，<mark>我就先上網查</mark>再講。</p>
+    <p class="c">示意圖，文字節錄自 Claude 的回答（2026 年 12 月）。</p>
+  </div>
+  <p class="pz-p">這跟官方說明大致相同：需要最新或會變動的資料，它會搜尋；穩定的知識，它直接回答。要不要搜尋，由 Claude 自己判斷。</p>
+  <h2>它說會查，就真的每次都有查嗎？</h2>
+  <p class="pz-p">不一定。上面那段話是 AI 對自己的描述，<span class="em">不保證每次都做到。</span>所以看到一段回答，先看它有沒有附上來源連結：</p>
+  <ul class="pz-ul">
+    <li><b>沒有連結：</b>手上沒有可以核對的出處，先當成還沒查過。</li>
+    <li><b>有連結：</b>有地方可以開始查了，但還沒確認連結裡真的這樣寫。沒開搜尋時，AI 也可能憑記憶打出一個網址。</li>
+  </ul>
+  <p class="pl-key"><span>這段重點</span>沒有附來源的回答，先當成還沒查過</p>
+</section>
+<section class="pdfpage" id="p3" data-n="3" data-ch="wrong" data-tl="一個句子，四種容易錯的地方">
+  <p class="kicker">哪裡容易出錯</p>
+  <h1>同一句話裡，哪些地方最容易錯？</h1>
+  <p class="lead">我們請 Claude 用一句話介紹 2025 年的基本工資調整，要放進報告。它這樣寫：</p>
+  <div class="chat">
+    <p class="a">台灣 2025 年基本工資由勞動部依<mark>基本工資審議委員會<b class="no">①</b></mark>的審議結果於 <mark>2024 年 8 月<b class="no">②</b></mark>公布，自 <mark>2025 年 1 月 1 日<b class="no">②</b></mark>起，月薪由 27,470 元調整為 <mark>28,590 元<b class="no">③</b></mark>（增加 1,120 元，約 <mark>4.08%<b class="no">④</b></mark>），時薪由 183 元調整為 <mark>190 元<b class="no">③</b></mark>（增加 7 元，約 <mark>3.83%<b class="no">④</b></mark>）。</p>
+    <p class="c">示意圖，節錄自 Claude Haiku 5.5 的真實回答（2026-12-28，沒開網路搜尋，它有註明「未查證」）。標記是我們加的。換個模型或開了搜尋，答案可能不同。</p>
+  </div>
+  <p class="pz-p">讀起來很順，但標起來的每一處都可能錯：</p>
+  <table class="pz-table">
+    <thead><tr><th>容易錯的地方</th><th>常見的錯法</th></tr></thead>
+    <tbody>
+      <tr><th>① 名稱</th><td>人名、單位、法規寫成舊的，或張冠李戴</td></tr>
+      <tr><th>② 時間</th><td>年份、月份記錯，或把開會、公布、開始實施的日子混在一起</td></tr>
+      <tr><th>③ 數字</th><td>數字是真的，卻是別的年份或別的項目</td></tr>
+      <tr><th>④ 比例</th><td>算錯，或沒說清楚是跟誰比</td></tr>
+    </tbody>
+  </table>
+  <p class="pz-p">這句話其實有兩個地方錯了，<mark>光用讀的看不出來</mark>。先猜猜看是哪兩個，下一章用三個步驟找出來。</p>
+  <h2>有上網查，也可能錯</h2>
+  <ul class="pz-ul">
+    <li><b>沒上網，直接回答：</b>可能記錯，或資料已經過期。</li>
+    <li><b>該查卻沒查：</b>要不要搜尋是它自己判斷的，也會判斷錯。</li>
+    <li><b>查了才回答：</b>連結是真的，內容不一定支持那句話。</li>
+  </ul>
+  <p class="small muted">AI 為什麼會說錯、怎麼問才不會被附和，看課程 1-5。</p>
+  <p class="pl-key"><span>這段重點</span>名稱、時間、數字、比例，最容易錯</p>
+</section>
+<section class="pdfpage" id="p4" data-n="4" data-ch="check" data-tl="① 圈">
+  <p class="kicker">怎麼查證</p>
+  <h1>① 圈：先挑出要查的地方</h1>
+  <p class="lead">查證像報帳對發票：先圈出要報的項目，再找到發票，最後核對金額、日期、抬頭和品項。沒有發票的，不能報。</p>
+  <h2>先拆成一句一件事</h2>
+  <p class="pz-p">一句話裡常常有對有錯，所以先拆開。剛剛那一長句，先挑三件來查：誰審議的、什麼時候公布、月薪和時薪是多少。</p>
+  <div class="chat">
+    <p class="a">台灣 2025 年基本工資由勞動部依<span class="ring">基本工資審議委員會</span>的審議結果於 <span class="ring">2024 年 8 月</span>公布，自 2025 年 1 月 1 日起，月薪由 27,470 元調整為 <span class="ring">28,590 元</span>……，時薪由 183 元調整為 <span class="ring">190 元</span>……。</p>
+    <p class="c">示意圖，同一句話，圈出三件要核對的事。</p>
+  </div>
+  <h2>不用每句都查</h2>
+  <ul class="pz-ul">
+    <li><b>先圈：</b>數字、日期、人名、引用、法規，還有錯了會出事的句子。</li>
+    <li><b>不用查對錯：</b>個人喜好、單純的意見。但意見背後的數字和理由還是要查。</li>
+  </ul>
+  <p class="pl-key"><span>這段重點</span>先圈數字、日期、人名、引用、法規</p>
+</section>
+<section class="pdfpage" id="p5" data-n="5" data-ch="check" data-tl="② 找">
+  <p class="kicker">怎麼查證</p>
+  <h1>② 找：去發布的單位找原始出處</h1>
+  <p class="lead">離開 AI 的對話，<span class="em">去發布這件事的單位找。</span>這一步就像找出那張發票。</p>
+  <table class="pz-table">
+    <thead><tr><th>要查什麼</th><th>去哪裡找</th></tr></thead>
+    <tbody>
+      <tr><th>工資</th><td>勞動部</td></tr>
+      <tr><th>統計數字</th><td>主計總處</td></tr>
+      <tr><th>法規</th><td>全國法規資料庫 law.moj.gov.tw</td></tr>
+      <tr><th>論文</th><td>用 DOI（論文的固定編號）在 doi.org 查，或用 Google Scholar 找；篇名、作者、年份都要一樣</td></tr>
+    </tbody>
+  </table>
+  <p class="pz-p">我們的例子是工資，所以打開勞動部的「歷年最低工資/基本工資調整」頁：</p>
+  <figure class="pz-fig">
+    <img src="media/3-2/img/mol.png?v=177efdab" alt="勞動部網站的歷年最低工資/基本工資調整頁，更新日期 2026-10-29，下面依年份列出每次調整">
+    <figcaption>勞動部「<a href="https://www.mol.gov.tw/1607/28162/28166/28180/99861/28184/29016/post">歷年最低工資/基本工資調整</a>」頁（2026 年 12 月 28 日）。</figcaption>
+  </figure>
+  <h2>這兩種不算找到</h2>
+  <ul class="pz-ul">
+    <li><b>搜尋結果最上面的 AI 摘要：</b>那也是 AI 寫的，要點進原本的網頁。</li>
+    <li><b>再問 AI 一次「你確定嗎？」：</b>它再說一次，手上還是沒有證據。</li>
+  </ul>
+  <p class="pl-key"><span>這段重點</span>去發布的單位找，不要停在 AI 摘要</p>
+</section>
+<section class="pdfpage" id="p6" data-n="6" data-ch="check" data-tl="③ 對">
+  <p class="kicker">怎麼查證</p>
+  <h1>③ 對：打開原文，對四樣</h1>
+  <p class="lead">在原文找到相關的那一段，核對四樣：<span class="em">數字、時間、對象、算的是什麼。</span></p>
+  <figure class="pz-fig">
+    <img src="media/3-2/img/rows.png?v=2c62f322" alt="勞動部公告兩行，第一行：民國 113 年 9 月 19 日發布，自 114 年 1 月 1 日起實施，每月 28,590 元、每小時 190 元">
+    <figcaption>同一頁往下找，看第一行。民國 113 年是 2024 年，114 年是 2025 年。</figcaption>
+  </figure>
+  <table class="pz-table">
+    <thead><tr><th>對哪一樣</th><th>AI 說的</th><th>勞動部寫的</th></tr></thead>
+    <tbody>
+      <tr><th>數字</th><td>月薪 28,590 元、時薪 190 元</td><td>一樣</td></tr>
+      <tr><th>時間</th><td>2024 年 8 月公布</td><td><mark>2024 年 9 月 19 日發布</mark></td></tr>
+      <tr><th>對象</th><td>由「基本工資審議委員會」審議</td><td><mark>「最低工資審議會」</mark>，2024 年 9 月 4 日開會（<a href="https://www.mol.gov.tw/1607/1632/1640/76053/">勞動部新聞稿</a>）</td></tr>
+      <tr><th>算的是什麼</th><td>基本工資，每月、每小時</td><td>最低工資，每月、每小時（2025 年起改用這個名稱，指的是同一件事）</td></tr>
+    </tbody>
+  </table>
+  <p class="pz-p"><mark>金額全對，錯的是公布時間和審議單位。</mark>金額對了，很容易讓人以為整句都對，所以要一件一件對。</p>
+  <h2>對完，做一個決定</h2>
+  <ul class="pz-ul">
+    <li><b>一樣：</b>留著，附上出處。</li>
+    <li><b>不一樣：</b>照原文改。</li>
+    <li><b>原文沒提到：</b>換一個出處再對。</li>
+    <li><b>找不到：</b>標「未證實」，先不要用。</li>
+  </ul>
+  <p class="pl-key"><span>這段重點</span>數字、時間、對象、算的是什麼，四樣都要對</p>
+</section>
+<section class="pdfpage" id="p7" data-n="7" data-ch="check" data-tl="查到什麼程度">
+  <p class="kicker">怎麼查證</p>
+  <h1>查到什麼程度，才算過關？</h1>
+  <ul class="pz-ul">
+    <li><b>一般的說法：</b>一個原始出處。</li>
+    <li><b>會影響決定的結論：</b>再找一個來源，而且不能是轉載同一篇的。</li>
+  </ul>
+  <p class="pz-p">十個網站都寫同一個數字，如果全都抄自同一篇新聞，還是只算一個來源。</p>
+  <h2>只追問，和打開原文，差在哪？</h2>
+  <p class="pz-p">同一段回答，我們兩種都做了：</p>
+  <table class="pz-table">
+    <thead><tr><th></th><th>追問「你確定嗎？」</th><th>打開勞動部的頁面</th></tr></thead>
+    <tbody>
+      <tr><th>看到什麼</th><td>它說公布日期比較不確定，但整句沒改，還是寫 2024 年 8 月</td><td>2024 年 9 月 19 日發布</td></tr>
+      <tr><th>手上有什麼</th><td>同一個 AI 的第二次回答</td><td>可以附上去的原始出處</td></tr>
+      <tr><th>能不能用</th><td>還不能</td><td><mark>改成 2024 年 9 月 19 日，可以用</mark></td></tr>
+    </tbody>
+  </table>
+  <p class="pl-key"><span>這段重點</span>要有出處，才算查過</p>
+</section>
+<section class="pdfpage" id="p8" data-n="8" data-ch="ask" data-tl="把這段加在問題後面">
+  <p class="kicker">更快的做法</p>
+  <h1>重要的事，一開始就請它附參考資料</h1>
+  <p class="lead">問的是重要的事，或你一開始就不太相信 AI，可以在提問時就請它<span class="em">在關鍵資訊旁邊列出參考資料。</span>先確認網路搜尋有開，不然它附的可能是憑記憶寫的連結。</p>
+  <div class="prompt"><span class="tag">加在問題後面</span>
+    <p>請上網查，並在關鍵資訊旁邊列出參考資料和連結，優先用官方或原始出處。找不到來源的，直接寫找不到。</p>
+  </div>
+  <p class="pz-p">這樣「找」這一步，AI 會先幫你做一部分，你可以從回答直接點過去。我們改問現在的基本工資，試了一次：</p>
+  <div class="chat">
+    <p class="q">台灣現在的基本工資是多少？月薪和時薪都要。請上網查，並在關鍵資訊旁邊列出參考資料和連結，優先用官方或原始出處。找不到來源的，直接寫找不到。</p>
+    <p class="a">台灣現在（2026 年，民國 115 年）的基本工資是：月薪 29,500 元，時薪 196 元，自 2026-01-01 起實施。……參考資料：<mark>勞動部公告「最低工資連十漲！審議會決定自115年1月1日起……」</mark></p>
+    <p class="c">示意圖，節錄自 Claude Haiku 5.5 的真實回答（2026-12-28，可以上網搜尋）。</p>
+  </div>
+  <p class="pl-key"><span>這段重點</span>重要的事，先請它附參考資料</p>
+</section>
+<section class="pdfpage" id="p9" data-n="9" data-ch="ask" data-tl="點進去對一次">
+  <p class="kicker">更快的做法</p>
+  <h1>還是要點進去「對」</h1>
+  <figure class="pz-fig">
+    <img src="media/3-2/img/news.png?v=7835cca1" alt="勞動部新聞稿：最低工資連十漲，審議會決定自 115 年 1 月 1 日起每月 29,500 元、每小時 196 元，內文寫調整案將陳報行政院核定">
+    <figcaption>點開它附的<a href="https://www.mol.gov.tw/1607/1632/1640/84947/">勞動部新聞稿</a>：數字和日期都對得上。</figcaption>
+  </figure>
+  <p class="pz-p">數字對了，不過這篇是 2025 年 9 月審議會的決議，內文寫著「將由勞動部陳報行政院核定」。要引用已經定案的數字，用前面那頁歷年調整。<b>這種差別，點進去才看得到。</b></p>
+  <p class="pz-p"><b>AI 也可能給錯連結。</b>我們同一天請 OpenAI 的 Codex（沒開網路搜尋）附論文出處，論文是真的，DOI 卻是錯的。</p>
+  <p class="small muted">網路搜尋怎麼開、還能怎麼用，看課程 3-1（即將推出）。</p>
+  <p class="pl-key"><span>這段重點</span>附了連結，還是要打開對一次</p>
+</section>
+<section class="pdfpage" id="p10" data-n="10" data-ch="do" data-tl="做一張查證紀錄">
+  <p class="kicker">動手做</p>
+  <h1>換你做：填一張查證紀錄</h1>
+  <p class="lead">拿一段你這週真的要用的 AI 回答，報告、簡報、信件都可以。</p>
+  <ol class="pz-ol steps">
+    <li><b>圈：</b>從回答裡圈出 3 個最該查的說法，一句一件事。</li>
+    <li><b>找：</b>每一個都找到原始出處，把網址貼下來。</li>
+    <li><b>對：</b>對數字、時間、對象、算的是什麼，寫下判定。</li>
+    <li><b>再問一次：</b>同一題開新對話，後面加上這段，點進它附的連結再對一次。</li>
+  </ol>
+  <div class="prompt"><span class="tag">加在問題後面</span>
+    <p>請上網查，並在關鍵資訊旁邊列出參考資料和連結，優先用官方或原始出處。找不到來源的，直接寫找不到。</p>
+  </div>
+  <h2>填好的樣子</h2>
+  <p class="pz-p">這是剛剛那一長句，查了三件事：</p>
+  <table class="pz-table">
+    <thead><tr><th>AI 的說法</th><th>原始出處</th><th>原文怎麼寫</th><th>判定</th></tr></thead>
+    <tbody>
+      <tr><th>2025 年月薪 28,590 元、時薪 190 元</th><td>勞動部歷年調整頁</td><td>114 年 1 月 1 日起，每月 28,590 元、每小時 190 元</td><td>留</td></tr>
+      <tr><th>2024 年 8 月公布</th><td>勞動部歷年調整頁</td><td>113 年 9 月 19 日發布</td><td>改成 2024 年 9 月 19 日</td></tr>
+      <tr><th>由基本工資審議委員會審議</th><td>勞動部 2024 年 9 月 4 日新聞稿</td><td>最低工資審議會召開首次會議</td><td>改成最低工資審議會</td></tr>
+    </tbody>
+  </table>
+  <h2>你的查證紀錄</h2>
+  <table class="pz-table ws">
+    <thead><tr><th>AI 的說法</th><th>原始出處（網址）</th><th>原文怎麼寫</th><th>留／改／換出處／未證實</th></tr></thead>
+    <tbody><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr></tbody>
+  </table>
+  <p class="pl-key"><span>這段重點</span>先查 3 個最重要的</p>
+</section>
+<section class="pdfpage" id="p11" data-n="11" data-ch="do" data-tl="常見問題">
+  <p class="kicker">常見問題</p>
+  <h1>常見問題</h1>
+  <div class="faq">
+    <div><b>每一段回答都要查嗎？</b>不用。要交出去、要拿來做決定的才查，而且先查錯了會出事的那幾句。</div>
+    <div><b>原始出處是英文，看不懂怎麼辦？</b>可以請 AI 翻譯那一段，但數字、日期和單位自己對著原文看。</div>
+    <div><b>AI 附了很多連結，是不是比較可信？</b>要看內容。先打開最重要的那一個，找到寫著那句話的段落。</div>
+    <div><b>找不到原始出處怎麼辦？</b>標「未證實」，先不要用，或是把那句拿掉。</div>
+  </div>
+  <h2>做到這幾件，就學會了</h2>
+  <ul class="dots">
+    <li>看一段回答，說得出它有沒有附來源</li>
+    <li>指得出一段話裡最容易錯的地方</li>
+    <li>填好一張查證紀錄，3 個說法都有原始出處和判定</li>
+    <li>用那段 Prompt 重問一次，並點進去對過</li>
+  </ul>
+  <p class="pl-key"><span>這段重點</span>先查錯了會出事的那幾句</p>
+</section>
+<section class="pdfpage" id="p12" data-n="12" data-ch="do" data-tl="考考你與下一課">
+  <p class="kicker">課後測驗</p>
+  <h1>考考你</h1>
+  <div class="quiz">
+    <p>第 1 題：AI 說某個數字它「很有把握」，沒有附來源。你要放進報告，接下來做什麼？</p>
+    <ol><li>直接放進去</li><li>問它「你確定嗎？」，它說確定就放</li><li>去發布這個數字的單位找原文，對過再放</li><li>換一個 AI 問，答案一樣就放</li></ol>
+    <span class="ans">答案：C。追問或換一個 AI，手上都還沒有原始出處。</span>
+  </div>
+  <div class="quiz">
+    <p>第 2 題：AI 說「2025 年時薪 196 元」，你的報告要寫的也是 2025 年。你在勞動部網站真的找到 196 元，但那一行寫的是 2026 年。怎麼處理？</p>
+    <ol><li>有找到 196 元，留著</li><li>照 2025 年那一行改成 190 元</li><li>標「未證實」</li><li>整段刪掉</li></ol>
+    <span class="ans">答案：B。四樣都要對，這裡是時間不對，照原文改。</span>
+  </div>
+  <div class="quiz">
+    <p>第 3 題：你請 AI 附了參考資料，它給了一個官方網站的連結。還要做什麼？</p>
+    <ol><li>不用了，官方網站就可以</li><li>把連結貼進報告就好</li><li>點進去，找到那一段，對四樣</li><li>請它再多附五個連結</li></ol>
+    <span class="ans">答案：C。連結是真的，內容不一定支持那句話。</span>
+  </div>
+  <div class="next">
+    <div class="k">下一課</div>
+    <div class="t">3-3 用 Research 做一份有出處的報告</div>
+    <p>讓 AI 找好幾個來源、寫成一份報告，再用這課的圈、找、對檢查它。</p>
+  </div>
+  <h2>想看官方說明</h2>
+  <ul class="refs">
+    <li>開啟和使用網路搜尋｜support.claude.com/en/articles/10684626</li>
+    <li>Claude 的回答可能有錯｜support.claude.com/en/articles/8525154</li>
+    <li>歷年最低工資/基本工資調整｜勞動部網站，更新日期 2026-10-29</li>
+  </ul>
+  <p class="small muted">示範在 2026 年 12 月 28 日做的。對話是示意圖，文字節錄自真實回答；勞動部的畫面是真截圖。</p>
+  <p class="pl-key"><span>這段重點</span>圈、找、對</p>
+</section>
+  </main>
+  </div>
+</div>
+<script>window.PDFLESSON = {"id": "3-2", "title": "AI 回答查證：三步驟抓出錯誤", "pdf": "media/3-2/ai-fact-check-guide.pdf", "pdfName": "AI回答查證完整教學.pdf", "chapters": [{"k": "how", "t": "AI 怎麼決定答案", "d": "直接回答，還是先上網查"}, {"k": "wrong", "t": "哪裡容易出錯", "d": "名稱、時間、數字、比例"}, {"k": "check", "t": "怎麼查證：圈、找、對", "d": "用一個真的答錯的例子走一遍"}, {"k": "ask", "t": "一開始就請它附參考資料", "d": "可以照抄的 Prompt，和還是要做的事"}, {"k": "do", "t": "動手做與延伸", "d": "查證紀錄、常見問題、課後測驗"}], "source": "lessons/20_回答查證/PDF", "built": "2026-12-28", "draft": false}</script>
+<script src="../pixel.js?v=6810b486"></script>
+<script src="roadmap8.js?v=e08d911a"></script>
+<script src="glossary.js?v=329a95bc"></script>
+<script src="pdf-chapter-core.js?v=87d9bc82"></script>
+<script src="pdf-chapter.js?v=5891fc3a"></script>
+<footer style="margin:0;padding:20px 16px 28px;text-align:center;opacity:.72;font:12.5px/1.6 PingFang TC,Microsoft JhengHei,Noto Sans TC,sans-serif">Paradigm 獨立製作，與 Anthropic 無關。</footer>
+</body>
+</html>
