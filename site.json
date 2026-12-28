@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T17:45:36+08:00",
+ "generated": "2026-12-28T08:52:12+08:00",
  "lessons": [
   {
    "code": "L001",
@@ -270,7 +270,7 @@
    "first": true,
    "group": "",
    "ready": true,
-   "video": "",
+   "video": "https://youtube.com/shorts/3sGCRqjHv9U",
    "case": "",
    "live": true
   },
@@ -1034,7 +1034,7 @@
    "title": "多版本選版：用選版台一次比較多個版本",
    "topic": 11,
    "type": "選修",
-   "first": false,
+   "first": true,
    "group": "設計方向",
    "ready": false,
    "video": "",
@@ -1060,7 +1060,7 @@
    "title": "Landing Page 的結構與文案",
    "topic": 11,
    "type": "選修",
-   "first": false,
+   "first": true,
    "group": "設計方向",
    "ready": false,
    "video": "",
@@ -1099,7 +1099,7 @@
    "title": "2D 動態：動畫入門與審查",
    "topic": 11,
    "type": "必修",
-   "first": false,
+   "first": true,
    "group": "2D 動態",
    "ready": false,
    "video": "",
