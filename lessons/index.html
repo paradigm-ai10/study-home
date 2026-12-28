@@ -163,15 +163,15 @@
     <p class="foot">想照順序學，可以看<a href="../crab/rooms/f4/index.html#map">學習地圖</a>；有想學但這裡沒有的主題，<a href="../ask/index.html">寫信告訴我們</a>。</p>
   </main>
 </div>
-<script src="../roadmap8.js?v=3c7784f9"></script>
-<script src="../mindmap/map-data.js?v=4a8d2771"></script>
+<script src="../roadmap8.js?v=6256ae93"></script>
+<script src="../mindmap/map-data.js?v=dabfaf6a"></script>
 <script src="../mindmap/progress.js?v=ea1cddfb"></script>
 <script>
 const $ = s => document.querySelector(s)
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
 const R = window.ROADMAP8 || { stages: [], roles: [] }
 const okUrl = u => /^https?:\/\//.test(u || '')
-fetch('../site.json?v=153ee7ff').then(r => r.json()).then(draw).catch(() => { $('#lead').textContent = '課程清單暫時讀不到，重新整理再試一次。' })
+fetch('../site.json?v=9ef2d1f4').then(r => r.json()).then(draw).catch(() => { $('#lead').textContent = '課程清單暫時讀不到，重新整理再試一次。' })
 
 function draw(S) {
   const L = S.lessons, live = L.filter(l => l.live), topics = [...S.topics].sort((a, b) => a.no - b.no)
