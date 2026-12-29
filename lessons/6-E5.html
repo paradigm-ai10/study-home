@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<script>(function(){var o={"paradigm-ai10.github.io": "/study-home", "paradigm-study.pages.dev": ""},h=location.hostname;if(!Object.prototype.hasOwnProperty.call(o,h))return;var p=location.pathname,x=o[h];if(x&&p.indexOf(x)===0)p=p.slice(x.length)||"/";location.replace("https://paradigmai10.com"+p+location.search+location.hash)})()</script>
+<link rel="icon" href="../favicon.svg?v=c95ff5df" type="image/svg+xml">
+<meta name="description" content="自訂 Connector：用 MCP 接上搜不到的 App。Paradigm AI 學習站的免費中文課程，附完整教學 PDF 與動手練習，不會寫程式也學得會。">
+<link rel="canonical" href="https://paradigmai10.com/lessons/6-E5.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Paradigm AI 學習站">
+<meta property="og:title" content="自訂 Connector：用 MCP 接上搜不到的 App｜Paradigm 學 AI">
+<meta property="og:description" content="自訂 Connector：用 MCP 接上搜不到的 App。Paradigm AI 學習站的免費中文課程，附完整教學 PDF 與動手練習，不會寫程式也學得會。">
+<meta property="og:url" content="https://paradigmai10.com/lessons/6-E5.html">
+<meta property="og:image" content="https://paradigmai10.com/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=6996cacf">
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>自訂 Connector：用 MCP 接上搜不到的 App｜Paradigm 學 AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap">
+<link rel="stylesheet" href="media/6-E5/pdf.css?v=34afd43d">
+<link rel="stylesheet" href="pdf-lesson.css?v=6b9b8cae">
+<link rel="stylesheet" href="pdf-flip.css?v=8ba61765">
+<link rel="stylesheet" href="pdf-chapter.css?v=55378d43">
+</head>
+<body data-flip="chapter">
+<!-- 網頁課（6-E5）：內容是定稿 PDF 的原文（lessons/15_好用Connectors與MCP/PDF/index.html），由 tools/from_pdf.py 產生，不要手改；
+     要改字請改 PDF 那邊，再重跑這支工具。外框與互動在 pdf-lesson.js、pdf-lesson.css。 -->
+<header class="pl-top" id="top"></header>
+<div class="pl-map" id="map"></div>
+<div class="pl-strip" id="strip" aria-hidden="true"></div>
+<button type="button" class="pl-opener" id="opener" aria-controls="side" aria-expanded="false" hidden>目錄</button>
+<div class="pl-wrap">
+  <nav class="pl-side" id="side" aria-label="這課的章節"></nav>
+  <div class="pl-main">
+  <div class="pl-run" id="run"></div>
+  <main class="pdfdoc" id="doc">
+<section class="pdfpage cover" id="p1" data-n="1">
+  <div class="brand">PARADIGM · 6-E5</div>
+  <h1>自訂 Connector</h1>
+  <div class="tagline">用 MCP 接上搜不到的 App</div>
+  <div class="make">
+    <p class="make-t">這課在講什麼</p>
+    <p>Connector（介面上叫「連接器」）讓 Claude 直接用你的 App，但有些 App 在 Claude 裡搜不到。只要它的官方有給 MCP 網址，你就能自己接上去。</p>
+    <p>這課帶你從頭接一次，一共 6 步。示範用 DeepWiki，免費、不用登入。</p>
+  </div>
+  <p class="who">給想用的 App 在 Claude 裡搜不到的學生和上班族。還沒接過任何 Connector，先看課程 <span style="white-space:nowrap">6-1</span>。</p>
+  <div class="learn-t">學完這課，你能</div>
+  <ol class="pz-ol">
+    <li><b>分辨</b>一個 App 可以直接加，還是要自己接。</li>
+    <li><b>找到</b>一個 App 官方給的 MCP 網址。</li>
+    <li><b>自己加上</b>一個自訂連接器，並問一句話確認它接上了。</li>
+  </ol>
+  <div class="meta"><span>閱讀約 4 分鐘</span><span>動手約 5 分鐘</span><span>免費方案就能做</span><span>不用寫程式</span></div>
+  <div class="toc" id="toc"><div class="toc-t">目錄</div></div>
+</section>
+<section class="pdfpage" id="p2" data-n="2" data-ch="url" data-tl="步驟 1 在 Claude 裡搜">
+  <p class="kicker">找到 MCP 網址</p>
+  <h1>步驟 1：在 Claude 裡搜這個 App</h1>
+  <p class="lead">打開 Claude，先確認它是不是真的沒有。左側欄點「外掛程式」（免費版叫「自訂」），切到「連接器」，搜 App 的名字。</p>
+  <h2>搜得到：直接連接，後面的步驟不用做</h2>
+  <figure class="pz-fig">
+    <img src="media/6-E5/img/s1_wolfram.png?v=95135310" alt="在 Claude 的外掛程式頁搜 wolfram，出現由 Wolfram Research 提供的連接器">
+    <figcaption>搜 wolfram，有結果，點進去連接就好。</figcaption>
+  </figure>
+  <h2>搜不到：打開 Google Chrome，做步驟 2</h2>
+  <figure class="pz-fig">
+    <img src="media/6-E5/img/s2_deepwiki.png?v=f245775d" alt="在 Claude 的外掛程式頁搜 deepwiki，顯示找不到符合的結果">
+    <figcaption>搜 deepwiki，找不到。接下來就用它示範。</figcaption>
+  </figure>
+  <p class="pz-p"><b>影片裡示範的是 Wolfram，</b>錄的時候還搜不到，現在搜得到了（2026 年 12 月 29 日查）。清單一直在變，所以每次都先搜一次。</p>
+  <p class="pl-key"><span>這段重點</span>搜得到就直接加，搜不到才自己接</p>
+</section>
+<section class="pdfpage" id="p3" data-n="3" data-ch="url" data-tl="步驟 2 打開 Google Chrome">
+  <p class="kicker">找到 MCP 網址</p>
+  <h1>步驟 2：打開 Google Chrome，找官方的 MCP 說明頁</h1>
+  <p class="lead"><span class="em">MCP 就是 Connector 背後的那個接頭。</span>App 只要有公開的 MCP 網址，你就能自己把它接上 Claude。所以先離開 Claude，打開 Google Chrome（用別的瀏覽器也可以），去找這行網址。</p>
+  <h2>在 Google 搜「App 名 + MCP」，點官方那一則</h2>
+  <figure class="pz-fig">
+    <img src="media/6-E5/img/s3_google.png?v=6d29433d" alt="Google 搜尋 DeepWiki MCP，第一則是 docs.devin.ai 的 DeepWiki MCP">
+    <figcaption>搜「DeepWiki MCP」，第一則就是。DeepWiki 是 Devin 的公司做的，所以官方說明在 docs.devin.ai。</figcaption>
+  </figure>
+  <p class="pl-key"><span>這段重點</span>打開 Google Chrome，搜「App 名 + MCP」</p>
+</section>
+<section class="pdfpage" id="p4" data-n="4" data-ch="url" data-tl="步驟 3 在 Chrome 複製網址">
+  <p class="kicker">找到 MCP 網址</p>
+  <h1>步驟 3：在 Google Chrome 複製 MCP 網址</h1>
+  <p class="lead">留在剛剛點開的官方說明頁，找 https 開頭的那一行，把它複製起來。</p>
+  <figure class="pz-fig">
+    <img src="media/6-E5/img/s4_url.png?v=d5556a6d" alt="DeepWiki 官方說明頁，URL 是 https://mcp.deepwiki.com/mcp，標著 Recommended for most integrations">
+    <figcaption>這一頁有兩行網址。複製 /mcp 結尾、標著 Recommended（建議使用）的那行；/sse 那行是快停用的舊版。</figcaption>
+  </figure>
+  <div class="prompt urlbox"><span class="tag">DeepWiki 的 MCP 網址</span>
+    <p>https://mcp.deepwiki.com/mcp</p>
+  </div>
+  <p class="pz-p"><b>只用官方頁面上的網址。</b>接上之後，Claude 會把你問的內容傳給對方，所以別人貼文、留言裡給的網址，先查清楚是誰做的。</p>
+  <p class="pz-p"><mark>網址複製好了，就回到 Claude。</mark></p>
+  <p class="pl-key"><span>這段重點</span>複製官方頁面給的網址，回到 Claude</p>
+</section>
+<section class="pdfpage" id="p5" data-n="5" data-ch="add" data-tl="步驟 4 回到 Claude 貼網址">
+  <p class="kicker">回到 Claude，貼上網址</p>
+  <h1>步驟 4：回到 Claude，新增自訂連接器</h1>
+  <p class="lead">從 Google Chrome 回到 Claude，打開步驟 1 搜尋的那一頁。</p>
+  <h2>按右上角「新增」，選「新增自訂連接器」</h2>
+  <figure class="pz-fig">
+    <img src="media/6-E5/img/s5_menu.png?v=8ae94053" alt="按下新增後打開的選單，新增自訂連接器被框起來">
+    <figcaption>這是付費版的畫面。免費版從「自訂」→「連接器」進來，一樣按「新增」。</figcaption>
+  </figure>
+  <h2>把剛剛複製的網址貼進「伺服器 URL」，按「繼續」</h2>
+  <figure class="pz-fig">
+    <img src="media/6-E5/img/s6_url.png?v=367b1b7a" alt="新增自訂連接器視窗，伺服器 URL 已貼上 DeepWiki 的網址，網址欄和繼續按鈕被框起來">
+    <figcaption>黃色那格是提醒：這個連接器 Anthropic 沒有驗證過，只加你信任的。</figcaption>
+  </figure>
+  <p class="pl-key"><span>這段重點</span>回到 Claude → 新增 → 新增自訂連接器 → 貼網址 → 繼續</p>
+</section>
+<section class="pdfpage" id="p6" data-n="6" data-ch="add" data-tl="步驟 5 確認，按新增">
+  <p class="kicker">回到 Claude，貼上網址</p>
+  <h1>步驟 5：在 Claude 確認名稱，按「新增」</h1>
+  <p class="lead">還是在 Claude，按「繼續」之後會換成這個視窗。</p>
+  <h2>名稱和登入方式不用改，直接按「新增」</h2>
+  <figure class="pz-fig">
+    <img src="media/6-E5/img/s7_name.png?v=c767b1c7" alt="第二個視窗，名稱是 DeepWiki，登入方式是無需登入，新增按鈕被框起來">
+    <figcaption>這兩格 Claude 會自動帶出來。DeepWiki 是「無需登入」；別的 App 如果要登入，用你在那個 App 的帳號。</figcaption>
+  </figure>
+  <h2>看到「已連接」，就接好了</h2>
+  <figure class="pz-fig">
+    <img src="media/6-E5/img/s8_connected.png?v=413f2bd0" alt="右上角跳出已連接至 DeepWiki，連接器那一欄顯示已連接">
+    <figcaption>右上角會跳出「已連接至 DeepWiki」。如果看到的是「連接」按鈕，再按一下就好。</figcaption>
+  </figure>
+  <div class="note"><b>免費版只能加 1 個自訂連接器。</b>想換別的，要先移除原本那個。</div>
+  <p class="pl-key"><span>這段重點</span>確認名稱 → 新增 → 已連接</p>
+</section>
+<section class="pdfpage" id="p7" data-n="7" data-ch="add" data-tl="步驟 6 在 Claude 問一句">
+  <p class="kicker">回到 Claude，貼上網址</p>
+  <h1>步驟 6：在 Claude 問一句話，確認能用</h1>
+  <p class="lead">DeepWiki 會把 GitHub 上的公開專案整理成看得懂的說明，這裡就請它看一個專案。</p>
+  <ol class="steps">
+    <li>在 Claude 開一個新對話，按輸入框的 <span class="path">＋</span> → <span class="path">連接器</span>（付費版叫 <span class="path">外掛程式</span>），確認 DeepWiki 的開關開著。</li>
+    <li>貼上下面這句。</li>
+    <li>Claude 問你要不要用這個工具時，按 <span class="path">允許一次</span>。</li>
+  </ol>
+  <div class="prompt"><span class="tag">可以直接複製</span>
+    <p>用 DeepWiki 看 anthropics/skills 這個 GitHub 專案：裡面有哪些 Skill？各用一句話說明。</p>
+  </div>
+  <p class="pz-p">我們 2026/12/29 問的時候，它列出 19 個 Skill，例如做 Word 文件的 docx、處理 PDF 的 pdf、設計網頁的 frontend-design。你看到的數量和寫法可能不一樣。</p>
+  <p class="pz-p"><mark>回答裡看得到它用了 DeepWiki，就是接上了。</mark>它列的 Skill 是 AI 整理的，要裝之前自己打開那個專案看一眼。</p>
+  <p class="pl-key"><span>這段重點</span>開關開著，一開始都按「允許一次」</p>
+</section>
+<section class="pdfpage" id="p8" data-n="8" data-ch="end" data-tl="常見問題">
+  <p class="kicker">常見問題和測驗</p>
+  <h1>常見問題：接不上、想移除怎麼辦</h1>
+  <div class="faq">
+    <div><b>官方頁面只有一段程式碼，沒有 https 網址？</b>那是裝在電腦上的版本，這課的做法接不了。差別在課程 12-3。</div>
+    <div><b>貼上網址，卻說連不上？</b>先看網址有沒有複製完整，再回官方頁面確認它還在用。都對的話，可能是對方的服務暫時連不上，晚點再試。</div>
+    <div><b>接好了，Claude 卻說沒有這個工具？</b>先看這個對話的「＋」選單裡，它的開關有沒有開。</div>
+    <div><b>不想用了，或是網址貼錯了？</b>回到連接器那一頁，打開 DeepWiki，按「⋯」就有移除的選項。加好之後不能改網址，貼錯要移除再加一次。</div>
+    <div><b>公司或學校的帳號找不到「新增自訂連接器」？</b>Team 和 Enterprise 方案要由管理者先加，你再用自己的帳號連接。</div>
+  </div>
+  <h2>送你：Connectors 起手包</h2>
+  <p class="pz-p">不知道該接哪些 App，可以看這份。我們把五種人適合接的 Connector 整理成 6 頁 PDF，加上可以直接複製的「常用指令.txt」。到 IG @paradigmai_tw，在這課的影片底下留言「MCP」，我們私訊傳給你。</p>
+  <p class="pl-key"><span>這段重點</span>連不上看網址，叫不動看開關</p>
+</section>
+<section class="pdfpage" id="p9" data-n="9" data-ch="end" data-tl="課後測驗">
+  <p class="kicker">常見問題和測驗</p>
+  <h1>課後測驗：2 題</h1>
+  <div class="quiz">
+    <p>第 1 題：你想把一個 App 接上 Claude，第一步做什麼？</p>
+    <ol><li>Google 搜「App 名 + MCP」</li><li>在 Claude 的連接器裡搜它的名字</li><li>請 Claude 幫你寫一個 MCP</li><li>直接貼 App 的官網網址</li></ol>
+    <span class="ans">答案：B。搜得到就直接加，搜不到才去找 MCP 網址。</span>
+  </div>
+  <div class="quiz">
+    <p>第 2 題：有人在留言區貼了一個 MCP 網址，說接上就能用某個 App。你該怎麼做？</p>
+    <ol><li>直接貼進 Claude 試試看</li><li>看按讚數，多的就可以接</li><li>到那個 App 的官方頁面，找官方給的網址</li><li>先接上，有問題再移除</li></ol>
+    <span class="ans">答案：C。接上之後，你問的內容會傳給對方，所以要先知道是誰做的。</span>
+  </div>
+  <div class="next">
+    <div class="k">下一課</div>
+    <div class="t">6-2 Connector 安全設定</div>
+    <p>App 接多了，權限怎麼設，怎麼防信件和網頁裡藏的指令。</p>
+  </div>
+  <h2>想看官方說明</h2>
+  <ul class="refs">
+    <li>加一個目錄裡沒有的連接器（英文）｜claude.com/docs/connectors/custom/add-unlisted</li>
+    <li>DeepWiki MCP（英文）｜docs.devin.ai/work-with-devin/deepwiki-mcp</li>
+  </ul>
+  <p class="small muted">Claude 的畫面是 2026 年 12 月 29 日截的網頁版（中文介面、付費帳號）。</p>
+  <p class="pl-key"><span>這段重點</span>先搜，再找官方網址，貼上去</p>
+</section>
+  </main>
+  </div>
+</div>
+<script>window.PDFLESSON = {"id": "6-E5", "title": "自訂 Connector：用 MCP 接上搜不到的 App", "pdf": "media/6-E5/custom-connector-guide.pdf", "pdfName": "自訂Connector完整教學.pdf", "chapters": [{"k": "url", "t": "找到 MCP 網址", "d": "步驟 1–3：先在 Claude 裡搜，再打開 Google Chrome 找網址"}, {"k": "add", "t": "回到 Claude，貼上網址", "d": "步驟 4–6：貼上網址、按新增、問一句試試"}, {"k": "end", "t": "常見問題和測驗", "d": "接不上怎麼辦、怎麼移除、送你起手包"}], "source": "lessons/15_好用Connectors與MCP/PDF", "built": "2026-12-29", "draft": false}</script>
+<script src="../pixel.js?v=6810b486"></script>
+<script src="roadmap8.js?v=6503d0f3"></script>
+<script src="glossary.js?v=329a95bc"></script>
+<script src="pdf-chapter-core.js?v=87d9bc82"></script>
+<script src="pdf-chapter.js?v=00d3d4aa"></script>
+<footer style="margin:0;padding:20px 16px 28px;text-align:center;opacity:.72;font:12.5px/1.6 PingFang TC,Microsoft JhengHei,Noto Sans TC,sans-serif">Paradigm 獨立製作，與 Anthropic 無關。</footer>
+</body>
+</html>
