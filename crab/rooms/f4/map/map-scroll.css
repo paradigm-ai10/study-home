@@ -66,10 +66,10 @@ html[data-mapmode="s"].is-3d.has-map .view::after { opacity: 0; }
 .mc button.under, .mc.in-land button { visibility: hidden; }   /* 清單或卡片壓在上面、或走進一塊地（裡面有「回大地圖」和「課程清單」）：先收起來 */
 .mc .mc-prog { position: absolute; right: 0; bottom: 0; height: calc(56 * var(--px)); max-width: min(24vw, calc(360 * var(--px))); flex-direction: column; justify-content: center; gap: 4px; }
 .mc .mc-prog[hidden] { display: none; }
-.mc .mc-prog span { display: block; font-size: calc(14 * var(--px)); color: #F0D49A; } .mc .mc-prog b { max-width: 100%; line-height: 1.15; text-overflow: clip; }
+.mc .mc-prog b { max-width: 100%; line-height: 1.15; text-overflow: clip; }
 .mc.has-panel .mc-prog { visibility: hidden; }   /* 走進某塊地、開著清單時不擋路；用 visibility，首頁 app.js 的「看建議路線」還按得到 */
 @media (max-width: 1100px) { .mc .mc-prog { position: static; flex: 0 1 auto; max-width: 380px; } }   /* 平板：接在兩顆鈕後面 */
 @media (max-width: 767px) {
   .mc { left: 10px; right: 10px; bottom: 10px; flex-wrap: wrap; } .mc button { padding: 0 18px 2px; } .mc.wood button { border-image-width: 13px 20px; }
-  .mc .mc-prog { position: static; order: -1; flex: 0 0 100%; max-width: 100%; } .mc .mc-prog span { display: block; } .mc.has-panel .mc-prog { display: flex; }
+  .mc .mc-prog { position: static; order: -1; flex: 0 0 100%; max-width: 100%; } .mc.has-panel .mc-prog { display: flex; }
 }

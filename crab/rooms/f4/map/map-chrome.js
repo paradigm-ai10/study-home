@@ -26,9 +26,9 @@ window.MapChrome = (() => {
 
   // 哪些過關了、下一課是哪一課：mindmap/progress.js（首頁也用同一份）
   function progress() {
-    const P = window.PD_PROGRESS, n = P.now(), open = P.open(), l = P.lesson(n.next), first = open[0] || {}, pages = {};
+    const P = window.PD_PROGRESS, n = P.now(), open = P.open(), l = P.lesson(n.next), first = P.routeLeft()[0] || open[0] || {}, pages = {};
     if (LINKS) open.forEach(({ id }) => { pages[id] = new URL(window.LESSON_PAGES[id], window.MAP_PAGES_BASE || location.href).href; });
-    return { done: n.pass, beat: n.beat, won: P.won(flags()), next: n.next, kind: n.kind, show: l || first, topic: (l || first).topic || 'T1', openCount: open.length, doneOpen: n.pass.length, pages };   // show：那顆鈕上寫的課，還沒開始的人是第一課
+    return { done: n.pass, beat: n.beat, won: P.won(flags()), next: n.next, kind: n.kind, show: l || first, topic: (l || first).topic || 'T1', openCount: open.length, pages, route: P.route().map((x) => x.code), stops: P.stops(), mine: P.own() };   // show：那顆鈕上寫的課，還沒開始的人是他那份路線的第一課
   }
 
   // o: {closeLabel, onClose, acct: 這一頁右上角有浮著的帳號鈕（map.html）, on: 地圖現在開著嗎（首頁的捲軸會收起來）}
@@ -78,13 +78,13 @@ window.MapChrome = (() => {
     let kept = null, loose = false;   // kept：收起來時沿用上次量到的；loose：藏著的時候切不準，出現再切一次
     function sync() {
       on = true; p = progress();
-      const head = p.doneOpen ? `會了 ${p.doneOpen}／${p.openCount} 課` : '', { title: full, name } = p.kind === 'done' ? {} : p.show, lead = p.kind === 'lesson' ? '下一步' : '從這裡開始', tail = full ? `${lead}：${name}` : '能上的課都過了';
-      chip.innerHTML = `${head ? `<span>${esc(head)}</span>` : ''}<b>${esc(tail)}</b>`;
-      chip.setAttribute('aria-label', `${head ? head + '。' : ''}${full ? `${lead}：${full}` : tail}。在地圖上走過去`);
+      const { title: full, name } = p.kind === 'done' ? {} : p.show, lead = p.kind === 'lesson' ? '下一步' : '從這裡開始', tail = full ? `${lead}：${name}` : '能上的課都過了';
+      chip.innerHTML = `<b>${esc(tail)}</b>`;   // 上完幾課寫在地圖左上角的路線進度，這裡不再寫一個分母不一樣的
+      chip.setAttribute('aria-label', `${full ? `${lead}：${full}` : tail}。在地圖上走過去`);
       chip.title = full ? `${lead}：${full}` : ''; chip.hidden = false; if (full) { const b = chip.querySelector('b'); fit(b, lead, name, '：'); loose = !b.clientWidth; }
       live.innerHTML = `已上線課程<b>${p.openCount}</b>`; live.hidden = !p.openCount || !LINKS;
       const h = hud() || kept; kept = h; sent = JSON.stringify(h);
-      post({ t: 'map:progress', done: p.done, beat: p.beat, won: p.won, next: p.next, pages: p.pages, hud: h, at: inMap() ? way(stack()) : null }); tidy();
+      post({ t: 'map:progress', done: p.done, beat: p.beat, won: p.won, next: p.next, route: p.route, stops: p.stops, mine: p.mine, pages: p.pages, hud: h, at: inMap() ? way(stack()) : null }); tidy();
     }
     const again = () => { if (on) sync(); }, moved = () => { tuck(); const h = on && hud(); if (h && (loose || JSON.stringify(h) !== sent)) sync(); };
     if (window.ResizeObserver) new ResizeObserver(moved).observe(bar);   // 按鈕一排進畫面（捲軸剛要攤開）就量好、告訴地圖
@@ -99,7 +99,7 @@ window.MapChrome = (() => {
       else if (e.data.t === 'map:won') { plant(e.data.topic, !!e.data.on); sync(); }
     });
     // 課程頁（別的分頁）過了關、登入後對完帳、從課程頁按返回、回到這個分頁：重讀一次
-    addEventListener('storage', (e) => { if (e.key === null || ['pd-done', 'pd-quiz', 'pd-won', 'paradigm.f4'].includes(e.key)) setTimeout(again, 60); });
+    addEventListener('storage', (e) => { if (e.key === null || ['pd-done', 'pd-quiz', 'pd-won', 'pd-route', 'paradigm.f4'].includes(e.key)) setTimeout(again, 60); });
     addEventListener('pageshow', (e) => { if (e.persisted) setTimeout(again, 60); });
     document.addEventListener('visibilitychange', () => { if (!document.hidden) again(); });
     addEventListener('resize', () => setTimeout(moved, 60)); addEventListener('pd-account', () => setTimeout(moved, 60)); if (o.acct) [400, 1500, 4000].forEach((ms) => setTimeout(moved, ms));   // 帳號鈕晚一點才出現

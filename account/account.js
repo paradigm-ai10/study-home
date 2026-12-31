@@ -1,6 +1,7 @@
 /* 帳號（網頁端的邏輯，不含畫面）：window.PD_ACCOUNT
    各頁照舊直接寫 localStorage（pd-done、pd-quiz、pd-chapters、pd-awards、pd-visits、pd-time、pd-won、paradigm.f4 的 done.t1、paradigm.decor 的 paid），
    這支像照鏡子：定時把那幾份跟帳號伺服器取聯集、兩邊補齊（設計文件第 13 節）。
+   只有 pd-route（這個人的學習路線，格式在 mindmap/progress.js）不是取聯集：一個人一份，at 比較新的那份整份換過去。
    最重要的一條：絕不能把頁面弄壞、絕不能把一個帳號的進度搬進另一個帳號、伺服器一時出錯也不能把畫面上的東西清掉。
    一般的 <script defer> 載入；之後才動態插進來也可以；不小心載兩次，第二次什麼都不做。 */
 (function () {
@@ -16,8 +17,8 @@
   var K = { on: 'paradigm.account.on', acct: 'paradigm.account', owner: 'paradigm.account.owner', pending: 'paradigm.account.pending',
     state: 'paradigm.account.state', base: 'paradigm.account.base' };
   var M = { done: 'pd-done', quiz: 'pd-quiz', ch: 'pd-chapters', aw: 'pd-awards', vis: 'pd-visits', time: 'pd-time', f4: 'paradigm.f4', decor: 'paradigm.decor',
-    won: 'pd-won' };   // 主題成果的旗子 {課的代號: 插旗的時間}，地圖頁寫的。記那個主題裡一堂課的代號（mindmap/progress.js 的 codes），主題換編號也不會跑掉
-  var MIRROR = [M.done, M.quiz, M.ch, M.aw, M.vis, M.time, M.f4, M.decor, M.won];
+    route: 'pd-route', won: 'pd-won' };   // 主題成果的旗子 {課的代號: 插旗的時間}，地圖頁寫的。記那個主題裡一堂課的代號（mindmap/progress.js 的 codes），主題換編號也不會跑掉
+  var MIRROR = [M.done, M.quiz, M.ch, M.aw, M.vis, M.time, M.f4, M.decor, M.won, M.route];
   // 認得的錯誤代碼；其他的（server、5xx、不是 JSON）一律當作連不上
   var KNOWN = ['auth', 'closed', 'origin', 'team', 'key', 'bad', 'nolesson', 'noitem', 'owned', 'poor', 'slot', 'big', 'busy'];
   var NET = { ok: false, error: 'net' };
@@ -61,6 +62,8 @@
     if (isObj(w)) Object.keys(w).forEach(function (t) { if (CODE.test(t) && w[t] > 0) out[t] = Math.floor(w[t]); });
     return out;
   }
+  // 路線：格式對的才算（codes 空的也算：測完是新手，走預設主線）
+  function routeOf(r) { return isObj(r) && Array.isArray(r.codes) && r.at > 0 ? r : null; }
   var isWon = function (n) { return n.indexOf('won:') === 0; };
 
   // 這台的紀錄：{earned:{名字:1}, paid:{名字:1}, days:{日期:秒}, won:{課的代號:時間}}；旗子在 earned 裡也有一筆 won:L001
@@ -153,7 +156,7 @@
   var MINE = ['self', 'known', 'start', 'level', 'goal', 'quiz', 'done', 'log', 'last'];
   // 登出、刪除帳號、換人：上面那幾份全清（pd-time 的 lessons 留著），清完才通知。pd-map-seen：地圖記的「過關動畫播過了」
   function wipe() {
-    [M.done, M.quiz, M.ch, M.aw, M.vis, M.decor, M.won, 'pd-map-seen'].concat(answers()).forEach(function (k) { if (raw(k) != null) save(k, null); });
+    [M.done, M.quiz, M.ch, M.aw, M.vis, M.decor, M.won, M.route, 'pd-map-seen'].concat(answers()).forEach(function (k) { if (raw(k) != null) save(k, null); });
     var t = obj(M.time);
     if (t && (has.call(t, 'days') || has.call(t, 'total'))) {
       delete t.days; delete t.total;
@@ -171,7 +174,7 @@
 
   /* ---------------------------------------------------------------- 上次對完時的樣子、待送的取消完成（課號）和拿掉的旗子（won:L001） */
   function base() {
-    var b = obj(K.base) || {}, out = { earned: {}, paid: {}, days: isObj(b.days) ? b.days : {}, won: isObj(b.won) ? b.won : {} };
+    var b = obj(K.base) || {}, out = { earned: {}, paid: {}, days: isObj(b.days) ? b.days : {}, won: isObj(b.won) ? b.won : {}, route: b.route > 0 ? b.route : 0 };   // route：這台的路線跟伺服器對過的是哪一份（它的 at）
     (Array.isArray(b.earned) ? b.earned : []).forEach(function (n) { out.earned[n] = 1; });
     (Array.isArray(b.paid) ? b.paid : []).forEach(function (n) { out.paid[n] = 1; });
     // 伺服器不收的：{名字或日期: 上次送的時間}，一小時內不再送
@@ -204,7 +207,8 @@
   // 伺服器回來的 state（一定是這個人、這個 token 成功的回應）：只往瀏覽器補。
   // 「少了什麼」絕不拿來推論要刪。唯一會減的是伺服器明講的 state.undone（別台按了取消完成、拿掉旗子），
   // 而且只在這台已經對過那一筆（base 有）時；這台剛完成、還沒送的照留照送。
-  function apply(st) {
+  // sent＝這次送出去的路線
+  function apply(st, sent) {
     var prev = base();
     var list = Array.isArray(st.earned) ? st.earned.filter(function (e) { return e && typeof e.key === 'string'; }) : [];
     var lessons = [], quiz = [], ch = [], aw = [], task = false, m;
@@ -226,11 +230,14 @@
     var flagged = obj(M.won) || {}, down = Object.keys(flagged).filter(function (t) { return undone.indexOf('won:' + t) >= 0 && prev.earned['won:' + t]; });
     if (down.length) { down.forEach(function (t) { delete flagged[t]; }); save(M.won, flagged); }
     mergeDone(lessons, pending()); mergeWon(won, pending()); mergeQuiz(quiz); mergeChapters(ch); mergeT1(task, st.t1); mergeAwards(aw); mergeDays(days); mergePaid(paidNames);
+    // 路線：這台有還沒送過、而且比較新的就留著等下次送；其他的一律照伺服器那份
+    var here = routeOf(obj(M.route)), there = routeOf(st.route), met = here && (here.at === prev.route || (sent && here.at === sent.at && has.call(st, 'route'))), agreed = met ? here.at : prev.route;
+    if (there && (!here || met || there.at > here.at)) { if (!here || JSON.stringify(here) !== JSON.stringify(there)) save(M.route, there); agreed = there.at; }
     // base 就是伺服器這次回的（伺服器沒有的下次照送）；伺服器後來收下的，從不收清單拿掉
     var skip = {}, skipDays = {};
     Object.keys(prev.skip).forEach(function (k) { if (keys.indexOf(k) < 0) skip[k] = prev.skip[k]; });
     Object.keys(prev.skipDays).forEach(function (k) { if (!has.call(days, k)) skipDays[k] = prev.skipDays[k]; });
-    put(K.base, { earned: keys, paid: paidNames, days: days, won: won, skip: skip, skipDays: skipDays });
+    put(K.base, { earned: keys, paid: paidNames, days: days, won: won, route: agreed, skip: skip, skipDays: skipDays });
     lastPull = now();
     meta(st);
     notify();
@@ -363,6 +370,7 @@
   }
 
   // o.keep：頁面要關了；o.lazy：計時器或別的分頁觸發的（只差今天的秒數就 5 分鐘一次）
+  var tried = { at: 0, t: 0 };
   function run(tok, o) {
     if (!alive(tok)) { if (token === tok && A.status === 'in') drop(); return Promise.resolve({ ok: false, error: 'auth' }); }
     var snap = snapshot(), p = pending(), keep = o.keep, b = base(), day = today();
@@ -379,7 +387,11 @@
     // 只差今天的秒數（今天已經送過）：計時器和別的分頁觸發的，5 分鐘才送一次
     if (o.lazy && !dels.length && !d.earned.length && !d.paid.length && d.days.length === 1 && d.days[0] === day && has.call(b.days, day) &&
         now() - lastToday < TODAY_EVERY) d.days = [];
-    var packs = pack(d);
+    var packs = pack(d), rt = routeOf(obj(M.route));
+    if (rt && rt.at !== b.route && !(tried.at === rt.at && now() - tried.t < HOUR)) {   // 舊的伺服器不認得路線：一小時內不再送同一份
+      if (!packs.length) packs.push({ earned: [], paid: [], days: {} });
+      packs[0].route = rt; tried = { at: rt.at, t: now() };
+    }
     // 沒東西要送：還沒拿過伺服器的 state（開頁面），或離上次拿到超過 5 分鐘，才問一次；收起、關頁面時不問
     if (!dels.length && !packs.length && (keep || (lastPull && now() - lastPull < PULL_EVERY))) return Promise.resolve({ ok: true });
     var steps = dels.map(function (id) {
@@ -397,11 +409,12 @@
         if (r.ok && !stateOk(r.state, A.me.id)) r = NET;
         if (r.ok) {
           if (r.id) forget(r.id);
-          apply(r.state);
+          apply(r.state, r.body && r.body.route);
           if (r.body) { remember(r.body, r.state); if (has.call(r.body.days, day)) lastToday = now(); }
           return next();
         }
         if (r.error === 'auth') gone(tok);
+        if (r.body && r.body.route) tried = { at: 0, t: 0 };       // 沒送到，下次再送
         if (r.error === 'auth' || r.error === 'net' || r.error === 'busy') return { ok: false, error: r.error };
         // 其他錯（例如課下架了）送再多次也一樣：刪除就拿掉，其他的跳過
         if (r.id) forget(r.id);
@@ -492,6 +505,7 @@
     Object.keys(snap.earned).forEach(function (k) { if (!b.earned[k] && (isWon(k) || !has.call(b.skip, k))) n++; });
     Object.keys(snap.paid).forEach(function (k) { if (!b.paid[k] && b.earned[k]) n++; });
     Object.keys(snap.days).forEach(function (k) { if (!has.call(b.days, k) && !has.call(b.skipDays, k)) n++; });
+    var rt = routeOf(obj(M.route)); if (rt && rt.at !== b.route) n++;
     return n;
   }
 

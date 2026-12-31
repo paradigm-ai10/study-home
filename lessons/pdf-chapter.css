@@ -44,6 +44,19 @@ body[data-flip="chapter"] .pdfdoc .cover .learn3 b { color: var(--grape); }
 .pl-land { flex: none; padding: 4px 12px 5px; border: 2px solid #6B4423; border-radius: 9px; background: linear-gradient(#F6CF87, #E9B25C); box-shadow: 0 2px 0 #8C6A3D; color: #3A210C; font-size: 15px; line-height: 1.4; text-decoration: none; white-space: nowrap; transition: transform .12s; }
 .pl-land:active { transform: translateY(2px); box-shadow: none; }
 @media (hover: hover) { .pl-land:hover { background: #FFDB98; } }
+/* 先修（2026-12-27）：封面「給誰看」下面。有「需要先修」還沒會、現在就能去上：整塊黃底、課名粗體；都會了或還在準備中：只剩一圈細線 */
+.pdfdoc .cover .who:has(+ .pl-need) { margin-bottom: 14px; }   /* 各課「給誰看」下面留的空不一樣，接先修的時候統一 */
+.pdfdoc .pl-need { width: fit-content; max-width: 100%; margin: 0 0 24px; padding: 8px 16px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--line); font-size: 14px; line-height: 1.6; color: var(--grape-2); }
+.pdfdoc .pl-need p { display: flex; gap: 8px; margin: 0; padding: 3px 0; }
+.pdfdoc .pl-need p > b { flex: none; color: var(--grape); font-weight: 700; }
+.pdfdoc .pl-need p > span { min-width: 0; }
+.pdfdoc .pl-need a { color: var(--coral-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.pdfdoc .pl-need i { display: inline-block; margin: 0 2px; padding: 0 6px; border-radius: 6px; box-shadow: inset 0 0 0 1px var(--line); font-size: 11.5px; line-height: 1.55; font-style: normal; white-space: nowrap; }
+.pdfdoc .pl-need i.ok { box-shadow: none; background: var(--ok); color: #fff; }
+.pdfdoc .pl-need.pl-lack { background: var(--sun-soft); box-shadow: none; }
+.pdfdoc .pl-need.pl-lack .pl-must > b { color: var(--coral-ink); }
+.pdfdoc .pl-need.pl-lack .pl-must a { font-weight: 700; }
+@media print { .pl-need { display: none; } }
 .pl-nth { gap: 18px; font-size: 15px; color: var(--grape-2); }
 /* 這個主題能上的課，一課一塊石台：過關的插紅旗，螃蟹站在這一課 */
 .pl-place .pl-dots { gap: 14px; height: 10px; margin: 12px 0 0; }
@@ -123,7 +136,7 @@ body[data-flip="chapter"] .pdfdoc .cover .learn3 b { color: var(--grape); }
 /* 下一課卡：.pl-nxw 是 pdf-chapter.js 照全站資料換上的課名和連結，只在螢幕上出現；列印還是 PDF 原本的字（2026-12-26） */
 @media print { .pl-nxw { display: none !important; } }
 @media screen {
-  .pl-nx > .k, .pl-nx > .t { display: none; }
+  .pl-nx > .k, .pl-nx > .t, .pl-nxelse > p { display: none; }   /* pl-nxelse：帶去的不是 PDF 上寫的那一課，說明就對不上了 */
   .pdfdoc .pl-nx { margin-top: 5mm; }   /* 不要貼著上面的測驗框 */
   .pdfdoc .pl-nxgo { margin-top: 3mm; font-size: 10.5pt; }
   .pdfdoc .pl-nxgo:empty { display: none; }

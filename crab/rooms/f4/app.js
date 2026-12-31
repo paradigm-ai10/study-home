@@ -38,8 +38,8 @@
     })); }
   const byId = {}; LESSONS.forEach((l) => { byId[l.id] = l; });
   const TOTAL = LESSONS.length || 8;
-  // 學習地圖的七塊地（mindmap/map-data.js，從 上線/地圖設定.json 的 regions 產生）。landOf(課號)＝那一課在第幾塊地（從 0 起），地圖上沒有就是 -1
-  const LANDS = ((window.MAP && window.MAP.regions) || []).map((r) => ({ id: r.id, name: r.name, topics: r.topics, lessons: r.topics.flatMap((t) => t.lessons) }));
+  // 學習地圖的七塊地（mindmap/map-data.js，從 上線/地圖設定.json 的 regions 產生）。landOf(課號)＝那一課在第幾塊地（從 0 起），地圖上沒有就是 -1。新手村 2 的課是跟別的主題借的（borrow），不算一塊，不然同一課會數兩次
+  const LANDS = ((window.MAP && window.MAP.regions) || []).map((r) => ({ id: r.id, name: r.name, topics: r.topics.filter((t) => !t.borrow) })).filter((r) => r.topics.length).map((r) => ({ ...r, lessons: r.topics.flatMap((t) => t.lessons) }));
   const landOf = (id) => LANDS.findIndex((r) => r.lessons.some((l) => l.id === id));
   const minTxt = (m) => (m ? `約 ${m} 分鐘` : '');   // v8 lessons carry no minutes yet: then no time is shown
   const ROUTES = {}; (Array.isArray(window.CRAB_ROUTES) ? window.CRAB_ROUTES : []).forEach((r) => { ROUTES[r.id] = r; });
@@ -289,7 +289,7 @@
     show('map', 'map', `
       <p class="kicker">學習地圖</p>
       <h2>${k ? `會了 ${k} / ${TOTAL} 課。` : `${TOTAL} 課可以上`}</h2>
-      <p class="small">${w ? `本週完成 ${w} 項。` : ''}想做什麼就去哪塊地，不用照順序。</p>
+      <p class="small">${w ? `本週完成 ${w} 項。` : ''}照著路線，一站一站學會。</p>
       <ol class="stages">${LANDS.map((r, i) => {
         const live = r.lessons.filter((l) => byId[l.id]), d = live.filter((l) => state.known.includes(l.id)).length;
         const ls = live.map((l) => `${state.known.includes(l.id) ? '✓ ' : ''}${esc(l.id)} ${esc(l.title)}${l.id === nextId ? `<b class="map-next">下一步${n.min ? `・約 ${n.min} 分鐘` : ''}</b>` : ''}`).join('<br>');
@@ -391,7 +391,7 @@
     });
   });
   if (SIMPLE) {                                       // the plain version: no desk to load; only fetch its picture ahead, so the switch flies into it
-    const warm = () => { const i = new Image(); i.decoding = 'async'; i.src = 'poster.webp?v=ba02815a'; };
+    const warm = () => { const i = new Image(); i.decoding = 'async'; i.src = 'poster.webp?v=15c0f08a'; };
     const idle0 = (fn) => (window.requestIdleCallback ? requestIdleCallback(fn, { timeout: 4000 }) : setTimeout(fn, 1500));
     if (document.readyState === 'complete') idle0(warm); else window.addEventListener('load', () => idle0(warm));
     return;
@@ -444,7 +444,7 @@
     if (deskAt) return;
     if (deskHolds.size) { deskAsked = true; return; }
     deskAt = performance.now();
-    import('./study.js?v=c6a17009').catch((e) => { console.info('[f4] staying on the poster:', e && e.message); html.classList.add('is-poster'); });
+    import('./study.js?v=cb70907e').catch((e) => { console.info('[f4] staying on the poster:', e && e.message); html.classList.add('is-poster'); });
   }
   const idle = (fn) => (window.requestIdleCallback ? requestIdleCallback(fn, { timeout: 1500 }) : setTimeout(fn, 250));
   if (html.dataset.arrive === 'pack') load3D();        // came with the crab's bundle (pack-fx.js): the desk is wanted now, the crab is in the air

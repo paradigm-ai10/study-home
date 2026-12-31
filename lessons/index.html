@@ -13,7 +13,7 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:locale" content="zh_TW">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=6996cacf">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=925b6b57">
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -120,6 +120,9 @@
   .topic li .t { font-size: 15.5px; line-height: 1.5; }
   .topic li .t a { text-underline-offset: 4px; text-decoration-color: var(--coral); text-decoration-thickness: 1.5px; }
   .topic li .t .opt { margin-left: 8px; }
+  .pre { display: block; font-size: 13.5px; line-height: 1.6; color: var(--grape-2); }
+  .pre span { display: block; padding-left: 5.2em; text-indent: -5.2em; }
+  .pre b { display: inline-block; width: 5.2em; text-indent: 0; font-weight: 400; color: var(--grape); }
   .foot { margin: 40px 0 56px; font-size: 14px; color: var(--grape-2); }
   .foot a { text-underline-offset: 4px; text-decoration-color: var(--coral); }
 
@@ -164,14 +167,20 @@
   </main>
 </div>
 <script src="../roadmap8.js?v=5da74d06"></script>
-<script src="../mindmap/map-data.js?v=f8184df7"></script>
-<script src="../mindmap/progress.js?v=ea1cddfb"></script>
+<script src="../mindmap/map-data.js?v=355c20ca"></script>
+<script src="../mindmap/progress.js?v=ed50d521"></script>
 <script>
 const $ = s => document.querySelector(s)
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
 const R = window.ROADMAP8 || { stages: [], roles: [] }
 const okUrl = u => /^https?:\/\//.test(u || '')
 fetch('../site.json?v=048f7326').then(r => r.json()).then(draw).catch(() => { $('#lead').textContent = '課程清單暫時讀不到，重新整理再試一次。' })
+
+// 先修（2026-12-27）：哪幾課寫在 上線/先修.json，這裡讀 mindmap/progress.js 整理好的
+const pre = id => {
+  const w = window.PD_PROGRESS && PD_PROGRESS.lesson(id) ? PD_PROGRESS.ways(id) : { need: [], hint: [] }, row = (k, a) => a.length ? `<span><b>${k}</b>${a.map(l => `${esc(l.id)} ${esc(l.name)}`).join('、')}</span>` : ''
+  return w.need.length || w.hint.length ? `<span class="pre">${row('需要先修', w.need)}${row('建議先修', w.hint)}</span>` : ''
+}
 
 function draw(S) {
   const L = S.lessons, live = L.filter(l => l.live), topics = [...S.topics].sort((a, b) => a.no - b.no)
@@ -183,7 +192,7 @@ function draw(S) {
   if (live.length) {
     $('#now-box').hidden = false
     $('#now').innerHTML = live.map(l => `<li data-id="${esc(l.id)}"><a class="card" href="${esc(l.id)}.html"><span class="num">${esc(l.id)}</span><span class="flag">已過關</span><h3>${esc(l.title)}</h3>
-      <span class="of"><span>${esc(tname[l.topic] || '')}</span>${l.type === '選修' ? '<span class="opt">選修</span>' : ''}</span><span class="go">去上課</span></a>
+      <span class="of"><span>${esc(tname[l.topic] || '')}</span>${l.type === '選修' ? '<span class="opt">選修</span>' : ''}</span>${pre(l.id)}<span class="go">去上課</span></a>
       ${okUrl(l.video) ? `<a class="vid" href="${esc(l.video)}" target="_blank" rel="noopener">看這一課的影片</a>` : ''}</li>`).join('')
   }
 
@@ -195,7 +204,7 @@ function draw(S) {
       const ls = of(t.no), n = ls.filter(l => l.live).length
       return `<details class="topic"${si === 0 && n ? ' open' : ''}><summary><b>${t.no}</b><h4>${esc(t.name)}</h4><span class="cnt">${n ? `已上線 ${n}／${ls.length} 課` : `${ls.length} 課，即將推出`}</span></summary>
         ${t.outcome ? `<p class="aim">學完做得出：${esc(t.outcome)}</p>` : ''}
-        <ul>${ls.map(l => `<li data-id="${esc(l.id)}"><span class="num">${esc(l.id)}</span><span class="t">${l.live ? `<a href="${esc(l.id)}.html">${esc(l.title)}</a>` : esc(l.title)}${l.type === '選修' ? '<span class="opt">選修</span>' : ''}</span>
+        <ul>${ls.map(l => `<li data-id="${esc(l.id)}"><span class="num">${esc(l.id)}</span><span class="t">${l.live ? `<a href="${esc(l.id)}.html">${esc(l.title)}</a>` : esc(l.title)}${l.type === '選修' ? '<span class="opt">選修</span>' : ''}${pre(l.id)}</span>
           <span class="s"><span class="flag">已過關</span>${l.live ? '<span class="live-tag">已上線</span>' : '<span class="soon">即將推出</span>'}</span></li>`).join('')}</ul></details>`
     }).join('')}</div>`).join('')
   $('#all-box').hidden = false; plant()

@@ -13,7 +13,7 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:locale" content="zh_TW">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="apple-touch-icon" href="../../../apple-touch-icon.png?v=6996cacf">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png?v=925b6b57">
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -30,7 +30,7 @@
   * { box-sizing: border-box; }
   html, body { height: 100%; margin: 0; }
   body { font-family: "Huninn", "Outfit", system-ui, sans-serif; color: var(--cream); background: #140c22; overflow-x: hidden; }
-  .bg { position: fixed; inset: -30px; z-index: 0; background: url("poster.webp?v=ba02815a") center / cover; filter: blur(14px) saturate(.8) brightness(.5); }
+  .bg { position: fixed; inset: -30px; z-index: 0; background: url("poster.webp?v=15c0f08a") center / cover; filter: blur(14px) saturate(.8) brightness(.5); }
   .bg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(70% 55% at 50% 30%, rgba(255, 196, 120, .16), rgba(255, 196, 120, 0) 70%), radial-gradient(120% 100% at 50% 40%, rgba(20, 12, 34, .2), rgba(10, 6, 22, .82) 80%); }
   .page { position: relative; z-index: 1; min-height: 100%; display: flex; flex-direction: column; align-items: center; padding: 22px 20px 40px; }
   .top { width: min(880px, 100%); display: flex; align-items: center; gap: 16px; }
@@ -337,8 +337,8 @@
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
 <script src="../../routes.js?v=659fb769"></script>
 <script src="../../../roadmap8.js?v=5da74d06"></script>
-<script src="../../../mindmap/map-data.js?v=f8184df7"></script>
-<script src="../../../mindmap/progress.js?v=ea1cddfb"></script>
+<script src="../../../mindmap/map-data.js?v=355c20ca"></script>
+<script src="../../../mindmap/progress.js?v=ed50d521"></script>
 <script>
 (() => {
   /* ---------------------------------------------------------------- 題目 v9（2026-12-22 Thomas 定的新做法，實驗中）。說明與原型：工作流/程度測驗實驗/新做法/plan.py。
@@ -366,7 +366,7 @@
   const SCR = [['Q0'], ['A1', 'A2', 'A4', 'A5', 'A6', 'A7', 'A9'], ['G'], ['W1']];
   const WHO = { S: '學生', O: '上班族', G: '通用' };
   // 等級：七句加總 0–28，CUTS＝基礎、中階、中高階、進階的起始分
-  const CUTS = [6, 12, 18, 24], FULL = 28;
+  const CUTS = [6, 12, 18, 24], FULL = 28, OWN_FROM = 2;   // OWN_FROM：第幾級起（0 起算，2＝中階）走自己的路線
   // 能力條和雷達的七個軸：每軸就是一句自評。lesson＝這一項要補時先上哪堂（還沒開的課不會顯示）。topic／only＝沒會時要上的必修（only 沒給就是整個主題）
   const DIMS = [
     { key: 'U', item: 'A1', name: '上手', lo: '還沒固定拿 AI 做正事', hi: '每天都拿 AI 做正事', lesson: '1-1', only: ['1-1', '1-2', '1-3', '1-4'] },
@@ -612,6 +612,8 @@
       s.log = Array.isArray(s.log) ? s.log : []; if (first) s.log.push(Date.now()); s.last = 'pick';
       s.quiz = { v: 9, at, secs, ans: { ...ans }, line: ln, goals: goals(), dims: pc, route, plan: plan.map(([id]) => id), level, tested: base, adj };
       localStorage.setItem(KEY, JSON.stringify(s)); localStorage.setItem('paradigm.f4.welcomed', String(Date.now()));
+      // 這個人的學習路線（2026-12-31，格式在 mindmap/progress.js）：中階以上照這份課表走，新手和基礎走預設主線（codes 空的）。之後老手改由 Claude 排，也是寫這一格
+      const old = read('pd-route'); localStorage.setItem('pd-route', JSON.stringify({ v: 1, by: 'test', at: Math.max(at, ((old && old.at) || 0) + 1), codes: level >= OWN_FROM ? plan.map(([id]) => PROG.lesson(id).code) : [] }));
     } catch (e) { /* private mode */ }
     if (start) try { sessionStorage.setItem('paradigm.f4.route', '1'); } catch (e) { /* then the map just opens */ }   // 「在地圖上看」：地圖打開後直接走到那一課的路
 

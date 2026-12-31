@@ -11,7 +11,7 @@
     if (document.querySelector('[data-pd-acct-load]')) return
     const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '../account/account.css?v=462cbd24'; l.dataset.pdAcctLoad = ''; document.head.append(l)
     const next = names => { if (!names.length) return; const s = document.createElement('script'); s.src = names[0]; s.dataset.pdAcctLoad = ''; s.onload = () => next(names.slice(1)); document.head.append(s) }
-    next(['../account/endpoint.js?v=4968c56f', '../account/account.js?v=d3671d1d', '../account/account-ui.js?v=008dd40c'])   // 路徑要整串寫，build.py 才加得上版本號
+    next(['../account/endpoint.js?v=4968c56f', '../account/account.js?v=c4dd0973', '../account/account-ui.js?v=008dd40c'])   // 路徑要整串寫，build.py 才加得上版本號
   } catch (e) { /* 載不到登入也沒關係 */ }
 })();
 (() => {
@@ -744,7 +744,7 @@
     const start = () => {
       if (asked || !window.PD_PROGRESS || !FL || !FL.visible(quizzes[0])) return
       asked = true; const kind = PD_PROGRESS.foe(ID); if (!kind) return quit()
-      const s = document.createElement('script'); s.src = '../crab/rooms/f4/map/game/art.js?v=ab08df6c'; s.onerror = quit
+      const s = document.createElement('script'); s.src = '../crab/rooms/f4/map/game/art.js?v=49f25cf1'; s.onerror = quit
       s.onload = () => {
         const A = window.ART, vars = { '--p-st': 'node-on', '--p-fl': 'node-done', '--p-mi': kind + '-idle', '--p-md': kind + '-down' }
         Promise.all(Object.entries(vars).map(([k, n]) => new Promise((yes, no) => {
@@ -829,11 +829,12 @@
   }
   const goLink = l => `<a href="${esc(l.id)}.html" aria-label="去上課：${esc(l.title)}">去上課</a>`
   const paintNext = () => {
-    const G = window.PD_PROGRESS, l = G && (nextOf(G) || G.after(ID)); if (!l) { if (!nx) nxBox.remove(); return }
+    const G = window.PD_PROGRESS, on = G && G.route().some(r => r.id === ID) && G.routeLeft().some(r => r.id !== ID)   // 在主線上、路還沒走完：跟地圖說同一課
+    const l = G && ((!on && nextOf(G)) || G.after(ID)); if (!l) { if (!nx) nxBox.remove(); return }
     const first = l.live ? null : G.after(ID)   // 還沒上線：下面加一行現在可以先上的
     nxTop.innerHTML = `<div class="k">下一課${l.live ? '' : '・即將推出'}</div><div class="t">${esc(l.title)}</div>`
     nxGo.innerHTML = l.live ? goLink(l) : first ? `現在可以先上：<a href="${esc(first.id)}.html">${esc(first.name)}</a>` : ''
-    nxBox.classList.add('pl-nx'); nxBox.classList.toggle('pl-nxlive', l.live); nxBox.prepend(nxTop); nxBox.append(nxGo)
+    nxBox.classList.add('pl-nx'); nxBox.classList.toggle('pl-nxelse', on && l !== nextOf(G)); nxBox.classList.toggle('pl-nxlive', l.live); nxBox.prepend(nxTop); nxBox.append(nxGo)
     if (!nx) quizEnd.after(nxBox)
   }
   // 「另一堂課」卡：from_pdf.py 產生時那一課還沒上線，才會是 div、寫「即將推出」。現在上線了就寫地圖上的課名、整張能點
@@ -842,9 +843,20 @@
     box.classList.add('pl-nxlive'); box.removeAttribute('aria-disabled')
     tag.insertAdjacentHTML('afterend', `<b class="pl-nxw ol-name">${esc(l.title)}</b>`); box.insertAdjacentHTML('beforeend', `<div class="pl-nxw pl-nxgo">${goLink(l)}</div>`)
   })
-  const withMap = () => { placeAt(window.PD_PROGRESS); paintNext(); paintOther(); paintQuizEnd(); if (foe) { foe.start(); foe.paint() } }
+  // ── 先修（2026-12-27）：封面「給誰看」的下面寫這一課要先會什麼。哪幾課寫在 上線/先修.json，會了沒看 progress.js；沒有先修、資料載不到就不出現 ──
+  // 課名用冒號前面那段，不用地圖上的短名：「三種用法」離開地圖就看不出在講什麼
+  const needBox = document.createElement('aside'); needBox.className = 'pl-need'; needBox.setAttribute('aria-label', '先修')
+  const paintNeed = () => {
+    const G = window.PD_PROGRESS, at = pages[0] && ($('.who', pages[0]) || $('.tagline', pages[0]) || $('h1', pages[0])); if (!G || !at) return
+    const w = G.ways(ID), one = l => { const t = esc(l.title.split('：')[0]); return `〈${l.live ? `<a href="${esc(l.id)}.html" title="${esc(l.title)}">${t}</a>` : t}〉` + (l.done ? '<i class="ok">會了</i>' : l.live ? '' : '<i>準備中</i>') }
+    const row = (list, word, k) => list.length ? `<p class="${k}"><b>${word}</b><span>${list.map(one).join('、')}</span></p>` : ''
+    needBox.innerHTML = row(w.need, '需要先修', 'pl-must') + row(w.hint, '建議先修', 'pl-may')
+    needBox.classList.toggle('pl-lack', w.need.some(l => l.live && !l.done))   // 有現在就能去上、還沒會的「需要先修」：整塊鋪黃底
+    if (!needBox.innerHTML) needBox.remove(); else if (!needBox.isConnected) at.after(needBox)
+  }
+  const withMap = () => { placeAt(window.PD_PROGRESS); paintNeed(); paintNext(); paintOther(); paintQuizEnd(); if (foe) { foe.start(); foe.paint() } }
   const need = (f, then) => { const s = document.createElement('script'); s.src = f; s.onload = then; s.onerror = () => { placeAt(null); foe && foe.quit() }; document.head.append(s) }   // 載不到：頁首寫「學習地圖」，小怪不出現
-  need('../mindmap/map-data.js?v=f8184df7', () => need('../mindmap/progress.js?v=ea1cddfb', withMap))
+  need('../mindmap/map-data.js?v=355c20ca', () => need('../mindmap/progress.js?v=ed50d521', withMap))
   addEventListener('pageshow', e => { if (e.persisted) withMap() }); addEventListener('storage', withMap)   // 從下一課按上一頁回來、別的分頁過了一課：重算一次
 
   // 最後一頁：完成、下載

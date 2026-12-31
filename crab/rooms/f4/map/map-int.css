@@ -12,7 +12,6 @@
 .mc .mc-live b { font-weight: 700; margin-left: 6px; color: #9A3F1E; }
 .mc .mc-live[aria-pressed="true"] { background: #F1DFA8; }
 .mc .mc-prog { flex: 0 1 auto; display: flex; gap: 10px; align-items: center; min-width: 0; overflow: hidden; }
-.mc .mc-prog span { color: #67635C; }
 .mc .mc-prog b { font-weight: 500; overflow: hidden; text-overflow: ellipsis; }
 .mc .mc-prog i { font-style: normal; color: #9A3F1E; }
 /* phones: the progress chip takes its own line above the two buttons, and steps aside while the map's panel is open */
@@ -20,7 +19,7 @@
   .mc { flex-wrap: wrap; }
   .mc button { padding: 0 10px; }
   .mc .mc-prog { order: -1; flex: 0 0 100%; }
-  .mc .mc-prog span, .mc .mc-prog i { display: none; }
+  .mc .mc-prog i { display: none; }
   .mc.has-panel .mc-prog { display: none; }
 }
 

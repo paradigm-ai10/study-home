@@ -88,7 +88,7 @@
 
 /* arriving with the bundle (html[data-arrive="pack"], set in <head> by switch-fx.js; pack-land.js takes it off when the unpacking is done):
    the picture is the desk with nobody on it yet, and the words wait to be unpacked. If the page ends up poster-only, none of this applies. */
-html[data-arrive="pack"]:not(.is-poster) .poster { content: url("img/desk-empty.webp?v=97021dc3"); }
+html[data-arrive="pack"]:not(.is-poster) .poster { content: url("img/desk-empty.webp?v=8ab38dc8"); }
 html[data-arrive="pack"]:not(.is-poster) .view canvas { transition-duration: 200ms; }
 html[data-arrive="pack"]:not(.is-poster):not(.pk-hero) .hero,
 html[data-arrive="pack"]:not(.is-poster):not(.pk-index) .index,
@@ -110,7 +110,7 @@ html.is-capture[data-arrive="pack"] .index, html.is-capture[data-arrive="pack"] 
 html.pk-leaving .ctl, html.pk-leaving .bubble, html.pk-leaving .tag,
 html.pk-took-hero .hero, html.pk-took-index .index { opacity: 0 !important; transition: opacity 180ms ease-out !important; }   /* the words and the index go when their own slip is taken (pack-land.js) */
 html.pk-leaving #view { view-transition-name: none; }
-html[data-arrive="unpack"] #desk-photo { view-transition-name: none; content: url("crab-small-empty.webp?v=a759312d"); }
+html[data-arrive="unpack"] #desk-photo { view-transition-name: none; content: url("crab-small-empty.webp?v=d29b930b"); }
 html[data-arrive="unpack"] #ways a, html[data-arrive="unpack"] aside .sec-h, html[data-arrive="unpack"] .note, html[data-arrive="unpack"] #map,
 html[data-arrive="unpack"] .sc-lane, html[data-arrive="unpack"] .wrap > hr.rule, html[data-arrive="unpack"] .hero .cta, html[data-arrive="unpack"] .hero .sub, html[data-arrive="unpack"] .hero h1 { visibility: hidden; }
 :root[data-fx="pack"][data-view="simple"]::view-transition-old(root) { animation: f4-hold 440ms linear both; mix-blend-mode: normal; transform: none; }

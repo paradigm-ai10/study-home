@@ -24,11 +24,11 @@
       <g class="pop"><circle cx="272" cy="62" r="29" stroke="#FF6B57" stroke-width="2.2" stroke-dasharray="3 5"/><circle cx="272" cy="62" r="23" stroke="#FF6B57" stroke-width="1.6"/>
         <text x="272" y="60" text-anchor="middle" font-size="19" fill="#FF6B57" stroke="none">60</text><text x="272" y="76" text-anchor="middle" font-size="10.5" letter-spacing="2" fill="#FF6B57" stroke="none">秒</text></g>
     </svg>`;
-  const MAP = '<img class="wel-art wel-isles" src="map/face-s.webp?v=8642d2de" alt="" width="624" height="456" decoding="async">';   // 海上的七塊地，src/face-shot.mjs 從新地圖拍的
+  const MAP = '<img class="wel-art wel-isles" src="map/face-s.webp?v=2c7201c0" alt="" width="624" height="456" decoding="async">';   // 海上的七塊地，src/face-shot.mjs 從新地圖拍的
   // 2026-12-25 阿ㄚ：新訪客不知道要做什麼 → 先講這是什麼網站，再給三個選擇，最大的一張是直接上第一堂
   const L1 = F4.byId['1-1'] || F4.LESSONS[0], href1 = F4.lessonHref(L1);
   const FIRST = href1 ? `<a class="wel-opt wel-first" href="${href1}" data-go="lesson"><span class="wel-body"><img class="wel-pic" src="../../../lessons/media/1-1/img/tuan_cover.svg?v=1913000d" alt="" width="300" height="200"><span class="wel-txt"><span class="wel-tag">第一次來</span><b>直接上第一堂</b><span class="d">${L1.id === '1-1' ? '註冊、鎖好帳號、派出第一個任務。免費版就能做。' : L1.title}</span><i class="wel-go">開始：${window.PD_PROGRESS.lesson(L1.id).name}</i></span></span></a>` : '';
-  const BROWSE = `<button type="button" class="wel-opt wel-map" data-go="map"><span class="wel-body">${MAP}<span class="wel-txt"><span class="wel-tag">想自己逛</span><b>直接看學習地圖</b><span class="d">想去哪塊都行，<br>不用照順序。</span><i class="wel-go">攤開地圖</i></span></span></button>`;
+  const BROWSE = `<button type="button" class="wel-opt wel-map" data-go="map"><span class="wel-body">${MAP}<span class="wel-txt"><span class="wel-tag">想自己逛</span><b>直接看學習地圖</b><span class="d">從新手村出發，<br>一站一站學會。</span><i class="wel-go">攤開地圖</i></span></span></button>`;
   box.innerHTML = `<div class="wel-in">
     <p class="wel-k">PARADIGM</p>
     <h2 id="wel-h"><span>不會寫程式，</span><span>也能讓 AI 幫你做事</span></h2>
