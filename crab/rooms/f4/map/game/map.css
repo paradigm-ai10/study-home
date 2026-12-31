@@ -2,7 +2,7 @@
    圖的網址由 map.js 填進變數（--sea-img、--puff、--plank-off …），這裡不寫圖檔名；還沒有圖的東西用色塊頂著（.none、.noplank）。
    一直在動的東西只動 transform、opacity、background-position。
    2026-12-31 底圖改成紙上的淡線稿：--page＝那張場景的紙色（art.js 的 paper，map.js 填），上面的字都是深色配紙色描邊。 */
-@font-face { font-family: Huninn; src: url(fonts/huninn.woff?v=50180352) format('woff'); font-display: swap; }
+@font-face { font-family: Huninn; src: url(fonts/huninn.woff?v=07c69bf4) format('woff'); font-display: swap; }
 :root { --ink: #3B2A1E; --soft: #6B5644; --paper: #FBF1DA; --line: #E3CFA4; --red: #B5452C; --cream: #FFF6E0; --sea: #CFE0E6; --page: #FDFBF4; --deep: #B8245C; --pink: #D6336C; --rose: #EC5A8B; --blush: #FFE4EC; --hud: 0px; --barr: 24px; --pn: 1; --px: clamp(1px, min(100vw / 1440, 100vh / 810), 1.8px); }   /* --px＝一格的大小：1440×810 以下是 1px，螢幕更大就等比放大，字和木牌都用它算 */
 * { box-sizing: border-box; margin: 0; } [hidden] { display: none !important; }
 html, body { height: 100%; }
@@ -120,7 +120,7 @@ noscript p { position: fixed; inset: auto 0 40% 0; text-align: center; color: va
 .halo { position: absolute; pointer-events: none; } .halo::before, .halo::after { content: ''; position: absolute; inset: 17% -14% -14%; border-radius: 50%; border: 3px solid var(--rose); box-shadow: 0 0 0 2px #fff, inset 0 0 0 2px #fff; } .halo::after { animation: ring 1.9s ease-out infinite; }   /* 下一課：石台腳邊畫一圈，再一圈往外散開。墊在課名底下 */
 @keyframes ring { from { opacity: .95; } to { opacity: 0; transform: scale(1.38, 1.46); } }
 .nm.off { opacity: 0; }
-.node .tip { display: none; position: absolute; left: calc(50% + var(--tx, 0px)); bottom: 96%; transform: translateX(-50%); padding: calc(5 * var(--px)) calc(20 * var(--px)) calc(7 * var(--px)); font-size: calc(16 * var(--px)); pointer-events: none; } .node:focus-visible .tip, .tip.show { display: block; } @media (hover: hover) { .node:hover .tip { display: block; } }
+.node .tip { display: none; position: absolute; left: calc(50% + var(--tx, 0px)); bottom: 96%; transform: translateX(-50%); padding: calc(5 * var(--px)) calc(20 * var(--px)) calc(7 * var(--px)); font-size: calc(16 * var(--px)); pointer-events: none; } .node:focus-visible:not(.quiet, .sel) .tip, .tip.show { display: block; }   /* 沒有名牌的石台（準備中）：用鍵盤停在上面、卡片還沒開時才寫課名。滑過、點開都有卡片，課名寫在卡片上，不要兩個一起出現 */
 
 /* 帶路的螃蟹：四個動作疊在同一格，只亮一個 */
 #hero { position: absolute; padding: 0; z-index: var(--z); pointer-events: none; } #hero::before { content: ''; position: absolute; inset: 36% -4px 8%; pointer-events: auto; }   /* 只有身體按得到，圖上面那截空的不擋到旁邊的石台 */ #hero .sp { inset: 0; visibility: hidden; animation-play-state: paused; } #hero .sp.now { visibility: visible; animation-play-state: running; }

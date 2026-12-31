@@ -8,7 +8,7 @@
    2026-12-27 預設停在新手村。新手村有兩張場景，start2 掛在 start 底下（part），不會自己是一座島；它的課是跟別座島借的（borrow），紀錄同一份。
    2026-12-31 起每個人有一份路線（ROUTE），分成幾站（STOPS），外框給的，規則在 mindmap/progress.js；外框沒給就用預設主線 MAP.route、不分站。一站在一座島，走完搭船去下一站。每課的先修 need（需要）、hint（建議）只提醒、不鎖。
      場景裡的出口寫在 art.js 的 exits：portal＝漩渦（新手村 1↔2）、boat＝船（去別座島）。
-   2026-12-31 底圖改成淡線稿：過了的課，那一塊留著上色；滑到、點到的那一塊暫時亮。大地圖的島也一樣，去過的、現在這座、滑到的才上色。看「點亮」那一段。
+   2026-12-31 底圖改成淡線稿：過了的課，那一塊留著上色；滑到、點到能上的課，它那一塊暫時亮（亮的就是上完會留色的地方；告示牌、灰石台、寶箱、漩渦、船都不亮，2027-01-01 定）。大地圖的島也一樣，去過的、現在這座、滑到的才上色。看「點亮」那一段。
    存在瀏覽器裡的（存不了也能用）：localStorage 的 pd-map-free＝說過「直接過去」、點別座島不用再提醒下一站在哪；pd-map-seen＝播過過關動畫的課；sessionStorage 的 pd-map-at＝從哪條路去上課，回來就回到那裡 */
 (() => {
   const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
@@ -199,7 +199,7 @@
   // 兩張畫布只在進場、過關、換大小、滑到的時候畫一次，其他時候只動 opacity。不讀像素，用檔案直接開也能用。art.js 沒給 lit、mask，或圖載不到，就只有線稿，照樣能玩
   const lit = $('#lit'), glow = $('#glow'), inked = { lit: 0, glow: 0 }, DEEP = .32;   // inked＝各畫了幾次（檢查腳本會數）；DEEP＝暫時亮的時候線加深多少，會動的小塊也用這個數
   const dyed = (g) => !!(g && g.lit && g.mask && !bad.has(g.lit) && !bad.has(g.mask.img)), dry = (g) => got.has(g.lit) && got.has(g.mask.img), dye = (g) => (dyed(g) ? Promise.all([load(g.lit), load(g.mask.img)]).then(() => dyed(g)) : Promise.resolve(false));   // dyed＝這張有上色圖，dry＝載好了，dye＝去載
-  let dyes = new Map(), lamp = new Map(), hot = '';   // dyes＝現在上色的每一塊多濃；lamp＝暫時亮著的；hot＝滑鼠停在哪（l＋課的代號、t＋第幾條路）
+  let dyes = new Map(), lamp = new Map(), hot = '';   // dyes＝現在上色的每一塊多濃；lamp＝暫時亮著的；hot＝滑鼠停在哪一課（課的代號）
   // 一條路開放 n 課、分 K 塊：第 i 課負責 [i·K/n, (i+1)·K/n) 這一段。回傳 [[第幾格, 佔那一塊幾成], …]
   function plots(t, g, l) { const Z = (g.zones || {})[t.id] || [], on = t.lessons.filter((x) => x.live), i = on.findIndex((x) => x.code === l.code), a = (i * Z.length) / on.length, b = ((i + 1) * Z.length) / on.length; return i < 0 ? [] : Z.map((z, k) => [z, Math.min(b, k + 1) - Math.max(a, k)]).filter((q) => q[1] > .001); }
   // 這張場景每一塊該多濃：每條路過了的課都算
@@ -219,12 +219,11 @@
     if (!list.length) blank0(lit); else { const put = fresco(lit, g), i = got.get(g.lit); if (list.length < new Set(Object.values(g.zones).flat()).size || list.some((q) => q[1] < 1)) { put(cut(g, list)); put(i, 'source-in'); } else put(i); inked.lit++; }
     shade(slow ? ms : 0); if (slow) lit.animate([{ opacity: 0 }, { opacity: 1 }], { duration: ms, easing: 'ease-in-out' }).finished.then(() => was && was.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' }).finished).catch(() => 0).then(() => was && was.remove());
   }
-  // 現在該暫時亮哪幾塊：剛過關的（look.now）→ 滑鼠停的關卡、告示牌 → 開著的卡片 → 鍵盤停的
-  const spotOf = (e) => { const n = e && e.closest && e.closest('.node[data-l], .mark'); return !n ? '' : n.dataset.l ? 'l' + n.dataset.l : 't' + n.dataset.t; };
+  // 現在該暫時亮哪幾塊：剛過關的（look.now）→ 滑鼠停的關卡 → 開著的卡片 → 鍵盤停的
+  const spotOf = (e) => { const n = e && e.closest && e.closest('.node[data-l]'); return n ? n.dataset.l : ''; };
   function aimed(g) {
-    const m = new Map(), add = (z, v) => m.set(z, Math.max(m.get(z) || 0, v)), r = byId(cur); for (const k of look.now || [hot || (!$('#card').hidden && spotOf(opener)) || (keys && spotOf(document.activeElement)) || '']) {
-      if (k[0] === 't') ((g.zones || {})[(r.topics[+k.slice(1)] || {}).id] || []).forEach((z) => add(z, 1)); if (k[0] !== 'l') continue;
-      const l = topicNow().lessons.find((x) => x.code === k.slice(1)), p = l ? plots(topicNow(), g, l) : [], top = p.reduce((a, q) => (q[1] > a[1] + .001 ? q : a), [-1, 0]); p.forEach((q) => add(q[0], q === top ? 1 : q[1]));   // 主要的那塊整塊亮，邊上沾到的照比例
+    const m = new Map(), add = (z, v) => m.set(z, Math.max(m.get(z) || 0, v)); for (const c of look.now || [hot || (!$('#card').hidden && spotOf(opener)) || (keys && spotOf(document.activeElement)) || '']) {
+      const l = topicNow().lessons.find((x) => x.code === c), p = l ? plots(topicNow(), g, l) : [], top = p.reduce((a, q) => (q[1] > a[1] + .001 ? q : a), [-1, 0]); p.forEach((q) => add(q[0], q === top ? 1 : q[1]));   // 主要的那塊整塊亮，邊上沾到的照比例
     }
     return [...m].sort((a, b) => a[0] - b[0]);
   }
@@ -560,7 +559,7 @@
     playing = true; codes.forEach((c) => seen.add(c)); store('localStorage', 'pd-map-seen', [...seen]); shut(); hush(); await Promise.race([acts(), nap(2500)]);
     const old = hero, same = () => cur && topicNow() === t, find = (c) => $(`.node[data-l="${c}"]`), up = codes.map(find).filter(Boolean);
     if (up[0]) { const g = $('#region'), y = up[0].offsetTop + last.top; if (last.long && (y < g.scrollTop + 120 || y > g.scrollTop + innerHeight - 140)) { g.scrollTo({ top: y - innerHeight * .5, behavior: still() ? 'auto' : 'smooth' }); await wait(420); } }
-    up.forEach((e) => e.classList.add('beaten')); wait(420).then(() => { if (!same() || !playing) return; look.now = codes.map((c) => 'l' + c); wash(1200, (l) => isDone(l) || codes.includes(l.code)); look(); }); const d = up[0] && have((up[0].querySelector('.mon') ? up[0].querySelector('.down').className.includes('run') : false) ? 'mona-down' : ''); await wait(d ? d.n * 85 + 380 : 480);
+    up.forEach((e) => e.classList.add('beaten')); wait(420).then(() => { if (!same() || !playing) return; look.now = codes; wash(1200, (l) => isDone(l) || codes.includes(l.code)); look(); }); const d = up[0] && have((up[0].querySelector('.mon') ? up[0].querySelector('.down').className.includes('run') : false) ? 'mona-down' : ''); await wait(d ? d.n * 85 + 380 : 480);
     codes.forEach((c) => fresh.delete(c)); if (!same()) { playing = false; look.now = null; return; }
     region(true); codes.map(find).filter(Boolean).forEach((e) => e.classList.add('fresh')); toast(`${codes.length > 1 ? `過關 ${codes.length} 課` : '過關'}！${lead().brief}`, 4600);
     if (!still()) { const el = $('#hero'); el.style.transform = `translate(${old.x - hero.x}px, ${old.y - hero.y}px)`; pose('cheer', old.right); await wait(1150); } look.now = null; look();
