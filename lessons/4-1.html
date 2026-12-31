@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<script>(function(){var o={"paradigm-ai10.github.io": "/study-home", "paradigm-study.pages.dev": ""},h=location.hostname;if(!Object.prototype.hasOwnProperty.call(o,h))return;var p=location.pathname,x=o[h];if(x&&p.indexOf(x)===0)p=p.slice(x.length)||"/";location.replace("https://paradigmai10.com"+p+location.search+location.hash)})()</script>
+<link rel="icon" href="../favicon.svg?v=c95ff5df" type="image/svg+xml">
+<meta name="description" content="個人化指令：設定你的背景與偏好。Paradigm AI 學習站的免費中文課程，附完整教學 PDF 與動手練習，不會寫程式也學得會。">
+<link rel="canonical" href="https://paradigmai10.com/lessons/4-1.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Paradigm AI 學習站">
+<meta property="og:title" content="個人化指令：設定你的背景與偏好｜Paradigm 學 AI">
+<meta property="og:description" content="個人化指令：設定你的背景與偏好。Paradigm AI 學習站的免費中文課程，附完整教學 PDF 與動手練習，不會寫程式也學得會。">
+<meta property="og:url" content="https://paradigmai10.com/lessons/4-1.html">
+<meta property="og:image" content="https://paradigmai10.com/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=925b6b57">
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>個人化指令：設定你的背景與偏好｜Paradigm 學 AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap">
+<link rel="stylesheet" href="media/4-1/pdf-v2.css?v=df59a0d4">
+<link rel="stylesheet" href="pdf-lesson.css?v=6b9b8cae">
+<link rel="stylesheet" href="pdf-flip.css?v=8ba61765">
+<link rel="stylesheet" href="pdf-chapter.css?v=d4666b74">
+</head>
+<body data-flip="chapter">
+<!-- 網頁課（4-1）。草稿 v4（2026-12-31，阿ㄚ 審過）定版上線，字跟 draft-4-1-v2.html 一樣。結構照 7-1.html；樣式在 media/4-1/pdf-v2.css（最後一段是 4-1 自己的，class 前綴 c41-）。
+     Thomas 的舊稿 draft-4-1.html 與 media/4-1/pdf.css 沒動。
+     內容稿與出處：media/4-1/src/notes/4-1-內容稿-v2.md、4-1-來源紀錄.md；設定頁字樣照 4-1-設定頁字樣.md。
+     圖：p2 是同事 2026-11-22 拍的真畫面；其餘是示意圖。裁切與轉檔在 media/4-1/src/crop_v2.py → media/4-1/img/v2-*.webp。
+     下載用的 PDF、.md 由 media/4-1/src/make_downloads.mjs 從這一頁產生，改了這頁要重跑。
+     4-2、4-3 上線後，p5 分工表的「4-2」「4-3」改成連結，p6 下一課卡片也連過去。 -->
+<header class="pl-top" id="top"></header>
+<div class="pl-map" id="map"></div>
+<div class="pl-strip" id="strip" aria-hidden="true"></div>
+<button type="button" class="pl-opener" id="opener" aria-controls="side" aria-expanded="false" hidden>目錄</button>
+<div class="pl-wrap">
+  <nav class="pl-side" id="side" aria-label="這課的章節"></nav>
+  <div class="pl-main">
+  <div class="pl-run" id="run"></div>
+  <main class="pdfdoc" id="doc">
+<!-- 封面：設定頁示意圖的「給 Claude 的指示」那一塊，左下角 Q 版阿ㄚ -->
+<section class="pdfpage cover" id="p1" data-n="1">
+  <div class="brand">PARADIGM · 4-1</div>
+  <h1>寫一次，不用每次重講你是誰</h1>
+  <div class="tagline">在設定裡寫一段「關於我」，之後每個新對話 Claude 都先讀過</div>
+  <p class="who">給需要 AI 用特定模式回答的人。</p>
+  <figure class="tuan-hero aya-hero c41-hero">
+    <div class="c41-stage">
+      <img class="c41-shot" src="media/4-1/img/v2-cover-instr.webp?v=ed063287" width="840" height="614" alt="示意圖：設定頁「給 Claude 的指示」欄位，紅框圈起來，裡面寫著：我是資管系大三，這學期修資料庫、統計學、作業系統。平日晚上 8 點到 11 點有空，週末只有週日下午。回答用台灣繁體中文，先給結論，時間安排用表格，不要鼓勵的話。">
+      <img class="c41-aya" src="media/4-1/img/aya_hello.webp?v=96b3950f" width="398" height="760" alt="Q 版阿ㄚ揮手打招呼">
+    </div>
+    <figcaption>示意圖：設定裡「給 Claude 的指示」那一欄</figcaption>
+  </figure>
+  <div class="learn-t">學完這課，你能</div>
+  <ol class="pz-ol">
+    <li><b>說出</b>這個功能能省掉什麼、在哪裡設。</li>
+    <li><b>寫出</b>一份自己的：背景、常做的事、偏好的回答方式、不要的東西。</li>
+    <li><b>確認</b>它有生效：開新對話問一句，看 Claude 有沒有照做。</li>
+  </ol>
+  <div class="make">
+    <p class="make-t">這課你會動手做</p>
+    <p>照範本寫好你的「關於我」，存起來，開新對話測一次。</p>
+  </div>
+  <div class="meta"><span>閱讀約 5 分鐘</span><span>動手約 10 分鐘</span><span>免費版就能做</span><span>適用 Claude 網頁版和 App</span><span>不用寫程式</span></div>
+  <div class="toc" id="toc"><div class="toc-t">目錄</div></div>
+</section>
+<!-- 主圖：同事 2026-11-22 拍的免費帳號設定頁真畫面（帳號名 paradigm 是測試帳號），紅框是原圖就有的 -->
+<section class="pdfpage" id="p2" data-n="2" data-ch="what" data-tl="它是什麼：每次重打的那段，存進設定裡">
+  <h1>每次重打的那段，存進設定裡</h1>
+  <p class="lead">你是不是每開一個新對話，都要先打「我是資管系大三、用繁體中文回答、先給結論」？Claude 的設定裡有一欄可以把這段存起來，<span class="em">存一次，之後所有對話都會套用。</span></p>
+  <figure class="pz-fig shot scrollx c41-real">
+    <div class="sx"><img src="media/4-1/img/v2-free-instructions.webp?v=221fde4c" width="1400" height="708" alt="Claude 設定頁真畫面：左欄選了「帳戶」，右邊「個人資料」頁由上到下是個人資料相片、全名、Claude 該如何稱呼您、哪一項最符合您的工作，最下面紅框圈起來的是「給 Claude 的指示」，欄位裡的灰字寫「例如：讓說明簡潔扼要」" loading="lazy"></div>
+    <figcaption><span class="tag">真畫面（2026-11 拍）</span>設定 &gt; 帳戶 &gt; 給 Claude 的指示<span class="sx-hint">圖可以左右滑。</span></figcaption>
+  </figure>
+  <h2>它叫什麼</h2>
+  <ul class="pz-ul c41-dot">
+    <li>這課叫它「個人化指令」，官方英文名稱是 Instructions for Claude。</li>
+    <li>別處寫的 profile instructions、Custom instructions 也是這一欄。</li>
+  </ul>
+  <h2>在哪裡設</h2>
+  <ol class="steps">
+    <li>跟 1-1 一樣，點左下角你的名字（或頭像），進設定。</li>
+    <li>點左欄的「帳戶」。</li>
+    <li>往下找到「給 Claude 的指示」這一欄（英文 Instructions for Claude），把內容寫進去。</li>
+  </ol>
+  <p class="small">設定畫面有新舊兩版。新版這一頁可能叫「您的 Claude」（Your Claude），欄位叫「指示」（Instructions），看到哪一種都正常。</p>
+  <h2>它會用在哪裡</h2>
+  <table class="pz-table c41-use">
+    <thead><tr><th>地方</th><th>會不會套用</th></tr></thead>
+    <tbody>
+      <tr><th>一般對話</th><td>會</td></tr>
+      <tr><th>無痕對話（不留紀錄的對話）</th><td>會</td></tr>
+      <tr><th>Project 裡的對話</th><td>會，跟 Project 自己的指令一起用</td></tr>
+      <tr><th>Cowork（讓 Claude 動手幫你做事的模式）</th><td>會（新版設定畫面）</td></tr>
+      <tr><th>Claude Duet</th><td>可能會：官方說它用你的帳號設定，但沒點名這一欄</td></tr>
+      <tr><th>API（寫程式呼叫 Claude）</th><td>API 是另一個產品，說明要自己寫進去</td></tr>
+      <tr><th>Claude Code</th><td>另外一套：寫在電腦裡的 <code>CLAUDE.md</code>，加上 Claude Code 自己的自動記憶，要另外設</td></tr>
+    </tbody>
+  </table>
+  <p class="pl-key"><span>這段重點</span>寫一次，之後每個新對話都先讀，不用再重講</p>
+</section>
+<!-- 主圖：三張模擬回覆示意圖並排（手機左右滑）；下面三列對照表 -->
+<section class="pdfpage" id="p3" data-n="3" data-ch="diff" data-tl="差多少：同一句話，三種指令">
+  <h1>同一句話，三種指令</h1>
+  <p class="lead">我們把同一句「幫我排這週的讀書計畫」配上三種指令，各請 Claude 回一次。回覆是模擬的，畫面是示意圖。</p>
+  <div class="c41-chats">
+    <figure class="pz-fig shot">
+      <img src="media/4-1/img/v2-chat-none.webp?v=2afc41d1" width="900" height="1170" alt="示意圖：沒寫指令時的回覆，開頭說還不知道你的科目、考試日期與每天可用時間，先給通用範本" loading="lazy">
+      <figcaption><span class="tag">① 沒寫</span>示意圖・模擬回覆</figcaption>
+    </figure>
+    <figure class="pz-fig shot">
+      <img src="media/4-1/img/v2-chat-vague.webp?v=32a21d8a" width="900" height="1170" alt="示意圖：指令寫「請回答得專業、詳細一點」時的回覆，列了六條排程原則，時間表假設平日每天 3 小時、週末每天 5 小時，科目寫科目 A、科目 B" loading="lazy">
+      <figcaption><span class="tag">② 空泛</span>示意圖・模擬回覆</figcaption>
+    </figure>
+    <figure class="pz-fig shot">
+      <img src="media/4-1/img/v2-chat-specific.webp?v=c5108e0e" width="900" height="1170" alt="示意圖：指令寫得具體時的回覆，第一行是結論：本週重心放資料庫與作業系統，下面的表格把資料庫、作業系統、統計學排進週一到週五 20:00–23:00 和週日下午，週六那列寫休息或補進度" loading="lazy">
+      <figcaption><span class="tag">③ 具體</span>示意圖・模擬回覆</figcaption>
+    </figure>
+  </div>
+  <p class="c41-hint">三張圖可以左右滑，點一下放大。</p>
+  <table class="pz-table c41-cmp">
+    <thead><tr><th></th><th>指令寫了什麼</th><th>Claude 怎麼回</th></tr></thead>
+    <tbody>
+      <tr><th>① 沒寫</th><td data-l="指令寫了什麼">（空白）</td><td data-l="Claude 怎麼回">通用範本，科目寫「科目 A」，自己假設上午到晚上都能讀，最後反問四題。</td></tr>
+      <tr><th>② 空泛</th><td data-l="指令寫了什麼">「請回答得專業、詳細一點。」</td><td data-l="Claude 怎麼回">一樣是「科目 A」範本、自己假設時間，反問五題；多了檢核清單，長度約第 1 次的 1.6 倍。</td></tr>
+      <tr><th>③ 具體</th><td data-l="指令寫了什麼">「我是資管系大三，這學期修資料庫、統計學、作業系統。平日晚上 8 點到 11 點有空，週末只有週日下午。回答用台灣繁體中文，先給結論，時間安排用表格，不要鼓勵的話。」（虛構的人）</td><td data-l="Claude 怎麼回">第一行就是「結論：本週重心放資料庫與作業系統」，三個科目排進平日 20:00–23:00 和週日下午，時間表用表格。</td></tr>
+    </tbody>
+  </table>
+  <h2>差在哪</h2>
+  <ol class="pz-ol c41-why">
+    <li><b>空泛版跟沒寫差不多，只是變長</b>「專業、詳細」讓它寫更多，計畫沒有更貼近你。形容詞換成具體做法才有用。</li>
+    <li><b>具體版直接用上你的資料</b>三個科目、空檔都排進去，先給結論，不再反問。</li>
+    <li><b>寫了也要看一眼</b>指令說週末只有週日下午，具體版的表格還是列了「週六｜休息或補進度」。回覆要對一下。</li>
+  </ol>
+  <div class="tuan-say">
+    <img class="tuan aya" src="media/4-1/img/aya_talk.webp?v=67c294ae" width="245" height="380" alt="Q 版阿ㄚ的半身像，正在說話">
+    <p class="note"><b>阿ㄚ：</b>把 Claude 當成很聰明、但第一天上班的新同事，它不知道你的習慣。</p>
+  </div>
+  <p class="pl-key"><span>這段重點</span>寫它猜不到的事，別寫形容詞；寫了要看一眼</p>
+</section>
+<!-- 主圖：範本框（可填空、可複製）；下面兩個例子也能一鍵複製 -->
+<section class="pdfpage" id="p4" data-n="4" data-ch="write" data-tl="怎麼寫：照四塊寫">
+  <h1>照四塊寫，把底線換掉就能用</h1>
+  <p class="lead">分成四塊寫：你的背景、常做的事、偏好的回答方式、不要的東西。</p>
+  <h2>三個寫法</h2>
+  <ol class="pz-ol c41-why">
+    <li><b>寫原因</b>說明為什麼要這樣，Claude 能自己推到類似的情況。</li>
+    <li><b>說要做什麼</b>只寫「不要」不夠，順便寫要改成什麼。</li>
+    <li><b>給例子</b>要固定格式或語氣，附幾個例子是最可靠的做法之一。</li>
+  </ol>
+  <div class="prompt c41-tpl"><span class="tag">範本</span>
+    <p>【我的背景】我是＿＿（學校科系／公司職位），主要在做＿＿。</p>
+    <p>【常做的事】我常請你幫忙＿＿、＿＿、＿＿。</p>
+    <p>【回答方式】用台灣繁體中文。先給＿＿（結論／步驟），＿＿（三點以上用條列／比較用表格），長度大約＿＿字。</p>
+    <p>【不要的東西】不要＿＿，因為＿＿；改成＿＿。</p>
+  </div>
+  <div class="prompt"><span class="tag">例子一：大學生（虛構）</span>
+    <p>【我的背景】我是外文系大二，在補習班當兼職助教。</p>
+    <p>【常做的事】我常請你幫忙改英文作文、整理課堂筆記、準備口說報告。</p>
+    <p>【回答方式】用台灣繁體中文。改作文時先列錯誤，再給改好的版本，錯誤用表格列出原句和改法。</p>
+    <p>【不要的東西】不要一次改寫整篇，因為我想看懂自己錯在哪；改成只改有錯的句子。</p>
+  </div>
+  <div class="prompt"><span class="tag">例子二：上班族（虛構）</span>
+    <p>【我的背景】我是食品公司的業務助理，負責整理報價和客戶回信。</p>
+    <p>【常做的事】我常請你幫忙寫回信、整理會議紀錄、比較廠商報價。</p>
+    <p>【回答方式】用台灣繁體中文。先給結論，比較用表格，回信草稿控制在 200 字內。</p>
+    <p>【不要的東西】不要用「親愛的客戶您好」這種開頭，因為客戶多半是老客戶；改成直接稱呼對方的姓加職稱。</p>
+  </div>
+  <p class="sum">寫完檢查一次：拿給不認識你的朋友看，他看不懂，Claude 也會看不懂。</p>
+  <p class="pl-key"><span>這段重點</span>背景、常做的事、回答方式、不要的東西，四塊寫完附原因</p>
+</section>
+<!-- 主圖：對照表（放哪裡、適合放什麼） -->
+<section class="pdfpage" id="p5" data-n="5" data-ch="where" data-tl="什麼該寫在這裡：每個對話都用得到的">
+  <h1>每個對話都用得到的，才寫這裡</h1>
+  <p class="lead">Claude 有好幾處能放長期用的說明。<span class="em">看它要套用的範圍，決定放哪裡。</span></p>
+  <table class="pz-table c41-where">
+    <thead><tr><th>放哪裡</th><th>適合放什麼</th></tr></thead>
+    <tbody>
+      <tr class="me"><th>個人化指令<small>這課</small></th><td>不管聊什麼都適用的背景和偏好，套用到所有對話。</td></tr>
+      <tr><th>Project 指令<small>4-3</small></th><td>只跟某個專案有關的背景與流程，只在那個專案裡有效。</td></tr>
+      <tr><th>記憶<small>4-2</small></th><td>Claude 從你的對話整理出來的內容，你可以看、改、刪；不是你在設定裡寫的那一段。</td></tr>
+      <tr><th>Skill<small><a href="4-4.html">4-4</a></small></th><td>某一種任務才用的做法，需要時才載入。</td></tr>
+    </tbody>
+  </table>
+  <p class="small">記憶也會記你的角色和溝通偏好，可能跟個人化指令重疊，4-2 會教怎麼看。</p>
+  <h2>三個提醒</h2>
+  <ul class="pz-ul c41-dot">
+    <li><b>越短越好</b>只留每次都用得到的，一次性的要求直接在對話裡講。</li>
+    <li><b>別互相矛盾</b>例如同時寫「越短越好」和「每題都詳細解釋」，Claude 可能兩條都做不好。</li>
+    <li><b>不寫敏感資料</b>密碼、身分證字號、病歷、信用卡號，我們建議都不要寫進去。</li>
+  </ul>
+  <p class="small">設定的「隱私權」頁有一個協助改進模型的開關（英文 Help Improve our AI models），若開著，送去改進模型的資料會含你的對話偏好，不想要就關掉。</p>
+  <div class="tuan-say">
+    <img class="tuan aya" src="media/4-1/img/aya_nod.webp?v=dc3d361f" width="237" height="380" alt="Q 版阿ㄚ的半身像，笑著點頭">
+    <p class="note"><b>阿ㄚ：</b>只跟一門課有關的東西，留給 4-3 的 Project 就好。</p>
+  </div>
+  <p class="pl-key"><span>這段重點</span>全部對話都用得到的才寫這裡，短、不矛盾、不放敏感資料</p>
+</section>
+<!-- 主圖：具體版模擬回覆（縮小）＋四步；測驗、下一課、下載、官方說明收合 -->
+<section class="pdfpage" id="p6" data-n="6" data-ch="end" data-tl="動手做與帶走：開新對話測一次">
+  <h1>寫好、存好、開新對話測一次</h1>
+  <p class="lead">寫完不要直接用，<span class="em">開一個新對話問一句，看它有沒有照做。</span></p>
+  <div class="c41-try">
+    <figure class="pz-fig shot">
+      <img src="media/4-1/img/v2-chat-specific.webp?v=c5108e0e" width="900" height="1170" alt="示意圖：照指令回答的樣子，第一行先給結論，時間表用表格" loading="lazy">
+      <figcaption><span class="tag">示意圖</span>模擬回覆</figcaption>
+    </figure>
+    <div>
+      <h2>動手做（四步）</h2>
+      <ol class="steps">
+        <li>照第 3 章的範本寫好你的四塊。</li>
+        <li>點左下角名字（或頭像）進設定，到「帳戶」頁（新版可能叫「您的 Claude」）的「給 Claude 的指示」，貼上、存起來。</li>
+        <li>開一個新對話，問一句你平常會問的話。</li>
+        <li>對照四塊逐項看：用語、格式、長度、不要的東西有沒有照做。沒照做就改寫那一條，再開新對話測。</li>
+      </ol>
+      <p class="small c41-off">不想用了：回到同一欄把內容清空、存起來。</p>
+    </div>
+  </div>
+  <h2>考考你</h2>
+  <div class="quiz">
+    <p>第 1 題：你每次開新對話都要重打「我是資管系大三、先給結論」。最可靠的做法是？</p>
+    <ol>
+      <li>寫進個人化指令</li>
+      <li>每次重打</li>
+      <li>等記憶記住</li>
+      <li>做成 Skill</li>
+    </ol>
+    <span class="ans">答案：A。個人化指令寫一次，所有對話都套用。</span>
+  </div>
+  <div class="quiz">
+    <p>第 2 題：哪一句最可能讓 Claude 照你的意思做？</p>
+    <ol>
+      <li>「專業一點」</li>
+      <li>「詳細一點」</li>
+      <li>「先給結論，三點以上用條列，200 字內」</li>
+      <li>「回答好一點」</li>
+    </ol>
+    <span class="ans">答案：C。寫出具體做法，比形容詞有用。</span>
+  </div>
+  <div class="quiz">
+    <p>第 3 題：下面哪一個不該寫進個人化指令？</p>
+    <ol>
+      <li>你的科系</li>
+      <li>偏好的回答格式</li>
+      <li>你的身分證字號</li>
+      <li>常做的事</li>
+    </ol>
+    <span class="ans">答案：C。密碼、身分證字號這類敏感資料，建議不要寫進去。</span>
+  </div>
+  <div class="next">
+    <div class="k">下一課</div>
+    <div class="t">4-2 記憶</div>
+    <p>個人化指令是你自己寫的，記憶是 Claude 從對話整理出來的。下一課看它記了什麼、怎麼改。</p>
+  </div>
+  <p class="dl-md"><a href="media/4-1/claude-personal-instructions.md" download="Claude個人化指令.md">下載這課 Markdown（.md）</a><span>給你的 AI 讀</span></p>
+  <details class="refs-box">
+    <summary>想看官方說明（4 篇）</summary>
+    <ul class="refs">
+      <li>Personalization（Instructions for Claude）｜<a href="https://support.claude.com/en/articles/10185728" target="_blank" rel="noopener">support.claude.com/en/articles/10185728</a></li>
+      <li>Incognito chats｜<a href="https://support.claude.com/en/articles/12260368" target="_blank" rel="noopener">support.claude.com/en/articles/12260368</a></li>
+      <li>Prompting best practices｜<a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" target="_blank" rel="noopener">platform.claude.com/docs/…/claude-prompting-best-practices</a></li>
+      <li>Is my data used for model training｜<a href="https://privacy.claude.com/en/articles/10023580" target="_blank" rel="noopener">privacy.claude.com/en/articles/10023580</a></li>
+    </ul>
+  </details>
+  <p class="pl-key"><span>這段重點</span>寫好、存好，開新對話測一次</p>
+</section>
+  </main>
+  </div>
+</div>
+<script>window.PDFLESSON = {"id": "4-1", "title": "個人化指令：設定你的背景與偏好", "pdf": "media/4-1/claude-personal-instructions.pdf", "pdfName": "Claude個人化指令.pdf", "chapters": [{"k": "what", "t": "它是什麼", "d": "省掉每次重講、在哪裡設、會用在哪裡"}, {"k": "diff", "t": "差多少", "d": "同一句話、三種指令的模擬對照"}, {"k": "write", "t": "怎麼寫", "d": "四塊範本、三個寫法、兩個例子"}, {"k": "where", "t": "什麼該寫在這裡", "d": "跟 Project、記憶、Skill 的分工；三個提醒"}, {"k": "end", "t": "動手做與帶走", "d": "四步、測驗、下一課"}], "built": "2026-12-31", "draft": false}</script>
+<script src="../pixel.js?v=6810b486"></script>
+<script src="roadmap8.js?v=60819700"></script>
+<script src="glossary.js?v=329a95bc"></script>
+<script src="pdf-chapter-core.js?v=87d9bc82"></script>
+<script src="pdf-chapter.js?v=6efd04f5"></script>
+<footer style="margin:0;padding:20px 16px 28px;text-align:center;opacity:.72;font:12.5px/1.6 PingFang TC,Microsoft JhengHei,Noto Sans TC,sans-serif">Paradigm 獨立製作，與 Anthropic 無關。</footer>
+</body>
+</html>

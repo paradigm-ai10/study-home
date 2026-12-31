@@ -856,7 +856,7 @@
   }
   const withMap = () => { placeAt(window.PD_PROGRESS); paintNeed(); paintNext(); paintOther(); paintQuizEnd(); if (foe) { foe.start(); foe.paint() } }
   const need = (f, then) => { const s = document.createElement('script'); s.src = f; s.onload = then; s.onerror = () => { placeAt(null); foe && foe.quit() }; document.head.append(s) }   // 載不到：頁首寫「學習地圖」，小怪不出現
-  need('../mindmap/map-data.js?v=355c20ca', () => need('../mindmap/progress.js?v=ed50d521', withMap))
+  need('../mindmap/map-data.js?v=3d55e5a0', () => need('../mindmap/progress.js?v=ed50d521', withMap))
   addEventListener('pageshow', e => { if (e.persisted) withMap() }); addEventListener('storage', withMap)   // 從下一課按上一頁回來、別的分頁過了一課：重算一次
 
   // 最後一頁：完成、下載

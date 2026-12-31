@@ -166,15 +166,15 @@
     <p class="foot">想照順序學，可以看<a href="../crab/rooms/f4/index.html#map">學習地圖</a>；有想學但這裡沒有的主題，<a href="../ask/index.html">寫信告訴我們</a>。</p>
   </main>
 </div>
-<script src="../roadmap8.js?v=5da74d06"></script>
-<script src="../mindmap/map-data.js?v=355c20ca"></script>
+<script src="../roadmap8.js?v=c9cde5f5"></script>
+<script src="../mindmap/map-data.js?v=3d55e5a0"></script>
 <script src="../mindmap/progress.js?v=ed50d521"></script>
 <script>
 const $ = s => document.querySelector(s)
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
 const R = window.ROADMAP8 || { stages: [], roles: [] }
 const okUrl = u => /^https?:\/\//.test(u || '')
-fetch('../site.json?v=048f7326').then(r => r.json()).then(draw).catch(() => { $('#lead').textContent = '課程清單暫時讀不到，重新整理再試一次。' })
+fetch('../site.json?v=364db966').then(r => r.json()).then(draw).catch(() => { $('#lead').textContent = '課程清單暫時讀不到，重新整理再試一次。' })
 
 // 先修（2026-12-27）：哪幾課寫在 上線/先修.json，這裡讀 mindmap/progress.js 整理好的
 const pre = id => {
