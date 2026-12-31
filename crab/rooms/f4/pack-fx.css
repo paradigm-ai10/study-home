@@ -6,7 +6,7 @@ html.pk-on .pk-canvas { display: block; }
 
 /* the page as a thing that can fall: the cream moves to a sheet behind the content, and behind the sheet is the desk at night */
 .pk-sheet { position: fixed; inset: -14vh -14vw; z-index: -1; display: none; background: #FFF4E0; box-shadow: 0 -18px 60px rgba(10, 6, 24, .55); will-change: transform; }
-html.pk-on { overflow: hidden; background: #120e22 url("img/desk-empty.webp?v=8ab38dc8") 50% 50% / cover no-repeat fixed; }
+html.pk-on { overflow: hidden; background: #120e22 url("img/desk-empty.webp?v=f4f77184") 50% 50% / cover no-repeat fixed; }
 html.pk-on body { background: transparent; }
 html.pk-on .pk-sheet { display: block; }
 html.pk-night main { will-change: transform; }

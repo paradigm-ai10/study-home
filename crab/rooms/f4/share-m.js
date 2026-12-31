@@ -24,7 +24,7 @@ const close = (focus) => { if (sheet.hidden) return; sheet.hidden = true; btn.se
 async function open() {
   sheet.hidden = false; btn.setAttribute('aria-expanded', 'true'); document.documentElement.classList.add('has-share');
   try {
-    pics = pics || await Promise.all(['img/share-magazine.webp?v=0ac1ec3d', 'img/share-pass.webp?v=7706420b', 'img/share-back.webp?v=ead1b605'].map((s) => img(s)));
+    pics = pics || await Promise.all(['img/share-magazine.webp?v=600df4e8', 'img/share-pass.webp?v=c6a77080', 'img/share-back.webp?v=0f1d7bd8'].map((s) => img(s)));
     try { await document.fonts.load('40px Huninn'); await document.fonts.load('600 46px Outfit'); await document.fonts.load('500 32px Outfit'); } catch (e) { /* the fallback font will do */ }
     const st = stats(), [mag, pass, back] = pics;
     for (const [id] of STYLES) {

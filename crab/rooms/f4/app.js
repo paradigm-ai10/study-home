@@ -391,7 +391,7 @@
     });
   });
   if (SIMPLE) {                                       // the plain version: no desk to load; only fetch its picture ahead, so the switch flies into it
-    const warm = () => { const i = new Image(); i.decoding = 'async'; i.src = 'poster.webp?v=15c0f08a'; };
+    const warm = () => { const i = new Image(); i.decoding = 'async'; i.src = 'poster.webp?v=caa8e47a'; };
     const idle0 = (fn) => (window.requestIdleCallback ? requestIdleCallback(fn, { timeout: 4000 }) : setTimeout(fn, 1500));
     if (document.readyState === 'complete') idle0(warm); else window.addEventListener('load', () => idle0(warm));
     return;
@@ -444,7 +444,7 @@
     if (deskAt) return;
     if (deskHolds.size) { deskAsked = true; return; }
     deskAt = performance.now();
-    import('./study.js?v=cb70907e').catch((e) => { console.info('[f4] staying on the poster:', e && e.message); html.classList.add('is-poster'); });
+    import('./study.js?v=0dbcdb11').catch((e) => { console.info('[f4] staying on the poster:', e && e.message); html.classList.add('is-poster'); });
   }
   const idle = (fn) => (window.requestIdleCallback ? requestIdleCallback(fn, { timeout: 1500 }) : setTimeout(fn, 250));
   if (html.dataset.arrive === 'pack') load3D();        // came with the crab's bundle (pack-fx.js): the desk is wanted now, the crab is in the air

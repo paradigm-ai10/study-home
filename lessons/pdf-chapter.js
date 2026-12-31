@@ -744,7 +744,7 @@
     const start = () => {
       if (asked || !window.PD_PROGRESS || !FL || !FL.visible(quizzes[0])) return
       asked = true; const kind = PD_PROGRESS.foe(ID); if (!kind) return quit()
-      const s = document.createElement('script'); s.src = '../crab/rooms/f4/map/game/art.js?v=49f25cf1'; s.onerror = quit
+      const s = document.createElement('script'); s.src = '../crab/rooms/f4/map/game/art.js?v=05798059'; s.onerror = quit
       s.onload = () => {
         const A = window.ART, vars = { '--p-st': 'node-on', '--p-fl': 'node-done', '--p-mi': kind + '-idle', '--p-md': kind + '-down' }
         Promise.all(Object.entries(vars).map(([k, n]) => new Promise((yes, no) => {

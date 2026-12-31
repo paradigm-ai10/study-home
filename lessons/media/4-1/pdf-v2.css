@@ -1,6 +1,6 @@
 /* 4-1 草稿 v2（draft-4-1-v2.html）的樣式，2026-12-15。前 652 行是 media/7-1/pdf.css 拿掉 7-1 那段的複本（裡面又是 PDF/style.css 產生的底＋1-1、1-5、12-3 的段落）；接著是 12-3 的 v2b 字級階層；最後是 4-1 自己的（class 前綴 c41-）。Thomas 的舊稿用 pdf.css，這份不動它。 */
 /* 由 PDF/style.css 產生（tools/from_pdf.py），不要手改。全部只作用在 .pdfdoc 裡。 */
-@font-face { font-family: "Huninn"; src: url("../1-1/fonts/huninn.ttf?v=1642b2de"); ; font-display: swap; }
+@font-face { font-family: "Huninn"; src: url("../1-1/fonts/huninn.ttf?v=c1fcc0d4"); ; font-display: swap; }
 @font-face { font-family: "Outfit"; src: url("../1-1/fonts/Outfit-Regular.ttf?v=eb1e9afc"); font-weight: 400; ; font-display: swap; }
 @font-face { font-family: "Outfit"; src: url("../1-1/fonts/Outfit-Medium.ttf?v=1db29156"); font-weight: 500; ; font-display: swap; }
 @font-face { font-family: "Outfit"; src: url("../1-1/fonts/Outfit-Bold.ttf?v=7487469c"); font-weight: 700; ; font-display: swap; }

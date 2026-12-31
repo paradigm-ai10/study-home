@@ -19,7 +19,7 @@ html[data-mapmode="s"] .mv { display: none !important; }
   box-shadow: 0 34px 70px -18px rgba(6, 3, 14, .85), 0 6px 18px rgba(6, 3, 14, .4); }
 
 .ms-paper { position: absolute; inset: 0; background: #B39A63; overflow: hidden; will-change: clip-path; }   /* 兩端露出來的是絹布 */
-.ms-paper iframe { position: absolute; border: 0; display: block; background: #2F6A6B; opacity: 0; }   /* 位置和大小由 fitFrame() 定：兩端絹布中間整片都是地圖 */
+.ms-paper iframe { position: absolute; border: 0; display: block; background: #CFE0E6; opacity: 0; }   /* 位置和大小由 fitFrame() 定：兩端絹布中間整片都是地圖 */
 .ms.is-lit .ms-paper iframe { opacity: 1; }
 
 /* rods and rolls: a transparent canvas the size of the window, over the paper; it never takes the pointer */
@@ -54,18 +54,22 @@ html[data-mapmode="s"].is-3d.has-map .view::after { opacity: 0; }
   .ms.is-held .ms-scroll, .ms.is-gl .ms-gl { animation: ms-fade 200ms ease-out; }   /* no travel, but not a hard cut either */
 }
 
-/* ---------- 浮在地圖上的三顆鈕（map-chrome.js；首頁捲軸和 ../map.html 共用）：跟地圖裡的「課程清單」同一塊深色木牌（game/map.css 的 .bar > button），圖由地圖裁好送來 ---------- */
+/* ---------- 浮在地圖上的三顆鈕（map-chrome.js；首頁捲軸和 ../map.html 共用）：跟地圖裡的「課程清單」同一塊淺木牌（game/map.css 的 .bar > button），圖由地圖裁好送來 ---------- */
 .mc, .pd-acct--float { --px: clamp(1px, min(100vw / 1440, 100vh / 810), 1.8px); }   /* 大螢幕等比放大，跟 game/map.css 的 --px 同一條公式 */
 .mc { left: 14px; right: 14px; bottom: 12px; max-width: none; pointer-events: none; font-family: Huninn, "Noto Sans TC", "PingFang TC", system-ui, sans-serif; }
-.mc button { pointer-events: auto; height: calc(46 * var(--px)); padding: 0 calc(24 * var(--px)) calc(2 * var(--px)); font-size: calc(17 * var(--px)); color: #FFEFC9; text-shadow: 0 1px 2px rgba(25, 10, 0, .9); background: linear-gradient(#8A5A38, #6B4022); border: 2px solid #4A2A14; border-radius: 10px; }
-.mc.wood button { --plank: var(--plank-ui, var(--plank-off)); --pc: #854314; border: 2px solid transparent; border-image: var(--plank) 30% 15% fill / calc(15 * var(--px)) calc(26 * var(--px)) stretch; background: linear-gradient(var(--pc), var(--pc)) center/calc(100% - 24px) calc(100% - 10px) no-repeat border-box; filter: drop-shadow(0 4px 2px rgba(40, 20, 8, .42)); }
-.mc button:hover { background: linear-gradient(#9C6A46, #7A4C2A); } .mc.wood button:hover { background: linear-gradient(var(--pc), var(--pc)) center/calc(100% - 24px) calc(100% - 10px) no-repeat border-box; filter: drop-shadow(0 4px 2px rgba(40, 20, 8, .42)) brightness(1.08); }
+.mc button { pointer-events: auto; height: calc(46 * var(--px)); padding: 0 calc(24 * var(--px)) calc(2 * var(--px)); font-size: calc(17 * var(--px)); color: #3A210C; text-shadow: 0 1px 0 rgba(255, 246, 224, .7); background: linear-gradient(#F0D9B4, #E2C08F); border: 2px solid #A98256; border-radius: 10px; }
+.mc.wood button { --plank: var(--plank-ui, var(--plank-off)); --pc: #E6C79A; border: 2px solid transparent; border-image: var(--plank) 30% 15% fill / calc(15 * var(--px)) calc(26 * var(--px)) stretch; background: linear-gradient(var(--pc), var(--pc)) center/calc(100% - 24px) calc(100% - 10px) no-repeat border-box; filter: drop-shadow(0 3px 2px rgba(60, 40, 20, .28)); }
+.mc button:hover { background: linear-gradient(#F6E3C4, #E9CB9E); } .mc.wood button:hover { background: linear-gradient(var(--pc), var(--pc)) center/calc(100% - 24px) calc(100% - 10px) no-repeat border-box; filter: drop-shadow(0 3px 2px rgba(60, 40, 20, .28)) brightness(1.06); }
 .mc button:focus-visible { outline: 3px solid #FFD45C; outline-offset: 3px; border-radius: 8px; box-shadow: 0 0 0 3px rgba(43, 25, 5, .85); }
-.mc .mc-live b { color: #FFC861; margin-left: 8px; }
+.mc .mc-live b { color: #9C1B4B; margin-left: 8px; }
 .mc .mc-live[aria-pressed="true"] { color: #3A210C; text-shadow: 0 1px 0 rgba(255, 228, 165, .6); background: linear-gradient(#FFD45C, #EFB02C); } .mc .mc-live[aria-pressed="true"] b { color: #8E2413; } .mc.wood .mc-live[aria-pressed="true"] { --plank: var(--plank-on); --pc: #FFCE26; }
+/* ../map.html 右上角的登入鈕也是同一塊木牌（樣式寫在那一頁，這裡只換成淺木配深字）；地圖還沒載好時底下先露出海的淡色 */
+#host { background: #CFE0E6; }
+html .pd-acct--float .pd-acct-btn:not(.pd-acct-team) .pd-acct-chip { --pc: #E6C79A; color: #3A210C; text-shadow: 0 1px 0 rgba(255, 246, 224, .7); } html:not(.map-wood) .pd-acct--float .pd-acct-btn:not(.pd-acct-team) .pd-acct-chip { background: linear-gradient(#F0D9B4, #E2C08F); border-color: #A98256; }
 .mc button.under, .mc.in-land button { visibility: hidden; }   /* 清單或卡片壓在上面、或走進一塊地（裡面有「回大地圖」和「課程清單」）：先收起來 */
 .mc .mc-prog { position: absolute; right: 0; bottom: 0; height: calc(56 * var(--px)); max-width: min(24vw, calc(360 * var(--px))); flex-direction: column; justify-content: center; gap: 4px; }
 .mc .mc-prog[hidden] { display: none; }
+.mc .mc-prog, .mc.wood .mc-prog, .mc .mc-prog:hover, .mc.wood .mc-prog:hover { background: #D6336C; border: 2.5px solid #FFF; border-image: none; border-radius: 16px; color: #FFF; text-shadow: none; }   /* 接著上哪一課：全頁唯一的粉色鈕，跟地圖上的路同一個顏色 */
 .mc .mc-prog b { max-width: 100%; line-height: 1.15; text-overflow: clip; }
 .mc.has-panel .mc-prog { visibility: hidden; }   /* 走進某塊地、開著清單時不擋路；用 visibility，首頁 app.js 的「看建議路線」還按得到 */
 @media (max-width: 1100px) { .mc .mc-prog { position: static; flex: 0 1 auto; max-width: 380px; } }   /* 平板：接在兩顆鈕後面 */
