@@ -10,9 +10,9 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone as cloneSkinned } from 'three/addons/utils/SkeletonUtils.js';
-import { sources, markVisit } from './coins.js?v=35974e47';
-import { mountJournal } from './journal.js?v=cbd3fe5d';
-import { SHARE, STYLES, stats, compose, shareText as shareTextOf, fileOf, CAN_SHARE, download } from './share-card.js?v=54b0ac9d';
+import { sources, markVisit } from './coins.js?v=52202f3e';
+import { mountJournal } from './journal.js?v=f8d5a792';
+import { SHARE, STYLES, stats, compose, shareText as shareTextOf, fileOf, CAN_SHARE, download } from './share-card.js?v=c1d967da';
 
 const html = document.documentElement;
 const Q = new URLSearchParams(location.search);
@@ -78,10 +78,12 @@ async function main() {
   Object.keys(mine.placed).forEach((slot) => { if (!cat.slots[slot] || !mine.owned.includes(mine.placed[slot])) delete mine.placed[slot]; });
 
   /* tokens: only lessons finished on a lesson page count (pd-done), not the ones ticked as "already know" in 程度評估 */
-  const lessonsDone = () => { let d = []; try { d = JSON.parse(localStorage.getItem('pd-done') || '[]'); } catch (e) { d = []; } return new Set(d.filter((id) => !F4 || !F4.byId || F4.byId[id])).size; };
+  /* 紀錄裡的名字（存檔名）→ 那一課現在的課號；站上沒有這一課是 null。只認正式的存檔名，更早以前的課號不算（伺服器也不收） */
+  const atNow = (n) => { const P = window.PD_PROGRESS; if (!F4 || !F4.byId || !P) return n; const l = P.from(n); return l && F4.byId[l.id] && P.key(l.id) === n ? l.id : null; };
+  const lessonsDone = () => { let d = []; try { d = JSON.parse(localStorage.getItem('pd-done') || '[]'); } catch (e) { d = []; } return new Set(d.filter((n) => atNow(n))).size; };
   /* 2026-11-23：代幣的來源改由 coins.js 一筆一筆列出來（完成一課、測驗全對、讀完一章、60 秒體驗、連續回來） */
   markVisit(KEEP);
-  const allSources = () => sources(cat.currency, { has: (id) => !F4 || !F4.byId || !!F4.byId[id], firstTask: !!(F4 && F4.state.done && F4.state.done.t1), keep: KEEP });
+  const allSources = () => sources(cat.currency, { at: atNow, firstTask: !!(F4 && F4.state.done && F4.state.done.t1), keep: KEEP });
   /* 帳號（2026-11-24）：下面四行外面多包一層：訪客不發幣；登入時只發伺服器收下的（acctUnpaid），花掉的和餘額看伺服器（帳號（2026-11-30）：'off' 跟訪客一樣不發幣，9999 拿掉了） */
   const unpaid = () => (acct() !== 'in' || !acctReady ? [] : acctUnpaid());   // 帳號（2026-11-30）
   const earned = () => (acct() === 'in' ? +((window.PD_ACCOUNT.coins || {}).earned) || 0 /* 帳號（2026-11-28）：登入時用伺服器收下的總數，伺服器不收的不算 */ : allSources().reduce((n, x) => n + x.n, 0));   // 帳號（2026-11-30）
@@ -768,13 +770,14 @@ async function main() {
   }, 1200);
 
   /* ------------------------------------------------------------------ 課程紀念品（2026-11-23）：每完成一課送一件買不到的小東西，擺在桌子右前方的展示台上
-     資料在 catalog.json 的 keepshelf（展示台）和 keeps（一課一件：lesson 課號、seat 第幾格、ready 模型做好了沒）。
+     資料在 catalog.json 的 keepshelf（展示台）和 keeps（一課一件：lesson 存檔名、seat 第幾格、ready 模型做好了沒）。
      有沒有拿到只看 pd-done（帳號（2026-11-30）：開發者模式拿掉了；本機網址加 ?keeps 才是做好的都算拿到）。mine.kept ＝ 螃蟹已經親手放上去的；新拿到的那件回首頁時由螃蟹放。
      圖鑑在佈置模式的「紀念品」分頁：沒拿到的是剪影，寫完成哪一課可得。 */
   const keeps = cat.keeps || [], KS = cat.keepshelf;
   let keepRoot = null; const seatAt = {};
   const finished = () => { let d = []; try { d = JSON.parse(localStorage.getItem('pd-done') || '[]'); } catch (e) { d = []; } return new Set(d); };
   const KEEPS_ALL = DEV && Q.has('keeps');             // 只在自己電腦上：網址加 ?keeps 可以看全部紀念品
+  const noOf = (k) => atNow(k.lesson) || k.lesson;     // catalog.json 的 lesson 是存檔名，畫面上寫現在的課號
   const hasKeep = (k, fin = finished()) => !!k.ready && (KEEPS_ALL || fin.has(k.lesson));   // 帳號（2026-11-30）：紀念品只看有沒有完成那一課（Thomas 2026-11-29）；開發者模式已經拿掉；全部都給只有本機的 ?keeps，別加線上也算數的開關
   const keepItem = (k) => ({ ...k, slot: 'keep' });
   async function seatKeep(k) {                           // on its seat, no ceremony
@@ -787,7 +790,7 @@ async function main() {
     mine.kept.push(k.id); save();
     const e = await seatKeep(k); if (!e) { paying = false; S.busy = false; return; }
     const root = e.root, P = root.position.clone(), W = keepRoot.localToWorld(P.clone()); e.flying = true;
-    tell(`完成 ${k.lesson} 的紀念品：${k.name}。放在${KS.label}上了。`);
+    tell(`完成 ${noOf(k)} 的紀念品：${k.name}。放在${KS.label}上了。`);
     if (!REDUCED) {
       html.classList.add('is-decor-show'); showing = true;
       camTo(new V3(crabRoot.position.x + 0.1, 1.85, crabRoot.position.z + 0.2), 0.6); f2.play('parcel_wiggle', { force: true }); await wait(0.45);
@@ -805,7 +808,7 @@ async function main() {
     }
     root.position.copy(P); root.scale.setScalar(1); root.rotation.set(0, 0, 0); e.flying = false; e.bornAt = now();
     if (decorating) camTo(...DECOR_CAM); else camHome();
-    f2.say(`這是 ${k.lesson} 的紀念品：${k.name}。${k.line || ''}`, { hold: 4.6 });
+    f2.say(`這是 ${noOf(k)} 的紀念品：${k.name}。${k.line || ''}`, { hold: 4.6 });
     S.busy = decorating; paying = false; skip = false; drawKeeps();
   }
   if (KS) loader.loadAsync('decor/' + KS.file).then(async (g) => {
@@ -835,10 +838,10 @@ async function main() {
     keeps.forEach((k) => {
       let li = keepShelf.querySelector(`li[data-id="${k.id}"]`);
       if (!li) { li = document.createElement('li'); li.dataset.id = k.id; li.style.setProperty('--i', Math.min(7, keepShelf.children.length)); li.innerHTML = `<div class="pic">${k.ready ? '<canvas width="368" height="288"></canvas>' : '<span>製作中</span>'}</div><h3></h3><p></p>`; keepShelf.appendChild(li); }
-      const own = hasKeep(k, fin), href = F4 && F4.lessonHref ? F4.lessonHref(k.lesson) : null;
+      const own = hasKeep(k, fin), href = F4 && F4.lessonHref && atNow(k.lesson) ? F4.lessonHref(atNow(k.lesson)) : null;
       li.className = own ? 'kept' : k.ready ? 'locked' : 'locked soon';
       li.querySelector('h3').textContent = k.name;
-      li.querySelector('p').innerHTML = own ? `${k.lesson} 的紀念品${k.blurb ? '・' + k.blurb : ''}` : `完成 ${k.lesson} 可得${href ? `　<a href="${href}">去上課</a>` : ''}`;
+      li.querySelector('p').innerHTML = own ? `${noOf(k)} 的紀念品${k.blurb ? '・' + k.blurb : ''}` : `完成 ${noOf(k)} 可得${href ? `　<a href="${href}">去上課</a>` : ''}`;
     });
   }
   async function keepPictures() {

@@ -62,7 +62,7 @@
   let switched = false;                    // you came here from the other version a moment ago
   // 哪些課過關了、下一課是哪一課、測過程度了沒：規則都在 mindmap/progress.js，學習地圖、課程頁、分享卡用的是同一份
   const PROG = window.PD_PROGRESS;
-  const newId = (id) => { const l = PROG.lesson(id); return l && byId[l.id] ? l.id : null; };   // an older id is read as the lesson it became; not open yet: null
+  const newId = (n) => { const l = PROG.from(n); return l && byId[l.id] ? l.id : null; };   // 紀錄裡的名字（存檔名）→ 現在的課號；還沒開的是 null
   const tidy = (s) => ({
     self: [...new Set((Array.isArray(s.self) ? s.self : Array.isArray(s.known) ? s.known : []).map(newId).filter(Boolean))],   // older saves had only 'known': keep it as what you ticked
     known: [], done: s.done || {}, log: Array.isArray(s.log) ? s.log : [],
@@ -76,7 +76,9 @@
     return { ...tidy(s), visits: (s.visits || 0) + 1 };
   }
   const state = load();
-  PROG.use((r) => (FRESH ? { f4: state } : { ...r, f4: state }));
+  // 這一頁手上的（state）都是現在的課號；寫出去、交給 progress.js 算的換回存檔名，課號以後改了紀錄才不會跑到別課（規則在 progress.js 的 from、key）
+  const record = () => ({ ...state, self: state.self.map(PROG.key), known: state.known.map(PROG.key), start: state.start && PROG.key(state.start) });
+  PROG.use((r) => (FRESH ? { f4: record() } : { ...r, f4: record() }));
   if (!FRESH) try { const d = JSON.parse(localStorage.getItem('pd-done') || '[]'), keep = d.filter((id) => !/^L\d+-\d+$/.test(id)); if (keep.length !== d.length) localStorage.setItem('pd-done', JSON.stringify(keep)); } catch (e) { /* private mode */ }   // lessons from map v7 (L0-01 …) are gone: clear them out of the shared record too
   // state.known＝會了的課：程度評估勾的、按過「完成本課」的、課後測驗全對的。真的過關的是 F4.beat（不含評估勾的），「過關」和旗子看那個。代幣另外算，不看這裡。
   // One way only: what you tick in 程度評估 stays in this page's own record and is not written into pd-done.
@@ -84,7 +86,7 @@
   function mergeDone() { const p = PROG.now(), was = seen; seen = JSON.stringify(p); state.known = p.pass; return seen !== was; }
   mergeDone();
   let kept = null; try { kept = localStorage.getItem(KEY); } catch (e) { /* private mode */ }   // 這一頁最後讀到或寫出去的那一份
-  const save = () => { if (FRESH) return; try { const t = JSON.stringify(state); localStorage.setItem(KEY, t); kept = t; } catch (e) { /* private mode */ } };
+  const save = () => { if (FRESH) return; try { const t = JSON.stringify(record()); localStorage.setItem(KEY, t); kept = t; } catch (e) { /* private mode */ } };
   // 程度測驗頁、別的分頁、登入登出都會改存著的那一份：跟這一頁手上的不同就整份讀回來，免得下次一存又把舊的蓋回去。visits 是這一頁自己數的，不動
   function pull() {
     let t = null, s = null; try { t = FRESH ? null : localStorage.getItem(KEY); s = t !== null && t !== kept && JSON.parse(t); } catch (e) { /* private mode */ }
@@ -215,8 +217,9 @@
   const P = { step: 0, level: null, goal: null, checks: {} };
   const LEVELS = ['尚未使用', '偶爾使用', '經常使用'];
   const GOALS = ['Prompt 撰寫', '檔案問答與研究', '個人化指令與 Skills', '排程與自動化'];
-  const GOAL_START = { 'Prompt 撰寫': '2-1', '檔案問答與研究': '3-1', '個人化指令與 Skills': '4-1', '排程與自動化': '6-3' };
-  const SKILLS = [['1-1', '已有 Claude 帳號並完成過任務'], ['2-1', '用 Prompt 四要素描述需求'], ['3-1', '讓 Claude 只根據上傳檔案回答'], ['4-1', '設定過個人化指令'], ['4-4', '使用過內建 Skill']];
+  const at = (n) => (PROG.from(n) || {}).id || '';   // 下面寫死的是存檔名（2027-01-01 的課號），用的時候換成現在的課號；那一課不見了是空的
+  const GOAL_START = { 'Prompt 撰寫': at('2-1'), '檔案問答與研究': at('3-1'), '個人化指令與 Skills': at('4-1'), '排程與自動化': at('6-3') };
+  const SKILLS = [['1-1', '已有 Claude 帳號並完成過任務'], ['2-1', '用 Prompt 四要素描述需求'], ['3-1', '讓 Claude 只根據上傳檔案回答'], ['4-1', '設定過個人化指令'], ['4-4', '使用過內建 Skill']].map(([n, t]) => [at(n), t]).filter(([id]) => id);
   // map v8.5 (2026-11-13; only lessons with a page are recommended): never used → 1-1; used a few times → 1-4; uses it a lot → by what they want to learn (2-1 / 3-1 / 4-1 / 6-3; map v8.1, 6-3 was 5-5 in v8.0).
   // The whole table, for checking: 首頁資料夾的 程度評估對應表.md
   // What they tick in question 3 counts as learned; if the start is one of those, move on to the next lesson not learned.
@@ -232,10 +235,10 @@
   }
   function recommend(level, goal, checks) {
     const known = SKILLS.map(([id]) => id).filter((id) => checks[id] && byId[id]);
-    if (level >= 1 && byId['1-1'] && !known.includes('1-1')) known.push('1-1');   // only once 1-1 has a page: a lesson that is not open is never counted as learned
+    if (level >= 1 && byId[at('1-1')] && !known.includes(at('1-1'))) known.push(at('1-1'));   // only once 1-1 has a page: a lesson that is not open is never counted as learned
     const done = state.known.filter((id) => !state.self.includes(id));   // finished on the lesson pages
     const all = [...new Set(known.concat(done))];
-    let start = level === 0 ? '1-1' : level === 1 ? '1-5' : GOAL_START[goal] || '2-1';
+    let start = level === 0 ? at('1-1') : level === 1 ? at('1-5') : GOAL_START[goal] || at('2-1');
     if (all.includes(start)) {
       const i = LESSONS.findIndex((l) => l.id === start);
       const after = LESSONS.slice(i + 1).concat(LESSONS.slice(0, i)).find((l) => !all.includes(l.id));
@@ -381,7 +384,7 @@
     a.href = a.getAttribute('href').split('?')[0] + (qs ? '?' + qs : '');
     a.addEventListener('click', () => {
       try { if (!Q.has('fresh') || Q.has('keep')) localStorage.setItem(VIEW_KEY, to); } catch (e) { /* private mode */ }
-      try { sessionStorage.setItem(CARRY, JSON.stringify(state)); } catch (e) { /* then the stored copy will have to do */ }
+      try { sessionStorage.setItem(CARRY, JSON.stringify(record())); } catch (e) { /* then the stored copy will have to do */ }
       // the move between the two pages (switch-fx.js / .css): only this click plays it; on the plain page it starts from the little desk photo
       try {
         const ph = document.getElementById('desk-photo'); const r = ph ? ph.getBoundingClientRect() : null;

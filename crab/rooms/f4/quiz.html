@@ -338,7 +338,7 @@
 <script src="../../routes.js?v=659fb769"></script>
 <script src="../../../roadmap8.js?v=c9cde5f5"></script>
 <script src="../../../mindmap/map-data.js?v=3d55e5a0"></script>
-<script src="../../../mindmap/progress.js?v=ed50d521"></script>
+<script src="../../../mindmap/progress.js?v=0d428136"></script>
 <script>
 (() => {
   /* ---------------------------------------------------------------- 題目 v9（2026-12-22 Thomas 定的新做法，實驗中）。說明與原型：工作流/程度測驗實驗/新做法/plan.py。
@@ -396,6 +396,11 @@
   const title = {}; if (M8) M8.topics.forEach((t) => (t.all || []).forEach(([id, ti]) => { title[id] = ti; }));
   const open = (id) => !!PAGES[id];
   const PROG = window.PD_PROGRESS, nameOf = (id) => PROG.lesson(id).name;   // 短課名、哪些課過關了：跟地圖、首頁同一份（mindmap/progress.js）
+  // DIMS、GOALS、BACKUP、REPORT.can 寫死的是存檔名（2027-01-01 的課號）：換成現在的課號，已經沒有的課拿掉。存結果時再換回存檔名（progress.js 的 from、key）
+  const cur = (a) => a.map((n) => (PROG.from(n) || {}).id).filter(Boolean);
+  DIMS.forEach((x) => { x.lesson = cur([x.lesson])[0]; if (x.only) x.only = cur(x.only); });
+  Object.values(GOALS).forEach((g) => ['pre', 'plus'].forEach((k) => { if (g[k]) g[k] = cur(g[k]); }));
+  BACKUP.splice(0, BACKUP.length, ...cur(BACKUP));
   const read = (k) => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const $ = (s) => document.querySelector(s);
@@ -600,24 +605,24 @@
     const sum = DIMS.reduce((t, x) => t + (ans[x.item] || 1) - 1, 0), base = CUTS.filter((c) => sum >= c).length, level = base, adj = 0;
     // 以前程度評估勾的不算（這次會重勾），只看按過「完成本課」和測驗全對的
     const beat = store ? PROG.now({ done: read('pd-done'), quiz: read('pd-quiz') }).beat : [];
-    const had = new Set(beat.filter((id) => !was || !was.plan.includes(id)));   // 那時候排進課表的，後來過關了也留著，才是同一份
+    const had = new Set(beat.filter((id) => !was || !was.plan.includes(PROG.key(id))));   // 那時候排進課表的，後來過關了也留著，才是同一份
     const plan = timetable(had), planOpen = plan.filter(([id]) => open(id)), whyOf = Object.fromEntries(plan.map(([id, w]) => [id, w]));
     const route = planOpen.slice(0, 3).map(([id]) => id), start = route[0] || null, from = start && planOpen[0][2];   // start 是 null＝能上的課都過了
     const known = [...new Set(DIMS.filter(knows).flatMap(lessonsOf))].filter((id) => open(id) && !route.includes(id));
     const pc = DIMS.map((d) => Math.round(((ans[d.item] || 1) - 1) / 4 * 100)), total = sum;
     if (store && !was) try {
       const s = JSON.parse(localStorage.getItem(KEY) || '{}') || {};
-      s.self = known; s.start = start; s.level = level; s.goal = null;
+      s.self = known.map(PROG.key); s.start = start && PROG.key(start); s.level = level; s.goal = null;
       s.done = s.done || {}; const first = !s.done.t1; s.done.t1 = s.done.t1 || Date.now();
       s.log = Array.isArray(s.log) ? s.log : []; if (first) s.log.push(Date.now()); s.last = 'pick';
-      s.quiz = { v: 9, at, secs, ans: { ...ans }, line: ln, goals: goals(), dims: pc, route, plan: plan.map(([id]) => id), level, tested: base, adj };
+      s.quiz = { v: 9, at, secs, ans: { ...ans }, line: ln, goals: goals(), dims: pc, route: route.map(PROG.key), plan: plan.map(([id]) => PROG.key(id)), level, tested: base, adj };
       localStorage.setItem(KEY, JSON.stringify(s)); localStorage.setItem('paradigm.f4.welcomed', String(Date.now()));
       // 這個人的學習路線（2026-12-31，格式在 mindmap/progress.js）：中階以上照這份課表走，新手和基礎走預設主線（codes 空的）。之後老手改由 Claude 排，也是寫這一格
       const old = read('pd-route'); localStorage.setItem('pd-route', JSON.stringify({ v: 1, by: 'test', at: Math.max(at, ((old && old.at) || 0) + 1), codes: level >= OWN_FROM ? plan.map(([id]) => PROG.lesson(id).code) : [] }));
     } catch (e) { /* private mode */ }
     if (start) try { sessionStorage.setItem('paradigm.f4.route', '1'); } catch (e) { /* then the map just opens */ }   // 「在地圖上看」：地圖打開後直接走到那一課的路
 
-    keep({ ans: { ...ans }, done: true, at, secs, plan: was ? was.plan : plan.map(([id]) => id), page: was && was.page === '2' ? '2' : '1' });
+    keep({ ans: { ...ans }, done: true, at, secs, plan: was ? was.plan : plan.map(([id]) => PROG.key(id)), page: was && was.page === '2' ? '2' : '1' });
 
     const L = LEVELS[level], B = LEVELS[base];
     // 評語：照六句的答案組。已經有的（4–5 格）先講；缺口照 A1→A7 的順序講前三個
@@ -726,7 +731,7 @@
         <div class="nb-sp" id="nb2">
           <section class="nb-L">
             <h2 class="nb-h"><i>三</i><b>接下來的功課</b><small>照這個順序上</small></h2>
-            <ol class="nb-hw">${route.map((id, k) => `<li><i class="bx"></i><span class="id">${esc(id)}</span><span class="t">${esc(title[id] || '')}${why(id) ? `<small>${esc(why(id))}</small>` : ''}${REPORT.can[id] ? `<small class="can">上完你能：${esc(REPORT.can[id])}</small>` : ''}</span>${PAGES[id] ? `<a class="to" href="${esc(PAGES[id])}">${k ? '看這堂' : '從這堂開始'}</a>` : ''}</li>`).join('')}</ol>
+            <ol class="nb-hw">${route.map((id, k) => `<li><i class="bx"></i><span class="id">${esc(id)}</span><span class="t">${esc(title[id] || '')}${why(id) ? `<small>${esc(why(id))}</small>` : ''}${REPORT.can[PROG.key(id)] ? `<small class="can">上完你能：${esc(REPORT.can[PROG.key(id)])}</small>` : ''}</span>${PAGES[id] ? `<a class="to" href="${esc(PAGES[id])}">${k ? '看這堂' : '從這堂開始'}</a>` : ''}</li>`).join('')}</ol>
             ${start ? '' : `<p>現在能上的課你都會了，${none}</p>`}
             ${known.length ? `<p class="nb-sum">已經會的 ${known.length} 堂（${known.map((id) => esc(nameOf(id))).join('、')}），地圖上會標「會了」。</p>` : ''}
             <div class="nb-nx">${nx}</div>

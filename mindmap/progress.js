@@ -11,6 +11,9 @@
      PD_PROGRESS.routeLeft()    路線上能上、還沒會的課；[0] 是最前面那一課，空的＝走完了
      PD_PROGRESS.stops()        路線分成幾站 [{n: 第幾站, land: 哪座島, codes: 這一站能上的課代號, left: 還有幾課沒會}]：能上的課照順序，同一座島連在一起的算一站，同一座島可以去兩次；
                                 整座島都還沒上線的排在最後，codes 是空的。借到新手村 2 的課，路線是從新手村開始走的人才算在新手村，不然在它原本的島
+     PD_PROGRESS.from('4-4')    紀錄裡的名字（存檔名）是哪一課，格式同 lesson；沒有就 null。讀 pd-done、pd-quiz、pd-chapters、pd-time.lessons、paradigm.f4 一律用它，不要用 lesson()
+     PD_PROGRESS.key('4-5')     現在課號是 4-5 的那一課，紀錄裡要寫的名字。寫紀錄一律用它
+                                紀錄認課、不認課號：每一課的存檔名永遠不變（上線/存檔名.json），課號改了、搬到別的主題都一樣。其他函式收的、交出去的都是現在的課號
      PD_PROGRESS.missing('6-1') 那一課「需要先修」裡還沒會的課（格式同 lesson）；準備中的也列，看 live
      PD_PROGRESS.ways('6-1')    給畫面寫先修用：{need: [{id, name, title, live, done: 會了}], hint: [同格式]}
      PD_PROGRESS.open()         能上的課，照課表順序，選修排在同主題的必修後面
@@ -25,22 +28,22 @@ window.PD_PROGRESS = (() => {
   let made = null, src = null;
   function book() {
     const M = window.MAP || null, P = window.LESSON_PAGES; if (made && src === M) return made;
-    const all = [], by = Object.create(null), no = (l) => +l.topic.slice(1);
+    const all = [], by = Object.create(null), names = Object.create(null), no = (l) => +l.topic.slice(1);
     ((M && M.regions) || []).forEach((r) => r.topics.filter((t) => !t.borrow).forEach((t) => [false, true].forEach((side) => t.lessons.filter((l) => !!l.side === side).forEach((l) => {
       // 首頁的 LESSON_PAGES 是另一個檔，瀏覽器可能還存著舊的：兩邊都有才算能上，不會指到沒有網址的課
-      all.push(by[l.id] = { ...l, side, live: !!l.live && (!P || !!P[l.id]), name: l.short || l.title.split('：')[0], topic: t.id, land: r.id });
+      all.push(names[l.key || l.id] = by[l.id] = { ...l, side, live: !!l.live && (!P || !!P[l.id]), name: l.short || l.title.split('：')[0], topic: t.id, land: r.id });
     }))));
     // 先修和主線在 map-data.js 裡寫的是代號，這裡換成課號、課；對不到的丟掉
     const code = new Map(all.map((l) => [l.code, l])), pick = (a) => (a || []).map((c) => code.get(c)).filter(Boolean); all.forEach((l) => { l.need = pick(l.need).map((x) => x.id); l.hint = pick(l.hint).map((x) => x.id); });
-    src = M; return (made = { all, by, pick, table: all.slice().sort((a, b) => no(a) - no(b)), road: pick(M && M.route), old: plain(M && M.idmap) });
+    src = M; return (made = { all, by, names, pick, table: all.slice().sort((a, b) => no(a) - no(b)), road: pick(M && M.route), old: plain(M && M.idmap) });
   }
-  // 舊課號照 map-data.js 的 idmap 換一次，不接著換（哪些該換由 上線/sync.py 決定），其他的就是它自己
-  const lesson = (id) => { const { by, old } = book(); return by[old[id]] || by[id] || null; };
-  const ids = (a) => [...new Set((Array.isArray(a) ? a : []).map((id) => (lesson(id) || {}).id).filter(Boolean))];
+  // lesson 認現在的課號，from 認紀錄裡的名字：同一個 4-4，插過課以後可以是不同的兩課。兩邊都找不到才看更早以前的課號（map-data.js 的 idmap），只換一次
+  const find = (kind) => (n) => { const b = book(); return b[kind][n] || b.by[b.old[n]] || null; }, lesson = find('by'), from = find('names'), key = (id) => { const l = book().by[id]; return l ? l.key || l.id : id; };
+  const ids = (a) => [...new Set((Array.isArray(a) ? a : []).map((n) => (from(n) || {}).id).filter(Boolean))];
 
   // 這台瀏覽器的紀錄。首頁的程度評估結果放在記憶體裡，app.js 用 use() 把它換進來
-  let from = (r) => r;
-  const saved = () => from({ f4: read('paradigm.f4'), done: read('pd-done'), quiz: read('pd-quiz'), route: read('pd-route') });
+  let swap = (r) => r;
+  const saved = () => swap({ f4: read('paradigm.f4'), done: read('pd-done'), quiz: read('pd-quiz'), route: read('pd-route') });
 
   // 這個人的路線：自己的那一份，沒有就是預設主線
   const mine = (rec) => { const a = plain((rec || saved()).route).codes; return book().pick([...new Set(Array.isArray(a) ? a : [])]); }, way = (rec) => { const a = mine(rec); return a.length ? a : book().road; };
@@ -69,7 +72,7 @@ window.PD_PROGRESS = (() => {
     // 會了＝程度評估勾的（更舊的紀錄只有 known）、按過「完成本課」、課後測驗全對，有一個就算。還沒上線的課不算。後面兩種才叫過關（beat，紅旗）
     const live = (a) => [...new Set(a)].filter((id) => lesson(id).live), pass = live([...ids(f.self || f.known), ...done, ...quiz]), beat = live([...done, ...quiz]), got = new Set(pass), left = (l) => l.live && !got.has(l.id);
     // 最後過的：測驗全對的最後一個，如果還沒按「完成本課」就是它；按過了就看完成本課的最後一個（兩份紀錄都沒有時間，只有先後）
-    const q = quiz[quiz.length - 1], last = (q && !done.includes(q) ? q : done[done.length - 1]) || null, any = road.find(left) || book().table.find((l) => !l.side && left(l)) || book().table.find(left), start = test && lesson(f.start);
+    const q = quiz[quiz.length - 1], last = (q && !done.includes(q) ? q : done[done.length - 1]) || null, any = road.find(left) || book().table.find((l) => !l.side && left(l)) || book().table.find(left), start = test && from(f.start);
     const kind = !any && pass.length ? 'done' : any && (test || last || pass.length) ? 'lesson' : 'pick';   // 過的課後來都下架了也有 last：接著走，不叫他重測
     return { pass, beat, next: kind !== 'lesson' ? null : (start && left(start) ? start : last ? step(lesson(last), left, road) : any).id, kind, last, tested: test };
   }
@@ -101,5 +104,5 @@ window.PD_PROGRESS = (() => {
   const codes = (topic) => { const a = book().all.filter((l) => l.topic === topic); return [...a.filter((l) => l.live), ...a.filter((l) => !l.live)].map((l) => l.code); };
   const won = (w) => { const f = plain(w || read('pd-won')); return [...new Set(book().all.filter((l) => f[l.code] > 0).map((l) => l.topic))]; };
 
-  return { now, after, lesson, open: () => book().table.filter((l) => l.live), route: () => way().slice(), own: () => mine().length > 0, routeLeft, stops, missing, ways, won, foe, codes, tested, use: (fn) => { from = fn; } };
+  return { now, after, lesson, from, key, open: () => book().table.filter((l) => l.live), route: () => way().slice(), own: () => mine().length > 0, routeLeft, stops, missing, ways, won, foe, codes, tested, use: (fn) => { swap = fn; } };
 })();

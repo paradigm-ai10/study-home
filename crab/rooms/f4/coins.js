@@ -1,9 +1,9 @@
 /* 代幣從哪裡來、哪幾天有來（2026-11-23）。只讀寫 localStorage，沒有畫面；decor.js（發幣）和 journal.js（上線日誌）共用。
    課程頁寫的紀錄（lessons/pdf-chapter.js）：
-     pd-done      [課號…]                 完成本課
-     pd-quiz      { 課號: 1 }             課後測驗全對（沒按「直接看答案」）
-     pd-chapters  { 課號: [第幾章…] }      讀完一章（讀到章末）
-     pd-time      { total, days:{日期:秒}, lessons:{課號:秒} }   學習時間
+     pd-done      [存檔名…]               完成本課（存檔名＝這一課在紀錄裡永遠不變的名字，mindmap/progress.js）
+     pd-quiz      { 存檔名: 1 }           課後測驗全對（沒按「直接看答案」）
+     pd-chapters  { 存檔名: [第幾章…] }    讀完一章（讀到章末）
+     pd-time      { total, days:{日期:秒}, lessons:{存檔名:秒} }   學習時間
      pd-visits    { 日期: 1 }             哪幾天有來（首頁和課程頁都會記）
    這裡寫的：
      pd-awards    { 'streak:7@2026-11-20': 10 }   連續回來的獎勵。發過就留著：之後斷掉，已經拿到的代幣不會被收回。
@@ -49,15 +49,15 @@ export function nextStreak(cur, s = streak()) {
 }
 
 /* 每一筆拿到代幣的事：{ key, label, n }。key 不會變，decor.js 用它記「這筆螃蟹交給你了沒」。
-   lessons ＝ 現在站上有的課（F4.byId），title(id) 給課名。 */
-export function sources(cur, { has = () => true, firstTask = false, keep = true } = {}) {
+   at(存檔名) ＝ 那一課現在的課號，現在站上沒有這一課就回 null（不算）。key 用存檔名，label 寫現在的課號。 */
+export function sources(cur, { at = (n) => n, firstTask = false, keep = true } = {}) {
   const out = [];
-  const done = [...new Set(read('pd-done', []))].filter(has);
-  done.forEach((id) => out.push({ key: `lesson:${id}`, label: `完成 ${id}`, n: cur.perLesson }));
+  const done = [...new Set(read('pd-done', []))].filter((n) => at(n));
+  done.forEach((n) => out.push({ key: `lesson:${n}`, label: `完成 ${at(n)}`, n: cur.perLesson }));
   const quiz = read('pd-quiz', {});
-  Object.keys(quiz).filter((id) => quiz[id] && has(id)).forEach((id) => out.push({ key: `quiz:${id}`, label: `${id} 測驗全對`, n: cur.perQuiz }));
+  Object.keys(quiz).filter((n) => quiz[n] && at(n)).forEach((n) => out.push({ key: `quiz:${n}`, label: `${at(n)} 測驗全對`, n: cur.perQuiz }));
   const ch = read('pd-chapters', {});
-  Object.keys(ch).filter(has).forEach((id) => [...new Set(Array.isArray(ch[id]) ? ch[id] : [])].forEach((i) => out.push({ key: `chapter:${id}:${i}`, label: `讀完 ${id} 第 ${i + 1} 章`, n: cur.perChapter })));
+  Object.keys(ch).filter((n) => at(n)).forEach((n) => [...new Set(Array.isArray(ch[n]) ? ch[n] : [])].forEach((i) => out.push({ key: `chapter:${n}:${i}`, label: `讀完 ${at(n)} 第 ${i + 1} 章`, n: cur.perChapter })));
   if (firstTask) out.push({ key: 'task:t1', label: '完成 60 秒體驗', n: cur.firstTask });
   const aw = awardStreak(cur, keep);
   Object.keys(aw).sort().forEach((key) => { const m = key.match(/^streak:(\d+)@/); if (m) out.push({ key, label: `連續 ${m[1]} 天回來`, n: +aw[key] || 0 }); });

@@ -16,7 +16,7 @@ export function stats(over) {
   const m = Math.floor(secs / 60), time = m < 1 ? '' : m < 60 ? `${m} 分鐘` : `${Math.floor(m / 60)} 小時${m % 60 ? ` ${m % 60} 分` : ''}`;
   let per = {}; try { per = (JSON.parse(localStorage.getItem('pd-time') || '{}') || {}).lessons || {}; } catch (e) { per = {}; }
   if (over && over.per) per = over.per;
-  return { role, lessons: done.length, beat: beat.length, time, last: last ? P.lesson(last).title : '', list: done.map((id) => ({ id, title: P.lesson(id).title, min: Math.round((+per[id] || 0) / 60) })) };
+  return { role, lessons: done.length, beat: beat.length, time, last: last ? P.lesson(last).title : '', list: done.map((id) => ({ id, title: P.lesson(id).title, min: Math.round((+per[P.key(id)] || 0) / 60) })) };
 }
 /* one card, 1080×1920. pic ＝ the desk picture for this style (magazine 1080×1920, pass 720×600); back ＝ the desk behind the pass (any size, it is blurred) */
 export function compose(style, st, pic, back) {

@@ -37,11 +37,11 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches || CALM >= 4   // 4、5：圖解不播動畫，直接顯示做完的樣子
   const touch = matchMedia('(hover: none)').matches   // 手機、平板：提示寫「點」，桌機寫「滑鼠移到」
   const wait = ms => new Promise(r => setTimeout(r, ms))
-  const ID = M.id, doc = $('#doc'), pages = $$('.pdfpage', doc)
+  const ID = M.id, SAVE = M.key || M.id, doc = $('#doc'), pages = $$('.pdfpage', doc)   // SAVE＝這一課在紀錄裡的名字（存檔名，上線/sync.py 寫進 PDFLESSON.key）：課號改了也不變。存紀錄用 SAVE，找課、顯示、網址用 ID
   const HOME_URL = '../crab/rooms/f4/index.html'
   // 回地圖：連到首頁的 #map。手機頁首和測驗下面那一列共用（2026-12-26）
   const toMap = (text, cls) => `<a class="${cls}" href="${HOME_URL}#map">${text}</a>`
-  const K = n => `pd-${n}-${ID}-ch`   // 一章一翻的閱讀位置跟舊的捲動版分開存（位置算法不同）；完成本課 pd-done 照舊共用
+  const K = n => `pd-${n}-${SAVE}-ch`   // 一章一翻的閱讀位置跟舊的捲動版分開存（位置算法不同）；完成本課 pd-done 照舊共用
 
   // ── 頁首與課程地圖 ──
   const crit = (move = P ? P.hop('1.6s') : '') => P ? P.pixels(10, 6, P.critter(1, 0, move), '阿糰') : ''
@@ -531,9 +531,9 @@
 
   // ── 完成本課（pd-done，跟首頁共用） ──
   const DONE = () => store.get('pd-done', [])
-  const isDone = () => DONE().includes(ID)
-  const setDone = on => { const was = isDone(); let d = DONE().filter(x => x !== ID); if (on) d.push(ID); store.set('pd-done', d); acctDone(on); paintDone(); if (on && !was) coinToast(`完成本課，得到 ${COINS_PER_LESSON} 代幣`) }   // 帳號（2026-11-28）：寫完 pd-done 之後告訴帳號（acctDone）。
-  const acctDone = on => { try { const A = window.PD_ACCOUNT; if (A && A.lessonDone) A.lessonDone(ID, on) } catch (e) {} }   // 帳號（2026-11-28）：取消完成一定要經過 lessonDone(ID, false)，不然下次對帳會被補回來；完成時它也會馬上對一次。
+  const isDone = () => DONE().includes(SAVE)
+  const setDone = on => { const was = isDone(); let d = DONE().filter(x => x !== SAVE); if (on) d.push(SAVE); store.set('pd-done', d); acctDone(on); paintDone(); if (on && !was) coinToast(`完成本課，得到 ${COINS_PER_LESSON} 代幣`) }   // 帳號（2026-11-28）：寫完 pd-done 之後告訴帳號（acctDone）。
+  const acctDone = on => { try { const A = window.PD_ACCOUNT; if (A && A.lessonDone) A.lessonDone(SAVE, on) } catch (e) {} }   // 帳號（2026-11-28）：取消完成一定要經過 lessonDone(ID, false)，不然下次對帳會被補回來；完成時它也會馬上對一次。
   const acctSync = () => { try { const A = window.PD_ACCOUNT; if (A && A.syncNow) A.syncNow() } catch (e) {} }   // 帳號（2026-11-28）：得到代幣後馬上跟帳號對一次（不等結果）。
   // 完成一課得 10 代幣，可以回首頁佈置書桌（代幣是首頁照 pd-done 算的，這裡只是告訴你；數字要跟 crab/rooms/f4/decor/catalog.json 的 perLesson 一樣）
   const COINS_PER_LESSON = 10, COINS_QUIZ = 5, COINS_CHAPTER = 1     // 測驗全對 perQuiz、讀完一章 perChapter（2026-11-23），同樣要跟 catalog.json 一樣
@@ -579,8 +579,8 @@
   const quizOk = (q, ok, fresh) => {
     q.dataset.ok = ok ? '1' : '0'
     if (M.draft || !$$('.quiz', doc).every(x => x.dataset.ok === '1')) return
-    const z = store.get('pd-quiz', {}) || {}; if (z[ID]) return
-    z[ID] = 1; store.set('pd-quiz', z); acctSync(); if (fresh) prize = COINS_QUIZ   // 寫在過關那一列（paintQuizEnd），小怪倒下才一起出現。 帳號（2026-11-28）：記下測驗全對後馬上跟帳號對一次（acctSync）。
+    const z = store.get('pd-quiz', {}) || {}; if (z[SAVE]) return
+    z[SAVE] = 1; store.set('pd-quiz', z); acctSync(); if (fresh) prize = COINS_QUIZ   // 寫在過關那一列（paintQuizEnd），小怪倒下才一起出現。 帳號（2026-11-28）：記下測驗全對後馬上跟帳號對一次（acctSync）。
   }
   // 一頁有好幾個 .quiz 就一題存一格，不然重整後每題都會被填成最後點的那個（2026-12-20）；只有一個的照舊鍵，以前答過的還在
   const quizKey = q => { const all = $$('.quiz', doc); return all.length > 1 ? K('quiz-' + (all.indexOf(q) + 1)) : K('quiz') }
@@ -856,7 +856,7 @@
   }
   const withMap = () => { placeAt(window.PD_PROGRESS); paintNeed(); paintNext(); paintOther(); paintQuizEnd(); if (foe) { foe.start(); foe.paint() } }
   const need = (f, then) => { const s = document.createElement('script'); s.src = f; s.onload = then; s.onerror = () => { placeAt(null); foe && foe.quit() }; document.head.append(s) }   // 載不到：頁首寫「學習地圖」，小怪不出現
-  need('../mindmap/map-data.js?v=3d55e5a0', () => need('../mindmap/progress.js?v=ed50d521', withMap))
+  need('../mindmap/map-data.js?v=3d55e5a0', () => need('../mindmap/progress.js?v=0d428136', withMap))
   addEventListener('pageshow', e => { if (e.persisted) withMap() }); addEventListener('storage', withMap)   // 從下一課按上一頁回來、別的分頁過了一課：重算一次
 
   // 最後一頁：完成、下載
@@ -925,8 +925,8 @@
   // 讀完一章（讀到章末的翻頁列）：記在 pd-chapters = { 課號: [第幾章, …] }，首頁照它發代幣（2026-11-23）
   addEventListener('pl-chapter-read', e => {
     if (M.draft) return
-    const c = store.get('pd-chapters', {}) || {}, a = Array.isArray(c[ID]) ? c[ID] : []; if (a.includes(e.detail.i)) return
-    a.push(e.detail.i); c[ID] = a; store.set('pd-chapters', c); acctSync()   // 帳號（2026-11-28）：記下讀完一章後馬上跟帳號對一次。
+    const c = store.get('pd-chapters', {}) || {}, a = Array.isArray(c[SAVE]) ? c[SAVE] : []; if (a.includes(e.detail.i)) return
+    a.push(e.detail.i); c[SAVE] = a; store.set('pd-chapters', c); acctSync()   // 帳號（2026-11-28）：記下讀完一章後馬上跟帳號對一次。
     coinToast(`讀完第 ${e.detail.i + 1} 章，得到 ${COINS_CHAPTER} 代幣`, '回首頁時，螃蟹會把代幣交給你。', 3200)
   })
   // ══ 一章一翻（2026-11-16 試做）══
@@ -948,7 +948,7 @@
 
 /* 學習時間（2026-11-22，首頁的分享圖和之後的上線日誌會讀）：只在課程頁計時。
    頁面看得到、而且 2 分鐘內有動過（捲動、點、打字）才算；每 15 秒記一次。
-   localStorage['pd-time'] = { total: 秒, days: { 'YYYY-MM-DD': 秒 }, lessons: { 課號: 秒 } }。這段在 pdf-chapter.js 和 pdf-lesson.js 各有一份，要一起改。 */
+   localStorage['pd-time'] = { total: 秒, days: { 'YYYY-MM-DD': 秒 }, lessons: { 存檔名: 秒 } }。這段在 pdf-chapter.js 和 pdf-lesson.js 各有一份，要一起改。 */
 ;(() => {
   const M = window.PDFLESSON; if (!M || !M.id || M.draft) return
   const KEY = 'pd-time', STEP = 15, IDLE = 120000
@@ -962,7 +962,7 @@
       const t = JSON.parse(localStorage.getItem(KEY) || '{}') || {}, d = new Date()
       const day = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
       t.total = (+t.total || 0) + STEP; t.days = t.days || {}; t.days[day] = (+t.days[day] || 0) + STEP
-      t.lessons = t.lessons || {}; t.lessons[M.id] = (+t.lessons[M.id] || 0) + STEP
+      t.lessons = t.lessons || {}; const n = M.key || M.id; t.lessons[n] = (+t.lessons[n] || 0) + STEP
       localStorage.setItem(KEY, JSON.stringify(t))
     } catch (e) { /* private mode */ }
   }, STEP * 1000)
