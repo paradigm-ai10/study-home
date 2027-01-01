@@ -200,8 +200,18 @@
   const lit = $('#lit'), glow = $('#glow'), inked = { lit: 0, glow: 0 }, DEEP = .32;   // inked＝各畫了幾次（檢查腳本會數）；DEEP＝暫時亮的時候線加深多少，會動的小塊也用這個數
   const dyed = (g) => !!(g && g.lit && g.mask && !bad.has(g.lit) && !bad.has(g.mask.img)), dry = (g) => got.has(g.lit) && got.has(g.mask.img), dye = (g) => (dyed(g) ? Promise.all([load(g.lit), load(g.mask.img)]).then(() => dyed(g)) : Promise.resolve(false));   // dyed＝這張有上色圖，dry＝載好了，dye＝去載
   let dyes = new Map(), lamp = new Map(), hot = '';   // dyes＝現在上色的每一塊多濃；lamp＝暫時亮著的；hot＝滑鼠停在哪一課（課的代號）
-  // 一條路開放 n 課、分 K 塊：第 i 課負責 [i·K/n, (i+1)·K/n) 這一段。回傳 [[第幾格, 佔那一塊幾成], …]
-  function plots(t, g, l) { const Z = (g.zones || {})[t.id] || [], on = t.lessons.filter((x) => x.live), i = on.findIndex((x) => x.code === l.code), a = (i * Z.length) / on.length, b = ((i + 1) * Z.length) / on.length; return i < 0 ? [] : Z.map((z, k) => [z, Math.min(b, k + 1) - Math.max(a, k)]).filter((q) => q[1] > .001); }
+  /* 課表會變、圖不會：圖上的路（slots）和塊（zones）是照畫圖那時候的主題編號記的。這裡把現在的主題配上去，加主題、刪主題、換編號、搬到別座島都不用重做圖。
+     編號對得到＝走自己的路；對不到＝先接沒人走的路，沒有空的路就跟別人共用一條，那條路的塊大家各出一份；沒人走的路，它的塊併給最近的一塊，整座島才上得完色。
+     回傳 {主題: {road: 走哪條路, at: 木牌站哪（共用的沒有，另外找空地）, zs: [[第幾格, 併進來的…], …] 照走到的順序, part: 這個主題全過了算幾成}} */
+  const deals = new WeakMap();
+  function deal(r, g) {
+    if (deals.has(g)) return deals.get(g); const S = g.slots || {}, Z = g.zones || {}, at = (g.mask || {}).at || [], roads = Object.keys(S), idle = roads.filter((k) => !r.topics.some((t) => t.id === k)), out = {}, used = new Map(); let n = 0;
+    for (const t of r.topics) { const own = S[t.id] ? t.id : idle.shift(), road = own || roads[n++ % roads.length]; if (!used.has(road)) used.set(road, { on: 0, zs: (Z[road] || []).map((z) => [z]) }); if (t.lessons.some((l) => l.live)) used.get(road).on++; out[t.id] = { road, at: own && S[own].at }; }   // on＝這條路上有幾個主題有課能上：還在準備的不分
+    const all = [...used.values()].flatMap((q) => q.zs), far = (a, b) => (at[a] && at[b] ? Math.hypot((at[a][0] - at[b][0]) * g.ratio, at[a][1] - at[b][1]) : 0); for (const k of idle) for (const z of Z[k] || []) if (all.length) all.reduce((a, q) => (far(q[0], z) < far(a[0], z) ? q : a)).push(z);
+    for (const q of Object.values(out)) { const { on, zs } = used.get(q.road); q.zs = zs; q.part = 1 / Math.max(1, on); } deals.set(g, out); return out;
+  }
+  // 一條路開放 n 課、分 K 塊：第 i 課負責 [i·K/n, (i+1)·K/n) 這一段。回傳 [[第幾格, 佔那一塊幾成, 路上的第幾塊], …]
+  function plots(t, g, l) { const { zs: Z, part } = deal(TOP.get(t.id).r, g)[t.id], on = t.lessons.filter((x) => x.live), i = on.findIndex((x) => x.code === l.code), a = (i * Z.length) / on.length, b = ((i + 1) * Z.length) / on.length; return i < 0 ? [] : Z.flatMap((q, k) => { const v = Math.min(b, k + 1) - Math.max(a, k); return v > .001 ? q.map((z) => [z, v * part, k]) : []; }); }
   // 這張場景每一塊該多濃：每條路過了的課都算
   const tones = (r, g, ok) => { const m = new Map(); for (const t of r.topics) for (const l of t.lessons) if (ok(l)) for (const [z, v] of plots(t, g, l)) { const q = (m.get(z) || 0) + v; m.set(z, q > .999 ? 1 : q); } return m; };
   // 遮罩：把每一塊照濃度加起來。畫布多大：顯示的大小 × 裝置倍率（最多 1.5），不超過原圖
@@ -223,7 +233,7 @@
   const spotOf = (e) => { const n = e && e.closest && e.closest('.node[data-l]'); return n ? n.dataset.l : ''; };
   function aimed(g) {
     const m = new Map(), add = (z, v) => m.set(z, Math.max(m.get(z) || 0, v)); for (const c of look.now || [hot || (!$('#card').hidden && spotOf(opener)) || (keys && spotOf(document.activeElement)) || '']) {
-      const l = topicNow().lessons.find((x) => x.code === c), p = l ? plots(topicNow(), g, l) : [], top = p.reduce((a, q) => (q[1] > a[1] + .001 ? q : a), [-1, 0]); p.forEach((q) => add(q[0], q === top ? 1 : q[1]));   // 主要的那塊整塊亮，邊上沾到的照比例
+      const l = topicNow().lessons.find((x) => x.code === c), p = l ? plots(topicNow(), g, l) : [], top = p.reduce((a, q) => (q[1] > a[1] + .001 ? q : a), [-1, 0]); p.forEach((q) => add(q[0], q[2] === top[2] ? 1 : q[1]));   // 主要的那塊整塊亮，邊上沾到的照比例
     }
     return [...m].sort((a, b) => a[0] - b[0]);
   }
@@ -273,7 +283,7 @@
   // ---------- 小地圖：路是固定的，課照數量平均排上去；必修在路上，選修在路邊 ----------
   const roomy = new Map(), aloft = new Set(), snug = new Set();   // 哪條路、哪種畫面要放大幾倍、課名要縮小；哪些矮手機的木牌要留在圖的上面（往上捲才看到），不然會站到路上、擠掉課
   function region(calm) {
-    const r = byId(cur), t = r.topics[topic], art = grid(pick(cur)), up = art.ratio < 1, VW = $('#region').clientWidth, VH = innerHeight, hd = hud(), slots = Object.values(art.slots);
+    const r = byId(cur), t = r.topics[topic], art = grid(pick(cur)), up = art.ratio < 1, VW = $('#region').clientWidth, VH = innerHeight, hd = hud(), lot = deal(r, art);
     // 圖鋪滿畫面，上下可以裁掉一點（橫圖 26%、直圖 13%）；還是放不下就讓它往下捲
     const keep = up ? .87 : .74, rk = [t.id, VW, VH, art.img, settled].join(), grow = roomy.get(rk) || 1, high = VH < 600 || aloft.has(rk), h = Math.max(VH, VW / art.ratio, up ? 860 : 600) * grow, w = h * art.ratio, left = (VW - w) / 2, long = h * keep > VH + (up ? 16 : 50), clip = long ? h * keep : VH, top = (clip - h) / 2, px = ([x, y]) => [(x * w) / 100, (y * h) / 100];
     const st = $('#stage'), box = $('#region'); st.style.cssText = `width:${w}px;height:${h}px;left:${left}px;top:${top}px`; st.classList.toggle('none', !!art.none); box.style.setProperty('--page', art.paper || ''); $('#clip').style.height = clip + 'px'; box.classList.toggle('long', long);
@@ -294,9 +304,9 @@
     // 主題木牌：立在地標旁邊；上面那排按鈕底下不准放，往下推；互相擠到就讓開。直的螢幕要是還擠，只留現在這條的木牌，其他收進「其他主題」那顆鈕
     const plate = (n) => { pen.font = `${narrow() ? 16 : 18}px ${FONT}`; const f = up && pen.measureText(n).width > 118 && forms(n, 16).find((x) => x.lines.length === 2); return (f ? f.lines : [n]).map(esc).join('<br>'); };
     $('#marks').innerHTML = r.topics.map((q, i) => `<button class="mark wood${i === topic ? ' on' : ''}" type="button" data-t="${i}" aria-pressed="${i === topic}">${plate(q.name)}<small>${tally(q, true)}</small></button>${q.plain ? `<button class="why" type="button" data-w="${i}" aria-label="「${esc(q.name)}」在教什麼">?</button>` : ''}`).join('');
-    const cap = 12 * k1, foot = (up ? 13 : 20 * k1) + 2, signs = $$('.mark').map((m, i) => { const s = art.slots[r.topics[i].id], W = m.offsetWidth, H = m.offsetHeight; m.style.minWidth = W + 'px'; m.lastChild.textContent = tally(r.topics[i]); return { m, i, W, H, home: s && s.at ? px(s.at) : null }; });   // 用最長的字量，過了幾課都一樣大
+    const cap = 12 * k1, foot = (up ? 13 : 20 * k1) + 2, signs = $$('.mark').map((m, i) => { const s = lot[r.topics[i].id], W = m.offsetWidth, H = m.offsetHeight; m.style.minWidth = W + 'px'; m.lastChild.textContent = tally(r.topics[i]); return { m, i, W, H, home: s.at ? px(s.at) : null }; });   // 用最長的字量，過了幾課都一樣大
     const plan = (j, show) => {   // 第 j 條路、立哪幾塊木牌：算出木牌和拱門放哪，bad＝擠到了
-      const id = r.topics[j].id, rd = track((art.slots[id] || slots[0] || blank(r, up).slots[id]).road.map(px)), dots = [], roof = high ? view.t : view.t + clip - VH, all = rd.len; for (let d = 0; d <= all; d += 12) dots.push(rd.at(d));
+      const id = r.topics[j].id, rd = track((art.slots[lot[id].road] || blank(r, up).slots[id]).road.map(px)), dots = [], roof = high ? view.t : view.t + clip - VH, all = rd.len; for (let d = 0; d <= all; d += 12) dots.push(rd.at(d));
       const plank = show.map((i) => ({ ...signs[i], at: signs[i].home && [...signs[i].home] })), fixP = (p) => { p.at = [clamp(view.l + p.W / 2, p.at[0], view.r - p.W / 2 - cap), Math.max(roof + p.H + cap, p.at[1])]; p.q = R(p.at[0] - p.W / 2, p.at[1] - p.H - cap, p.at[0] + p.W / 2 + cap / 2, p.at[1] + foot); };   // cap＝「?」凸出牌子的地方
       plank.forEach((p, i) => { if (!p.at) p.at = spare(p, plank.filter((q) => q.at), art, w, h, base, dots) || [view.l + p.W / 2 + i * 40, roof + p.H]; }); plank.forEach(fixP);
       for (let k = 0; k < 20; k++) { let hit = false; plank.forEach((a, i) => plank.slice(i + 1).forEach((c) => { if (!lap(a.q, c.q, 5)) return; hit = true; const x = Math.min(a.q.r, c.q.r) - Math.max(a.q.l, c.q.l) + 6, y = Math.min(a.q.b, c.q.b) - Math.max(a.q.t, c.q.t) + 6, j = x < y ? 0 : 1, s = Math.sign(c.at[j] - a.at[j]) || 1, d = (j ? y : x) / 2; a.at[j] -= s * d; c.at[j] += s * d; fixP(a); fixP(c); })); if (!hit) break; }
@@ -572,7 +582,7 @@
   let opener = null;
   const says = (list) => list.map((s) => `<span class="ln">${soft(s)}</span>`).join('');   // 卡片的話：一句一行，每句要短到一行放得下（檢查腳本會量）
   // 點到的那一課亮的是哪一塊：中心在圖上的哪裡（像素），e＝大概多大（整張圖照塊數平分）。art.js 沒給 at 就沒有
-  function litAt(el) { const g = last && cur ? last.art : null, q = dyed(g) && g.mask.at && el.matches('.node[data-l]') ? aimed(g).find((z) => z[1] === 1) : null, p = q && g.mask.at[q[0]]; return p ? { x: (p[0] * last.w) / 100, y: (p[1] * last.h) / 100, e: Math.sqrt((last.w * last.h) / g.mask.at.length) / 2 } : null; }
+  function litAt(el) { const g = last && cur ? last.art : null, q = dyed(g) && g.mask.at && el.matches('.node[data-l]') ? aimed(g).find((z) => z[1] === 1 && deal(byId(cur), g)[topicNow().id].zs.some((k) => k[0] === z[0])) : null, p = q && g.mask.at[q[0]]; return p ? { x: (p[0] * last.w) / 100, y: (p[1] * last.h) / 100, e: Math.sqrt((last.w * last.h) / g.mask.at.length) / 2 } : null; }
   // 手機的卡片佔掉半個畫面：亮的那塊在石台上面，卡片就開在下面，反過來也是。圖跟著讓位，石台、名牌和那一塊都留在空的地方，放不下就退遠一點（圖還蓋得滿螢幕的寬，最多退到六成）；關卡片就退回去
   const give = (v) => { const s = $('#clip').style; if (v) s.setProperty('--give', v); else s.removeProperty('--give'); };
   function yields(el) {

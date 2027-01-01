@@ -2,7 +2,7 @@
    圖的網址由 map.js 填進變數（--sea-img、--puff、--plank-off …），這裡不寫圖檔名；還沒有圖的東西用色塊頂著（.none、.noplank）。
    一直在動的東西只動 transform、opacity、background-position。
    2026-12-31 底圖改成紙上的淡線稿：--page＝那張場景的紙色（art.js 的 paper，map.js 填），上面的字都是深色配紙色描邊。 */
-@font-face { font-family: Huninn; src: url(fonts/huninn.woff?v=07c69bf4) format('woff'); font-display: swap; }
+@font-face { font-family: Huninn; src: url(fonts/huninn.woff?v=dfdc36b3) format('woff'); font-display: swap; }
 :root { --ink: #3B2A1E; --soft: #6B5644; --paper: #FBF1DA; --line: #E3CFA4; --red: #B5452C; --cream: #FFF6E0; --sea: #CFE0E6; --page: #FDFBF4; --deep: #B8245C; --pink: #D6336C; --rose: #EC5A8B; --blush: #FFE4EC; --hud: 0px; --barr: 24px; --pn: 1; --px: clamp(1px, min(100vw / 1440, 100vh / 810), 1.8px); }   /* --px＝一格的大小：1440×810 以下是 1px，螢幕更大就等比放大，字和木牌都用它算 */
 * { box-sizing: border-box; margin: 0; } [hidden] { display: none !important; }
 html, body { height: 100%; }
